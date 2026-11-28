@@ -477,16 +477,17 @@ export function ProductGrid({
         </p>
       ) : (
         <div ref={wrapperRef} className="relative">
-          {/* The rule over the first row, centred on its line like the
-              cards' own (ProductCell draws the rest). */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 z-1 h-(--grid-line) -translate-y-1/2 bg-sky"
-          />
           <ul
             ref={listRef}
             data-view={view}
-            className={cn("product-list grid", columns[view])}
+            // Half a row of page between the rows of cards (28 November
+            // 2026): edge to edge, a name read as the caption of the photo
+            // above it, and the grid did not breathe. Each row is ruled on
+            // its own (ProductCell's rowRules); the spines run through.
+            className={cn(
+              "product-list grid gap-y-[calc(var(--s-cell-h)/2)]",
+              columns[view],
+            )}
           >
             {visibleProducts.map((product) => (
               <li
@@ -501,7 +502,7 @@ export function ProductGrid({
                   dietLabels={dict.shop.filters.tags}
                   juiceLabel={dict.product.juiceLabel}
                   sizes="(max-width: 768px) 100vw, 25vw"
-                  bottomRule
+                  rowRules
                 />
               </li>
             ))}

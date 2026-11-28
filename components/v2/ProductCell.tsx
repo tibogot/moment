@@ -17,12 +17,13 @@ type ProductCellProps = {
   /** Receives the click first — the carousel cancels it after a drag. */
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
   /**
-   * The rule along the bottom: for cards stacked in rows (the shop). Off in
-   * the carousel, which sits on its section's own bottom line — the card's
-   * rules turn cream on hover, and a second one there read as a cream gap
-   * between the fill and the line (28 November 2026).
+   * Rules along the top and the bottom: for cards in rows with a gap between
+   * them (the shop), each row then a ruled band of its own. Off in the
+   * carousel, which sits on its section's own lines — the card's rules turn
+   * cream on hover, and a second one there read as a cream gap between the
+   * fill and the line (28 November 2026).
    */
-  bottomRule?: boolean;
+  rowRules?: boolean;
 };
 
 /**
@@ -48,7 +49,7 @@ export function ProductCell({
   juiceLabel,
   sizes,
   onClick,
-  bottomRule = false,
+  rowRules = false,
 }: ProductCellProps) {
   return (
     <>
@@ -108,7 +109,7 @@ export function ProductCell({
         </div>
       </Link>
       {/* The card's rules, centred on the lines like the grid's: on its
-          right edge, and along its bottom when asked. None between the name
+          right edge, and along its top and bottom when asked. None between the name
           and the photo (28 November 2026): with rows of cards, that rule
           looked like the one between two cards, and a name read as the
           caption of the photo above it. One card, one box. */}
@@ -116,11 +117,17 @@ export function ProductCell({
         aria-hidden
         className="collection-card__rule pointer-events-none absolute inset-y-0 right-0 w-(--grid-line) translate-x-1/2"
       />
-      {bottomRule && (
-        <span
-          aria-hidden
-          className="collection-card__rule pointer-events-none absolute inset-x-0 bottom-0 h-(--grid-line) translate-y-1/2"
-        />
+      {rowRules && (
+        <>
+          <span
+            aria-hidden
+            className="collection-card__rule pointer-events-none absolute inset-x-0 top-0 h-(--grid-line) -translate-y-1/2"
+          />
+          <span
+            aria-hidden
+            className="collection-card__rule pointer-events-none absolute inset-x-0 bottom-0 h-(--grid-line) translate-y-1/2"
+          />
+        </>
       )}
     </>
   );
