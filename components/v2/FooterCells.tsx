@@ -87,13 +87,13 @@ export function FooterCells() {
           )}
         >
           <p className={LABEL}>{dict.footer.explore}</p>
-          {(["shop", "collaborations", "events", "coffee", "findUs"] as const).map(
-            (key) => (
-              <Link key={key} href={routes[key]} className={LINK}>
-                {dict.nav[key]}
-              </Link>
-            ),
-          )}
+          {(
+            ["shop", "collaborations", "events", "coffee", "findUs"] as const
+          ).map((key) => (
+            <Link key={key} href={routes[key]} className={LINK}>
+              {dict.nav[key]}
+            </Link>
+          ))}
         </div>
 
         <div
@@ -266,6 +266,16 @@ export function FooterCells() {
           {ENABLED_CONSENT_CATEGORIES.length > 0 && (
             <CookiePreferencesButton className={LEGAL} />
           )}
+          {/* The agency's credit (Rond Carré, 28 November 2026: "mets Rond
+              Carré Studio"), to its site. */}
+          <a
+            href="https://rondcarre.com"
+            target="_blank"
+            rel="noopener"
+            className={LEGAL}
+          >
+            {dict.footer.credit}
+          </a>
           {/* The checkout's payment methods, from Shopify. */}
           <PaymentMethodsRow
             label={dict.cart.securePayment}
