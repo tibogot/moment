@@ -557,7 +557,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
         <div className="flex-1 overflow-y-auto" data-lenis-prevent>
           {view === "date" && availability ? (
             <>
-              <p className="font-archivo-light px-6 pt-5 text-[15px] leading-normal">
+              <p className="text-body-small px-6 pt-5">
                 {pickup ? t.pickDayIntroPickup : t.pickDayIntro}{" "}
                 {interpolate(dict.delivery.calendarNote, {
                   days: availability.leadTimeDays,
@@ -573,10 +573,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
               </p>
 
               {error && (
-                <p
-                  role="alert"
-                  className="font-archivo-light px-6 pt-3 text-[15px]"
-                >
+                <p role="alert" className="text-body-small px-6 pt-3">
                   {error}
                 </p>
               )}
@@ -670,7 +667,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
             // An empty basket is a dead end without a road back to the
             // products.
             <div className="px-6 py-10">
-              <p className="font-archivo-light text-[16px]">{t.empty}</p>
+              <p className="text-body-small">{t.empty}</p>
               <Link
                 href={routes.shop}
                 onClick={closePanel}
@@ -721,7 +718,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                     {/* The size the customer picked; empty for a product
                         with one variant (see lib/shopify/cart.ts). */}
                     {line.variantTitle && (
-                      <p className="font-archivo-light mt-1 text-[13px] opacity-70">
+                      <p className="text-body-small mt-1 opacity-70">
                         {line.variantTitle}
                       </p>
                     )}
@@ -758,15 +755,13 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                         </button>
                       </div>
 
-                      <span className="font-archivo-light text-[15px]">
-                        {line.lineTotal}
-                      </span>
+                      <span className="text-body-small">{line.lineTotal}</span>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => setLineQuantity(line.id, 0)}
-                      className="font-archivo-light mt-2 self-start text-[14px] underline underline-offset-2 transition-opacity hover:opacity-60"
+                      className="text-body-small mt-2 self-start underline underline-offset-2 transition-opacity hover:opacity-60"
                     >
                       {t.remove}
                     </button>
@@ -789,7 +784,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                     <p className="font-owners-medium text-[12px] uppercase tracking-wide">
                       {pickup ? t.pickup : t.delivery}
                     </p>
-                    <p className="font-archivo-light mt-1 text-[15px] leading-snug">
+                    <p className="text-body-small mt-1">
                       {[
                         pickup ? null : cart?.deliveryAddress,
                         deliveryDate
@@ -804,7 +799,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                   <button
                     type="button"
                     onClick={() => setEditingSteps(true)}
-                    className="font-archivo-light shrink-0 text-[14px] underline underline-offset-2 transition-opacity hover:opacity-60"
+                    className="text-body-small shrink-0 underline underline-offset-2 transition-opacity hover:opacity-60"
                   >
                     {t.change}
                   </button>
@@ -816,7 +811,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                       <button
                         type="button"
                         onClick={() => setEditingSteps(false)}
-                        className="font-archivo-light text-[14px] underline underline-offset-2 transition-opacity hover:opacity-60"
+                        className="text-body-small underline underline-offset-2 transition-opacity hover:opacity-60"
                       >
                         {t.done}
                       </button>
@@ -840,13 +835,13 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                       </span>
                       {cart?.deliveryAddress ? (
                         <span className="flex min-w-0 items-baseline gap-3">
-                          <span className="font-archivo-light truncate text-[15px]">
+                          <span className="text-body-small truncate">
                             {cart.deliveryAddress}
                           </span>
                           <button
                             type="button"
                             onClick={() => setView("address")}
-                            className="font-archivo-light shrink-0 text-[14px] underline underline-offset-2 transition-opacity hover:opacity-60"
+                            className="text-body-small shrink-0 underline underline-offset-2 transition-opacity hover:opacity-60"
                           >
                             {t.change}
                           </button>
@@ -855,7 +850,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                         <button
                           type="button"
                           onClick={() => setView("address")}
-                          className="font-archivo-light text-[15px] underline underline-offset-2 transition-opacity hover:opacity-60"
+                          className="text-body-small underline underline-offset-2 transition-opacity hover:opacity-60"
                         >
                           {dict.orderBar.addAddress}
                         </button>
@@ -872,13 +867,13 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
 
                         {deliveryDate && !dateIsStale ? (
                           <span className="flex items-baseline gap-3">
-                            <span className="font-archivo-light text-[15px]">
+                            <span className="text-body-small">
                               {formatLongDate(locale, deliveryDate)}
                             </span>
                             <button
                               type="button"
                               onClick={() => setView("date")}
-                              className="font-archivo-light text-[14px] underline underline-offset-2 transition-opacity hover:opacity-60"
+                              className="text-body-small underline underline-offset-2 transition-opacity hover:opacity-60"
                             >
                               {t.change}
                             </button>
@@ -887,7 +882,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                           <button
                             type="button"
                             onClick={() => setView("date")}
-                            className="font-archivo-light text-[15px] underline underline-offset-2 transition-opacity hover:opacity-60"
+                            className="text-body-small underline underline-offset-2 transition-opacity hover:opacity-60"
                           >
                             {dateIsStale ? t.pickAnother : t.pick}
                           </button>
@@ -904,14 +899,14 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                           </span>
                           <span className="flex items-baseline gap-3">
                             {slot && (
-                              <span className="font-archivo-light text-[15px]">
+                              <span className="text-body-small">
                                 {formatSlot(slot)}
                               </span>
                             )}
                             <button
                               type="button"
                               onClick={() => setView("slot")}
-                              className="font-archivo-light text-[14px] underline underline-offset-2 transition-opacity hover:opacity-60"
+                              className="text-body-small underline underline-offset-2 transition-opacity hover:opacity-60"
                             >
                               {slot ? t.change : t.pickSlot}
                             </button>
@@ -958,14 +953,10 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                 <span className="font-owners-medium text-[12px] uppercase tracking-wide">
                   {t.total}
                 </span>
-                <span className="font-archivo-light text-[17px]">
-                  {cart.totalPrice}
-                </span>
+                <span className="text-body-small">{cart.totalPrice}</span>
               </div>
 
-              <p className="font-archivo-light mt-1 text-[14px] opacity-70">
-                {t.taxesNote}
-              </p>
+              <p className="text-body-small mt-1 opacity-70">{t.taxesNote}</p>
 
               {/* Only for delivery, and only with something in the basket to
                   measure against — collection has no fee to waive, and
@@ -973,7 +964,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
               {zone &&
                 needsAddress(cart.deliveryMethod) &&
                 cart.subtotal > 0 && (
-                  <p className="font-archivo-light mt-1 text-[14px] opacity-70">
+                  <p className="text-body-small mt-1 opacity-70">
                     {qualifiesForFreeDelivery(cart.subtotal, zone, zones)
                       ? interpolate(t.freeDeliveryReached, {
                           threshold: formatMoney(

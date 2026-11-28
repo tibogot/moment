@@ -62,7 +62,7 @@ export function ProductPurchase({
 
   return (
     <>
-      <p className="font-archivo-light mt-4 text-[16px]" aria-live="polite">
+      <p className="text-body-small mt-4" aria-live="polite">
         {selected?.price}
       </p>
 

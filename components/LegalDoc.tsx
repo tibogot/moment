@@ -29,7 +29,7 @@ export function LegalDoc({ locale, title, lead, children }: LegalDocProps) {
           className={`${READING} space-y-8 border-t border-sky px-(--v2-pad) pt-[6svh]`}
         >
           {children}
-          <p className="font-archivo-light text-[14px] text-black/50">
+          <p className="text-body-small text-black/50">
             {LAST_UPDATED_LABEL[locale]}{" "}
             {new Date(`${LEGAL_LAST_UPDATED}T00:00:00Z`).toLocaleDateString(
               INTL_LOCALE[locale],
@@ -60,7 +60,7 @@ export function LegalSection({
       <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
         {title}
       </h2>
-      <div className="font-archivo-light mt-3 space-y-3 text-[15px] leading-normal text-black/80">
+      <div className="text-body-small mt-3 space-y-3 text-black/80">
         {children}
       </div>
     </section>

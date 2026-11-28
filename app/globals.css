@@ -40,13 +40,26 @@
  *               --body-text (18px on a phone, growing a little with the
  *               screen on a computer), line-height 1.5.
  *
- * Still to come, one at a time: body-small (secondary text, never below
- * 15px), label (the small capitals), then the titles.
+ *   text-body-small   secondary text — notes, addresses, captions, the
+ *               cart's lines, cookie and legal text, empty states, inputs.
+ *               Archivo Light at 16px, line-height 1.45: the face is narrow
+ *               and light, and under ~15px it all but disappears, so this is
+ *               the floor for running Archivo (step 2, 29 November 2026).
+ *
+ * Still to come, one at a time: label (the small capitals), then the titles;
+ * and the UI bits left as they are for now (counters, quantity steppers, the
+ * menus' sub-links, the footer's legal strip).
  */
 @utility text-body {
   font-family: var(--font-face-archivo-light), sans-serif;
   font-size: var(--body-text);
   line-height: 1.5;
+}
+
+@utility text-body-small {
+  font-family: var(--font-face-archivo-light), sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
 }
 
 :root {

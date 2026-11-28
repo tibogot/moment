@@ -49,7 +49,7 @@ export function DeliverySlotPicker({
 
   return (
     <div className={className}>
-      <p className="font-archivo-light px-6 pt-5 text-[15px] leading-normal">
+      <p className="text-body-small px-6 pt-5">
         {intro ?? dict.delivery.slotIntro}
       </p>
 
@@ -74,7 +74,7 @@ export function DeliverySlotPicker({
                 id === selectedId && "bg-sky/40",
               )}
             >
-              <span className="font-archivo-light flex items-baseline justify-between gap-4 text-[15px] leading-normal">
+              <span className="text-body-small flex items-baseline justify-between gap-4">
                 <span>{formatSlot(slot)}</span>
                 {full && (
                   <span className="font-owners-medium text-[12px] uppercase tracking-wide">
@@ -87,7 +87,7 @@ export function DeliverySlotPicker({
         })}
       </div>
 
-      <p className="font-archivo-light border-t border-sky px-6 py-4 text-[14px] leading-normal opacity-70">
+      <p className="text-body-small border-t border-sky px-6 py-4 opacity-70">
         {dict.delivery.slotFull}
       </p>
     </div>

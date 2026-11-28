@@ -61,7 +61,7 @@ export function AboutTeam({ copy }: { copy: Dictionary["about"]["team"] }) {
                   <h3 className="font-owners-medium text-(length:--card-type) uppercase tracking-wide">
                     {member.name}
                   </h3>
-                  <p className="font-archivo-light mt-1 text-[15px] leading-snug md:text-[16px]">
+                  <p className="text-body-small mt-1">
                     {copy.roles[member.role]}
                   </p>
                 </div>

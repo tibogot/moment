@@ -81,7 +81,7 @@ export default async function AccountPage({
           </h2>
 
           {orders.length === 0 ? (
-            <p className="font-archivo-light mt-5 text-[15px]">{t.noOrders}</p>
+            <p className="text-body-small mt-5">{t.noOrders}</p>
           ) : (
             <ul className="mt-5">
               {orders.map((order) => (
@@ -90,10 +90,10 @@ export default async function AccountPage({
                     <span className="font-owners-medium text-[13px] uppercase tracking-wide">
                       {order.name}
                     </span>
-                    <span className="font-archivo-light text-[13px]">
+                    <span className="text-body-small">
                       {formatShortDate(locale, order.processedAt)}
                     </span>
-                    <span className="font-archivo-light text-[13px]">
+                    <span className="text-body-small">
                       {formatPriceAmount(
                         locale,
                         order.totalPrice.amount,
@@ -103,7 +103,7 @@ export default async function AccountPage({
                   </div>
 
                   {order.lineItems.nodes.length > 0 && (
-                    <p className="font-archivo-light mt-2 text-[13px] opacity-70">
+                    <p className="text-body-small mt-2 opacity-70">
                       {order.lineItems.nodes
                         .map((line) => `${line.quantity} × ${line.name}`)
                         .join(" · ")}

@@ -203,7 +203,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               )}
               {showsDietCode(product.productType) &&
                 dietCodes(product.tags ?? []).length > 0 && (
-                  <p className="font-archivo-light mt-3 text-[17px]">
+                  <p className="text-body-small mt-3">
                     <DietCode
                       tags={product.tags ?? []}
                       labels={dict.shop.filters.tags}
@@ -238,7 +238,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </ProductPurchase>
               <TrackViewItem item={analyticsItem} />
               {hasNextDayTag(product.tags ?? []) && (
-                <p className="font-archivo-light mt-2 text-[13px] opacity-70">
+                <p className="text-body-small mt-2 opacity-70">
                   {interpolate(dict.product.nextDayNote, {
                     cutoff: formatCutoffHour(
                       availability.nextDay?.cutoffHour ??

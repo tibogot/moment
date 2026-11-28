@@ -137,7 +137,9 @@ export function SearchPanel({
     if (!trimmed) return;
     // Through `href`: a bare /shop is redirected by the proxy, and the proxy
     // only knows the default language, so EN and NL readers landed in French.
-    router.push(`${href(locale, routes.shop)}?q=${encodeURIComponent(trimmed)}`);
+    router.push(
+      `${href(locale, routes.shop)}?q=${encodeURIComponent(trimmed)}`,
+    );
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -245,7 +247,10 @@ export function SearchPanel({
                 </li>
               ))}
             </ul>
-            <div className="mt-[4svh] h-(--grid-line) bg-sky md:hidden" aria-hidden />
+            <div
+              className="mt-[4svh] h-(--grid-line) bg-sky md:hidden"
+              aria-hidden
+            />
           </div>
 
           <div className="relative col-start-2 col-end-5 pb-[8svh] md:col-start-4 md:col-end-9 md:pb-0">
@@ -267,14 +272,12 @@ export function SearchPanel({
             {products.length === 0 ? (
               <div className="px-(--grid-gutter) pb-8">
                 <div className="mb-6 h-(--grid-line) bg-sky" aria-hidden />
-                <p className="font-archivo-light text-[14px]">
-                  {dict.shop.searchEmpty}
-                </p>
+                <p className="text-body-small">{dict.shop.searchEmpty}</p>
               </div>
             ) : visibleProducts.length === 0 ? (
               <div className="px-(--grid-gutter) pb-8">
                 <div className="mb-6 h-(--grid-line) bg-sky" aria-hidden />
-                <p className="font-archivo-light text-[14px]">
+                <p className="text-body-small">
                   {interpolate(dict.search.noResults, {
                     query: deferredQuery,
                   })}

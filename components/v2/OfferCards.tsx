@@ -117,9 +117,7 @@ export function OfferCards({ title, cards }: OfferCardsProps) {
                     &rarr;
                   </span>
                 </h3>
-                <p className="font-archivo-light text-[15px] leading-snug">
-                  {card.body}
-                </p>
+                <p className="text-body-small">{card.body}</p>
               </div>
             </Link>
           ))}

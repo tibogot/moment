@@ -44,12 +44,7 @@ export function OrderRulesNote({
       : interpolate(t.feeRange, { min: money(feeMin), max: money(feeMax) });
 
   return (
-    <p
-      className={cn(
-        "font-archivo-light text-[13px] leading-normal opacity-80",
-        className,
-      )}
-    >
+    <p className={cn("text-body-small opacity-80", className)}>
       {interpolate(t.line, {
         minimum: money(minimum),
         fee,

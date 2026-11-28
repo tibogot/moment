@@ -285,7 +285,7 @@ export function TestimonialCells({
                           {/* Always there, a blank space when there is no
                             company: the names then sit on one line across
                             the cards. */}
-                          <span className="font-archivo-light mt-1 block text-[13px] opacity-70">
+                          <span className="text-body-small mt-1 block opacity-70">
                             {item.company || " "}
                           </span>
                         </figcaption>

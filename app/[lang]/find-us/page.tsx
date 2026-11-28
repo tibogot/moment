@@ -191,9 +191,7 @@ export default async function FindUsPage({
               </h2>
 
               {partners.length === 0 ? (
-                <p className="font-archivo-light mt-5 max-w-150 text-[17px]">
-                  {t.empty}
-                </p>
+                <p className="text-body-small mt-5 max-w-150">{t.empty}</p>
               ) : (
                 <div className="mt-5 space-y-8">
                   {byCity(partners).map(([city, group]) => (
@@ -211,19 +209,19 @@ export default async function FindUsPage({
                               <p className="font-owners-medium text-[14px] uppercase tracking-wide">
                                 {partner.name}
                               </p>
-                              <p className="font-archivo-light text-[16px]">
+                              <p className="text-body-small">
                                 {t.kinds[partner.kind]} · {partner.address}
                               </p>
                               {pick(
                                 partner.offer ?? undefined,
                                 locale,
                               )?.trim() && (
-                                <p className="font-archivo-light mt-1 text-[16px] opacity-70">
+                                <p className="text-body-small mt-1 opacity-70">
                                   {pick(partner.offer ?? undefined, locale)}
                                 </p>
                               )}
                             </div>
-                            <p className="font-archivo-light flex gap-4 text-[15px]">
+                            <p className="text-body-small flex gap-4">
                               <a
                                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${partner.name}, ${partner.address}`)}`}
                                 target="_blank"
@@ -251,7 +249,7 @@ export default async function FindUsPage({
                 </div>
               )}
 
-              <p className="font-archivo-light mt-12 border-t border-sky pt-6 text-[17px]">
+              <p className="text-body-small mt-12 border-t border-sky pt-6">
                 {t.partnerCta}{" "}
                 <LocaleLink
                   href={routes.collaborations}

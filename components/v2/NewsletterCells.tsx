@@ -102,7 +102,7 @@ export function NewsletterCells({ copy }: NewsletterCellsProps) {
                     state === "error" ? "newsletter-cells-error" : undefined
                   }
                   placeholder={copy.placeholder}
-                  className="font-archivo-light min-w-0 flex-1 bg-transparent px-3 py-3 text-[15px] text-black outline-none placeholder:text-black/40 md:px-4"
+                  className="text-body-small min-w-0 flex-1 bg-transparent px-3 py-3 text-black outline-none placeholder:text-black/40 md:px-4"
                 />
                 <button
                   type="submit"
@@ -116,7 +116,7 @@ export function NewsletterCells({ copy }: NewsletterCellsProps) {
                 <p
                   id="newsletter-cells-error"
                   role="alert"
-                  className="font-archivo-light mt-3 text-[14px] leading-normal"
+                  className="text-body-small mt-3"
                 >
                   {copy.error}
                 </p>

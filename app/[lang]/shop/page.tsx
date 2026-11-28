@@ -133,12 +133,12 @@ export default async function ShopPage({
               <h3 className="font-owners-medium text-[12px] tracking-wide uppercase">
                 {seo.communesHeading}
               </h3>
-              <ul className="font-archivo-light mt-4 columns-2 gap-x-6 text-[16px] leading-relaxed">
+              <ul className="text-body-small mt-4 columns-2 gap-x-6">
                 {seo.communes.map((commune) => (
                   <li key={commune}>{commune}</li>
                 ))}
               </ul>
-              <p className="font-archivo-light mt-6 text-[16px] leading-normal">
+              <p className="text-body-small mt-6">
                 {interpolate(seo.beyond, {
                   km: maxDeliveryDistanceKm(zones),
                   towns: seo.towns,

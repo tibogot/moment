@@ -85,7 +85,7 @@ export function ReorderButton({ orderId, labels }: ReorderButtonProps) {
         {isPending ? labels.reordering : labels.reorder}
       </button>
       {message && (
-        <p role="status" className="font-archivo-light text-[13px]">
+        <p role="status" className="text-body-small">
           {message.text}{" "}
           {message.showReload && (
             <button

@@ -41,9 +41,7 @@ export default async function NewsPage({
           <div
             className={`${READING} border-t border-sky px-(--v2-pad) py-[6svh]`}
           >
-            <p className="font-archivo-light text-[17px] leading-normal text-black/70">
-              {dict.news.empty}
-            </p>
+            <p className="text-body-small text-black/70">{dict.news.empty}</p>
           </div>
         )}
       </PageShell>

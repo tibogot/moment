@@ -59,7 +59,7 @@ export function NewsArticleCard({ article, locale }: NewsArticleCardProps) {
           </h2>
 
           {article.excerpt ? (
-            <p className="font-archivo-light line-clamp-3 text-[17px] leading-normal text-black/70">
+            <p className="text-body-small line-clamp-3 text-black/70">
               {article.excerpt}
             </p>
           ) : null}

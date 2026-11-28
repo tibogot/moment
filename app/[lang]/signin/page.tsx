@@ -66,7 +66,7 @@ export default async function SignInPage({
       <PageShell title={t.title}>
         <div className="col-[2/-2] min-w-0 px-(--v2-pad)">
           {error === "auth_failed" && (
-            <p role="alert" className="font-archivo-light mb-8 text-[15px]">
+            <p role="alert" className="text-body-small mb-8">
               {t.failed}
             </p>
           )}
@@ -108,7 +108,7 @@ export default async function SignInPage({
                   </span>
                 </a>
 
-                <p className="font-archivo-light mt-5 text-[15px] leading-normal">
+                <p className="text-body-small mt-5">
                   {t.proNew}{" "}
                   <Link
                     href={routes.proAccount}
@@ -120,7 +120,7 @@ export default async function SignInPage({
               </section>
             </div>
           ) : (
-            <p className="font-archivo-light text-[15px]">{t.notConfigured}</p>
+            <p className="text-body-small">{t.notConfigured}</p>
           )}
         </div>
       </PageShell>

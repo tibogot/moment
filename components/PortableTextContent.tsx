@@ -94,7 +94,7 @@ const components = (locale: Locale): PortableTextComponents => ({
             />
           </div>
           {image.caption ? (
-            <figcaption className="font-archivo-light mt-3 text-[15px] text-black/60">
+            <figcaption className="text-body-small mt-3 text-black/60">
               {image.caption}
             </figcaption>
           ) : null}

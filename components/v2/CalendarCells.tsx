@@ -266,10 +266,7 @@ export function CalendarCells({
                   </span>
                 </p>
                 {status.kind === "error" && (
-                  <p
-                    role="alert"
-                    className="font-archivo-light mt-1 text-[14px] md:text-[15px]"
-                  >
+                  <p role="alert" className="text-body-small mt-1">
                     {status.message}
                   </p>
                 )}
@@ -439,7 +436,7 @@ export function CalendarCells({
       >
         {t.prev}
       </button>
-      <span className="font-archivo-light text-[13px]">{year}</span>
+      <span className="text-body-small">{year}</span>
       <button
         type="button"
         onClick={() => shiftMonth(1)}

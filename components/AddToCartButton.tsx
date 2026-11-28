@@ -103,19 +103,21 @@ export function AddToCartButton({
           )}
         >
           <span className="font-owners-medium inline-flex w-full items-center justify-center text-[11px] uppercase tracking-wide">
-            {!available ? dict.product.soldOut : isPending ? dict.product.adding : dict.product.addToCart}
+            {!available
+              ? dict.product.soldOut
+              : isPending
+                ? dict.product.adding
+                : dict.product.addToCart}
           </span>
         </button>
       </div>
       {minimumQuantity > 1 && (
-        <p className="font-archivo-light mt-3 text-[13px] opacity-70">
+        <p className="text-body-small mt-3 opacity-70">
           {interpolate(dict.product.minimumHint, { minimum: minimumQuantity })}
         </p>
       )}
 
-      {error && (
-        <p className="font-archivo-light mt-3 text-[13px] text-black">{error}</p>
-      )}
+      {error && <p className="text-body-small mt-3 text-black">{error}</p>}
     </div>
   );
 }

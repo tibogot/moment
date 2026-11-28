@@ -95,9 +95,7 @@ function CookiePreferencesPanel({
           <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
             {t.prefsTitle}
           </h2>
-          <p className="font-archivo-light mt-2 text-[14px] leading-normal">
-            {t.prefsBody}
-          </p>
+          <p className="text-body-small mt-2">{t.prefsBody}</p>
         </div>
 
         <ul className="divide-y divide-sky">
@@ -107,9 +105,7 @@ function CookiePreferencesPanel({
                 <p className="font-owners-medium text-[12px] uppercase tracking-wide">
                   {t.necessaryTitle}
                 </p>
-                <p className="font-archivo-light mt-2 text-[14px] leading-normal">
-                  {t.necessaryBody}
-                </p>
+                <p className="text-body-small mt-2">{t.necessaryBody}</p>
               </div>
               <span className="font-archivo-light shrink-0 text-[12px] text-black/50">
                 {t.alwaysOn}
@@ -124,7 +120,7 @@ function CookiePreferencesPanel({
                   <span className="font-owners-medium text-[12px] uppercase tracking-wide">
                     {t.categories[id].title}
                   </span>
-                  <span className="font-archivo-light mt-2 block text-[14px] leading-normal">
+                  <span className="text-body-small mt-2 block">
                     {t.categories[id].description}
                   </span>
                 </span>
@@ -199,7 +195,7 @@ export function CookieConsent() {
               <p className="font-owners-medium text-[12px] uppercase tracking-wide">
                 {t.title}
               </p>
-              <p className="font-archivo-light mt-2 text-[14px] leading-normal md:text-[15px]">
+              <p className="text-body-small mt-2">
                 {t.body}{" "}
                 <Link
                   href={routes.cookies}
@@ -251,11 +247,7 @@ export function CookiePreferencesButton({ className }: { className?: string }) {
   if (ENABLED_CONSENT_CATEGORIES.length === 0) return null;
 
   return (
-    <button
-      type="button"
-      onClick={openCookiePreferences}
-      className={className}
-    >
+    <button type="button" onClick={openCookiePreferences} className={className}>
       {t.footerButton}
     </button>
   );

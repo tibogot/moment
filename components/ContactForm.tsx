@@ -59,7 +59,7 @@ const CELL =
 const LABEL = "font-owners-medium block text-[14px] uppercase tracking-wide";
 
 const CONTROL =
-  "font-archivo-light mt-3 block w-full bg-transparent text-[16px] leading-normal text-black outline-none placeholder:text-black/60";
+  "text-body-small mt-3 block w-full bg-transparent text-black outline-none placeholder:text-black/60";
 
 const ERROR = "text-body mt-2.5";
 

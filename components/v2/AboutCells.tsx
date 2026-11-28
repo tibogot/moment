@@ -123,9 +123,7 @@ export function FactsCells({ copy }: { copy: Dictionary["about"]["facts"] }) {
             className="grid gap-y-1 border-t border-sky py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-x-6"
           >
             <dt className={LABEL}>{copy.terms[key]}</dt>
-            <dd className="font-archivo-light text-[17px] leading-snug">
-              {copy.values[key]}
-            </dd>
+            <dd className="text-body-small">{copy.values[key]}</dd>
           </div>
         ))}
       </dl>

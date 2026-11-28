@@ -307,7 +307,7 @@ export function ProductGrid({
   if (products.length === 0) {
     return (
       <div className="col-[2/-2] px-(--v2-pad) py-[6svh]">
-        <p className="font-archivo-light text-[17px]">{emptyText}</p>
+        <p className="text-body-small">{emptyText}</p>
       </div>
     );
   }
@@ -454,7 +454,7 @@ export function ProductGrid({
       </div>
 
       {searchQuery && (
-        <p className="font-archivo-light flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-sky px-(--v2-pad) py-4 text-[17px]">
+        <p className="text-body-small flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-sky px-(--v2-pad) py-4">
           <span>
             {interpolate(dict.shop.searchResults, { query: searchQuery })}
           </span>
@@ -468,7 +468,7 @@ export function ProductGrid({
       )}
 
       {visibleProducts.length === 0 ? (
-        <p className="font-archivo-light border-t border-sky px-(--v2-pad) py-[6svh] text-[17px]">
+        <p className="text-body-small border-t border-sky px-(--v2-pad) py-[6svh]">
           {hasActiveFilters(filters)
             ? dict.shop.filters.empty
             : searchQuery
