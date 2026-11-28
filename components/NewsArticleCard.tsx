@@ -1,14 +1,18 @@
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { SanityImage } from "@/components/SanityImage";
 import { formatArticleDate } from "@/lib/sanity/format";
+import type { Locale } from "@/lib/i18n/config";
 import { routes } from "@/lib/routes";
-import type { NewsArticleListItem } from "@/lib/sanity/types";
+import { CdnImage as Image } from "@/components/CdnImage";
+import type { ArticleListItem } from "@/lib/news-samples";
 
 type NewsArticleCardProps = {
-  article: NewsArticleListItem;
+  article: ArticleListItem;
+  /** The page's language, for the date. */
+  locale: Locale;
 };
 
-export function NewsArticleCard({ article }: NewsArticleCardProps) {
+export function NewsArticleCard({ article, locale }: NewsArticleCardProps) {
   const category = article.categories?.[0]?.title;
 
   return (
@@ -18,7 +22,16 @@ export function NewsArticleCard({ article }: NewsArticleCardProps) {
         className="group block h-full"
       >
         <div className="product-card__image relative aspect-4/3 overflow-hidden">
-          {article.mainImage ? (
+          {article.sampleImageSrc ? (
+            // A sample article's bundled photograph (lib/news-samples).
+            <Image
+              src={article.sampleImageSrc}
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+          ) : article.mainImage?.asset ? (
             <SanityImage
               image={article.mainImage}
               alt={article.mainImage.alt ?? article.title}
@@ -36,7 +49,7 @@ export function NewsArticleCard({ article }: NewsArticleCardProps) {
             ) : null}
             {article.publishedAt ? (
               <time dateTime={article.publishedAt}>
-                {formatArticleDate(article.publishedAt)}
+                {formatArticleDate(article.publishedAt, locale)}
               </time>
             ) : null}
           </div>

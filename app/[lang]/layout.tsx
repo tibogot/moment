@@ -12,7 +12,8 @@ import { GridOverlayToggle } from "@/components/v2/GridOverlayToggle";
 import { Navbar } from "@/components/Navbar";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { cn } from "@/lib/utils";
-import { getAnnouncement, getNewsArticles } from "@/lib/sanity/queries";
+import { getAnnouncement } from "@/lib/sanity/queries";
+import { getArticlesOrSamples } from "@/lib/news-samples";
 import { AboutNavProvider } from "@/components/AboutNavProvider";
 import { getSiteDetails } from "@/lib/site-details";
 import { SiteDetailsProvider } from "@/components/SiteDetailsProvider";
@@ -147,7 +148,7 @@ export default async function RootLayout({
     getPaymentMethods(),
     // "Actualités" only where this language has an article; on a Sanity
     // error, keep the link rather than hide a section that may be full.
-    getNewsArticles(lang).then(
+    getArticlesOrSamples(lang).then(
       (articles) => articles.length > 0,
       () => true,
     ),

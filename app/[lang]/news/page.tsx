@@ -3,7 +3,7 @@ import { NewsArticleCard } from "@/components/NewsArticleCard";
 import { PageShell, READING } from "@/components/v2/PageShell";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { getNewsArticles } from "@/lib/sanity/queries";
+import { getArticlesOrSamples } from "@/lib/news-samples";
 import { routes } from "@/lib/routes";
 import { localizedMetadata } from "@/lib/seo";
 
@@ -18,7 +18,8 @@ export default async function NewsPage({
 }) {
   const locale = toLocale((await params).lang);
   const [articles, dict] = await Promise.all([
-    getNewsArticles(locale),
+    // The sample articles on the test site while none is published.
+    getArticlesOrSamples(locale),
     getDictionary(locale),
   ]);
 
@@ -32,7 +33,7 @@ export default async function NewsPage({
                 key={article._id}
                 className="product-card border-b border-l border-sky transition-colors duration-500"
               >
-                <NewsArticleCard article={article} />
+                <NewsArticleCard article={article} locale={locale} />
               </li>
             ))}
           </ul>
