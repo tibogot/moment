@@ -144,16 +144,22 @@ export function TestimonialCells({
           allowNativeTouchScrolling: true,
           cursor: "grab",
           activeCursor: "grabbing",
-          // No bounds: it loops. Every throw ends on a whole card, and a
-          // swipe past SWIPE_THRESHOLD moves exactly one review its way —
-          // one per swipe, so a strong flick does not skip any.
+          // No bounds: it loops. Every throw ends on a whole card. A throw
+          // keeps its momentum, as in the product carousels — `value` is
+          // where the inertia would carry the strip — and lands on the
+          // nearest card there; a short swipe past SWIPE_THRESHOLD still
+          // moves one review its way rather than springing back. (Capped at
+          // one review a swipe, 28 November 2026, it read as a magnet.)
           snap: {
             x: (value: number) => {
               const width = cardWidth();
               const start = Math.round(pressX / width) * width;
               const delta = value - pressX;
               if (Math.abs(delta) < width * SWIPE_THRESHOLD) return start;
-              return start + Math.sign(delta) * width;
+              const landing = Math.round(value / width) * width;
+              return landing === start
+                ? start + Math.sign(delta) * width
+                : landing;
             },
           },
           onDrag: place,
