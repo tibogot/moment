@@ -30,8 +30,8 @@ type ProductCellProps = {
  * carousel, where it was born): a title row one cell high — name, a few
  * words, the price — then the photo in the rows under it, inset by the cell
  * padding. The card is as many cells wide and rows tall as its parent makes
- * it; it draws its own rules, centred on the grid lines (under the title,
- * along its right edge and its bottom), so it can move — in the carousel —
+ * it; it draws its own rules, centred on the grid lines (its right edge
+ * and its bottom), so it can move — in the carousel —
  * or re-column — in the shop — and keep them.
  *
  * Render it inside an element with the `collection-card group relative`
@@ -107,13 +107,11 @@ export function ProductCell({
           </div>
         </div>
       </Link>
-      {/* The card's rules, centred on the lines like the grid's: under the
-          title, on its right edge, and along its bottom when asked. */}
-      <span
-        aria-hidden
-        className="collection-card__rule pointer-events-none absolute inset-x-0 h-(--grid-line) -translate-y-1/2"
-        style={{ top: "var(--s-cell-h)" }}
-      />
+      {/* The card's rules, centred on the lines like the grid's: on its
+          right edge, and along its bottom when asked. None between the name
+          and the photo (28 November 2026): with rows of cards, that rule
+          looked like the one between two cards, and a name read as the
+          caption of the photo above it. One card, one box. */}
       <span
         aria-hidden
         className="collection-card__rule pointer-events-none absolute inset-y-0 right-0 w-(--grid-line) translate-x-1/2"
