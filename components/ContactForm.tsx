@@ -61,7 +61,7 @@ const LABEL = "font-owners-medium block text-[14px] uppercase tracking-wide";
 const CONTROL =
   "font-archivo-light mt-3 block w-full bg-transparent text-[16px] leading-normal text-black outline-none placeholder:text-black/60";
 
-const ERROR = "font-archivo-light mt-2.5 text-[18px] leading-normal";
+const ERROR = "text-body mt-2.5";
 
 /** Paired by position with `contact.steps` in the dictionaries. */
 const STEP_INDICES = ["01", "02", "03"] as const;
@@ -431,9 +431,7 @@ export function ContactForm({
                       <p className="font-owners-medium text-[14px] uppercase tracking-wide">
                         {steps[position].title}
                       </p>
-                      <p className="font-archivo-light mt-2 text-[18px] leading-normal">
-                        {steps[position].body}
-                      </p>
+                      <p className="text-body mt-2">{steps[position].body}</p>
                     </div>
                   </li>
                 ))}
@@ -443,7 +441,7 @@ export function ContactForm({
                   to stock the products is not booking one, and an event has
                   no fixed notice any more (the owners, 27 November 2026). */}
               {!partner && !booking && (
-                <p className="font-archivo-light mt-[4svh] max-w-[36ch] text-[18px] leading-normal">
+                <p className="text-body mt-[4svh] max-w-[36ch]">
                   {interpolate(t.notice, { days: leadTimeDays })}
                 </p>
               )}
@@ -511,9 +509,7 @@ export function ContactForm({
                   </TextReveal>
                 </div>
 
-                <p className="font-archivo-light mt-[4svh] max-w-[44ch] text-[18px] leading-normal">
-                  {t.success}
-                </p>
+                <p className="text-body mt-[4svh] max-w-[44ch]">{t.success}</p>
 
                 <button
                   type="button"
@@ -848,10 +844,7 @@ export function ContactForm({
                     "flex flex-col gap-6 md:col-span-2 md:flex-row md:items-center md:justify-between",
                   )}
                 >
-                  <p
-                    aria-live="polite"
-                    className="font-archivo-light max-w-[38ch] text-[18px] leading-normal"
-                  >
+                  <p aria-live="polite" className="text-body max-w-[38ch]">
                     {state.status === "invalid"
                       ? t.invalidSummary
                       : state.status === "error"

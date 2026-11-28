@@ -1,10 +1,6 @@
 import { PortableText, type PortableTextComponents } from "next-sanity";
 import { SanityImage } from "@/components/SanityImage";
-import {
-  localeFromPath,
-  withLocale,
-  type Locale,
-} from "@/lib/i18n/config";
+import { localeFromPath, withLocale, type Locale } from "@/lib/i18n/config";
 import type {
   NewsArticle,
   SanityImage as SanityImageType,
@@ -37,14 +33,12 @@ const components = (locale: Locale): PortableTextComponents => ({
     normal: ({ children }) => (
       // Flat 18px: this is the article's reading text, and the vw clamp it
       // carried resolved to 15px on a phone — too small for a long read.
-      <p className="font-archivo-light mt-4 text-[18px] leading-normal text-black/80">
-        {children}
-      </p>
+      <p className="text-body mt-4 text-black/80">{children}</p>
     ),
     blockquote: ({ children }) => (
       // The real italic face rather than `italic` on the upright one, which
       // the browser fakes by slanting the letters.
-      <blockquote className="font-archivo-light-italic mt-6 border-l border-sky pl-4 text-[18px] leading-normal text-black/70">
+      <blockquote className="font-archivo-light-italic mt-6 border-l border-sky pl-4 text-(length:--body-text) leading-normal text-black/70">
         {children}
       </blockquote>
     ),
@@ -55,7 +49,9 @@ const components = (locale: Locale): PortableTextComponents => ({
     ),
     link: ({ children, value }) => {
       const href =
-        typeof value?.href === "string" ? localizeHref(value.href, locale) : "#";
+        typeof value?.href === "string"
+          ? localizeHref(value.href, locale)
+          : "#";
       const isExternal = href.startsWith("http");
 
       return (
@@ -73,12 +69,12 @@ const components = (locale: Locale): PortableTextComponents => ({
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="font-archivo-light mt-4 list-disc space-y-2 pl-5 text-[18px] leading-normal text-black/80">
+      <ul className="text-body mt-4 list-disc space-y-2 pl-5 text-black/80">
         {children}
       </ul>
     ),
     number: ({ children }) => (
-      <ol className="font-archivo-light mt-4 list-decimal space-y-2 pl-5 text-[18px] leading-normal text-black/80">
+      <ol className="text-body mt-4 list-decimal space-y-2 pl-5 text-black/80">
         {children}
       </ol>
     ),
@@ -114,6 +110,9 @@ type PortableTextContentProps = {
   locale: Locale;
 };
 
-export function PortableTextContent({ value, locale }: PortableTextContentProps) {
+export function PortableTextContent({
+  value,
+  locale,
+}: PortableTextContentProps) {
   return <PortableText value={value} components={components(locale)} />;
 }

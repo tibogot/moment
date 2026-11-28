@@ -70,7 +70,7 @@ export function FaqAccordion({ entries, defaultOpen = [] }: FaqAccordionProps) {
                   // Three quarters of the grid from tablet up, ending where step
                   // 03 ends: (row + 2 paddings) is the full grid, the row being
                   // inset by a cell's padding each side.
-                  <p className="font-archivo-light pb-[3svh] md:max-w-[calc((100%+2*var(--v2-pad))*0.75-2*var(--v2-pad))] text-(length:--body-text) leading-normal text-black">
+                  <p className="text-body pb-[3svh] md:max-w-[calc((100%+2*var(--v2-pad))*0.75-2*var(--v2-pad))] text-black">
                     {answer}
                   </p>
                 ) : (

@@ -46,7 +46,7 @@ export function PageIntro({
                 // a phone, and every page wants this size anyway. Archivo
                 // Light sets small, so the lead
                 // needs the size to hold its own under the headline.
-                "font-archivo-light max-w-full text-[18px] leading-normal wrap-break-word text-black",
+                "text-body max-w-full wrap-break-word text-black",
                 leadClassName,
               )}
             >

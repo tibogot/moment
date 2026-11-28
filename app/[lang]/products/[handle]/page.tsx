@@ -179,7 +179,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               not. What they do buy is not having to work it out at checkout. */}
               {/* 18px, the same as every other lead on the site: Archivo Light
               sets small and anything under it stops reading as body copy. */}
-              <p className="font-archivo-light mt-3 mb-6 max-w-[80ch] text-[18px] leading-normal">
+              <p className="text-body mt-3 mb-6 max-w-[80ch]">
                 {dict.product.orderPreferences}
               </p>
 
@@ -225,13 +225,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
               >
                 {product.descriptionHtml ? (
                   <div
-                    className="product-description font-archivo-light mt-6 text-[18px] leading-[1.6] [&_p+p]:mt-4"
+                    className="text-body product-description mt-6 [&_p+p]:mt-4"
                     dangerouslySetInnerHTML={{
                       __html: product.descriptionHtml,
                     }}
                   />
                 ) : product.description ? (
-                  <p className="font-archivo-light mt-6 text-[18px] leading-[1.6] whitespace-pre-line">
+                  <p className="text-body mt-6 whitespace-pre-line">
                     {product.description}
                   </p>
                 ) : null}

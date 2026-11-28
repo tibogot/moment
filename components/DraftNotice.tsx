@@ -27,9 +27,7 @@ export function DraftNotice({ children, label, className }: DraftNoticeProps) {
       <p className="font-owners-medium text-[11px] uppercase tracking-wide">
         {label}
       </p>
-      <p className="font-archivo-light mt-2.5 max-w-[60ch] text-[18px] leading-normal">
-        {children}
-      </p>
+      <p className="text-body mt-2.5 max-w-[60ch]">{children}</p>
     </div>
   );
 }

@@ -12,8 +12,7 @@ import { routes } from "@/lib/routes";
  */
 
 const LABEL = "font-owners-medium text-[12px] uppercase tracking-wide";
-const BODY =
-  "font-archivo-light text-(length:--body-text) leading-normal text-pretty";
+const BODY = "text-body text-pretty";
 
 function Frame({
   children,

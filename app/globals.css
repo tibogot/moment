@@ -30,6 +30,25 @@
   --breakpoint-nav: 90rem;
 }
 
+/*
+ * The text styles (29 November 2026, step 1 of the type system): one class
+ * per role, so a size is chosen once, here, and never typed into a
+ * component. Named by role, not by number.
+ *
+ *   text-body   the main paragraph — leads, story and section text, the FAQ,
+ *               product descriptions, forms' explanations. Archivo Light at
+ *               --body-text (18px on a phone, growing a little with the
+ *               screen on a computer), line-height 1.5.
+ *
+ * Still to come, one at a time: body-small (secondary text, never below
+ * 15px), label (the small capitals), then the titles.
+ */
+@utility text-body {
+  font-family: var(--font-face-archivo-light), sans-serif;
+  font-size: var(--body-text);
+  line-height: 1.5;
+}
+
 :root {
   --palette-page: #f8f7f2;
   --palette-line: #a7c5ee;

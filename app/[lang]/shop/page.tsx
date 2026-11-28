@@ -127,9 +127,7 @@ export default async function ShopPage({
               <h2 className="font-owners-narrow-bold text-[8vw] leading-[0.95] uppercase md:text-[min(3vw,5svh)]">
                 {seo.heading}
               </h2>
-              <p className="font-archivo-light mt-6 max-w-[62ch] text-(length:--body-text) leading-normal">
-                {seo.body}
-              </p>
+              <p className="text-body mt-6 max-w-[62ch]">{seo.body}</p>
             </div>
             <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[8/span_6] lg:col-[10/span_8]">
               <h3 className="font-owners-medium text-[12px] tracking-wide uppercase">

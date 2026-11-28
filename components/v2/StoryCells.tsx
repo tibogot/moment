@@ -142,9 +142,7 @@ export function StoryCells({
                 stagger={0.08}
                 duration={0.6}
               >
-                <p className="font-archivo-light max-w-[52ch] text-(length:--body-text) leading-normal text-pretty">
-                  {body}
-                </p>
+                <p className="text-body max-w-[52ch] text-pretty">{body}</p>
               </TextReveal>
             </div>
           </RowSnap>

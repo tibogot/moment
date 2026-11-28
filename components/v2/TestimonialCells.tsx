@@ -275,7 +275,7 @@ export function TestimonialCells({
                       className="relative h-full w-[calc(var(--s-cell-w)*4)] shrink-0 select-none"
                     >
                       <figure className="flex h-full flex-col justify-between p-(--v2-pad)">
-                        <blockquote className="font-archivo-light line-clamp-7 text-(length:--body-text) leading-normal text-pretty">
+                        <blockquote className="text-body line-clamp-7 text-pretty">
                           « {item.quote} »
                         </blockquote>
                         <figcaption>

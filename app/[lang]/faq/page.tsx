@@ -166,10 +166,8 @@ export default async function FaqPage({
           <h4 className="font-owners-medium text-[13px] tracking-wide uppercase">
             {block.title}
           </h4>
-          <p className="font-archivo-light mt-2 text-(length:--body-text) leading-snug">
-            {block.body}
-          </p>
-          <ul className="font-archivo-light mt-2 text-(length:--body-text) leading-snug text-black/70">
+          <p className="text-body mt-2">{block.body}</p>
+          <ul className="text-body mt-2 text-black/70">
             {block.values.map((value) => (
               <li key={value}>{value}</li>
             ))}
@@ -223,7 +221,7 @@ export default async function FaqPage({
               <h1 className="font-owners-narrow-bold max-w-[24ch] text-[11vw] leading-[0.9] tracking-[-0.005em] uppercase md:text-[min(5vw,9svh)]">
                 {dict.faq.title}
               </h1>
-              <p className="font-archivo-light mt-[3svh] max-w-[68ch] text-(length:--body-text) leading-normal">
+              <p className="text-body mt-[3svh] max-w-[68ch]">
                 {dict.faq.lead}
               </p>
 
@@ -241,12 +239,8 @@ export default async function FaqPage({
                     >
                       {step.index}
                     </span>
-                    <p className="font-archivo-light mt-[2svh] text-(length:--body-text) leading-snug">
-                      {step.title}
-                    </p>
-                    <p className="font-archivo-light mt-1 max-w-[30ch] text-(length:--body-text) leading-snug">
-                      {step.body}
-                    </p>
+                    <p className="text-body mt-[2svh]">{step.title}</p>
+                    <p className="text-body mt-1 max-w-[30ch]">{step.body}</p>
                   </li>
                 ))}
               </ol>
@@ -271,7 +265,7 @@ export default async function FaqPage({
           <h2 className="font-owners-narrow-bold text-[8vw] leading-[0.9] tracking-[-0.005em] uppercase md:text-[min(3vw,6svh)]">
             {cta.title}
           </h2>
-          <p className="font-archivo-light mx-auto mt-[2.5svh] max-w-[46ch] text-(length:--body-text) leading-normal">
+          <p className="text-body mx-auto mt-[2.5svh] max-w-[46ch]">
             {cta.body}
           </p>
           <Link

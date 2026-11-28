@@ -95,7 +95,7 @@ export function PhotoHero({
         )}
 
         {lead && (
-          <p className="font-archivo-light mt-[2svh] max-w-[40ch] text-(length:--body-text) leading-snug text-balance">
+          <p className="text-body mt-[2svh] max-w-[40ch] text-balance">
             {lead}
           </p>
         )}

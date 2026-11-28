@@ -81,7 +81,7 @@ export function IntroCells({
                   stagger={0.08}
                   duration={0.6}
                 >
-                  <p className="font-archivo-light text-(length:--body-text) leading-normal wrap-break-word text-black text-pretty">
+                  <p className="text-body wrap-break-word text-black text-pretty">
                     {paragraph}
                   </p>
                 </TextReveal>

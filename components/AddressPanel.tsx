@@ -106,9 +106,7 @@ export function AddressPanel({
           placeholder={t.addressPlaceholder}
           className="font-archivo-light w-full border-b border-sky bg-transparent pb-2 text-[18px] outline-none placeholder:opacity-60"
         />
-        <p className="font-archivo-light mt-3 text-[18px] leading-normal opacity-70">
-          {t.addressHint}
-        </p>
+        <p className="text-body mt-3 opacity-70">{t.addressHint}</p>
         {/* Read aloud as the lookup settles: the list below changes silently
             otherwise, and a screen reader user cannot tell searching from
             nothing found. */}

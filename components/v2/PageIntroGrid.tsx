@@ -108,7 +108,7 @@ export function PageIntroContent({
               animateOnScroll={false}
               delay={0.35}
             >
-              <p className="font-archivo-light max-w-full text-(length:--body-text) leading-normal wrap-break-word text-black">
+              <p className="text-body max-w-full wrap-break-word text-black">
                 {lead}
               </p>
             </TextReveal>

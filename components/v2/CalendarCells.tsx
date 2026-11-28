@@ -525,7 +525,7 @@ export function CalendarCells({
             {legend}
           </div>
           <div className="flex flex-col">
-            <p className="font-archivo-light max-w-[44ch] text-(length:--body-text) leading-snug">
+            <p className="text-body max-w-[44ch]">
               {interpolate(t.note, { days: availability.leadTimeDays })}
               {closedDays ? ` ${closedDays}` : ""}
             </p>

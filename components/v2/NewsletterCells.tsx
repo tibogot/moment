@@ -61,9 +61,7 @@ export function NewsletterCells({ copy }: NewsletterCellsProps) {
           >
             {copy.headline}
           </h2>
-          <p className="font-archivo-light mt-5 max-w-[46ch] text-(length:--body-text) leading-normal text-black">
-            {copy.body}
-          </p>
+          <p className="text-body mt-5 max-w-[46ch] text-black">{copy.body}</p>
         </div>
 
         <div className="col-[2/span_4] min-w-0 self-end px-(--v2-pad) md:col-[8/span_6] lg:col-[11/span_7]">
@@ -72,10 +70,7 @@ export function NewsletterCells({ copy }: NewsletterCellsProps) {
           </p>
 
           {state === "success" ? (
-            <p
-              role="status"
-              className="font-archivo-light mt-4 text-(length:--body-text) leading-normal"
-            >
+            <p role="status" className="text-body mt-4">
               {copy.success}
             </p>
           ) : (

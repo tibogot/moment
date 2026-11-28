@@ -77,9 +77,7 @@ export default async function SignInPage({
                 <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
                   {t.personalTitle}
                 </h2>
-                <p className="font-archivo-light mt-3 max-w-[38ch] text-[18px] leading-normal">
-                  {t.personalBody}
-                </p>
+                <p className="text-body mt-3 max-w-[38ch]">{t.personalBody}</p>
 
                 <a
                   href={signInHref(locale)}
@@ -96,9 +94,7 @@ export default async function SignInPage({
                 <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
                   {t.proTitle}
                 </h2>
-                <p className="font-archivo-light mt-3 max-w-[38ch] text-[18px] leading-normal">
-                  {t.proBody}
-                </p>
+                <p className="text-body mt-3 max-w-[38ch]">{t.proBody}</p>
 
                 {/* The same OAuth. An approved company is a Shopify customer
                     like any other; the tag is what changes their account. */}

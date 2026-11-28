@@ -45,7 +45,7 @@ const LABEL = "font-owners-medium mb-1 text-[11px] uppercase tracking-wide";
 const ITEM =
   "font-archivo-light text-[14px] leading-snug 2xl:text-[16px] 2xl:leading-normal";
 /** Phone: one purpose a row, at the body size. */
-const BIG = "font-archivo-light text-(length:--body-text) leading-snug";
+const BIG = "text-body";
 /** A cell that is a link, on a phone: the whole block is the target. */
 const CELL_LINK =
   "flex min-w-0 flex-col justify-end p-(--v2-pad) transition-colors duration-300 hover:bg-sky/25 md:hidden";

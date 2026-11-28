@@ -303,7 +303,7 @@ export function OrderPreferencesBar({ className }: { className?: string }) {
         >
           {availability ? (
             <>
-              <p className="font-archivo-light px-5 pt-4 text-[18px] leading-normal">
+              <p className="text-body px-5 pt-4">
                 {interpolate(dict.delivery.calendarNote, {
                   days: availability.leadTimeDays,
                 })}{" "}
@@ -397,7 +397,7 @@ export function OrderPreferencesBar({ className }: { className?: string }) {
                 <span className="font-owners-medium block text-[14px] uppercase tracking-wide">
                   {dict.deliveryMethods[option].label}
                 </span>
-                <span className="font-archivo-light mt-1 block text-[18px] leading-normal">
+                <span className="text-body mt-1 block">
                   {dict.deliveryMethods[option].description}
                 </span>
               </button>

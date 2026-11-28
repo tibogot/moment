@@ -64,7 +64,7 @@ export function ContactDetails({
                   <dt className="font-owners-medium text-[13px] uppercase tracking-wide">
                     {t.addressTitle}
                   </dt>
-                  <dd className="font-archivo-light mt-3 text-[18px] leading-normal">
+                  <dd className="text-body mt-3">
                     {address}
                     <span className="mt-2 block opacity-70">
                       {interpolate(t.pickupNote, {
@@ -80,7 +80,7 @@ export function ContactDetails({
                   <dt className="font-owners-medium text-[13px] uppercase tracking-wide">
                     {t.hoursTitle}
                   </dt>
-                  <dd className="font-archivo-light mt-3 text-[18px] leading-normal">
+                  <dd className="text-body mt-3">
                     {hours && (
                       <span className="block">
                         {interpolate(t.hours, { hours })}

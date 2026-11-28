@@ -127,9 +127,7 @@ export function NotFoundCells({
         <p className="font-owners-medium text-[11px] tracking-wide uppercase md:text-[12px]">
           {copy.eyebrow}
         </p>
-        <p className="font-archivo-light max-w-[40ch] text-(length:--body-text) leading-snug">
-          {copy.lead}
-        </p>
+        <p className="text-body max-w-[40ch]">{copy.lead}</p>
         <Link href={routes.home} className="group mt-1 inline-flex">
           {/* The site's own button: sky fill and rule, cream on hover. */}
           <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
@@ -300,9 +298,7 @@ export function NotFoundScatter({
             <p className="font-owners-medium text-[11px] tracking-wide uppercase md:text-[12px]">
               {copy.eyebrow}
             </p>
-            <p className="font-archivo-light max-w-[36ch] text-(length:--body-text) leading-snug">
-              {copy.lead}
-            </p>
+            <p className="text-body max-w-[36ch]">{copy.lead}</p>
             <Link href={routes.home} className="group mt-1 inline-flex">
               <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
                 <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] tracking-wide uppercase">

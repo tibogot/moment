@@ -32,9 +32,7 @@ export function ProductDetails({ details, copy }: ProductDetailsProps) {
           <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
             {copy[key]}
           </h2>
-          <p className="font-archivo-light mt-2 text-[18px] leading-[1.6] whitespace-pre-line">
-            {details[key]}
-          </p>
+          <p className="text-body mt-2 whitespace-pre-line">{details[key]}</p>
         </div>
       ))}
     </div>
