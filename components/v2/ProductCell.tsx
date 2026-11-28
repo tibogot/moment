@@ -64,9 +64,9 @@ export function ProductCell({
             notch smaller on a tablet and on small laptops (up to 1280px),
             whose cells are, so a two-line name still leaves room for the
             price. */}
-        {/* A cell high less the box's inset, so the text keeps the room it
-            had before the box. */}
-        <div className="flex h-[calc(var(--s-cell-h)-var(--v2-pad))] shrink-0 flex-col overflow-hidden px-(--v2-pad) pt-(--v2-pad)">
+        {/* A cell high, padded on every side: the text keeps the room it had
+            before the box, and the price clears the rule under it. */}
+        <div className="flex h-(--s-cell-h) shrink-0 flex-col overflow-hidden p-(--v2-pad)">
           <h3 className="font-owners-narrow-bold line-clamp-2 shrink-0 text-(length:--card-title) leading-[0.9] uppercase md:max-lg:text-[16px] lg:max-[80rem]:text-[length:calc(var(--s-cell-h)*0.18)]">
             {product.title}
           </h3>
@@ -86,6 +86,13 @@ export function ProductCell({
             {product.displayPrice}
           </span>
         </div>
+        {/* A rule between the name and the photo, inside the box (28
+            November 2026): with the boxes apart it can no longer be taken
+            for the line between two cards. Cream on hover, like the frame. */}
+        <span
+          aria-hidden
+          className="collection-card__rule block h-(--grid-line) shrink-0"
+        />
         {/* The photo: the rest of the box, inset by the padding. */}
         <div className="min-h-0 flex-1 p-(--v2-pad)">
           <div className="collection-card__image relative h-full w-full overflow-hidden">
