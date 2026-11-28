@@ -48,7 +48,7 @@ export const SHOPIFY_CACHE_TAG = "shopify-products";
  * data cache outlives deployments, so without a new key the old entries keep
  * being served until the backstop expires them.
  */
-export const SHOPIFY_CACHE_VERSION = "v5";
+export const SHOPIFY_CACHE_VERSION = "v6";
 
 /**
  * The price is formatted in the page's language — "5,50 €" in French and
@@ -88,6 +88,7 @@ export function mapProductNode(
     updatedAt: node.updatedAt,
     description: node.description,
     shortDescription: node.shortDescription?.value?.trim() ?? "",
+    ingredients: node.cardIngredients?.value?.trim() ?? "",
     imageUrl: node.featuredImage?.url ?? null,
     imageAlt: node.featuredImage?.altText ?? node.title,
     price,

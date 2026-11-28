@@ -645,7 +645,8 @@ html[data-palette="sky"] .focus-within\:bg-sky\/20:focus-within {
   /* The cards are whole rows of the grid (ProductCell): a title row and three
      photo rows in the grid view — 4 cells by 4 rows, 3/4 — a title row and
      two in the index (28 November 2026). */
-  --card-title: max(18px, calc(var(--s-cell-h) * 0.2));
+  /* The name leads, as on the cans: about a quarter of a cell high. */
+  --card-title: max(22px, calc(var(--s-cell-h) * 0.26));
   /* The label block 2 rows (name, the can's line or diet code,
      ingredients, price at the foot), the photo 3: 4 cells by 5 rows. */
   --card-head-rows: 2;

@@ -78,18 +78,20 @@ export function ProductCell({
               tags={product.tags ?? []}
               productType={product.productType}
               labels={dietLabels}
-              className="mt-1 block shrink-0 text-[14px] leading-tight"
+              className="mt-2.5 block shrink-0 text-[14px] leading-tight"
             />
           ) : (
-            <span className="font-owners-medium mt-1 block shrink-0 text-[14px] leading-tight">
+            <span className="font-owners-medium mt-2.5 block shrink-0 text-[14px] leading-tight">
               {juiceLabel}
             </span>
           )}
-          {/* The product's "Accroche" (custom.short_description, ideally the
-              label's ingredient line), else the start of its description.
-              The first to give way when a two-line name needs the room. */}
-          <p className="product-cell__words font-archivo-light mt-1.5 line-clamp-2 min-h-0 text-[15px] leading-snug">
-            {product.shortDescription || product.description}
+          {/* The ingredients, as on the label (custom.ingredients, the
+              product page's "Ingrédients"); else the "Accroche"
+              (custom.short_description), else the start of the description. */}
+          <p className="product-cell__words font-archivo-light mt-2 line-clamp-3 min-h-0 text-[15px] leading-snug">
+            {product.ingredients ||
+              product.shortDescription ||
+              product.description}
           </p>
           <span className="font-owners-medium mt-auto shrink-0 pt-1 text-[14px] leading-tight">
             {product.displayPrice}

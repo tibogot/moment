@@ -347,7 +347,7 @@ export function ProductCarouselCells({
             className="flex h-full w-max will-change-transform"
             style={
               {
-                "--card-title": "max(18px, calc(var(--s-cell-h) * 0.2))",
+                "--card-title": "max(22px, calc(var(--s-cell-h) * 0.26))",
               } as CSSProperties
             }
           >
