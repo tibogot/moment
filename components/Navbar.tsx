@@ -758,6 +758,10 @@ export function Navbar() {
 
   const dict = useDictionary();
 
+  // The last press on a menu link: made by touch (no hover to have opened
+  // the menu first), and whether its menu was already open then.
+  const lastPress = useRef({ touch: false, wasOpen: false });
+
   const openNavMenuFor = (key: NavMenuKey) => () => {
     if (cartOpen || searchOpen || menuOpen || isMobileNav) return;
     // No-op once the idle prefetch has run, which it almost always will have.
@@ -928,23 +932,45 @@ export function Navbar() {
                     onMouseEnter={openNavMenuFor(item.menu)}
                     onFocus={openNavMenuFor(item.menu)}
                   >
-                    <button
-                      type="button"
+                    {/* A link that also opens its menu (28 November 2026):
+                        hover or focus opens the panel, a click goes to the
+                        page. With no hover — a touch screen wide enough for
+                        the full bar — the first tap opens the menu and a
+                        second one follows the link. */}
+                    <Link
+                      href={item.href}
                       className={navLinkClassName}
                       data-nav-link
                       aria-expanded={openNavMenu === item.menu}
                       aria-haspopup="true"
-                      onClick={() =>
-                        withOverlayFocusRelease(() => {
-                          setMenuOpen(false);
-                          setCartOpen(false);
-                          setSearchOpen(false);
-                          setOpenNavMenu(item.menu);
-                        })
-                      }
+                      onPointerDown={(event) => {
+                        lastPress.current = {
+                          touch: event.pointerType === "touch",
+                          wasOpen: openNavMenu === item.menu,
+                        };
+                      }}
+                      onClick={(event) => {
+                        // Judged at the press, not now: a touch also fires a
+                        // compatibility mouseenter before the click, which
+                        // would already have opened the menu.
+                        if (
+                          lastPress.current.touch &&
+                          !lastPress.current.wasOpen
+                        ) {
+                          event.preventDefault();
+                          withOverlayFocusRelease(() => {
+                            setMenuOpen(false);
+                            setCartOpen(false);
+                            setSearchOpen(false);
+                            setOpenNavMenu(item.menu);
+                          });
+                          return;
+                        }
+                        closeNavMenu();
+                      }}
                     >
                       {dict.nav[item.key]}
-                    </button>
+                    </Link>
                   </li>
                 ) : (
                   <li key={item.key} onMouseEnter={closeNavMenu}>

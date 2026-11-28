@@ -84,14 +84,16 @@ export const routes = {
  * page.
  */
 export const mainNav = [
-  { key: "shop", menu: "shop" as const },
+  // The two menus open on hover and are links too (28 November 2026): a
+  // click goes to the shop / the story, as one expects of the bar's words.
+  { key: "shop", menu: "shop" as const, href: routes.shop },
   // In place of Menus since 27 November 2026: the owners dropped the catering
   // menus and asked for the venue partnerships here instead. The /menus pages
   // redirect to /events (next.config.ts); their code and Studio data are kept.
   { key: "collaborations", href: routes.collaborations },
   { key: "events", href: routes.events },
   { key: "coffee", href: routes.coffee },
-  { key: "about", menu: "about" as const },
+  { key: "about", menu: "about" as const, href: routes.about },
   // In place of Contact since 27 November 2026, as the owners asked: Contact
   // moved under About ("Nous contacter"), and the map of where to buy their
   // products takes its place here. On desktop it sits on the right, with the
@@ -100,7 +102,7 @@ export const mainNav = [
   { key: "findUs", href: routes.findUs, side: "right" as const },
 ] as const;
 
-/** The two nav entries that open a panel instead of going somewhere. */
+/** The two nav entries that open a panel on hover (and link on click). */
 export type NavMenuKey = "shop" | "about";
 
 /**
