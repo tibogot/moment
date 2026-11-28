@@ -2,8 +2,7 @@
 
 import { useEffect } from "react";
 import { LocaleLink as Link } from "@/components/LocaleLink";
-import { GridSection } from "@/components/GridSection";
-import { PageIntro } from "@/components/PageIntro";
+import { PageShell } from "@/components/v2/PageShell";
 import { useDictionary } from "@/components/LocaleProvider";
 import { routes } from "@/lib/routes";
 
@@ -31,10 +30,10 @@ export default function LocaleError({
 
   return (
     <>
-      <PageIntro title={t.eyebrow} lead={t.lead} />
-
-      <GridSection className="pb-[14svh]">
-        <div className="col-start-2 col-end-5 flex flex-wrap gap-4 px-(--grid-gutter) md:col-start-5 md:col-end-8">
+      {/* On the page's grid (28 November 2026): the buttons under the lead,
+          on its columns. */}
+      <PageShell title={t.eyebrow} lead={t.lead}>
+        <div className="col-[3/span_3] flex flex-wrap gap-4 px-(--v2-pad) md:col-[6/span_8] lg:col-[10/span_8]">
           <button
             type="button"
             onClick={() => unstable_retry()}
@@ -58,7 +57,7 @@ export default function LocaleError({
             {t.back}
           </Link>
         </div>
-      </GridSection>
+      </PageShell>
     </>
   );
 }

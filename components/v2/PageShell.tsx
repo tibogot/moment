@@ -7,6 +7,7 @@ type PageShellProps = {
   lead?: string;
   size?: "default" | "small" | "intro";
   leadSide?: "right" | "left";
+  eyebrow?: string;
   /**
    * The page's content, placed on the 16 / 12 / 4 columns
    * (--s-grid-columns): each block sets its own cells — `col-[2/-2]`
@@ -35,6 +36,7 @@ export function PageShell({
   lead,
   size,
   leadSide,
+  eyebrow,
   children,
 }: PageShellProps) {
   return (
@@ -55,6 +57,7 @@ export function PageShell({
           lead={lead}
           size={size}
           leadSide={leadSide}
+          eyebrow={eyebrow}
         />
         {children && (
           <div

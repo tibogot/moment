@@ -2,19 +2,16 @@ import type { Metadata } from "next";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
-import { GridSection } from "@/components/GridSection";
+import { PageShell, READING } from "@/components/v2/PageShell";
 import { JsonLd } from "@/components/JsonLd";
 import { PortableTextContent } from "@/components/PortableTextContent";
 import { SanityImage } from "@/components/SanityImage";
-import TextReveal from "@/components/TextReveal";
-import { REVEAL_BLOCK } from "@/lib/colors";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary, interpolate } from "@/lib/i18n/dictionaries";
 import { routes } from "@/lib/routes";
 import { articleSchema, breadcrumbSchema, graph } from "@/lib/schema";
 import { notFoundMetadata, pageMetadata, toDescription } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
-import { cn } from "@/lib/utils";
 import { formatArticleDate } from "@/lib/sanity/format";
 import { urlFor } from "@/lib/sanity/image";
 import type { NewsArticle } from "@/lib/sanity/types";
@@ -117,72 +114,38 @@ export default async function NewsArticlePage({
         )}
       />
 
-      <GridSection className="pt-[22svh] pb-[8svh]">
-        <div className="col-start-2 col-end-5 min-w-0 px-(--grid-gutter) text-left md:col-end-8">
-          {metadataLine ? (
-            <TextReveal
-              blockColor={REVEAL_BLOCK}
-              animateOnScroll={false}
-              delay={0.05}
-            >
-              <p className="text-[13px] uppercase tracking-wide text-black/50">
-                {metadataLine}
-              </p>
-            </TextReveal>
-          ) : null}
+      {/* On the page's 16 / 12 / 4 grid since 28 November 2026: the framed
+          intro (category · date · author over the title, the excerpt as the
+          lead), the photograph between the spines, the text over cells 1–10
+          like the legal pages. */}
+      <PageShell
+        title={article.title}
+        lead={article.excerpt ?? undefined}
+        size="intro"
+        eyebrow={metadataLine || undefined}
+      >
+        {article.mainImage ? (
+          <div className="col-[2/-2] px-(--v2-pad) pb-[8svh]">
+            <div className="relative aspect-4/3 w-full overflow-hidden bg-sky/20 md:aspect-16/10">
+              <SanityImage
+                image={article.mainImage}
+                alt={article.mainImage.alt ?? article.title}
+                sizes="100vw"
+                priority
+              />
+            </div>
+          </div>
+        ) : null}
 
-          <TextReveal
-            blockColor={REVEAL_BLOCK}
-            animateOnScroll={false}
-            delay={0.15}
+        {article.body?.length ? (
+          <div
+            className={`${READING} border-t border-sky px-(--v2-pad) pt-[6svh] pb-[8svh]`}
           >
-            <h1
-              className={cn(
-                "font-owners-narrow-bold max-w-full text-[11vw] leading-[0.9] tracking-[-0.005em] wrap-break-word uppercase md:text-[min(8vw,12svh)]",
-                metadataLine && "mt-6",
-              )}
-            >
-              {article.title}
-            </h1>
-          </TextReveal>
-
-          {article.excerpt ? (
-            <TextReveal
-              blockColor={REVEAL_BLOCK}
-              animateOnScroll={false}
-              delay={0.35}
-            >
-              {/* Flat 18px, matching PageIntro's lead — this is the same
-                  standfirst role under the same headline. */}
-              <p className="font-archivo-light mt-[5svh] max-w-[42ch] text-[18px] leading-[1.5] text-black/70">
-                {article.excerpt}
-              </p>
-            </TextReveal>
-          ) : null}
-        </div>
-      </GridSection>
-
-      {article.mainImage ? (
-        <div className="relative aspect-4/3 w-full overflow-hidden bg-sky/20 md:aspect-16/10">
-          <SanityImage
-            image={article.mainImage}
-            alt={article.mainImage.alt ?? article.title}
-            sizes="100vw"
-            priority
-          />
-        </div>
-      ) : null}
-
-      {article.body?.length ? (
-        <GridSection className="pb-[8svh]">
-          <div className="col-start-2 col-end-5 border-t border-sky px-(--grid-gutter) pt-[6svh] md:col-end-8">
             <PortableTextContent value={article.body} locale={locale} />
           </div>
-        </GridSection>
-      ) : null}
+        ) : null}
 
-      <GridSection className="pb-[14svh]">
-        <div className="col-start-2 col-end-5 px-(--grid-gutter) md:col-end-8">
+        <div className={`${READING} px-(--v2-pad)`}>
           <Link
             href={routes.news}
             className="font-owners-medium inline-block border border-sky bg-sky px-3 py-2.5 text-[11px] uppercase tracking-wide transition-colors duration-500 hover:bg-cream"
@@ -190,7 +153,7 @@ export default async function NewsArticlePage({
             {dict.news.back}
           </Link>
         </div>
-      </GridSection>
+      </PageShell>
 
       <Footer />
     </>

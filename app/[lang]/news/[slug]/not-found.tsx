@@ -2,7 +2,7 @@
 
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { Footer } from "@/components/Footer";
-import { GridSection } from "@/components/GridSection";
+import { PageShell } from "@/components/v2/PageShell";
 import { useDictionary } from "@/components/LocaleProvider";
 import { routes } from "@/lib/routes";
 
@@ -22,14 +22,9 @@ export default function NewsArticleNotFound() {
 
   return (
     <>
-      <GridSection className="pt-[22svh] pb-[14svh]">
-        <div className="col-start-2 col-end-5 space-y-6 px-(--grid-gutter) md:col-end-8">
-          <h1 className="font-owners-narrow-bold text-[11vw] leading-[0.9] tracking-[-0.005em] uppercase md:text-[min(8vw,12svh)]">
-            {t.title}
-          </h1>
-          <p className="font-archivo-light text-[15px] leading-normal text-black/70">
-            {t.body}
-          </p>
+      {/* On the page's grid (28 November 2026). */}
+      <PageShell title={t.title} lead={t.body}>
+        <div className="col-[3/span_3] px-(--v2-pad) md:col-[6/span_8] lg:col-[10/span_8]">
           <Link
             href={routes.news}
             className="font-owners-medium inline-block border border-sky bg-sky px-3 py-2.5 text-[11px] uppercase tracking-wide transition-colors duration-500 hover:bg-cream"
@@ -37,7 +32,7 @@ export default function NewsArticleNotFound() {
             {t.back}
           </Link>
         </div>
-      </GridSection>
+      </PageShell>
       <Footer />
     </>
   );
