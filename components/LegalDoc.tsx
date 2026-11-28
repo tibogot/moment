@@ -1,6 +1,5 @@
 import { Footer } from "@/components/Footer";
-import { GridSection } from "@/components/GridSection";
-import { PageIntro } from "@/components/PageIntro";
+import { PageShell, READING } from "@/components/v2/PageShell";
 import { INTL_LOCALE, type Locale } from "@/lib/i18n/config";
 import { LEGAL_LAST_UPDATED } from "@/lib/legal";
 
@@ -25,19 +24,25 @@ const LAST_UPDATED_LABEL: Record<Locale, string> = {
 export function LegalDoc({ locale, title, lead, children }: LegalDocProps) {
   return (
     <>
-      <PageIntro title={title} lead={lead} />
-      <GridSection className="pb-[14svh]">
-        <div className="col-start-2 col-end-5 space-y-8 border-t border-sky px-(--grid-gutter) pt-[6svh] md:col-end-8">
+      <PageShell title={title} lead={lead}>
+        <div
+          className={`${READING} space-y-8 border-t border-sky px-(--v2-pad) pt-[6svh]`}
+        >
           {children}
-          <p className="font-archivo-light text-[12px] text-black/50">
+          <p className="font-archivo-light text-[14px] text-black/50">
             {LAST_UPDATED_LABEL[locale]}{" "}
             {new Date(`${LEGAL_LAST_UPDATED}T00:00:00Z`).toLocaleDateString(
               INTL_LOCALE[locale],
-              { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
+              {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                timeZone: "UTC",
+              },
             )}
           </p>
         </div>
-      </GridSection>
+      </PageShell>
       <Footer />
     </>
   );

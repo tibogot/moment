@@ -1,6 +1,6 @@
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
-import { PageIntro } from "@/components/PageIntro";
+import { PageShell } from "@/components/v2/PageShell";
 import { EMPTY_CONTACT_VALUES, PRO_OCCASION } from "@/lib/contact";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -38,7 +38,7 @@ export default async function ProAccountPage({
 
   return (
     <>
-      <PageIntro title={dict.proAccount.title} lead={dict.proAccount.lead} />
+      <PageShell title={dict.proAccount.title} lead={dict.proAccount.lead} />
 
       <ContactForm
         variant="pro"

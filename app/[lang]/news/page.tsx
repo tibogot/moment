@@ -1,7 +1,6 @@
 import { Footer } from "@/components/Footer";
-import { GridSection } from "@/components/GridSection";
 import { NewsArticleCard } from "@/components/NewsArticleCard";
-import { PageIntro } from "@/components/PageIntro";
+import { PageShell, READING } from "@/components/v2/PageShell";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getNewsArticles } from "@/lib/sanity/queries";
@@ -25,11 +24,9 @@ export default async function NewsPage({
 
   return (
     <>
-      <PageIntro title={dict.news.title} lead={dict.news.lead} />
-
-      <GridSection className="pb-[14svh]">
+      <PageShell title={dict.news.title} lead={dict.news.lead}>
         {articles.length > 0 ? (
-          <ul className="col-start-2 col-end-5 grid border-t border-r border-sky md:col-end-9 md:grid-cols-3">
+          <ul className="col-[2/-2] grid border-t border-r border-sky md:grid-cols-3">
             {articles.map((article) => (
               <li
                 key={article._id}
@@ -40,13 +37,15 @@ export default async function NewsPage({
             ))}
           </ul>
         ) : (
-          <div className="col-start-2 col-end-5 border-t border-sky px-(--grid-gutter) py-[6svh] md:col-end-8">
+          <div
+            className={`${READING} border-t border-sky px-(--v2-pad) py-[6svh]`}
+          >
             <p className="font-archivo-light text-[17px] leading-normal text-black/70">
               {dict.news.empty}
             </p>
           </div>
         )}
-      </GridSection>
+      </PageShell>
 
       <Footer />
     </>

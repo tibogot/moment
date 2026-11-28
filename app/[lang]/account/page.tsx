@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { Footer } from "@/components/Footer";
-import { GridSection } from "@/components/GridSection";
-import { PageIntro } from "@/components/PageIntro";
+import { PageShell } from "@/components/v2/PageShell";
 import { ReorderButton } from "@/components/ReorderButton";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary, interpolate } from "@/lib/i18n/dictionaries";
@@ -70,15 +69,13 @@ export default async function AccountPage({
 
   return (
     <>
-      <PageIntro
+      <PageShell
         title={t.title}
         lead={interpolate(t.signedInAs, {
           name: getCustomerDisplayName(customer),
         })}
-      />
-
-      <GridSection className="pb-[14svh]">
-        <div className="col-start-2 col-end-5 px-(--grid-gutter) md:col-end-9">
+      >
+        <div className="col-[2/-2] min-w-0 px-(--v2-pad)">
           <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
             {t.orders}
           </h2>
@@ -143,7 +140,7 @@ export default async function AccountPage({
             </button>
           </form>
         </div>
-      </GridSection>
+      </PageShell>
 
       <Footer />
     </>

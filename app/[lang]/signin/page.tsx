@@ -1,8 +1,7 @@
 import { redirect } from "next/navigation";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { Footer } from "@/components/Footer";
-import { GridSection } from "@/components/GridSection";
-import { PageIntro } from "@/components/PageIntro";
+import { PageShell } from "@/components/v2/PageShell";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { href, routes, signInHref } from "@/lib/routes";
@@ -64,10 +63,8 @@ export default async function SignInPage({
 
   return (
     <>
-      <PageIntro title={t.title} />
-
-      <GridSection className="pb-[14svh]">
-        <div className="col-start-2 col-end-5 px-(--grid-gutter) md:col-end-9">
+      <PageShell title={t.title}>
+        <div className="col-[2/-2] min-w-0 px-(--v2-pad)">
           {error === "auth_failed" && (
             <p role="alert" className="font-archivo-light mb-8 text-[15px]">
               {t.failed}
@@ -76,7 +73,7 @@ export default async function SignInPage({
 
           {configured ? (
             <div className="grid border-t border-sky md:grid-cols-2">
-              <section className="border-b border-sky py-[5svh] md:border-b-0 md:border-r md:pr-(--grid-gutter)">
+              <section className="border-b border-sky py-[5svh] md:border-b-0 md:border-r md:pr-(--v2-pad)">
                 <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
                   {t.personalTitle}
                 </h2>
@@ -95,7 +92,7 @@ export default async function SignInPage({
                 </a>
               </section>
 
-              <section className="py-[5svh] md:pl-(--grid-gutter)">
+              <section className="py-[5svh] md:pl-(--v2-pad)">
                 <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
                   {t.proTitle}
                 </h2>
@@ -130,7 +127,7 @@ export default async function SignInPage({
             <p className="font-archivo-light text-[15px]">{t.notConfigured}</p>
           )}
         </div>
-      </GridSection>
+      </PageShell>
 
       <Footer />
     </>
