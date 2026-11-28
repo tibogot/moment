@@ -130,9 +130,7 @@ export default async function ShopPage({
               <p className="text-body mt-6 max-w-[62ch]">{seo.body}</p>
             </div>
             <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[8/span_6] lg:col-[10/span_8]">
-              <h3 className="font-owners-medium text-[12px] tracking-wide uppercase">
-                {seo.communesHeading}
-              </h3>
+              <h3 className="text-label">{seo.communesHeading}</h3>
               <ul className="text-body-small mt-4 columns-2 gap-x-6">
                 {seo.communes.map((commune) => (
                   <li key={commune}>{commune}</li>

@@ -14,8 +14,7 @@ import secondImage from "@/public/images/nicole-herrero.jpg";
 
 /* The bar's size, like the shop menu's families (28 November 2026): at 12px
    the two menus read as two different sizes side by side. */
-const linkClassName =
-  "group block w-full cursor-pointer py-2.5 font-owners-medium text-(length:--nav-text) uppercase tracking-wide";
+const linkClassName = "text-label group block w-full cursor-pointer py-2.5";
 
 const linkLabelClassName = "animated-underline";
 

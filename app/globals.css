@@ -46,7 +46,14 @@
  *               and light, and under ~15px it all but disappears, so this is
  *               the floor for running Archivo (step 2, 29 November 2026).
  *
- * Still to come, one at a time: label (the small capitals), then the titles;
+ *   text-label  the small capitals — section labels, form field labels,
+ *               tabs, menu links, cart headings, legends. Owners Medium 13px
+ *               (the bar's own size on a computer), uppercase, tracked
+ *               0.04em like every small capital (--tracking-wide). No
+ *               line-height of its own: these sit in rows and buttons that
+ *               set theirs (step 3, 29 November 2026).
+ *
+ * Still to come, one at a time: the buttons' 11px capitals, then the titles;
  * and the UI bits left as they are for now (counters, quantity steppers, the
  * menus' sub-links, the footer's legal strip).
  */
@@ -54,6 +61,13 @@
   font-family: var(--font-face-archivo-light), sans-serif;
   font-size: var(--body-text);
   line-height: 1.5;
+}
+
+@utility text-label {
+  font-family: var(--font-face-owners-medium), sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 @utility text-body-small {

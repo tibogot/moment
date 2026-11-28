@@ -73,7 +73,7 @@ export function DeliveryDatePicker({
           type="button"
           onClick={() => shiftMonth(-1)}
           disabled={atFirstMonth}
-          className="font-owners-medium shrink-0 text-[12px] uppercase tracking-wide transition-opacity hover:opacity-60 disabled:opacity-30"
+          className="text-label shrink-0 transition-opacity hover:opacity-60 disabled:opacity-30"
         >
           {dict.home.calendar.prev}
         </button>
@@ -81,7 +81,7 @@ export function DeliveryDatePicker({
             presses "next" hears where they landed. */}
         <span
           aria-live="polite"
-          className="font-owners-medium min-w-0 truncate text-center text-[14px] uppercase tracking-wide"
+          className="text-label min-w-0 truncate text-center"
         >
           {label} <span className="font-archivo-light">{year}</span>
         </span>
@@ -89,7 +89,7 @@ export function DeliveryDatePicker({
           type="button"
           onClick={() => shiftMonth(1)}
           disabled={atLastMonth}
-          className="font-owners-medium shrink-0 text-[12px] uppercase tracking-wide transition-opacity hover:opacity-60 disabled:opacity-30"
+          className="text-label shrink-0 transition-opacity hover:opacity-60 disabled:opacity-30"
         >
           {dict.home.calendar.next}
         </button>
@@ -100,7 +100,7 @@ export function DeliveryDatePicker({
           {weekdays.map((weekday) => (
             <div
               key={weekday}
-              className="font-owners-medium min-w-0 pb-2 text-center text-[12px] uppercase tracking-wide opacity-70"
+              className="text-label min-w-0 pb-2 text-center opacity-70"
             >
               {weekday.slice(0, 1)}
             </div>

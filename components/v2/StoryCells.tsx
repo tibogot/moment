@@ -114,7 +114,7 @@ export function StoryCells({
                 sky ? "border-cream" : "border-sky",
               )}
             >
-              <span className="font-owners-medium flex items-center gap-2 text-[12px] tracking-wide uppercase">
+              <span className="text-label flex items-center gap-2">
                 {/* A small 3/4 rectangle before the label — the grid's cell
                     as a bullet (25 November 2026, to try) — in the rules'
                     colour: sky on cream, cream on sky. */}

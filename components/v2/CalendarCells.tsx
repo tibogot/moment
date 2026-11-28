@@ -96,7 +96,7 @@ const CTA_BASE =
 const CTA_PRIMARY = cn(CTA_BASE, "bg-sky hover:bg-cream");
 const CTA_SECONDARY = cn(CTA_BASE, "bg-cream hover:bg-sky");
 
-const LEGEND = "font-owners-medium text-[12px] uppercase tracking-wide";
+const LEGEND = "text-label";
 
 function CtaLabel({ children }: { children: ReactNode }) {
   return (
@@ -244,7 +244,7 @@ export function CalendarCells({
             // "Annuler", not "Fermer": beside a delivery date, "fermé" reads
             // as "closed", the legend's word for a day that can't be booked.
             // No aria-label, so screen readers hear what is on screen.
-            className="font-owners-medium shrink-0 text-[12px] uppercase tracking-wide opacity-60 transition-opacity hover:opacity-100 md:text-(length:--nav-text)"
+            className="text-label shrink-0 opacity-60 transition-opacity hover:opacity-100"
           >
             {t.dismiss}
           </button>
@@ -252,7 +252,7 @@ export function CalendarCells({
             {isSaved ? (
               <p className="font-archivo-light text-[16px] leading-normal md:text-[18px]">
                 {t.savedPrefix}{" "}
-                <span className="font-owners-medium text-[14px] uppercase tracking-wide md:text-[15px]">
+                <span className="text-label md:text-[15px]">
                   {formatLongDate(locale, status.date)}
                 </span>
                 {t.savedSuffix}
@@ -261,7 +261,7 @@ export function CalendarCells({
               <>
                 <p className="font-archivo-light text-[16px] leading-normal md:text-[18px]">
                   {t.deliveryOn}{" "}
-                  <span className="font-owners-medium text-[14px] uppercase tracking-wide md:text-[15px]">
+                  <span className="text-label md:text-[15px]">
                     {selected ? formatLongDate(locale, selected) : ""}
                   </span>
                 </p>
@@ -432,7 +432,7 @@ export function CalendarCells({
         type="button"
         onClick={() => shiftMonth(-1)}
         disabled={atFirstMonth}
-        className="font-owners-medium text-[12px] tracking-wide uppercase transition-opacity hover:opacity-60 disabled:opacity-30"
+        className="text-label transition-opacity hover:opacity-60 disabled:opacity-30"
       >
         {t.prev}
       </button>
@@ -441,7 +441,7 @@ export function CalendarCells({
         type="button"
         onClick={() => shiftMonth(1)}
         disabled={atLastMonth}
-        className="font-owners-medium text-[12px] tracking-wide uppercase transition-opacity hover:opacity-60 disabled:opacity-30"
+        className="text-label transition-opacity hover:opacity-60 disabled:opacity-30"
       >
         {t.next}
       </button>

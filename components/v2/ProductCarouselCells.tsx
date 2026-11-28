@@ -189,7 +189,7 @@ export function ProductCarouselCells({
     });
   };
 
-  const LABEL = "font-owners-medium text-[12px] uppercase tracking-wide";
+  const LABEL = "text-label";
   const BUTTON =
     "font-owners-medium px-3 py-2.5 text-[11px] uppercase tracking-wide transition-colors duration-500 enabled:hover:bg-sky/30 disabled:opacity-30";
 

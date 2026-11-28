@@ -183,9 +183,7 @@ export function SearchPanel({
               style={{ gridTemplateColumns: "var(--grid-columns)" }}
             >
               <div className="col-start-2 col-end-5 flex items-center justify-between px-(--grid-gutter) md:col-end-9">
-                <p className="font-owners-medium text-[12px] uppercase tracking-wide md:text-(length:--nav-text)">
-                  {dict.search.label}
-                </p>
+                <p className="text-label">{dict.search.label}</p>
                 <button
                   type="button"
                   onClick={closePanel}
@@ -240,7 +238,7 @@ export function SearchPanel({
                       setQuery(term);
                       inputRef.current?.focus();
                     }}
-                    className="font-owners-medium text-[13px] uppercase tracking-wide transition-opacity hover:opacity-60"
+                    className="text-label transition-opacity hover:opacity-60"
                   >
                     {term}
                   </button>

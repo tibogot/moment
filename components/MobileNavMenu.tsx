@@ -383,7 +383,7 @@ export function MobileNavMenu({
                       >
                         <span className={menuLabelClassName}>{label}</span>
                         <span
-                          className="font-owners-medium shrink-0 text-[14px] uppercase tracking-wide transition-opacity group-hover:opacity-60"
+                          className="text-label shrink-0 transition-opacity group-hover:opacity-60"
                           aria-hidden
                         >
                           {expanded ? "−" : "+"}
@@ -413,7 +413,7 @@ export function MobileNavMenu({
                               className={
                                 child.indent
                                   ? "font-archivo-light text-[14px] transition-opacity hover:opacity-60"
-                                  : "font-owners-medium text-[12px] uppercase tracking-wide transition-opacity hover:opacity-60"
+                                  : "text-label transition-opacity hover:opacity-60"
                               }
                             >
                               {child.label}
@@ -466,7 +466,7 @@ export function MobileNavMenu({
               {phone && (
                 <a
                   href={`tel:${phone.replace(/\s+/g, "")}`}
-                  className="font-owners-medium text-[12px] uppercase tracking-wide transition-opacity hover:opacity-60"
+                  className="text-label transition-opacity hover:opacity-60"
                 >
                   {phone}
                 </a>

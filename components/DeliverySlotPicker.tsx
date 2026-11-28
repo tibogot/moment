@@ -77,7 +77,7 @@ export function DeliverySlotPicker({
               <span className="text-body-small flex items-baseline justify-between gap-4">
                 <span>{formatSlot(slot)}</span>
                 {full && (
-                  <span className="font-owners-medium text-[12px] uppercase tracking-wide">
+                  <span className="text-label">
                     {dict.delivery.slotFullBadge}
                   </span>
                 )}

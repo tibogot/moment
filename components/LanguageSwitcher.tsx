@@ -189,7 +189,7 @@ export function CompactLanguageSwitcher({ className }: { className?: string }) {
                 // of the site uses, rather than three lines of text stacked
                 // close enough that a thumb cannot tell them apart.
                 className={cn(
-                  "font-owners-medium flex min-h-11 items-center justify-end border-t border-sky px-4 text-[12px] uppercase tracking-wide transition-opacity first:border-t-0",
+                  "text-label flex min-h-11 items-center justify-end border-t border-sky px-4 transition-opacity first:border-t-0",
                   current ? "opacity-100" : "opacity-60 hover:opacity-100",
                 )}
               >

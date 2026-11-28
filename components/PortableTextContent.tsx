@@ -26,9 +26,7 @@ const components = (locale: Locale): PortableTextComponents => ({
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="font-owners-medium mt-8 text-[12px] uppercase tracking-wide md:mt-10">
-        {children}
-      </h3>
+      <h3 className="text-label mt-8 md:mt-10">{children}</h3>
     ),
     normal: ({ children }) => (
       // Flat 18px: this is the article's reading text, and the vw clamp it

@@ -72,9 +72,7 @@ export function PageIntroContent({
       <div className="col-[2/span_4] grid grid-cols-subgrid gap-y-[5svh] pt-[8svh] pb-[7svh] md:col-[2/span_12] lg:col-[2/span_16]">
         <div className="col-[1/span_4] min-w-0 px-(--v2-pad) text-left md:col-[1/span_12] lg:col-[1/span_14]">
           {eyebrow && (
-            <p className="font-owners-medium mb-6 text-[13px] tracking-wide text-black/50 uppercase">
-              {eyebrow}
-            </p>
+            <p className="text-label mb-6 text-black/50">{eyebrow}</p>
           )}
           <TextReveal
             blockColor={REVEAL_BLOCK}
@@ -117,9 +115,7 @@ export function PageIntroContent({
                 href={action.href}
                 className="mt-[4svh] inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
               >
-                <span className="font-owners-medium text-[14px] uppercase tracking-wide">
-                  {action.label}
-                </span>
+                <span className="text-label">{action.label}</span>
               </a>
             )}
           </div>

@@ -65,9 +65,7 @@ export function NewsletterCells({ copy }: NewsletterCellsProps) {
         </div>
 
         <div className="col-[2/span_4] min-w-0 self-end px-(--v2-pad) md:col-[8/span_6] lg:col-[11/span_7]">
-          <p className="font-owners-medium text-[12px] tracking-wide uppercase">
-            {copy.formLabel}
-          </p>
+          <p className="text-label">{copy.formLabel}</p>
 
           {state === "success" ? (
             <p role="status" className="text-body mt-4">

@@ -57,9 +57,7 @@ export function LegalSection({
 }) {
   return (
     <section>
-      <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
-        {title}
-      </h2>
+      <h2 className="text-label">{title}</h2>
       <div className="text-body-small mt-3 space-y-3 text-black/80">
         {children}
       </div>

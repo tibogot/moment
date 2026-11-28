@@ -75,7 +75,7 @@ function slotSummary(slots: DeliverySlot[]) {
   return slots.map(formatSlot).join(" · ");
 }
 
-const LABEL = "font-owners-medium text-[12px] tracking-wide uppercase";
+const LABEL = "text-label";
 
 export default async function FaqPage({
   params,
@@ -163,9 +163,7 @@ export default async function FaqPage({
       </div>
       {blocks.map((block) => (
         <div key={block.title} className="min-w-0 px-(--v2-pad)">
-          <h4 className="font-owners-medium text-[13px] tracking-wide uppercase">
-            {block.title}
-          </h4>
+          <h4 className="text-label">{block.title}</h4>
           <p className="text-body mt-2">{block.body}</p>
           <ul className="text-body mt-2 text-black/70">
             {block.values.map((value) => (
@@ -270,7 +268,7 @@ export default async function FaqPage({
           </p>
           <Link
             href={routes.contact}
-            className="font-owners-medium mt-[4svh] inline-block bg-cream px-6 py-3.5 text-[12px] tracking-wide uppercase transition-opacity hover:opacity-80"
+            className="text-label mt-[4svh] inline-block bg-cream px-6 py-3.5 transition-opacity hover:opacity-80"
           >
             {cta.button}
           </Link>

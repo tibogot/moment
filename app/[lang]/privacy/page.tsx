@@ -487,9 +487,7 @@ export default async function PrivacyPage({
         <ul className="divide-y divide-sky border-y border-sky">
           {ACTIVITIES.map((activity) => (
             <li key={activity.title.en} className="space-y-1.5 py-4">
-              <h3 className="font-owners-medium text-[12px] tracking-wide uppercase">
-                {activity.title[locale]}
-              </h3>
+              <h3 className="text-label">{activity.title[locale]}</h3>
               <p>
                 <strong className="font-owners-medium">{t.data}</strong>
                 {c}

@@ -358,7 +358,7 @@ export function ProductGrid({
                     <li key={collection.id}>
                       <Link
                         href={routes.collection(collection.handle)}
-                        className="animated-underline font-owners-medium text-[12px] uppercase tracking-wide"
+                        className="text-label animated-underline"
                       >
                         {collection.title}
                       </Link>
@@ -378,13 +378,8 @@ export function ProductGrid({
                   onClick={() => toggleGroup("sort")}
                   className="flex w-full cursor-pointer items-center justify-between gap-4 py-3 text-left"
                 >
-                  <span className="font-owners-medium text-[12px] uppercase tracking-wide">
-                    {dict.shop.sort.label}
-                  </span>
-                  <span
-                    className="font-owners-medium shrink-0 text-[14px] uppercase tracking-wide"
-                    aria-hidden
-                  >
+                  <span className="text-label">{dict.shop.sort.label}</span>
+                  <span className="text-label shrink-0" aria-hidden>
                     {openGroups.includes("sort") ? "−" : "+"}
                   </span>
                 </button>
@@ -416,7 +411,7 @@ export function ProductGrid({
                                 checked && "bg-sky",
                               )}
                             />
-                            <span className="font-owners-medium text-[12px] uppercase tracking-wide">
+                            <span className="text-label">
                               {dict.shop.sort[id]}
                             </span>
                           </label>
@@ -551,14 +546,11 @@ function FilterAccordion<G extends FilterGroup>({
         onClick={onToggleOpen}
         className="flex w-full cursor-pointer items-center justify-between gap-4 py-3 text-left"
       >
-        <span className="font-owners-medium text-[12px] uppercase tracking-wide">
+        <span className="text-label">
           {label}
           {selected.length > 0 ? ` (${selected.length})` : ""}
         </span>
-        <span
-          className="font-owners-medium shrink-0 text-[14px] uppercase tracking-wide"
-          aria-hidden
-        >
+        <span className="text-label shrink-0" aria-hidden>
           {open ? "−" : "+"}
         </span>
       </button>
@@ -587,9 +579,7 @@ function FilterAccordion<G extends FilterGroup>({
                       checked && "bg-sky",
                     )}
                   />
-                  <span className="font-owners-medium text-[12px] uppercase tracking-wide">
-                    {labels[tag] ?? tag}
-                  </span>
+                  <span className="text-label">{labels[tag] ?? tag}</span>
                 </label>
               </li>
             );

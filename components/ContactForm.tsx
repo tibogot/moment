@@ -56,7 +56,7 @@ const FORM_COLUMNS =
 const CELL =
   "bg-cream px-(--v2-pad) py-[3.2svh] transition-colors duration-300 focus-within:bg-sky/20";
 
-const LABEL = "font-owners-medium block text-[14px] uppercase tracking-wide";
+const LABEL = "text-label block";
 
 const CONTROL =
   "text-body-small mt-3 block w-full bg-transparent text-black outline-none placeholder:text-black/60";
@@ -212,7 +212,7 @@ function OccasionChips({
           <label
             key={option}
             className={cn(
-              "font-owners-medium cursor-pointer border border-sky px-3 py-2.5 text-[14px] uppercase tracking-wide transition-colors duration-300",
+              "text-label cursor-pointer border border-sky px-3 py-2.5 transition-colors duration-300",
               "hover:bg-sky/30 has-checked:bg-black has-checked:text-cream",
               "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-black",
             )}
@@ -377,7 +377,7 @@ export function ContactForm({
           {/* Section label, with the rule that doubles as the top edge of the
           ruled field below it. */}
           <div className="col-[2/-2] min-w-0 px-(--v2-pad)">
-            <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
+            <h2 className="text-label">
               {pro
                 ? dict.proAccount.intro
                 : partner
@@ -428,9 +428,7 @@ export function ContactForm({
                     <div className="min-w-0">
                       {/* Same size as the form's field labels across the rule —
                           the two columns read as one row of headings. */}
-                      <p className="font-owners-medium text-[14px] uppercase tracking-wide">
-                        {steps[position].title}
-                      </p>
+                      <p className="text-label">{steps[position].title}</p>
                       <p className="text-body mt-2">{steps[position].body}</p>
                     </div>
                   </li>
@@ -452,7 +450,7 @@ export function ContactForm({
                     <li>
                       <a
                         href={`mailto:${email}`}
-                        className="font-owners-medium animated-underline text-[14px] uppercase tracking-wide"
+                        className="text-label animated-underline"
                       >
                         {email}
                       </a>
@@ -462,7 +460,7 @@ export function ContactForm({
                     <li>
                       <a
                         href={`tel:${phone.replace(/\s+/g, "")}`}
-                        className="font-owners-medium animated-underline text-[14px] uppercase tracking-wide"
+                        className="text-label animated-underline"
                       >
                         {phone}
                       </a>
@@ -492,9 +490,7 @@ export function ContactForm({
               // Kept a plain block: as a flex column it stretched the button to
               // the full width and squeezed the reveal's measured line boxes.
               <div className="border-b border-sky px-(--v2-pad) py-[9svh] md:h-full">
-                <p className="font-owners-medium text-[14px] uppercase tracking-wide">
-                  {t.sentTitle}
-                </p>
+                <p className="text-label">{t.sentTitle}</p>
 
                 <div
                   className="mt-4 mb-[4svh] h-(--grid-line) bg-sky"
@@ -516,7 +512,7 @@ export function ContactForm({
                   onClick={reopen}
                   className="mt-[5svh] inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
                 >
-                  <span className="font-owners-medium inline-flex items-center text-[14px] uppercase tracking-wide">
+                  <span className="text-label inline-flex items-center">
                     {t.sendAnother}
                   </span>
                 </button>
@@ -857,7 +853,7 @@ export function ContactForm({
                     disabled={pending}
                     className="shrink-0 self-start border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream disabled:opacity-40 md:self-auto"
                   >
-                    <span className="font-owners-medium inline-flex items-center text-[14px] uppercase tracking-wide">
+                    <span className="text-label inline-flex items-center">
                       {pending
                         ? t.sending
                         : pro

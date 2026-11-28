@@ -61,9 +61,7 @@ export function ContactDetails({
             <dl className="grid md:grid-cols-2">
               {address && (
                 <div className="border-b border-sky px-(--v2-pad) py-[5svh] md:border-b-0">
-                  <dt className="font-owners-medium text-[13px] uppercase tracking-wide">
-                    {t.addressTitle}
-                  </dt>
+                  <dt className="text-label">{t.addressTitle}</dt>
                   <dd className="text-body mt-3">
                     {address}
                     <span className="mt-2 block opacity-70">
@@ -77,9 +75,7 @@ export function ContactDetails({
 
               {(hours || phone || email) && (
                 <div className="border-b border-sky px-(--v2-pad) py-[5svh] md:border-b-0">
-                  <dt className="font-owners-medium text-[13px] uppercase tracking-wide">
-                    {t.hoursTitle}
-                  </dt>
+                  <dt className="text-label">{t.hoursTitle}</dt>
                   <dd className="text-body mt-3">
                     {hours && (
                       <span className="block">

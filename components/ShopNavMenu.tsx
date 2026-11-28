@@ -26,14 +26,12 @@ const PHOTO_ROWS = 4;
 
 /* Two type styles carry the hierarchy, not an indent: the families in the
    bar's capitals, their sub-categories in the light text face. */
-const familyClassName =
-  "group block font-owners-medium text-(length:--nav-text) uppercase tracking-wide";
+const familyClassName = "text-label group block";
 const childClassName =
   "group block font-archivo-light text-[14px] leading-snug";
 /* "Tous les produits": the families' size (the bar's), line-height 1 so the
    arrow, from a fallback font, does not push it off its line. */
-const smallLinkClassName =
-  "group block font-owners-medium text-(length:--nav-text) leading-none uppercase tracking-wide";
+const smallLinkClassName = "text-label group block leading-none";
 const labelClassName = "animated-underline";
 
 /*

@@ -58,9 +58,7 @@ export function PageIntro({
               href={action.href}
               className="mt-[4svh] inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
             >
-              <span className="font-owners-medium text-[14px] uppercase tracking-wide">
-                {action.label}
-              </span>
+              <span className="text-label">{action.label}</span>
             </a>
           )}
         </div>

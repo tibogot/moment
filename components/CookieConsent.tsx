@@ -92,9 +92,7 @@ function CookiePreferencesPanel({
         data-lenis-prevent
       >
         <div className="border-b border-sky px-(--grid-gutter) py-5">
-          <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
-            {t.prefsTitle}
-          </h2>
+          <h2 className="text-label">{t.prefsTitle}</h2>
           <p className="text-body-small mt-2">{t.prefsBody}</p>
         </div>
 
@@ -102,9 +100,7 @@ function CookiePreferencesPanel({
           <li className="px-(--grid-gutter) py-5">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="font-owners-medium text-[12px] uppercase tracking-wide">
-                  {t.necessaryTitle}
-                </p>
+                <p className="text-label">{t.necessaryTitle}</p>
                 <p className="text-body-small mt-2">{t.necessaryBody}</p>
               </div>
               <span className="font-archivo-light shrink-0 text-[12px] text-black/50">
@@ -117,9 +113,7 @@ function CookiePreferencesPanel({
             <li key={id} className="px-(--grid-gutter) py-5">
               <label className="flex cursor-pointer items-start justify-between gap-4">
                 <span>
-                  <span className="font-owners-medium text-[12px] uppercase tracking-wide">
-                    {t.categories[id].title}
-                  </span>
+                  <span className="text-label">{t.categories[id].title}</span>
                   <span className="text-body-small mt-2 block">
                     {t.categories[id].description}
                   </span>
@@ -192,9 +186,7 @@ export function CookieConsent() {
         >
           <div className="mx-auto flex max-w-6xl flex-col gap-5 px-(--grid-inset) py-5 md:flex-row md:items-end md:justify-between md:gap-8 md:py-6">
             <div className="max-w-xl">
-              <p className="font-owners-medium text-[12px] uppercase tracking-wide">
-                {t.title}
-              </p>
+              <p className="text-label">{t.title}</p>
               <p className="text-body-small mt-2">
                 {t.body}{" "}
                 <Link

@@ -52,9 +52,7 @@ export function CheckoutNotice({
         className,
       )}
     >
-      <p className="font-owners-medium text-[12px] uppercase tracking-wide">
-        {title}
-      </p>
+      <p className="text-label">{title}</p>
       <p className="text-body-small mt-2">{children}</p>
       {action}
     </div>

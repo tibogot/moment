@@ -394,7 +394,7 @@ export function OrderPreferencesBar({ className }: { className?: string }) {
                   deliveryMethod === option && "bg-sky/40",
                 )}
               >
-                <span className="font-owners-medium block text-[14px] uppercase tracking-wide">
+                <span className="text-label block">
                   {dict.deliveryMethods[option].label}
                 </span>
                 <span className="text-body mt-1 block">
@@ -511,9 +511,7 @@ function Segment({
           open && "bg-sky/25",
         )}
       >
-        <span className="font-owners-medium text-[12px] uppercase tracking-wide">
-          {label}
-        </span>
+        <span className="text-label">{label}</span>
         <span
           className={cn(
             "font-archivo-light mt-1 w-full truncate text-[18px]",
@@ -534,7 +532,7 @@ function Segment({
         >
           <p
             id={titleId}
-            className="font-owners-medium border-b border-sky px-5 py-3.5 text-left text-[13px] wrap-break-word uppercase tracking-wide"
+            className="text-label border-b border-sky px-5 py-3.5 text-left wrap-break-word"
           >
             {title}
           </p>

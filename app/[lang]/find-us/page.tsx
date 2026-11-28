@@ -186,9 +186,7 @@ export default async function FindUsPage({
                 />
               )}
 
-              <h2 className="font-owners-medium mt-12 text-[12px] uppercase tracking-wide">
-                {t.listTitle}
-              </h2>
+              <h2 className="text-label mt-12">{t.listTitle}</h2>
 
               {partners.length === 0 ? (
                 <p className="text-body-small mt-5 max-w-150">{t.empty}</p>
@@ -206,9 +204,7 @@ export default async function FindUsPage({
                             className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-sky py-4"
                           >
                             <div>
-                              <p className="font-owners-medium text-[14px] uppercase tracking-wide">
-                                {partner.name}
-                              </p>
+                              <p className="text-label">{partner.name}</p>
                               <p className="text-body-small">
                                 {t.kinds[partner.kind]} · {partner.address}
                               </p>

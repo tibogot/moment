@@ -76,9 +76,7 @@ export default async function AccountPage({
         })}
       >
         <div className="col-[2/-2] min-w-0 px-(--v2-pad)">
-          <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
-            {t.orders}
-          </h2>
+          <h2 className="text-label">{t.orders}</h2>
 
           {orders.length === 0 ? (
             <p className="text-body-small mt-5">{t.noOrders}</p>
@@ -87,9 +85,7 @@ export default async function AccountPage({
               {orders.map((order) => (
                 <li key={order.id} className="border-t border-sky py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <span className="font-owners-medium text-[13px] uppercase tracking-wide">
-                      {order.name}
-                    </span>
+                    <span className="text-label">{order.name}</span>
                     <span className="text-body-small">
                       {formatShortDate(locale, order.processedAt)}
                     </span>

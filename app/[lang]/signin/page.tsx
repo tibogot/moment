@@ -74,9 +74,7 @@ export default async function SignInPage({
           {configured ? (
             <div className="grid border-t border-sky md:grid-cols-2">
               <section className="border-b border-sky py-[5svh] md:border-b-0 md:border-r md:pr-(--v2-pad)">
-                <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
-                  {t.personalTitle}
-                </h2>
+                <h2 className="text-label">{t.personalTitle}</h2>
                 <p className="text-body mt-3 max-w-[38ch]">{t.personalBody}</p>
 
                 <a
@@ -91,9 +89,7 @@ export default async function SignInPage({
               </section>
 
               <section className="py-[5svh] md:pl-(--v2-pad)">
-                <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
-                  {t.proTitle}
-                </h2>
+                <h2 className="text-label">{t.proTitle}</h2>
                 <p className="text-body mt-3 max-w-[38ch]">{t.proBody}</p>
 
                 {/* The same OAuth. An approved company is a Shopify customer

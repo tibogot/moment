@@ -88,11 +88,7 @@ export function PhotoHero({
       />
 
       <div className="absolute inset-0 flex flex-col items-center justify-center px-(--grid-inset) text-center">
-        {line && (
-          <p className="font-owners-medium text-[13px] tracking-wide uppercase md:text-[15px]">
-            ( {line} )
-          </p>
-        )}
+        {line && <p className="text-label md:text-[15px]">( {line} )</p>}
 
         {lead && (
           <p className="text-body mt-[2svh] max-w-[40ch] text-balance">

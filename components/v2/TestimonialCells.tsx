@@ -187,7 +187,7 @@ export function TestimonialCells({
 
   if (items.length === 0) return null;
 
-  const LABEL = "font-owners-medium text-[12px] uppercase tracking-wide";
+  const LABEL = "text-label";
   const BUTTON =
     "font-owners-medium px-3 py-2.5 text-[11px] uppercase tracking-wide transition-colors duration-500 hover:bg-sky/30";
 
@@ -279,9 +279,7 @@ export function TestimonialCells({
                           « {item.quote} »
                         </blockquote>
                         <figcaption>
-                          <span className="font-owners-medium block text-[12px] tracking-wide uppercase">
-                            {item.name}
-                          </span>
+                          <span className="text-label block">{item.name}</span>
                           {/* Always there, a blank space when there is no
                             company: the names then sit on one line across
                             the cards. */}

@@ -531,7 +531,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
             claims to be, with the rule inside it. */}
         <div>
           <div className="flex min-h-(--grid-band) items-center justify-between border-b border-sky px-6">
-            <p className="font-owners-medium text-[12px] uppercase tracking-wide md:text-(length:--nav-text)">
+            <p className="text-label">
               {view === "date"
                 ? pickup
                   ? t.pickupDateTitle
@@ -711,7 +711,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                     <Link
                       href={routes.product(line.productHandle)}
                       onClick={closePanel}
-                      className="font-owners-medium text-[12px] uppercase tracking-wide"
+                      className="text-label"
                     >
                       {line.title}
                     </Link>
@@ -781,7 +781,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
               {showStepsSummary ? (
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-owners-medium text-[12px] uppercase tracking-wide">
+                    <p className="text-label">
                       {pickup ? t.pickup : t.delivery}
                     </p>
                     <p className="text-body-small mt-1">
@@ -830,9 +830,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                   after it (audit, 26 November 2026). */}
                   {deliveryMethod && !pickup && (
                     <div className="mt-4 flex items-baseline justify-between gap-3">
-                      <span className="font-owners-medium text-[12px] uppercase tracking-wide">
-                        {t.address}
-                      </span>
+                      <span className="text-label">{t.address}</span>
                       {cart?.deliveryAddress ? (
                         <span className="flex min-w-0 items-baseline gap-3">
                           <span className="text-body-small truncate">
@@ -861,7 +859,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                   {deliveryMethod && (pickup || zone) && (
                     <>
                       <div className="mt-4 flex items-baseline justify-between gap-3">
-                        <span className="font-owners-medium text-[12px] uppercase tracking-wide">
+                        <span className="text-label">
                           {pickup ? t.pickup : t.delivery}
                         </span>
 
@@ -894,9 +892,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                   change a cart attribute either. */}
                       {
                         <div className="mt-3 flex items-baseline justify-between gap-3">
-                          <span className="font-owners-medium text-[12px] uppercase tracking-wide">
-                            {t.slot}
-                          </span>
+                          <span className="text-label">{t.slot}</span>
                           <span className="flex items-baseline gap-3">
                             {slot && (
                               <span className="text-body-small">
@@ -950,9 +946,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
               )}
 
               <div className="flex items-baseline justify-between">
-                <span className="font-owners-medium text-[12px] uppercase tracking-wide">
-                  {t.total}
-                </span>
+                <span className="text-label">{t.total}</span>
                 <span className="text-body-small">{cart.totalPrice}</span>
               </div>
 

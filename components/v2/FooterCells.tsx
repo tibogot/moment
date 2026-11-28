@@ -222,7 +222,7 @@ export function FooterCells() {
               index === 0 ? "col-[2/span_2]" : "col-[4/span_2]",
             )}
           >
-            <span className="font-owners-medium text-[12px] tracking-wide uppercase">
+            <span className="text-label">
               {label} {"↗"}
             </span>
           </a>

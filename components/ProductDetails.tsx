@@ -29,9 +29,7 @@ export function ProductDetails({ details, copy }: ProductDetailsProps) {
     <div className="mt-8 space-y-6 border-t border-sky pt-8">
       {sections.map((key) => (
         <div key={key}>
-          <h2 className="font-owners-medium text-[12px] uppercase tracking-wide">
-            {copy[key]}
-          </h2>
+          <h2 className="text-label">{copy[key]}</h2>
           <p className="text-body mt-2 whitespace-pre-line">{details[key]}</p>
         </div>
       ))}

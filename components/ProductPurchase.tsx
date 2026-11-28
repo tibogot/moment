@@ -70,7 +70,7 @@ export function ProductPurchase({
 
       {hasChoice && (
         <fieldset className="mt-8">
-          <legend className="font-owners-medium text-[12px] tracking-wide uppercase">
+          <legend className="text-label">
             {optionLabel(choices[0]?.optionName, dict.product.size)}
           </legend>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -84,7 +84,7 @@ export function ProductPurchase({
                   disabled={!variant.availableForSale}
                   onClick={() => setSelectedId(variant.id)}
                   className={cn(
-                    "font-owners-medium min-w-14 border border-sky px-4 py-2.5 text-[12px] tracking-wide uppercase transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-40",
+                    "text-label min-w-14 border border-sky px-4 py-2.5 transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-40",
                     active ? "bg-sky" : "hover:bg-sky/30",
                   )}
                 >

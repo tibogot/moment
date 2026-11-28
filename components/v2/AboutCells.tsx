@@ -11,7 +11,7 @@ import { routes } from "@/lib/routes";
  * spines) and the text a cell's padding (--v2-pad) in from the lines.
  */
 
-const LABEL = "font-owners-medium text-[12px] uppercase tracking-wide";
+const LABEL = "text-label";
 const BODY = "text-body text-pretty";
 
 function Frame({
