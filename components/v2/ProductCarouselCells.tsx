@@ -230,6 +230,18 @@ export function ProductCarouselCells({
             </h2>
           </div>
         )}
+        {/* One block for the grid over the tabs and the cards (29 November
+            2026): the cards are framed boxes of their own, and the grid's
+            rule between the tabs and them doubled the boxes' top edge. An
+            empty element, so the rules only see one hole there. */}
+        <div
+          aria-hidden
+          data-grid-hole
+          className={cn(
+            title ? "row-[2/-1]" : "row-[1/-1]",
+            "pointer-events-none col-[2/span_4] md:col-[2/span_12] lg:col-[2/span_16]",
+          )}
+        />
         {/* The tabs, the arrows and "see all": row 1, or 2 under a title. */}
         <div
           data-grid-hole
