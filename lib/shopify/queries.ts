@@ -70,6 +70,12 @@ export type ShopifyVariant = {
   id: string;
   /** "M", "L" — or "Default Title" for a product without options. */
   title: string;
+  /**
+   * The option's name as the owners wrote it in Shopify — "Taille",
+   * "Yaourt" — translated by Shopify in each language; several joined with
+   * " / ", like the variant's title. Empty for a product without options.
+   */
+  optionName: string;
   /** Formatted for display, e.g. "9,00 €". */
   price: string;
   priceAmount: string;
@@ -97,6 +103,7 @@ export type ShopifyProductNode = {
       node: {
         id: string;
         title: string;
+        selectedOptions?: { name: string; value: string }[];
         availableForSale: boolean;
         price: { amount: string; currencyCode: string };
       };
@@ -164,6 +171,10 @@ const PRODUCT_FIELDS = `
       node {
         id
         title
+        selectedOptions {
+          name
+          value
+        }
         availableForSale
         price {
           amount

@@ -17,6 +17,21 @@ type ProductPurchaseProps = {
   children?: React.ReactNode;
 };
 
+/**
+ * What the choice is called (28 November 2026). The option's own name from
+ * Shopify — "Yaourt" for the Yoghurt Bowl — so a choice that is not a size is
+ * not labelled "Taille". But a size keeps the site's own word, in the page's
+ * language: Shopify sends the name as typed (in French), and "Taille" on the
+ * Dutch page would have replaced "Maat".
+ */
+const SIZE_NAMES = new Set(["taille", "size", "maat", "format", "formaat"]);
+
+function optionLabel(optionName: string | undefined, sizeWord: string) {
+  const name = optionName?.trim();
+  if (!name || SIZE_NAMES.has(name.toLowerCase())) return sizeWord;
+  return name;
+}
+
 /** Shopify's placeholder title for a product without options. */
 const DEFAULT_TITLE = "Default Title";
 
@@ -56,7 +71,7 @@ export function ProductPurchase({
       {hasChoice && (
         <fieldset className="mt-8">
           <legend className="font-owners-medium text-[12px] tracking-wide uppercase">
-            {dict.product.size}
+            {optionLabel(choices[0]?.optionName, dict.product.size)}
           </legend>
           <div className="mt-3 flex flex-wrap gap-2">
             {choices.map((variant) => {
