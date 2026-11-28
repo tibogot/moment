@@ -37,11 +37,9 @@ type ProductCellProps = {
  * Render it inside an element with the `collection-card group relative`
  * classes (the sky fill on hover, globals.css). The title size is
  * `--card-title`, which the parent sets: the shop tweens it between its two
- * views. `.product-cell__words` is hidden in the shop's index view.
+ * views.
  *
- * Under the name, as on the owners' labels (28 November 2026): the diet code
- * in Owners Medium — "(gf, v)" — with the price on its line, then the
- * ingredients in Archivo. No badges on the photo any more: the code says it.
+ * No diet badges on the photo: the code under the name says it.
  */
 export function ProductCell({
   product,
@@ -59,18 +57,17 @@ export function ProductCell({
         onClick={onClick}
         className="flex h-full flex-col"
       >
-        {/* Title row: one cell high. */}
-        {/* Laid out as the owners' labels (28 November 2026): the name in
-            bold capitals; under it, in Owners Medium, the can's line —
-            "Cold Pressed Juice" for the juices — or the diet code, "(gf, v)",
-            for the rest; the ingredients in Archivo; and at the foot, where
-            the label prints "250 ml", the price in Owners Medium. A product
-            with neither line (a cake) goes straight to its ingredients. */}
-        {/* --card-head-rows rows high: 2 where the ingredients show (the
-            four lines need them below 1920px), 1 in the narrow two-cell
-            cards (the shop's list view, phones), which drop the ingredients. */}
-        <div className="flex h-[calc(var(--s-cell-h)*var(--card-head-rows,2))] shrink-0 flex-col overflow-hidden p-(--v2-pad)">
-          <h3 className="font-owners-narrow-bold line-clamp-2 shrink-0 text-(length:--card-title) leading-[0.95] uppercase">
+        {/* Laid out as the owners' labels without their small print (28
+            November 2026): the name in bold capitals; under it, in Owners
+            Medium, the can's line — "Cold Pressed Juice" for the juices — or
+            the diet code, "(gf, v)", for the rest; and at the foot, where the
+            label prints "250 ml", the price. The ingredients are on the
+            product page (and on the label in the photo). One cell high: a
+            notch smaller on a tablet and on small laptops (up to 1280px),
+            whose cells are, so a two-line name still leaves room for the
+            price. */}
+        <div className="flex h-(--s-cell-h) shrink-0 flex-col overflow-hidden p-(--v2-pad)">
+          <h3 className="font-owners-narrow-bold line-clamp-2 shrink-0 text-(length:--card-title) leading-[0.9] uppercase md:max-lg:text-[16px] lg:max-[80rem]:text-[length:calc(var(--s-cell-h)*0.18)]">
             {product.title}
           </h3>
           {showsDietCode(product.productType) ? (
@@ -78,22 +75,14 @@ export function ProductCell({
               tags={product.tags ?? []}
               productType={product.productType}
               labels={dietLabels}
-              className="mt-2.5 block shrink-0 text-[14px] leading-tight"
+              className="mt-1 block shrink-0 text-[14px] leading-none md:max-lg:mt-0.5 md:max-lg:text-[13px] lg:max-[80rem]:mt-0.5 lg:max-[80rem]:text-[12px]"
             />
           ) : (
-            <span className="font-owners-medium mt-2.5 block shrink-0 text-[14px] leading-tight">
+            <span className="font-owners-medium mt-1 block shrink-0 text-[14px] leading-none md:max-lg:mt-0.5 md:max-lg:text-[13px] lg:max-[80rem]:mt-0.5 lg:max-[80rem]:text-[12px]">
               {juiceLabel}
             </span>
           )}
-          {/* The ingredients, as on the label (custom.ingredients, the
-              product page's "Ingrédients"); else the "Accroche"
-              (custom.short_description), else the start of the description. */}
-          <p className="product-cell__words font-archivo-light mt-2 line-clamp-3 min-h-0 text-[15px] leading-snug">
-            {product.ingredients ||
-              product.shortDescription ||
-              product.description}
-          </p>
-          <span className="font-owners-medium mt-auto shrink-0 pt-1 text-[14px] leading-tight">
+          <span className="font-owners-medium mt-auto shrink-0 text-[14px] leading-none md:max-lg:text-[13px] lg:max-[80rem]:text-[12px]">
             {product.displayPrice}
           </span>
         </div>
@@ -123,7 +112,7 @@ export function ProductCell({
       <span
         aria-hidden
         className="collection-card__rule pointer-events-none absolute inset-x-0 h-(--grid-line) -translate-y-1/2"
-        style={{ top: "calc(var(--s-cell-h) * var(--card-head-rows, 2))" }}
+        style={{ top: "var(--s-cell-h)" }}
       />
       <span
         aria-hidden

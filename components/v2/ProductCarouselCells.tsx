@@ -213,9 +213,7 @@ export function ProductCarouselCells({
       <div
         className={cn(
           "relative grid",
-          // The cards' label block is 2 rows (ProductCell), the photo 2 on
-          // a phone and 3 from a tablet up.
-          title ? "[--rows:6] md:[--rows:7]" : "[--rows:5] md:[--rows:6]",
+          title ? "[--rows:5] md:[--rows:6]" : "[--rows:4] md:[--rows:5]",
         )}
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
@@ -347,7 +345,7 @@ export function ProductCarouselCells({
             className="flex h-full w-max will-change-transform"
             style={
               {
-                "--card-title": "max(22px, calc(var(--s-cell-h) * 0.26))",
+                "--card-title": "max(19px, calc(var(--s-cell-h) * 0.2))",
               } as CSSProperties
             }
           >

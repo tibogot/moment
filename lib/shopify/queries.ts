@@ -32,12 +32,6 @@ export type ShopifyProduct = {
    * the description, cut to one line.
    */
   shortDescription: string;
-  /**
-   * The ingredient list (custom.ingredients), on every product, not only on
-   * its page: the cards print it under the name, as the labels do (28
-   * November 2026). Empty when the owners have not filled it in.
-   */
-  ingredients: string;
   imageUrl: string | null;
   imageAlt: string;
   /** Formatted for display, e.g. "€12.00". */
@@ -96,7 +90,6 @@ export type ShopifyProductNode = {
   updatedAt?: string;
   description: string;
   shortDescription?: { value: string } | null;
-  cardIngredients?: { value: string } | null;
   productType: string;
   tags: string[];
   availableForSale: boolean;
@@ -153,9 +146,6 @@ const PRODUCT_FIELDS = `
   handle
   updatedAt
   description
-  cardIngredients: metafield(namespace: "custom", key: "ingredients") {
-    value
-  }
   shortDescription: metafield(namespace: "custom", key: "short_description") {
     value
   }
