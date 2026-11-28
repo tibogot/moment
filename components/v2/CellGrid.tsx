@@ -295,43 +295,63 @@ export function CellGrid({
       return false;
     };
 
-    // Interior verticals, one cell tall at a time.
-    for (let b = 1; b < columns; b++)
-      for (let r = 0; r < rows; r++) {
-        if (sameHole(b - 1, r, b, r)) continue;
-        segments.push(
-          <span
-            key={`v${b}-${r}`}
-            className={cn("absolute", lineClassName)}
-            style={{
-              width: LINE,
-              left: pct(b, columns),
-              top: rowTop(r),
-              height: rowHeight(r),
-              transform: "translateX(-50%)",
-            }}
-          />,
-        );
+    /*
+     * Interior rules, drawn as runs: each line is one span over as many
+     * cells as follow each other without a block cutting it (29 November
+     * 2026). Drawn one cell at a time, the pieces sat at fractional
+     * positions and, at some widths (1900px), two neighbours rounded apart
+     * and left a hairline of background between them — a "gap" in the
+     * middle of a line.
+     */
+    // Verticals: down each column line, a run per stretch of rows.
+    for (let b = 1; b < columns; b++) {
+      let start = -1;
+      for (let r = 0; r <= rows; r++) {
+        const drawn = r < rows && !sameHole(b - 1, r, b, r);
+        if (drawn && start < 0) start = r;
+        if (!drawn && start >= 0) {
+          segments.push(
+            <span
+              key={`v${b}-${start}`}
+              className={cn("absolute", lineClassName)}
+              style={{
+                width: LINE,
+                left: pct(b, columns),
+                top: rowTop(start),
+                height: frac(edges[r] - edges[start]),
+                transform: "translateX(-50%)",
+              }}
+            />,
+          );
+          start = -1;
+        }
       }
+    }
 
-    // Interior horizontals, one cell wide at a time, same rule.
-    for (let b = 1; b < rows; b++)
-      for (let c = 0; c < columns; c++) {
-        if (sameHole(c, b - 1, c, b)) continue;
-        segments.push(
-          <span
-            key={`h${b}-${c}`}
-            className={cn("absolute", lineClassName)}
-            style={{
-              height: LINE,
-              top: rowTop(b),
-              left: pct(c, columns),
-              width: pct(1, columns),
-              transform: "translateY(-50%)",
-            }}
-          />,
-        );
+    // Horizontals: along each row line, a run per stretch of columns.
+    for (let b = 1; b < rows; b++) {
+      let start = -1;
+      for (let c = 0; c <= columns; c++) {
+        const drawn = c < columns && !sameHole(c, b - 1, c, b);
+        if (drawn && start < 0) start = c;
+        if (!drawn && start >= 0) {
+          segments.push(
+            <span
+              key={`h${b}-${start}`}
+              className={cn("absolute", lineClassName)}
+              style={{
+                height: LINE,
+                top: rowTop(b),
+                left: pct(start, columns),
+                width: pct(c - start, columns),
+                transform: "translateY(-50%)",
+              }}
+            />,
+          );
+          start = -1;
+        }
       }
+    }
 
     // Overlay: every cell tinted on alternate columns and labelled
     // column·row, 1-based — the numbers to use in a placement.
