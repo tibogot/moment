@@ -499,6 +499,7 @@ export function ProductGrid({
                   product={product}
                   soldOutLabel={dict.product.soldOut}
                   dietLabels={dict.shop.filters.tags}
+                  juiceLabel={dict.product.juiceLabel}
                   sizes="(max-width: 768px) 100vw, 25vw"
                   bottomRule
                 />

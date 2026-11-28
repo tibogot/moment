@@ -544,7 +544,8 @@
       "feeOne": "fee {fee}",
       "feeRange": "fee {min} to {max} depending on distance",
       "link": "Zones and terms"
-    }
+    },
+    "juiceLabel": "Cold Pressed Juice"
   },
   "errors": {
     "not_configured": "The shop is not configured yet. Please try again later.",

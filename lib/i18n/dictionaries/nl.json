@@ -544,7 +544,8 @@
       "feeOne": "kosten {fee}",
       "feeRange": "kosten van {min} tot {max} afhankelijk van de afstand",
       "link": "Zones en voorwaarden"
-    }
+    },
+    "juiceLabel": "Cold Pressed Juice"
   },
   "errors": {
     "not_configured": "De winkel is nog niet geconfigureerd. Probeer het later opnieuw.",

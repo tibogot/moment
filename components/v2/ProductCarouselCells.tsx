@@ -213,7 +213,9 @@ export function ProductCarouselCells({
       <div
         className={cn(
           "relative grid",
-          title ? "[--rows:5] md:[--rows:6]" : "[--rows:4] md:[--rows:5]",
+          // The cards' label block is 2 rows (ProductCell), the photo 2 on
+          // a phone and 3 from a tablet up.
+          title ? "[--rows:6] md:[--rows:7]" : "[--rows:5] md:[--rows:6]",
         )}
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
@@ -358,6 +360,7 @@ export function ProductCarouselCells({
                   product={product}
                   soldOutLabel={soldOutLabel}
                   dietLabels={dietLabels}
+                  juiceLabel={dictionary.product.juiceLabel}
                   sizes="(max-width: 768px) 75vw, 25vw"
                   onClick={(event) => {
                     if (timeSinceDrag() < 0.15) event.preventDefault();

@@ -195,6 +195,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 {product.title}
               </h1>
               {/* The diet as the label writes it, spelt out beside it. */}
+              {/* The can's line for a juice, as on its label. */}
+              {!showsDietCode(product.productType) && (
+                <p className="font-owners-medium mt-3 text-[17px]">
+                  {dict.product.juiceLabel}
+                </p>
+              )}
               {showsDietCode(product.productType) &&
                 dietCodes(product.tags ?? []).length > 0 && (
                   <p className="font-archivo-light mt-3 text-[17px]">

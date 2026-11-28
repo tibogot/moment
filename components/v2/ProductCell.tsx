@@ -1,7 +1,7 @@
 import type { MouseEvent } from "react";
 import { CdnImage as Image } from "@/components/CdnImage";
 import type { DietLabels } from "@/components/DietBadges";
-import { DietCode } from "@/components/DietCode";
+import { DietCode, showsDietCode } from "@/components/DietCode";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { routes } from "@/lib/routes";
 import type { ShopifyProduct } from "@/lib/shopify/queries";
@@ -10,6 +10,8 @@ type ProductCellProps = {
   product: ShopifyProduct;
   soldOutLabel: string;
   dietLabels: DietLabels;
+  /** The juice cans' line under the name: "Cold Pressed Juice". */
+  juiceLabel: string;
   /** The `sizes` hint for the photo, from the card's width in its grid. */
   sizes: string;
   /** Receives the click first — the carousel cancels it after a drag. */
@@ -45,6 +47,7 @@ export function ProductCell({
   product,
   soldOutLabel,
   dietLabels,
+  juiceLabel,
   sizes,
   onClick,
   bottomRule = false,
@@ -57,30 +60,40 @@ export function ProductCell({
         className="flex h-full flex-col"
       >
         {/* Title row: one cell high. */}
-        <div className="flex h-(--s-cell-h) shrink-0 flex-col overflow-hidden p-(--v2-pad)">
-          <h3 className="font-owners-narrow-bold line-clamp-2 text-(length:--card-title) leading-[0.95] uppercase">
+        {/* Laid out as the owners' labels (28 November 2026): the name in
+            bold capitals; under it, in Owners Medium, the can's line —
+            "Cold Pressed Juice" for the juices — or the diet code, "(gf, v)",
+            for the rest; the ingredients in Archivo; and at the foot, where
+            the label prints "250 ml", the price in Owners Medium. A product
+            with neither line (a cake) goes straight to its ingredients. */}
+        {/* --card-head-rows rows high: 2 where the ingredients show (the
+            four lines need them below 1920px), 1 in the narrow two-cell
+            cards (the shop's list view, phones), which drop the ingredients. */}
+        <div className="flex h-[calc(var(--s-cell-h)*var(--card-head-rows,2))] shrink-0 flex-col overflow-hidden p-(--v2-pad)">
+          <h3 className="font-owners-narrow-bold line-clamp-2 shrink-0 text-(length:--card-title) leading-[0.95] uppercase">
             {product.title}
           </h3>
-          {/* Stacked as on the label: the diet code under the name, the
-              ingredients under the code. The price shares the code's line,
-              on the right, so a two-line name still fits the one-cell row —
-              and it sits in the same place on every card, code or not. */}
-          <div className="mt-1.5 flex items-baseline justify-between gap-3">
+          {showsDietCode(product.productType) ? (
             <DietCode
               tags={product.tags ?? []}
               productType={product.productType}
               labels={dietLabels}
-              className="text-[14px]"
+              className="mt-1 block shrink-0 text-[14px] leading-tight"
             />
-            <span className="font-archivo-light ml-auto shrink-0 text-[15px]">
-              {product.displayPrice}
+          ) : (
+            <span className="font-owners-medium mt-1 block shrink-0 text-[14px] leading-tight">
+              {juiceLabel}
             </span>
-          </div>
+          )}
           {/* The product's "Accroche" (custom.short_description, ideally the
-              label's ingredient line), else the start of its description. */}
-          <p className="product-cell__words font-archivo-light mt-1 truncate text-[15px] leading-tight">
+              label's ingredient line), else the start of its description.
+              The first to give way when a two-line name needs the room. */}
+          <p className="product-cell__words font-archivo-light mt-1.5 line-clamp-2 min-h-0 text-[15px] leading-snug">
             {product.shortDescription || product.description}
           </p>
+          <span className="font-owners-medium mt-auto shrink-0 pt-1 text-[14px] leading-tight">
+            {product.displayPrice}
+          </span>
         </div>
         {/* The photo: the rows under the title, inset by the cell's padding.
             (Edge to edge was tried on 25 November 2026.) */}
@@ -108,7 +121,7 @@ export function ProductCell({
       <span
         aria-hidden
         className="collection-card__rule pointer-events-none absolute inset-x-0 h-(--grid-line) -translate-y-1/2"
-        style={{ top: "var(--s-cell-h)" }}
+        style={{ top: "calc(var(--s-cell-h) * var(--card-head-rows, 2))" }}
       />
       <span
         aria-hidden

@@ -544,7 +544,8 @@
       "feeOne": "frais de {fee}",
       "feeRange": "frais de {min} à {max} selon la distance",
       "link": "Zones et conditions"
-    }
+    },
+    "juiceLabel": "Cold Pressed Juice"
   },
   "errors": {
     "not_configured": "La boutique n'est pas encore configurée. Merci de réessayer plus tard.",
