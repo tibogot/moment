@@ -352,7 +352,7 @@ export function ProductCarouselCells({
             {active.products.map((product) => (
               <li
                 key={product.id}
-                className="collection-card group relative h-full w-[calc(var(--s-cell-w)*3)] shrink-0 transition-colors duration-500 md:w-[calc(var(--s-cell-w)*4)]"
+                className="group relative h-full w-[calc(var(--s-cell-w)*3)] shrink-0 md:w-[calc(var(--s-cell-w)*4)]"
               >
                 <ProductCell
                   product={product}

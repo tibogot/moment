@@ -480,20 +480,12 @@ export function ProductGrid({
           <ul
             ref={listRef}
             data-view={view}
-            // Half a row of page between the rows of cards (28 November
-            // 2026): edge to edge, a name read as the caption of the photo
-            // above it, and the grid did not breathe. Each row is ruled on
-            // its own (ProductCell's rowRules); the spines run through.
-            className={cn(
-              "product-list grid gap-y-[calc(var(--s-cell-h)/2)]",
-              columns[view],
-            )}
+            // The cards are boxes inset in their cells (ProductCell): the
+            // gaps between them are their padding, no grid gap needed.
+            className={cn("product-list grid", columns[view])}
           >
             {visibleProducts.map((product) => (
-              <li
-                key={product.id}
-                className="collection-card group relative transition-colors duration-500"
-              >
+              <li key={product.id} className="group relative">
                 {/* `sizes` stays fixed across views on purpose: changing it would
                     swap the srcset candidate and flash the image mid-flip. */}
                 <ProductCell
@@ -502,7 +494,6 @@ export function ProductGrid({
                   dietLabels={dict.shop.filters.tags}
                   juiceLabel={dict.product.juiceLabel}
                   sizes="(max-width: 768px) 100vw, 25vw"
-                  rowRules
                 />
               </li>
             ))}
