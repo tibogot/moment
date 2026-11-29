@@ -72,19 +72,18 @@ export function PageIntroContent({
           {eyebrow && (
             <p className="text-label mb-6 text-black/50">{eyebrow}</p>
           )}
-          <TextReveal
-            blockColor={REVEAL_BLOCK}
-            animateOnScroll={false}
-            delay={0.15}
+          {/* No reveal on the page's title (30 November 2026): it is what
+              the visitor sees on arrival, and the sweep kept it hidden until
+              the JavaScript had run — up to 3.7 s on a slow phone, the
+              page's largest paint. The lead and the titles further down
+              keep theirs. */}
+          <h1
+            className={`font-owners-narrow-bold max-w-full tracking-[-0.005em] wrap-break-word text-black uppercase ${
+              size === "intro" ? "text-headline" : "text-display"
+            }`}
           >
-            <h1
-              className={`font-owners-narrow-bold max-w-full tracking-[-0.005em] wrap-break-word text-black uppercase ${
-                size === "intro" ? "text-headline" : "text-display"
-              }`}
-            >
-              {title}
-            </h1>
-          </TextReveal>
+            {title}
+          </h1>
         </div>
 
         {lead && (
