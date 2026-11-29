@@ -48,8 +48,12 @@ export function PaymentMethodsRow({
         <li key={method.id} className="flex items-center">
           {method.icon ? (
             // Plain img: tiny local SVGs, nothing for next/image to optimise.
+            // Lazy: in the footer, and React otherwise preloads every eager
+            // <img> of the server render in the head, ahead of the page's
+            // main photo (30 November 2026).
             // eslint-disable-next-line @next/next/no-img-element
             <img
+              loading="lazy"
               src={method.icon}
               alt={method.label}
               title={method.label}
