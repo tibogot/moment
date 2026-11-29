@@ -64,6 +64,9 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
             alt={activeImage.altText || title}
             fill
             preload
+            // The page's largest paint: fetched first (29 November 2026,
+            // Lighthouse — it waited a second behind scripts and fonts).
+            fetchPriority="high"
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover"
           />
