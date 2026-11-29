@@ -64,9 +64,11 @@ export function ProductCell({
             notch smaller on a tablet and on small laptops (up to 1280px),
             whose cells are, so a two-line name still leaves room for the
             price. */}
-        {/* A cell high, padded on every side: the text keeps the room it had
-            before the box, and the price clears the rule under it. */}
-        <div className="flex h-(--s-cell-h) shrink-0 flex-col overflow-hidden p-(--v2-pad)">
+        {/* A cell and a quarter high, padded on every side (29 November
+            2026: a cell left the code pressed under a two-line name). The
+            card keeps its whole rows; only its inner rule moves down, the
+            photo giving up the quarter. */}
+        <div className="flex h-[calc(var(--s-cell-h)*1.25)] shrink-0 flex-col overflow-hidden p-(--v2-pad)">
           <h3 className="font-owners-narrow-bold line-clamp-2 shrink-0 text-(length:--card-title) leading-[0.9] uppercase md:max-lg:text-[16px] lg:max-[80rem]:text-[length:calc(var(--s-cell-h)*0.18)]">
             {product.title}
           </h3>
@@ -75,10 +77,10 @@ export function ProductCell({
               tags={product.tags ?? []}
               productType={product.productType}
               labels={dietLabels}
-              className="mt-1 block shrink-0 text-[14px] leading-none md:max-lg:mt-0.5 md:max-lg:text-[13px] lg:max-[80rem]:mt-0.5 lg:max-[80rem]:text-[12px]"
+              className="mt-2.5 block shrink-0 text-[14px] leading-none md:max-lg:mt-1.5 md:max-lg:text-[13px] lg:max-[80rem]:mt-1.5 lg:max-[80rem]:text-[12px]"
             />
           ) : (
-            <span className="font-owners-medium mt-1 block shrink-0 text-[14px] leading-none md:max-lg:mt-0.5 md:max-lg:text-[13px] lg:max-[80rem]:mt-0.5 lg:max-[80rem]:text-[12px]">
+            <span className="font-owners-medium mt-2.5 block shrink-0 text-[14px] leading-none md:max-lg:mt-1.5 md:max-lg:text-[13px] lg:max-[80rem]:mt-1.5 lg:max-[80rem]:text-[12px]">
               {juiceLabel}
             </span>
           )}
