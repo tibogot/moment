@@ -158,7 +158,7 @@ export function CtaCells({ copy }: { copy: Dictionary["about"]["cta"] }) {
               href={link.href}
               className="group inline-block border border-cream bg-cream px-3 py-2.5 transition-colors duration-500 hover:bg-sky"
             >
-              <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] uppercase tracking-wide">
+              <span className="text-button inline-flex items-center gap-2">
                 {copy.links[link.key]}
                 <span
                   className="transition-transform duration-500 group-hover:translate-x-1.5"

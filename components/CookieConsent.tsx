@@ -38,7 +38,7 @@ function CookieCtaButton({
       onClick={onClick}
       className="group inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
     >
-      <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] uppercase tracking-wide">
+      <span className="text-button inline-flex items-center gap-2">
         {children}
         <span
           className="transition-transform duration-500 group-hover:translate-x-1.5"
@@ -120,7 +120,7 @@ function CookiePreferencesPanel({
                 </span>
                 <span
                   className={cn(
-                    "font-owners-medium shrink-0 border border-sky px-3 py-2.5 text-[11px] uppercase tracking-wide transition-colors duration-300",
+                    "text-button shrink-0 border border-sky px-3 py-2.5 transition-colors duration-300",
                     "has-checked:border-black has-checked:bg-black has-checked:text-cream",
                     "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-black",
                   )}

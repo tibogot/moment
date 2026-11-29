@@ -41,7 +41,7 @@ import { cn } from "@/lib/utils";
  * missing from this footer since it replaced the previous one.
  */
 const PANEL = "flex min-w-0 flex-col gap-2 p-(--v2-pad)";
-const LABEL = "font-owners-medium mb-1 text-[11px] uppercase tracking-wide";
+const LABEL = "text-button mb-1";
 const ITEM =
   "font-archivo-light text-[14px] leading-snug 2xl:text-[16px] 2xl:leading-normal";
 /** Phone: one purpose a row, at the body size. */
@@ -203,7 +203,7 @@ export function FooterCells() {
           data-grid-hole
           className={cn(CELL_LINK, "col-[5/span_1] row-[2]")}
         >
-          <span className="font-owners-medium text-[11px] leading-tight tracking-wide uppercase">
+          <span className="text-button leading-tight">
             {dict.aboutNav.findUs} &rarr;
           </span>
         </Link>

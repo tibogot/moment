@@ -61,7 +61,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             // to say invisible.
             data-nav-link
             className={cn(
-              "font-owners-medium flex min-h-11 items-center text-[11px] uppercase tracking-wide transition-opacity",
+              "text-button flex min-h-11 items-center transition-opacity",
               // Tall enough to press with a thumb, then pulled back out of the
               // layout so the row it sits in is the height it always was. Only
               // the height grows: padding the sides too would butt the three

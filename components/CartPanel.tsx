@@ -547,7 +547,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
             <button
               type="button"
               onClick={view === "cart" ? closePanel : leaveSubView}
-              className="font-owners-medium text-[11px] uppercase tracking-wide transition-opacity hover:opacity-60 md:text-(length:--nav-text)"
+              className="text-button transition-opacity hover:opacity-60 md:text-(length:--nav-text)"
             >
               {view === "cart" ? dict.common.close : dict.common.back}
             </button>
@@ -643,7 +643,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                     onClick={closePanel}
                     className="group mt-4 inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
                   >
-                    <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] uppercase tracking-wide">
+                    <span className="text-button inline-flex items-center gap-2">
                       {dict.quote.cta}
                       <span
                         className="transition-transform duration-500 group-hover:translate-x-1.5"
@@ -673,7 +673,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                 onClick={closePanel}
                 className="group mt-6 inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
               >
-                <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] tracking-wide uppercase">
+                <span className="text-button inline-flex items-center gap-2">
                   {t.browseShop}
                   <span
                     className="transition-transform duration-500 group-hover:translate-x-1.5"
@@ -993,7 +993,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                   onClick={() => setView("date")}
                   className="group mt-4 block w-full border border-sky bg-sky px-3 py-2.5 text-center transition-colors duration-500 hover:bg-cream"
                 >
-                  <span className="font-owners-medium inline-flex items-center justify-center gap-2 text-[11px] uppercase tracking-wide">
+                  <span className="text-button inline-flex items-center justify-center gap-2">
                     {pickup ? t.chooseDatePickup : t.chooseDate}
                     <span
                       className="transition-transform duration-500 group-hover:translate-x-1.5"
@@ -1010,7 +1010,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                   onClick={blockerAction.onClick}
                   className="group mt-4 block w-full border border-sky bg-sky px-3 py-2.5 text-center transition-colors duration-500 hover:bg-cream"
                 >
-                  <span className="font-owners-medium inline-flex items-center justify-center gap-2 text-[11px] uppercase tracking-wide">
+                  <span className="text-button inline-flex items-center justify-center gap-2">
                     {blockerAction.label}
                     <span
                       className="transition-transform duration-500 group-hover:translate-x-1.5"
@@ -1025,7 +1025,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                 // still not clickable, but it says what is missing.
                 <span
                   aria-disabled
-                  className="font-owners-medium mt-4 block w-full cursor-not-allowed border border-sky px-3 py-2.5 text-center text-[11px] uppercase tracking-wide opacity-60"
+                  className="text-button mt-4 block w-full cursor-not-allowed border border-sky px-3 py-2.5 text-center opacity-60"
                 >
                   {blockerAction.label}
                 </span>

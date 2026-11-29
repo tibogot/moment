@@ -102,7 +102,7 @@ export function AddToCartButton({
             disabled ? "cursor-not-allowed" : "",
           )}
         >
-          <span className="font-owners-medium inline-flex w-full items-center justify-center text-[11px] uppercase tracking-wide">
+          <span className="text-button inline-flex w-full items-center justify-center">
             {!available
               ? dict.product.soldOut
               : isPending

@@ -187,7 +187,7 @@ export function SearchPanel({
                 <button
                   type="button"
                   onClick={closePanel}
-                  className="font-owners-medium text-[11px] uppercase tracking-wide transition-opacity hover:opacity-60 md:text-(length:--nav-text)"
+                  className="text-button transition-opacity hover:opacity-60 md:text-(length:--nav-text)"
                 >
                   {dict.search.close}
                 </button>
@@ -220,9 +220,7 @@ export function SearchPanel({
           <div className="col-span-full h-(--grid-line) bg-sky" aria-hidden />
 
           <div className="relative col-start-2 col-end-5 self-start px-(--grid-gutter) pt-[4svh] pb-[4svh] md:col-end-4">
-            <p className="font-owners-medium text-[11px] uppercase tracking-wide">
-              {dict.search.popularSearches}
-            </p>
+            <p className="text-button">{dict.search.popularSearches}</p>
             {/* The terms are the same in all three dictionaries on purpose.
                 They are typed into the box and matched against Shopify, whose
                 catalogue is French only — an English chip reading "Salads"
@@ -262,7 +260,7 @@ export function SearchPanel({
             />
 
             <div className="px-(--grid-gutter) pt-[4svh] pb-4 md:pt-[4svh]">
-              <p className="font-owners-medium text-[11px] uppercase tracking-wide">
+              <p className="text-button">
                 {isSearching ? dict.search.results : dict.search.popular}
               </p>
             </div>

@@ -257,7 +257,7 @@ export function MobileNavMenu({
             <button
               type="button"
               onClick={handleClose}
-              className="font-owners-medium justify-self-start text-[11px] uppercase tracking-wide transition-opacity hover:opacity-60"
+              className="text-button justify-self-start transition-opacity hover:opacity-60"
             >
               {dict.common.close}
             </button>

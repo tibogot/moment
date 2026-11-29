@@ -194,9 +194,7 @@ export default async function FindUsPage({
                 <div className="mt-5 space-y-8">
                   {byCity(partners).map(([city, group]) => (
                     <section key={city}>
-                      <h3 className="font-owners-medium text-[11px] uppercase tracking-wide opacity-60">
-                        {city}
-                      </h3>
+                      <h3 className="text-button opacity-60">{city}</h3>
                       <ul className="mt-2">
                         {group.map((partner) => (
                           <li

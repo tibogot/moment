@@ -190,7 +190,7 @@ export function TestimonialCells({
 
   const LABEL = "text-label";
   const BUTTON =
-    "font-owners-medium px-3 py-2.5 text-[11px] uppercase tracking-wide transition-colors duration-500 hover:bg-sky/30";
+    "text-button px-3 py-2.5 transition-colors duration-500 hover:bg-sky/30";
 
   // Three copies when it loops, so there are always cards on both sides.
   const copies = loops ? COPIES : 1;

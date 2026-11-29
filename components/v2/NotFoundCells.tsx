@@ -124,14 +124,12 @@ export function NotFoundCells({
           height: `calc(2 * ${CELL_H})`,
         }}
       >
-        <p className="font-owners-medium text-[11px] tracking-wide uppercase md:text-[12px]">
-          {copy.eyebrow}
-        </p>
+        <p className="text-button">{copy.eyebrow}</p>
         <p className="text-body max-w-[40ch]">{copy.lead}</p>
         <Link href={routes.home} className="group mt-1 inline-flex">
           {/* The site's own button: sky fill and rule, cream on hover. */}
           <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
-            <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] tracking-wide uppercase">
+            <span className="text-button inline-flex items-center gap-2">
               {copy.back}
               <span
                 className="transition-transform duration-500 group-hover:translate-x-1.5"
@@ -295,13 +293,11 @@ export function NotFoundScatter({
             data-grid-hole
             className="col-[2/span_4] row-[3/span_2] flex min-w-0 flex-col items-start justify-end gap-3 p-(--v2-pad) md:col-[2/span_6] md:row-[4/span_2]"
           >
-            <p className="font-owners-medium text-[11px] tracking-wide uppercase md:text-[12px]">
-              {copy.eyebrow}
-            </p>
+            <p className="text-button">{copy.eyebrow}</p>
             <p className="text-body max-w-[36ch]">{copy.lead}</p>
             <Link href={routes.home} className="group mt-1 inline-flex">
               <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
-                <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] tracking-wide uppercase">
+                <span className="text-button inline-flex items-center gap-2">
                   {copy.back}
                   <span
                     className="transition-transform duration-500 group-hover:translate-x-1.5"

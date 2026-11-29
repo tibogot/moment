@@ -53,7 +53,13 @@
  *               line-height of its own: these sit in rows and buttons that
  *               set theirs (step 3, 29 November 2026).
  *
- * Still to come, one at a time: the buttons' 11px capitals, then the titles;
+ *   text-button the capitals inside buttons and call-to-action links —
+ *               "Choisir vos plats", "Ajouter au panier", "Demander un
+ *               devis", the cart's buttons, the arrows. Owners Medium 12px,
+ *               uppercase, 0.04em: a step under the labels, so a button
+ *               stays compact (step 4, 29 November 2026; they were 11px).
+ *
+ * Still to come, one at a time: the small badges (9–10px), then the titles;
  * and the UI bits left as they are for now (counters, quantity steppers, the
  * menus' sub-links, the footer's legal strip).
  */
@@ -61,6 +67,13 @@
   font-family: var(--font-face-archivo-light), sans-serif;
   font-size: var(--body-text);
   line-height: 1.5;
+}
+
+@utility text-button {
+  font-family: var(--font-face-owners-medium), sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 @utility text-label {

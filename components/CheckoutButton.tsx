@@ -60,11 +60,14 @@ export function CheckoutButton({
       onClick={go}
       disabled={isPending}
       aria-busy={isPending}
-      className={cn("group disabled:cursor-wait disabled:opacity-60", className)}
+      className={cn(
+        "group disabled:cursor-wait disabled:opacity-60",
+        className,
+      )}
     >
       <span
         className={cn(
-          "font-owners-medium inline-flex items-center gap-2 text-[11px] uppercase tracking-wide",
+          "text-button inline-flex items-center gap-2",
           labelClassName,
         )}
       >

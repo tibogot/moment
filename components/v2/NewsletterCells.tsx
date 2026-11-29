@@ -105,7 +105,7 @@ export function NewsletterCells({ copy }: NewsletterCellsProps) {
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="font-owners-medium shrink-0 bg-black px-4 py-3 text-[11px] tracking-wide text-cream uppercase transition-opacity duration-500 hover:opacity-80 disabled:cursor-wait disabled:opacity-60 md:px-5"
+                  className="text-button shrink-0 bg-black px-4 py-3 text-cream transition-opacity duration-500 hover:opacity-80 disabled:cursor-wait disabled:opacity-60 md:px-5"
                 >
                   {copy.submit}
                 </button>

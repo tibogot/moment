@@ -54,7 +54,7 @@ export function DeliveryMethodToggle({
             if (value !== method) onChange(method);
           }}
           className={cn(
-            "font-owners-medium px-2 py-2.5 text-center text-[11px] uppercase tracking-wide transition-colors duration-300 disabled:opacity-40",
+            "text-button px-2 py-2.5 text-center transition-colors duration-300 disabled:opacity-40",
             index > 0 && "border-l border-sky",
             value === method ? "bg-sky" : "hover:bg-sky/30",
           )}

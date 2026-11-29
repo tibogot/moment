@@ -435,7 +435,7 @@ export function ProductGrid({
                   aria-pressed={view === id}
                   onClick={() => selectView(id)}
                   className={cn(
-                    "font-owners-medium flex items-center gap-2 border-r border-sky px-3 py-2.5 text-[11px] uppercase tracking-wide transition-colors duration-500 last:border-r-0",
+                    "text-button flex items-center gap-2 border-r border-sky px-3 py-2.5 transition-colors duration-500 last:border-r-0",
                     view === id ? "bg-sky" : "hover:bg-sky/30",
                   )}
                 >
@@ -455,7 +455,7 @@ export function ProductGrid({
           </span>
           <Link
             href={routes.shop}
-            className="font-owners-medium text-[11px] uppercase tracking-wide underline underline-offset-4"
+            className="text-button underline underline-offset-4"
           >
             {dict.shop.clearSearch}
           </Link>

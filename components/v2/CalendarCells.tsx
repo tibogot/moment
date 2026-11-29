@@ -100,7 +100,7 @@ const LEGEND = "text-label";
 
 function CtaLabel({ children }: { children: ReactNode }) {
   return (
-    <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] uppercase tracking-wide">
+    <span className="text-button inline-flex items-center gap-2">
       {children}
       <span
         className="transition-transform duration-500 group-hover:translate-x-1.5"

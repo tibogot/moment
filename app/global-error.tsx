@@ -66,7 +66,7 @@ export default function GlobalError({
         <button
           type="button"
           onClick={() => unstable_retry()}
-          className="font-owners-medium mt-8 self-start border border-sky bg-sky px-3 py-2.5 text-[11px] tracking-wide uppercase transition-colors duration-500 hover:bg-cream"
+          className="text-button mt-8 self-start border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
         >
           {t.retry}
         </button>

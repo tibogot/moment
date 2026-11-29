@@ -39,7 +39,7 @@ export default function LocaleError({
             onClick={() => unstable_retry()}
             className="group border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
           >
-            <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] tracking-wide uppercase">
+            <span className="text-button inline-flex items-center gap-2">
               {t.retry}
               <span
                 className="transition-transform duration-500 group-hover:translate-x-1.5"
@@ -52,7 +52,7 @@ export default function LocaleError({
 
           <Link
             href={routes.home}
-            className="font-owners-medium border border-sky px-3 py-2.5 text-[11px] tracking-wide uppercase transition-colors duration-500 hover:bg-sky"
+            className="text-button border border-sky px-3 py-2.5 transition-colors duration-500 hover:bg-sky"
           >
             {t.back}
           </Link>

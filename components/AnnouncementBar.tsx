@@ -38,7 +38,7 @@ export function AnnouncementBar({
       className="fixed inset-x-0 top-0 z-40 flex items-center justify-center gap-3 bg-sky px-(--grid-gutter) text-center text-black"
       style={{ height: "var(--announcement-h)" }}
     >
-      <p className="font-owners-medium truncate text-[11px] uppercase tracking-wide">
+      <p className="text-button truncate">
         {message}
         {label && href ? (
           <>
