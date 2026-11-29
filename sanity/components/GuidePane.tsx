@@ -64,8 +64,10 @@ const GROUPS: Group[] = [
             lui, n&apos;est pas utilisé : vous pouvez le laisser vide.
           </>,
           <>
-            <strong>Tags</strong>, en minuscules, sans accent : les régimes (
-            <code>vegan</code>, <code>vegetarien</code>,{" "}
+            <strong>Tags</strong>, en minuscules, sans accent : les moments (
+            <code>brunch</code>, <code>lunch</code>, <code>pause</code> : ils
+            remplissent les onglets « Pour chaque moment » de l&apos;accueil),
+            les régimes (<code>vegan</code>, <code>vegetarien</code>,{" "}
             <code>sans-gluten</code>
             ), les sélections (<code>maison</code>, <code>bureau</code>,{" "}
             <code>evenements</code>) et <code>retrait-veille</code> si le
@@ -87,7 +89,11 @@ const GROUPS: Group[] = [
         ],
         tip: (
           <>
-            Le produit apparaît sur le site en une minute environ. La TVA à 6 %
+            Le plus simple : ouvrez le brouillon{" "}
+            <strong>« MODÈLE – ne pas publier »</strong>, faites{" "}
+            <strong>Plus d&apos;actions → Dupliquer</strong>, puis remplacez
+            ses textes (ne publiez jamais le modèle lui-même). Le produit
+            apparaît sur le site en une minute environ. La TVA à 6 %
             s&apos;applique toute seule : rien à faire. Pas encore prêt ?
             Laissez-le en <strong>Brouillon</strong> : il reste invisible pour
             les clients.
