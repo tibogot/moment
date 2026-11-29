@@ -204,6 +204,20 @@
   }
 }
 
+/*
+ * The keyboard focus, site-wide (29 November 2026): one square 2px black
+ * line just outside the element, instead of each browser's own ring. Black,
+ * not the grid's sky: it has to stand out at 3:1 against the cream and the
+ * rules (WCAG 2.4.7 / 1.4.11), and the sky would vanish among the lines.
+ * :focus-visible, so a mouse click shows nothing; only keyboard navigation
+ * does. Fields that mark their own focus (outline-none + a tint) keep theirs.
+ */
+:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
 html {
   background: var(--color-cream);
   scrollbar-gutter: stable;
