@@ -15,7 +15,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { useGSAP } from "@gsap/react";
-import { CircleUserRound, Handbag, Menu } from "lucide-react";
+import { CircleUserRound, Handbag, Menu, Search } from "lucide-react";
 import { useLenis } from "lenis/react";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 
@@ -36,7 +36,7 @@ import { mainNav, routes, type NavMenuKey } from "@/lib/routes";
 import { useNavCatalog } from "@/components/NavCatalogProvider";
 
 /**
- * The cart panel and the mobile menu are behind a click, so
+ * The cart panel, the search panel and the mobile menu are behind a click, so
  * they stay out of the JavaScript every page loads up front: each is fetched
  * as its own chunk and mounted (closed) once the browser is idle, or at once
  * if the visitor opens it first. The cart panel alone carries the calendar,
@@ -44,6 +44,10 @@ import { useNavCatalog } from "@/components/NavCatalogProvider";
  */
 const CartPanel = dynamic(
   () => import("@/components/CartPanel").then((m) => m.CartPanel),
+  { ssr: false },
+);
+const SearchPanel = dynamic(
+  () => import("@/components/SearchPanel").then((m) => m.SearchPanel),
   { ssr: false },
 );
 const MobileNavMenu = dynamic(
@@ -178,6 +182,7 @@ export function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   // Which nav panel is open, if any. Was a shop-only boolean until "About"
   // grew children too.
   const [openNavMenu, setOpenNavMenu] = useState<NavMenuKey | null>(null);
@@ -190,7 +195,7 @@ export function Navbar() {
   const [navSolid, setNavSolid] = useState(!allowsTransparentNav);
   const [prevPathname, setPrevPathname] = useState(pathname);
 
-  const overlayOpen = cartOpen || menuOpen;
+  const overlayOpen = cartOpen || searchOpen || menuOpen;
   const navExpanded = openNavMenu !== null && !overlayOpen && !isMobileNav;
 
   // Both only ever touch refs and setState, so neither has anything to depend
@@ -228,7 +233,7 @@ export function Navbar() {
     const timer = setTimeout(mount, 1500);
     return () => clearTimeout(timer);
   }, []);
-  const mountPanels = panelsIdle || menuOpen || cartOpen;
+  const mountPanels = panelsIdle || menuOpen || cartOpen || searchOpen;
 
   // The navbar's own drop is gated on this, and it mounts on every route, so
   // this is what guarantees the gate always opens.
@@ -241,6 +246,7 @@ export function Navbar() {
     const openCart = () => {
       withOverlayFocusRelease(() => {
         setMenuOpen(false);
+        setSearchOpen(false);
         setOpenNavMenu(null);
         setCartOpen(true);
       });
@@ -757,7 +763,7 @@ export function Navbar() {
   const lastPress = useRef({ touch: false, wasOpen: false });
 
   const openNavMenuFor = (key: NavMenuKey) => () => {
-    if (cartOpen || menuOpen || isMobileNav) return;
+    if (cartOpen || searchOpen || menuOpen || isMobileNav) return;
     // No-op once the idle prefetch has run, which it almost always will have.
     // This is the safety net for the visitor who reaches for the menu first.
     loadCatalog();
@@ -776,6 +782,7 @@ export function Navbar() {
     withOverlayFocusRelease(() => {
       setMenuOpen(false);
       setCartOpen(false);
+      setSearchOpen(false);
       setOpenNavMenu(null);
     });
 
@@ -840,7 +847,7 @@ export function Navbar() {
         onMouseLeave={() => {
           navHoveredRef.current = false;
           setNavHovered(false);
-          if (!cartOpen) {
+          if (!cartOpen && !searchOpen) {
             closeNavMenu();
           }
         }}
@@ -871,8 +878,7 @@ export function Navbar() {
               : BLACK,
           }}
         >
-          {/* Mobile: the menu on the left. (No search since 29 November 2026:
-              35 products, browsed by family and filters.) */}
+          {/* Mobile: menu + search sit together on the left. */}
           <div
             className="flex items-center gap-3.5 justify-self-start nav:hidden"
             onMouseEnter={closeNavMenu}
@@ -883,6 +889,7 @@ export function Navbar() {
               data-nav-link
               onClick={() =>
                 withOverlayFocusRelease(() => {
+                  setSearchOpen(false);
                   setCartOpen(false);
                   setOpenNavMenu(null);
                   setMenuOpen(true);
@@ -890,6 +897,22 @@ export function Navbar() {
               }
             >
               <Menu style={iconStyle} strokeWidth={2} />
+            </button>
+            <button
+              type="button"
+              aria-label={dict.nav.search}
+              data-nav-link
+              onClick={() =>
+                withOverlayFocusRelease(() => {
+                  loadCatalog();
+                  setMenuOpen(false);
+                  setCartOpen(false);
+                  setOpenNavMenu(null);
+                  setSearchOpen(true);
+                })
+              }
+            >
+              <Search style={iconStyle} strokeWidth={2} />
             </button>
           </div>
 
@@ -938,6 +961,7 @@ export function Navbar() {
                           withOverlayFocusRelease(() => {
                             setMenuOpen(false);
                             setCartOpen(false);
+                            setSearchOpen(false);
                             setOpenNavMenu(item.menu);
                           });
                           return;
@@ -1014,6 +1038,23 @@ export function Navbar() {
                 ) : null,
               )}
 
+            <button
+              type="button"
+              aria-label={dict.nav.search}
+              data-nav-link
+              className="hidden nav:block"
+              onClick={() =>
+                withOverlayFocusRelease(() => {
+                  loadCatalog();
+                  setMenuOpen(false);
+                  setCartOpen(false);
+                  setOpenNavMenu(null);
+                  setSearchOpen(true);
+                })
+              }
+            >
+              <Search style={iconStyle} strokeWidth={2} />
+            </button>
 
             <Link
               href={routes.account}
@@ -1036,6 +1077,7 @@ export function Navbar() {
               onClick={() =>
                 withOverlayFocusRelease(() => {
                   setMenuOpen(false);
+                  setSearchOpen(false);
                   setOpenNavMenu(null);
                   setCartOpen(true);
                 })
@@ -1087,6 +1129,11 @@ export function Navbar() {
             open={menuOpen}
             onClose={() => setMenuOpen(false)}
             collections={collections}
+          />
+          <SearchPanel
+            open={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            products={products}
           />
           <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />
         </>

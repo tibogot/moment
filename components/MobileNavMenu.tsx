@@ -114,7 +114,7 @@ export function MobileNavMenu({
   useDialogFocus(panelRef, open);
 
   // Park off-screen + reveal after the CSS overlay guard. Same pattern as
-  // CartPanel so a refresh never flashes the links.
+  // SearchPanel / CartPanel so a refresh never flashes the links.
   useLayoutEffect(() => {
     const panel = panelRef.current;
     if (!panel) return;
