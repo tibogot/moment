@@ -21,6 +21,10 @@ import { PaymentMethodsProvider } from "@/components/PaymentMethods";
 import { getPaymentMethods } from "@/lib/shopify/payments";
 import SmoothScroll from "@/components/SmoothScroll";
 import { NavCatalogProvider } from "@/components/NavCatalogProvider";
+import { NavPhotosProvider } from "@/components/NavPhotosProvider";
+import { getNavPhotos } from "@/lib/sanity/queries";
+import { urlFor } from "@/lib/sanity/image";
+import type { SanityImage } from "@/lib/sanity/types";
 import { getCollectionLinks } from "@/lib/shopify/collections";
 import { SITE_DETAILS } from "@/lib/site";
 import { languageAlternates } from "@/lib/seo";
@@ -140,6 +144,7 @@ export default async function RootLayout({
     siteDetails,
     paymentMethods,
     hasNews,
+    navPhotos,
   ] = await Promise.all([
     getCollectionLinks(lang),
     getDictionary(lang),
@@ -152,7 +157,16 @@ export default async function RootLayout({
       (articles) => articles.length > 0,
       () => true,
     ),
+    getNavPhotos(),
   ]);
+  // The menus' photos from the Studio, as URLs (null: the built-in one).
+  const navPhotoUrl = (image: SanityImage | null) =>
+    image ? urlFor(image).width(1200).auto("format").url() : null;
+  const navPhotoUrls = {
+    shop: navPhotoUrl(navPhotos.shop),
+    aboutFirst: navPhotoUrl(navPhotos.aboutFirst),
+    aboutSecond: navPhotoUrl(navPhotos.aboutSecond),
+  };
 
   /*
    * Titles and handles only. The nav needs the links in the HTML — they are
@@ -216,7 +230,9 @@ export default async function RootLayout({
                     />
                   )}
                   <NavCatalogProvider collections={navCollections}>
-                    <Navbar />
+                    <NavPhotosProvider photos={navPhotoUrls}>
+                      <Navbar />
+                    </NavPhotosProvider>
                   </NavCatalogProvider>
                   <main id="main" className="relative flex flex-1 flex-col">
                     {children}

@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { OlistIcon } from "@sanity/icons/Olist";
+import { photoRules } from "../objects/photoRules";
 import en from "@/lib/i18n/dictionaries/en.json";
 import fr from "@/lib/i18n/dictionaries/fr.json";
 import nl from "@/lib/i18n/dictionaries/nl.json";
@@ -110,6 +111,16 @@ export const faqPage = defineType({
           },
         }),
       ],
+    }),
+
+    defineField({
+      name: "orderingImage",
+      title: "Photo de « Commander & se faire livrer »",
+      type: "image",
+      description:
+        "La photo à droite de la première question, celle qui détaille la livraison (sur ordinateur). En hauteur (portrait). Case vide : une photo d'illustration.",
+      options: { hotspot: true },
+      validation: photoRules(1600),
     }),
 
     defineField({

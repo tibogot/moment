@@ -407,6 +407,76 @@ export function getCoffeePageImages() {
   return getPagePhotos(coffeePageQuery, "coffeePage");
 }
 
+export const aboutPageQuery = defineQuery(`*[_id == "aboutPage"][0] {
+  wideImage,
+  storyImage,
+  pairFirstImage,
+  pairSecondImage,
+  closingImage
+}`);
+
+export type AboutPagePhotos = {
+  wide: SanityImage | null;
+  story: SanityImage | null;
+  pairFirst: SanityImage | null;
+  pairSecond: SanityImage | null;
+  closing: SanityImage | null;
+};
+
+/** The /about photographs. Never throws: empty slots keep the built-in ones. */
+export async function getAboutPageImages(): Promise<AboutPagePhotos> {
+  try {
+    const r = await sanityClient.fetch<Record<
+      string,
+      SanityImage | null
+    > | null>(aboutPageQuery, {}, sanityCache("aboutPage"));
+    return {
+      wide: uploaded(r?.wideImage),
+      story: uploaded(r?.storyImage),
+      pairFirst: uploaded(r?.pairFirstImage),
+      pairSecond: uploaded(r?.pairSecondImage),
+      closing: uploaded(r?.closingImage),
+    };
+  } catch {
+    return {
+      wide: null,
+      story: null,
+      pairFirst: null,
+      pairSecond: null,
+      closing: null,
+    };
+  }
+}
+
+/** The navbar menus' photos: one in "Nos produits", two in "À propos". */
+export const navPhotosQuery = defineQuery(`{
+  "shop": *[_id == "homePage"][0].shopMenuImage,
+  "aboutFirst": *[_id == "aboutPage"][0].menuFirstImage,
+  "aboutSecond": *[_id == "aboutPage"][0].menuSecondImage
+}`);
+
+export type NavPhotos = {
+  shop: SanityImage | null;
+  aboutFirst: SanityImage | null;
+  aboutSecond: SanityImage | null;
+};
+
+/** Never throws: an empty slot, or no document, keeps the built-in photo. */
+export async function getNavPhotos(): Promise<NavPhotos> {
+  try {
+    const r = await sanityClient.fetch<Partial<
+      Record<keyof NavPhotos, SanityImage | null>
+    > | null>(navPhotosQuery, {}, sanityCache("homePage", "aboutPage"));
+    return {
+      shop: uploaded(r?.shop),
+      aboutFirst: uploaded(r?.aboutFirst),
+      aboutSecond: uploaded(r?.aboutSecond),
+    };
+  } catch {
+    return { shop: null, aboutFirst: null, aboutSecond: null };
+  }
+}
+
 /** Never throws: an empty slot, or no document, keeps the built-in photo. */
 async function getPagePhotos(
   query: string,
@@ -435,10 +505,13 @@ async function getPagePhotos(
  */
 export const faqPageQuery = defineQuery(`*[_id == "faqPage"][0] {
   steps[]{ _key, title, body },
+  orderingImage,
   "questions": questions[hidden != true]{ _key, question, answer }
 }`);
 
 export type FaqPageContent = {
+  /** The photo beside the ordering panel; null keeps the built-in one. */
+  orderingImage?: SanityImage | null;
   steps: { _key: string; title?: LocaleString; body?: LocaleString }[];
   questions: {
     _key: string;
@@ -463,6 +536,7 @@ export async function getFaqPage(): Promise<FaqPageContent | null> {
     return {
       steps: response.steps ?? [],
       questions: response.questions ?? [],
+      orderingImage: uploaded(response.orderingImage),
     };
   } catch {
     return null;

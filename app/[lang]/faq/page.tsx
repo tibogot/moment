@@ -22,9 +22,10 @@ import { routes } from "@/lib/routes";
 import { breadcrumbSchema, faqSchema, graph } from "@/lib/schema";
 import { localizedMetadata } from "@/lib/seo";
 import { getFaqPage } from "@/lib/sanity/queries";
+import { urlFor } from "@/lib/sanity/image";
 import { getDeliveryRules } from "@/lib/shopify/zones";
 import { formatAddressLine, SITE_DETAILS } from "@/lib/site";
-// Provisional: the client will pick the panel's photograph.
+// The built-in photo, until the Studio's "Comment ça marche & FAQ" has one.
 import orderingImage from "@/public/images/onur-kaya.jpg";
 
 /**
@@ -154,7 +155,14 @@ export default async function FaqPage({
     <div className="-mx-(--v2-pad) grid gap-y-[5svh] pt-[1svh] md:grid-cols-2 lg:grid-cols-4">
       <div className="relative hidden aspect-3/4 overflow-hidden lg:col-start-4 lg:row-span-2 lg:row-start-1 lg:mx-(--v2-pad) lg:block">
         <Image
-          src={orderingImage}
+          src={
+            faqContent?.orderingImage
+              ? urlFor(faqContent.orderingImage)
+                  .width(1200)
+                  .auto("format")
+                  .url()
+              : orderingImage
+          }
           alt=""
           fill
           sizes="25vw"
@@ -218,9 +226,7 @@ export default async function FaqPage({
             <div className="col-[2/-2] min-w-0 pt-[7svh] pb-[9svh] [&>*:not(ol)]:mx-(--v2-pad)">
               {/* The headline, not the display: a long phrase as a page's
                   title (29 November 2026). */}
-              <h1 className="text-headline max-w-[24ch]">
-                {dict.faq.title}
-              </h1>
+              <h1 className="text-headline max-w-[24ch]">{dict.faq.title}</h1>
               <p className="text-body mt-[3svh] max-w-[68ch]">
                 {dict.faq.lead}
               </p>

@@ -9,6 +9,7 @@ import { finishIfReducedMotion, gsap } from "@/lib/gsap";
 import { useAboutNav } from "@/components/AboutNavProvider";
 import { CellGrid } from "@/components/v2/CellGrid";
 // Placeholders (25 November 2026) until the owners pick the house's own.
+import { useNavPhotos } from "@/components/NavPhotosProvider";
 import firstImage from "@/public/images/svitlana.jpg";
 import secondImage from "@/public/images/nicole-herrero.jpg";
 
@@ -68,6 +69,8 @@ const ROWS = 3;
 export function AboutNavMenu({ onNavigate, open = false }: AboutNavMenuProps) {
   const dict = useDictionary();
   const aboutNav = useAboutNav();
+  // The Studio's photos ("Page À propos" → Menu), else the built-in ones.
+  const navPhotos = useNavPhotos();
   const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
   const blockRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -154,7 +157,10 @@ export function AboutNavMenu({ onNavigate, open = false }: AboutNavMenuProps) {
           padding (--v2-pad) like the carousels' product photos — so the two
           have air between them rather than meeting on one rule. Decorative:
           the links carry the meaning. */}
-          {[firstImage, secondImage].map((image, index) => (
+          {[
+            navPhotos.aboutFirst ?? firstImage,
+            navPhotos.aboutSecond ?? secondImage,
+          ].map((image, index) => (
             <div
               key={index}
               aria-hidden

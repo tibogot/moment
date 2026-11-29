@@ -161,6 +161,16 @@ export const homePage = defineType({
       options: { hotspot: true },
       validation: photoRules(1600),
     }),
+
+    defineField({
+      name: "shopMenuImage",
+      title: "Photo du menu « Nos produits »",
+      type: "image",
+      description:
+        "Le menu qui s'ouvre au survol de « Nos produits » dans la barre du haut : la photo affichée tant qu'aucune famille n'est survolée (au survol, chaque famille montre la photo de sa collection Shopify). En hauteur (portrait). Case vide : votre table dressée, la photo d'ouverture de l'accueil.",
+      options: { hotspot: true },
+      validation: photoRules(1600),
+    }),
   ],
   preview: {
     select: { media: "heroImage" },

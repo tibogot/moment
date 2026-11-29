@@ -113,6 +113,16 @@ export const structure: StructureResolver = (S) =>
         ),
 
       S.listItem()
+        .title("Page À propos")
+        .icon(UsersIcon)
+        .child(
+          S.document()
+            .schemaType("aboutPage")
+            .documentId("aboutPage")
+            .title("Page À propos"),
+        ),
+
+      S.listItem()
         .title("Comment ça marche & FAQ")
         .icon(OlistIcon)
         .child(

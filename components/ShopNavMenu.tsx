@@ -8,6 +8,7 @@ import { routes } from "@/lib/routes";
 import { useDictionary } from "@/components/LocaleProvider";
 import { resolveFamilies } from "@/lib/shopify/nav-groups";
 import type { ShopifyCollection, ShopifyProduct } from "@/lib/shopify/queries";
+import { useNavPhotos } from "@/components/NavPhotosProvider";
 import tableImage from "@/public/images/moment-table.jpg";
 
 type ShopNavMenuProps = {
@@ -27,8 +28,7 @@ const PHOTO_ROWS = 4;
 /* Two type styles carry the hierarchy, not an indent: the families in the
    bar's capitals, their sub-categories in the light text face. */
 const familyClassName = "text-label group block";
-const childClassName =
-  "text-caption group block";
+const childClassName = "text-caption group block";
 /* "Tous les produits": the families' size (the bar's), line-height 1 so the
    arrow, from a fallback font, does not push it off its line. */
 const smallLinkClassName = "text-label group block leading-none";
@@ -58,6 +58,8 @@ const labelClassName = "animated-underline";
 export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
   const dict = useDictionary();
   const [hovered, setHovered] = useState<string | null>(null);
+  // The Studio's resting photo (home document), else the table.
+  const navPhotos = useNavPhotos();
 
   const families = useMemo(() => resolveFamilies(collections), [collections]);
 
@@ -69,7 +71,7 @@ export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
     collections.find((c) => c.handle === hovered && c.imageUrl) ?? null;
   const photo = shown
     ? { src: shown.imageUrl!, alt: shown.imageAlt }
-    : { src: tableImage, alt: "" };
+    : { src: navPhotos.shop ?? tableImage, alt: "" };
   const photoHref = shown ? routes.collection(shown.handle) : routes.shop;
 
   const familyRows = Math.max(

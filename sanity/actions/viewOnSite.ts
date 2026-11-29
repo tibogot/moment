@@ -17,6 +17,7 @@ import type { DocumentActionComponent, SanityDocument } from "sanity";
  */
 const PATHS: Record<string, (doc: SanityDocument) => string | null> = {
   homePage: () => "/fr",
+  aboutPage: () => "/fr/about",
   eventsPage: () => "/fr/events",
   coffeePage: () => "/fr/coffee",
   announcement: () => "/fr",

@@ -1,3 +1,4 @@
+import { aboutPage } from "./documents/aboutPage";
 import { announcement } from "./documents/announcement";
 import { article } from "./documents/article";
 import { author } from "./documents/author";
@@ -22,6 +23,7 @@ import { localeString, localeStringList, localeText } from "./objects/locale";
  * a content model; this array is.
  */
 export const schemaTypes = [
+  aboutPage,
   announcement,
   article,
   author,

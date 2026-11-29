@@ -12,6 +12,14 @@ import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
 import { routes } from "@/lib/routes";
 import { type SiteDetails } from "@/lib/site";
 import { getSiteDetails } from "@/lib/site-details";
+import { getAboutPageImages } from "@/lib/sanity/queries";
+import { urlFor } from "@/lib/sanity/image";
+import type { SanityImage } from "@/lib/sanity/types";
+
+/** The Studio's photo for a slot ("Page À propos"), or the built-in one. */
+function photo(image: SanityImage | null, fallback: string, width = 1600) {
+  return image ? urlFor(image).width(width).auto("format").url() : fallback;
+}
 import { breadcrumbSchema, cateringBusinessSchema, graph } from "@/lib/schema";
 import { absoluteUrl, fullTitle, localizedMetadata } from "@/lib/seo";
 
@@ -52,7 +60,10 @@ export default async function AboutPage({
   params: Promise<{ lang: string }>;
 }) {
   // Phone, e-mail, hours and social from the Studio ("Infos pratiques").
-  const siteDetails = await getSiteDetails();
+  const [siteDetails, photos] = await Promise.all([
+    getSiteDetails(),
+    getAboutPageImages(),
+  ]);
   const { lang } = await params;
   const locale = toLocale(lang);
   const dict = await getDictionary(locale);
@@ -90,7 +101,7 @@ export default async function AboutPage({
           rowsClassName="[--rows:4] md:[--rows:6] lg:[--rows:7]"
           photos={[
             {
-              src: "/images/onur-kaya.jpg",
+              src: photo(photos.wide, "/images/onur-kaya.jpg", 2400),
               alt: "",
               className:
                 "col-[2/span_4] row-[1/span_4] md:col-[2/span_12] md:row-[1/span_6] lg:col-[2/span_16] lg:row-[1/span_7]",
@@ -107,7 +118,7 @@ export default async function AboutPage({
           label={about.story.label}
           title={about.story.title}
           body={about.story.body}
-          src="/images/anita-austvika.jpg"
+          src={photo(photos.story, "/images/anita-austvika.jpg")}
         />
 
         <ColumnsCells
@@ -132,13 +143,13 @@ export default async function AboutPage({
           rowsClassName="[--rows:7] md:[--rows:9] lg:[--rows:10]"
           photos={[
             {
-              src: "/images/nicole-herrero.jpg",
+              src: photo(photos.pairFirst, "/images/nicole-herrero.jpg"),
               alt: "",
               className:
                 "col-[2/span_4] row-[1/span_4] md:col-[2/span_6] md:row-[1/span_6] lg:col-[2/span_6] lg:row-[1/span_6]",
             },
             {
-              src: "/images/dan-smedley.jpg",
+              src: photo(photos.pairSecond, "/images/dan-smedley.jpg"),
               alt: "",
               className:
                 "col-[3/span_3] row-[5/span_3] md:col-[9/span_4] md:row-[5/span_4] lg:col-[12/span_4] lg:row-[6/span_4]",
@@ -151,7 +162,7 @@ export default async function AboutPage({
           rowsClassName="[--rows:4] md:[--rows:6] lg:[--rows:7]"
           photos={[
             {
-              src: "/images/svitlana.jpg",
+              src: photo(photos.closing, "/images/svitlana.jpg", 2400),
               alt: "",
               className:
                 "col-[2/span_4] row-[1/span_4] md:col-[2/span_12] md:row-[1/span_6] lg:col-[2/span_16] lg:row-[1/span_7]",

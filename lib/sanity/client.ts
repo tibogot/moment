@@ -28,6 +28,7 @@ export const sanityClient = createClient({
  */
 export const SANITY_TAGS = [
   "homePage",
+  "aboutPage",
   "eventsPage",
   "coffeePage",
   "menu",
