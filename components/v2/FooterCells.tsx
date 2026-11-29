@@ -257,6 +257,18 @@ export function FooterCells() {
                 <CookiePreferencesButton className={PHONE_LEGAL} />
               </li>
             )}
+            {/* The agency's credit, across both columns (29 November 2026:
+                beside the logotype it broke onto two lines). */}
+            <li className="col-span-2">
+              <a
+                href="https://rondcarre.com"
+                target="_blank"
+                rel="noopener"
+                className={PHONE_LEGAL}
+              >
+                {dict.footer.credit}
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -269,7 +281,7 @@ export function FooterCells() {
           <PaymentMethodsRow label={dict.cart.securePayment} />
         </div>
 
-        {/* Row 7: ©, the agency's credit, and the logotype on half the row. */}
+        {/* Row 7: © and the logotype on half the row. */}
         <div
           data-grid-hole
           className="col-[2/span_2] row-[7] flex min-w-0 flex-col justify-end gap-1 p-(--v2-pad) md:hidden"
@@ -277,14 +289,6 @@ export function FooterCells() {
           <p className="text-body-small">
             © {new Date().getFullYear()} <Brand />
           </p>
-          <a
-            href="https://rondcarre.com"
-            target="_blank"
-            rel="noopener"
-            className={PHONE_LEGAL}
-          >
-            {dict.footer.credit}
-          </a>
         </div>
         <div
           data-grid-hole

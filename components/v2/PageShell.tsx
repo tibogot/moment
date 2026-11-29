@@ -5,7 +5,7 @@ import { PageIntroContent } from "@/components/v2/PageIntroGrid";
 type PageShellProps = {
   title: string;
   lead?: string;
-  size?: "default" | "small" | "intro";
+  size?: "default" | "intro";
   leadSide?: "right" | "left";
   eyebrow?: string;
   /**

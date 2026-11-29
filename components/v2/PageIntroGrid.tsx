@@ -6,13 +6,11 @@ type PageIntroGridProps = {
   title: string;
   lead?: string;
   /**
-   * "small" for a page whose title is a long phrase rather than one word
-   * ("Comment ça marche ? & FAQ"): about two-thirds of the usual size.
    * "intro": the home's intro headline ("Moment livre vos
    * petits-déjeuners…", IntroCells), same size and leading (Où nous
    * trouver, 28 November 2026).
    */
-  size?: "default" | "small" | "intro";
+  size?: "default" | "intro";
   /**
    * Where the lead sits under the title: pushed right (the default, the
    * events and coffee pages), or from the left under the title's first
@@ -81,11 +79,7 @@ export function PageIntroContent({
           >
             <h1
               className={`font-owners-narrow-bold max-w-full tracking-[-0.005em] wrap-break-word text-black uppercase ${
-                size === "intro"
-                  ? "text-headline"
-                  : size === "small"
-                    ? "text-[8vw] leading-[0.9] md:text-[min(5.2vw,8svh)]"
-                    : "text-display"
+                size === "intro" ? "text-headline" : "text-display"
               }`}
             >
               {title}

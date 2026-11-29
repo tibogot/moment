@@ -66,10 +66,6 @@ const ALLOWED = {
     "text-[min(calc(var(--v2-col)*1.5),22svh)]": "the giant 404, sized on the columns",
     "text-[min(calc(var(--v2-col)*1.9),26svh)]": "the giant 404, sized on the columns",
   },
-  "components/v2/PageIntroGrid.tsx": {
-    "text-[8vw]": "the intro's \"small\" title variant (unused today)",
-    "text-[min(5.2vw,8svh)]": "the intro's \"small\" title variant (unused today)",
-  },
   "components/v2/OfferCards.tsx": {
     "text-[length:max(20px,calc(var(--s-cell-h)*0.22))]":
       "the card's title, sized on the cell like the product cards",
