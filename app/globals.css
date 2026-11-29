@@ -156,6 +156,51 @@
   letter-spacing: 0.04em;
 }
 
+/* Lists and notes in the light face: the footer's columns, the menus'
+   sub-links, the cart's steppers, a form's hints (29 November 2026). */
+@utility text-caption {
+  font-family: var(--font-face-archivo-light), sans-serif;
+  font-size: 14px;
+  line-height: 1.375;
+}
+
+/* Fine print: the legal strip, cookie notes. */
+@utility text-fine {
+  font-family: var(--font-face-archivo-light), sans-serif;
+  font-size: 12px;
+  line-height: 1.375;
+}
+
+/* The product card's name and its small lines (code, price) — sized on the
+   cell so four lines fit a cell and a quarter; tighter on a tablet and a
+   small laptop, where cells are smallest (29 November 2026). */
+@utility text-card-title {
+  font-family: var(--font-face-owners-narrow-bold), sans-serif;
+  font-size: var(--card-title);
+  line-height: 0.9;
+  text-transform: uppercase;
+
+  @media (48rem <= width < 64rem) {
+    font-size: 16px;
+  }
+  @media (64rem <= width < 80rem) {
+    font-size: calc(var(--s-cell-h) * 0.18);
+  }
+}
+
+@utility text-card-meta {
+  font-family: var(--font-face-owners-medium), sans-serif;
+  font-size: 14px;
+  line-height: 1;
+
+  @media (48rem <= width < 64rem) {
+    font-size: 13px;
+  }
+  @media (64rem <= width < 80rem) {
+    font-size: 12px;
+  }
+}
+
 /* The smallest type: badges (sold out, diets, payment methods), the
    calendar's weekdays on a phone. Never under 10px (29 November 2026). */
 @utility text-badge {

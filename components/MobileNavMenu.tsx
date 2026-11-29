@@ -412,7 +412,7 @@ export function MobileNavMenu({
                               onClick={handleClose}
                               className={
                                 child.indent
-                                  ? "font-archivo-light text-[14px] transition-opacity hover:opacity-60"
+                                  ? "text-caption transition-opacity hover:opacity-60"
                                   : "text-label transition-opacity hover:opacity-60"
                               }
                             >

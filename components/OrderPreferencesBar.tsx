@@ -317,7 +317,7 @@ export function OrderPreferencesBar({ className }: { className?: string }) {
               />
             </>
           ) : (
-            <p className="font-archivo-light p-4 text-[18px]">
+            <p className="text-body p-4">
               {t.loadingDays}
             </p>
           )}
@@ -514,7 +514,7 @@ function Segment({
         <span className="text-label">{label}</span>
         <span
           className={cn(
-            "font-archivo-light mt-1 w-full truncate text-[18px]",
+            "text-body mt-1 w-full truncate",
             !value && "opacity-60",
           )}
         >

@@ -143,7 +143,7 @@ export function DeliveryDatePicker({
                   className={cn(cellClassName, "bg-sky/25")}
                   aria-hidden
                 >
-                  <span className="font-owners-medium text-[13px]">
+                  <span className="text-label normal-case">
                     {number}
                   </span>
                 </div>
@@ -166,7 +166,7 @@ export function DeliveryDatePicker({
                   isSelected && "bg-black text-cream hover:bg-black",
                 )}
               >
-                <span className="font-owners-medium text-[13px]">{number}</span>
+                <span className="text-label normal-case">{number}</span>
               </button>
             );
           })}

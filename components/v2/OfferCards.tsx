@@ -110,7 +110,7 @@ export function OfferCards({ title, cards }: OfferCardsProps) {
                   {card.title}
                   <span
                     aria-hidden
-                    className="font-owners-medium text-[14px] transition-transform duration-500 group-hover:translate-x-1.5"
+                    className="text-label transition-transform duration-500 group-hover:translate-x-1.5"
                   >
                     &rarr;
                   </span>

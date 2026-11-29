@@ -74,11 +74,11 @@ export function AddToCartButton({
             onClick={() =>
               setQuantity((current) => Math.max(minimumQuantity, current - 1))
             }
-            className="px-3 py-2.5 text-[13px] transition-opacity hover:opacity-60 disabled:cursor-not-allowed"
+            className="text-caption px-3 py-2.5 transition-opacity hover:opacity-60 disabled:cursor-not-allowed"
           >
             −
           </button>
-          <span className="font-archivo-light flex min-w-8 items-center justify-center border-x border-sky px-3 py-2.5 text-center text-[13px]">
+          <span className="text-caption flex min-w-8 items-center justify-center border-x border-sky px-3 py-2.5 text-center">
             {quantity}
           </span>
           <button
@@ -86,7 +86,7 @@ export function AddToCartButton({
             aria-label={dict.cart.increase}
             disabled={disabled}
             onClick={() => setQuantity((current) => current + 1)}
-            className="px-3 py-2.5 text-[13px] transition-opacity hover:opacity-60 disabled:cursor-not-allowed"
+            className="text-caption px-3 py-2.5 transition-opacity hover:opacity-60 disabled:cursor-not-allowed"
           >
             +
           </button>

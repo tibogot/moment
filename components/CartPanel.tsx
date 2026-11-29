@@ -736,11 +736,11 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                           onClick={() =>
                             stepLineQuantity(line.id, line.quantity, -1)
                           }
-                          className="px-2.5 py-1 text-[15px] transition-opacity hover:opacity-60 disabled:cursor-not-allowed disabled:opacity-30"
+                          className="text-caption px-2.5 py-1 transition-opacity hover:opacity-60 disabled:cursor-not-allowed disabled:opacity-30"
                         >
                           −
                         </button>
-                        <span className="font-archivo-light min-w-6 text-center text-[15px]">
+                        <span className="text-caption min-w-6 text-center">
                           {line.quantity}
                         </span>
                         <button
@@ -749,7 +749,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                           onClick={() =>
                             stepLineQuantity(line.id, line.quantity, 1)
                           }
-                          className="px-2.5 py-1 text-[15px] transition-opacity hover:opacity-60"
+                          className="text-caption px-2.5 py-1 transition-opacity hover:opacity-60"
                         >
                           +
                         </button>

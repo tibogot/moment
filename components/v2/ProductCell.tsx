@@ -69,7 +69,7 @@ export function ProductCell({
             card keeps its whole rows; only its inner rule moves down, the
             photo giving up the quarter. */}
         <div className="flex h-[calc(var(--s-cell-h)*1.25)] shrink-0 flex-col overflow-hidden p-(--v2-pad)">
-          <h3 className="font-owners-narrow-bold line-clamp-2 shrink-0 text-(length:--card-title) leading-[0.9] uppercase md:max-lg:text-[16px] lg:max-[80rem]:text-[length:calc(var(--s-cell-h)*0.18)]">
+          <h3 className="text-card-title line-clamp-2 -mt-[0.2em] shrink-0 pt-[0.2em]">
             {product.title}
           </h3>
           {showsDietCode(product.productType) ? (
@@ -77,14 +77,14 @@ export function ProductCell({
               tags={product.tags ?? []}
               productType={product.productType}
               labels={dietLabels}
-              className="mt-2.5 block shrink-0 text-[14px] leading-none md:max-lg:mt-1.5 md:max-lg:text-[13px] lg:max-[80rem]:mt-1.5 lg:max-[80rem]:text-[12px]"
+              className="text-card-meta mt-2.5 block shrink-0 md:max-lg:mt-1.5 lg:max-[80rem]:mt-1.5"
             />
           ) : (
-            <span className="font-owners-medium mt-2.5 block shrink-0 text-[14px] leading-none md:max-lg:mt-1.5 md:max-lg:text-[13px] lg:max-[80rem]:mt-1.5 lg:max-[80rem]:text-[12px]">
+            <span className="text-card-meta mt-2.5 block shrink-0 md:max-lg:mt-1.5 lg:max-[80rem]:mt-1.5">
               {juiceLabel}
             </span>
           )}
-          <span className="font-owners-medium mt-auto shrink-0 text-[14px] leading-none md:max-lg:text-[13px] lg:max-[80rem]:text-[12px]">
+          <span className="text-card-meta mt-auto shrink-0">
             {product.displayPrice}
           </span>
         </div>

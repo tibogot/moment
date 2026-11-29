@@ -103,7 +103,7 @@ function CookiePreferencesPanel({
                 <p className="text-label">{t.necessaryTitle}</p>
                 <p className="text-body-small mt-2">{t.necessaryBody}</p>
               </div>
-              <span className="font-archivo-light shrink-0 text-[12px] text-black/50">
+              <span className="text-fine shrink-0 text-black/50">
                 {t.alwaysOn}
               </span>
             </div>

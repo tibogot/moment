@@ -49,7 +49,7 @@ import { cn } from "@/lib/utils";
 const PANEL = "flex min-w-0 flex-col gap-2 p-(--v2-pad)";
 const LABEL = "text-button mb-1";
 const ITEM =
-  "font-archivo-light text-[14px] leading-snug 2xl:text-[16px] 2xl:leading-normal";
+  "text-caption 2xl:text-body-small";
 /** Phone: one purpose a row, at the body size. */
 const BIG = "text-body";
 /** A cell that is a link, on a phone: the whole block is the target. */
@@ -57,7 +57,7 @@ const CELL_LINK =
   "flex min-w-0 flex-col justify-end p-(--v2-pad) transition-colors duration-300 hover:bg-sky/25 md:hidden";
 const LINK = `transition-opacity hover:opacity-60 ${ITEM}`;
 const LEGAL =
-  "font-archivo-light text-[11px] leading-snug transition-opacity hover:opacity-60 md:text-[12px]";
+  "text-fine transition-opacity hover:opacity-60";
 
 /** Phone: the legal links at the small body size. */
 const PHONE_LEGAL =
@@ -312,7 +312,7 @@ export function FooterCells() {
         }}
       >
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 md:max-w-[calc(100%-var(--s-cell-w)*2.2)] md:gap-x-4">
-          <p className="font-archivo-light text-[11px] leading-snug md:text-[12px]">
+          <p className="text-fine">
             © {new Date().getFullYear()} <Brand />
           </p>
           {legalNav.map(({ key, href }) => (

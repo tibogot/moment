@@ -104,7 +104,7 @@ export function AddressPanel({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t.addressPlaceholder}
-          className="font-archivo-light w-full border-b border-sky bg-transparent pb-2 text-[18px] outline-none placeholder:opacity-60"
+          className="text-body w-full border-b border-sky bg-transparent pb-2 outline-none placeholder:opacity-60"
         />
         <p className="text-body mt-3 opacity-70">{t.addressHint}</p>
         {/* Read aloud as the lookup settles: the list below changes silently
@@ -127,7 +127,7 @@ export function AddressPanel({
           className="max-h-60 overflow-y-auto border-t border-sky"
         >
           {searching && (
-            <p className="font-archivo-light px-4 py-3 text-[18px] opacity-70">
+            <p className="text-body px-4 py-3 opacity-70">
               {t.checking}
             </p>
           )}
@@ -138,7 +138,7 @@ export function AddressPanel({
               type="button"
               disabled={saving}
               onClick={() => onSelect(match.label)}
-              className="font-archivo-light block w-full px-4 py-3 text-left text-[18px] wrap-break-word transition-colors hover:bg-sky/30 disabled:opacity-40"
+              className="text-body block w-full px-4 py-3 text-left wrap-break-word transition-colors hover:bg-sky/30 disabled:opacity-40"
             >
               {match.label}
             </button>
@@ -146,9 +146,9 @@ export function AddressPanel({
 
           {showEmpty && (
             <div className="px-4 py-3">
-              <p className="font-archivo-light text-[18px]">{t.noMatch}</p>
+              <p className="text-body">{t.noMatch}</p>
               {data.streets.length > 0 && (
-                <p className="font-archivo-light mt-2 text-[18px] opacity-70">
+                <p className="text-body mt-2 opacity-70">
                   {interpolate(t.didYouMean, {
                     streets: data.streets.join(", "),
                   })}

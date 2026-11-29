@@ -251,18 +251,18 @@ export function CalendarCells({
           </button>
           <div className="min-w-0">
             {isSaved ? (
-              <p className="font-archivo-light text-[16px] leading-normal md:text-[18px]">
+              <p className="text-body">
                 {t.savedPrefix}{" "}
-                <span className="text-label md:text-[15px]">
+                <span className="text-label">
                   {formatLongDate(locale, status.date)}
                 </span>
                 {t.savedSuffix}
               </p>
             ) : (
               <>
-                <p className="font-archivo-light text-[16px] leading-normal md:text-[18px]">
+                <p className="text-body">
                   {t.deliveryOn}{" "}
-                  <span className="text-label md:text-[15px]">
+                  <span className="text-label">
                     {selected ? formatLongDate(locale, selected) : ""}
                   </span>
                 </p>

@@ -28,7 +28,7 @@ const PHOTO_ROWS = 4;
    bar's capitals, their sub-categories in the light text face. */
 const familyClassName = "text-label group block";
 const childClassName =
-  "group block font-archivo-light text-[14px] leading-snug";
+  "text-caption group block";
 /* "Tous les produits": the families' size (the bar's), line-height 1 so the
    arrow, from a fallback font, does not push it off its line. */
 const smallLinkClassName = "text-label group block leading-none";

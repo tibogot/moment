@@ -123,7 +123,7 @@ function TextField({
       <label htmlFor={id} className={LABEL}>
         {label}
         {hint && (
-          <span className="font-archivo-light ml-2 text-[14px] tracking-normal normal-case text-black/55">
+          <span className="text-caption ml-2 tracking-normal normal-case text-black/55">
             {hint}
           </span>
         )}
@@ -422,7 +422,7 @@ export function ContactForm({
                     key={index}
                     className="flex gap-5 border-t border-sky py-[2.6svh] last:border-b md:py-[3svh]"
                   >
-                    <span className="font-archivo-light shrink-0 text-[14px] tabular-nums">
+                    <span className="text-caption shrink-0 tabular-nums">
                       {index}
                     </span>
                     <div className="min-w-0">
