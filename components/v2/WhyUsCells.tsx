@@ -53,9 +53,7 @@ export function WhyUsCells({ label, headline, reasons }: WhyUsCellsProps) {
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="font-owners-narrow-bold mt-[2svh] text-[7vw] leading-[0.95] tracking-[-0.005em] uppercase md:text-[min(2.2vw,3.6svh)]">
-                {reason.title}
-              </h3>
+              <h3 className="text-heading mt-[2svh]">{reason.title}</h3>
               <p className="text-body mt-[2svh]">{reason.body}</p>
             </li>
           ))}

@@ -21,9 +21,7 @@ function localizeHref(href: string, locale: Locale) {
 const components = (locale: Locale): PortableTextComponents => ({
   block: {
     h2: ({ children }) => (
-      <h2 className="font-owners-narrow-bold mt-10 text-[8vw] leading-[0.95] tracking-[-0.005em] uppercase md:mt-12 md:text-[min(4vw,6svh)]">
-        {children}
-      </h2>
+      <h2 className="text-title mt-10 md:mt-12">{children}</h2>
     ),
     h3: ({ children }) => (
       <h3 className="text-label mt-8 md:mt-10">{children}</h3>

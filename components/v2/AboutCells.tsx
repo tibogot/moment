@@ -80,7 +80,7 @@ export function ColumnsCells({ label, lead, aside, items }: ColumnsCellsProps) {
       <ul className="col-[2/-2] mt-[7svh] grid gap-y-[6svh] md:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
           <li key={item.title} className="min-w-0 px-(--v2-pad)">
-            <h3 className="font-owners-narrow-bold max-w-[16ch] text-[8vw] leading-[0.95] tracking-[-0.005em] wrap-break-word uppercase md:text-[min(2.6vw,4svh)]">
+            <h3 className="text-heading max-w-[16ch] wrap-break-word">
               {item.title}
             </h3>
             <p className={`mt-4 ${BODY}`}>{item.body}</p>

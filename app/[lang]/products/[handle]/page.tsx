@@ -168,10 +168,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             >
               {/* A label, not a heading: on desktop it sits above the product,
               and as an h2 it came before the page's h1 in the outline. */}
-              <p
-                id="order-preferences"
-                className="font-owners-narrow-bold text-[7vw] leading-[0.95] uppercase md:text-[min(2.2vw,3.4svh)]"
-              >
+              <p id="order-preferences" className="text-heading">
                 {dict.product.orderPreferencesTitle}
               </p>
 
@@ -191,9 +188,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
 
             <div className="col-[2/span_4] mt-[5svh] min-w-0 px-(--v2-pad) md:col-[8/span_6] md:mt-0 lg:col-[11/span_7]">
-              <h1 className="font-owners-narrow-bold text-[10vw] leading-[0.95] wrap-break-word uppercase md:text-[min(4vw,6svh)]">
-                {product.title}
-              </h1>
+              <h1 className="text-headline wrap-break-word">{product.title}</h1>
               {/* The diet as the label writes it, spelt out beside it. */}
               {/* The can's line for a juice, as on its label. */}
               {!showsDietCode(product.productType) && (
