@@ -43,7 +43,7 @@ export function DietBadges({ tags, labels, className }: DietBadgesProps) {
       {badges.map((badge) => (
         <li
           key={badge}
-          className="font-owners-medium border border-sky bg-cream px-1.5 py-1 text-[10px] leading-none tracking-wide text-black uppercase"
+          className="text-badge border border-sky bg-cream px-1.5 py-1 leading-none text-black"
         >
           {badge}
         </li>

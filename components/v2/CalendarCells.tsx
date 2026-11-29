@@ -542,7 +542,7 @@ export function CalendarCells({
               <div
                 key={weekday}
                 aria-hidden
-                className="font-owners-medium pb-2 text-[9px] tracking-wide uppercase md:px-(--v2-pad) md:text-[11px]"
+                className="text-badge md:text-label pb-2 md:px-(--v2-pad)"
               >
                 <span className="md:hidden">{weekday.slice(0, 1)}</span>
                 <span className="hidden md:inline">{weekday.slice(0, 3)}</span>

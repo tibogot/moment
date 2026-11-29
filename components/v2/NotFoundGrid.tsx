@@ -57,7 +57,7 @@ export function NotFoundGrid({ copy }: NotFoundGridProps) {
           paddingBottom: "var(--grid-gutter)",
         }}
       >
-        <p className="font-owners-medium text-[11px] tracking-wide uppercase md:text-[12px]">
+        <p className="text-label">
           {copy.eyebrow}
         </p>
         <p className="font-archivo-light mt-3 max-w-[34ch] text-(length:--body-text) leading-normal">
@@ -66,7 +66,7 @@ export function NotFoundGrid({ copy }: NotFoundGridProps) {
         <Link href={routes.home} className="group mt-5 inline-flex">
           {/* The site's own button: sky fill and rule, cream on hover. */}
           <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
-            <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] tracking-wide uppercase">
+            <span className="text-button inline-flex items-center gap-2">
               {copy.back}
               <span
                 className="transition-transform duration-500 group-hover:translate-x-1.5"

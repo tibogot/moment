@@ -156,6 +156,15 @@
   letter-spacing: 0.04em;
 }
 
+/* The smallest type: badges (sold out, diets, payment methods), the
+   calendar's weekdays on a phone. Never under 10px (29 November 2026). */
+@utility text-badge {
+  font-family: var(--font-face-owners-medium), sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 @utility text-body-small {
   font-family: var(--font-face-archivo-light), sans-serif;
   font-size: 16px;

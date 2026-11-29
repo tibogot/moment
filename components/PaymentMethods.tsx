@@ -58,7 +58,7 @@ export function PaymentMethodsRow({
               className="h-5 w-auto opacity-80"
             />
           ) : (
-            <span className="font-owners-medium text-[10px] tracking-wide uppercase opacity-80">
+            <span className="text-badge opacity-80">
               {method.label}
             </span>
           )}
