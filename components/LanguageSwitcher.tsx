@@ -143,7 +143,9 @@ export function CompactLanguageSwitcher({ className }: { className?: string }) {
         data-nav-link
         aria-expanded={open}
         aria-haspopup="true"
-        aria-label={`${dict.language.label}: ${LOCALE_NAME[active]}`}
+        // Starts with the code it shows ("FR, Langue: Français"), so voice
+        // control finds it by what is on screen (29 November 2026, Lighthouse).
+        aria-label={`${active.toUpperCase()}, ${dict.language.label}: ${LOCALE_NAME[active]}`}
         onClick={() => setOpen((current) => !current)}
         // Two characters is a target about 16px wide, which a finger misses.
         // The box is padded out to the 44px minimum and the negative margin
