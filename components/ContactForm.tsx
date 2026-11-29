@@ -572,7 +572,9 @@ export function ContactForm({
                 <TextField
                   name="company"
                   label={partner ? p.company : t.company}
-                  hint={partner ? undefined : t.optional}
+                  // Required for a venue and for a professional account (the
+                  // server asks for it); optional only on a plain enquiry.
+                  hint={partner || pro ? undefined : t.optional}
                   value={values.company}
                   onChange={update("company")}
                   error={errorText(state.errors.company)}
@@ -580,7 +582,7 @@ export function ContactForm({
                     partner ? p.companyPlaceholder : t.companyPlaceholder
                   }
                   autoComplete="organization"
-                  required={partner}
+                  required={partner || pro}
                 />
 
                 {/* A professional application answers different questions: its occasion
