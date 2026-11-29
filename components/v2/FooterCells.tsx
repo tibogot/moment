@@ -27,8 +27,14 @@ import { cn } from "@/lib/utils";
  * they became two half-screen boxes, mostly empty. Instead one purpose a
  * row, the cells themselves the buttons: contact (call, write) across the
  * row; the address on 3 cells and "Où nous trouver" on the 4th; Instagram
- * and Facebook on 2 cells each; then the logotype large across the row.
- * The page links are left out — the menu is a thumb away.
+ * and Facebook on 2 cells each. The page links are left out — the menu is
+ * a thumb away.
+ *
+ * Phone, the bottom (29 November 2026: "too squeezed, the logo too big"):
+ * the legal links in their own block over two rows, two columns, at the
+ * small body size; the payment methods on their own row with their label;
+ * then ©, the credit and the logotype on half the row. The bottom band
+ * stays empty, the mirror of the top one.
  *
  * Type: 18px on a phone (the body size), 14px in the panels, 16px from
  * 1536px wide. Below 1280 the cells are too short for five links, so the
@@ -53,6 +59,10 @@ const LINK = `transition-opacity hover:opacity-60 ${ITEM}`;
 const LEGAL =
   "font-archivo-light text-[11px] leading-snug transition-opacity hover:opacity-60 md:text-[12px]";
 
+/** Phone: the legal links at the small body size. */
+const PHONE_LEGAL =
+  "text-body-small text-left transition-opacity hover:opacity-60";
+
 export function FooterCells() {
   const dict = useDictionary();
   const aboutNav = useAboutNav();
@@ -71,7 +81,7 @@ export function FooterCells() {
         diagonal="bottom-right"
       />
       <div
-        className="relative grid [--rows:4]"
+        className="relative grid [--rows:7] md:[--rows:4]"
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
           // Rows of exact 3/4 cells.
@@ -228,26 +238,73 @@ export function FooterCells() {
           </a>
         ))}
 
-        {/* Row 4: the logotype, large, across the row. */}
+        {/* Rows 4–5: the legal pages, two columns. */}
         <div
           data-grid-hole
-          className="col-[2/span_4] row-[4] flex items-center justify-center md:hidden"
+          className="col-[2/span_4] row-[4/span_2] flex min-w-0 flex-col justify-between p-(--v2-pad) md:hidden"
+        >
+          <p className={LABEL}>{dict.footer.legal}</p>
+          <ul className="grid grid-cols-2 gap-x-(--v2-pad) gap-y-2">
+            {legalNav.map(({ key, href }) => (
+              <li key={href}>
+                <Link href={href} className={PHONE_LEGAL}>
+                  {dict.legalNav[key]}
+                </Link>
+              </li>
+            ))}
+            {ENABLED_CONSENT_CATEGORIES.length > 0 && (
+              <li>
+                <CookiePreferencesButton className={PHONE_LEGAL} />
+              </li>
+            )}
+          </ul>
+        </div>
+
+        {/* Row 6: the checkout's payment methods, with their label. */}
+        <div
+          data-grid-hole
+          className="col-[2/span_4] row-[6] flex min-w-0 flex-col justify-between p-(--v2-pad) md:hidden"
+        >
+          <p className={LABEL}>{dict.cart.securePayment}</p>
+          <PaymentMethodsRow label={dict.cart.securePayment} />
+        </div>
+
+        {/* Row 7: ©, the agency's credit, and the logotype on half the row. */}
+        <div
+          data-grid-hole
+          className="col-[2/span_2] row-[7] flex min-w-0 flex-col justify-end gap-1 p-(--v2-pad) md:hidden"
+        >
+          <p className="text-body-small">
+            © {new Date().getFullYear()} <Brand />
+          </p>
+          <a
+            href="https://rondcarre.com"
+            target="_blank"
+            rel="noopener"
+            className={PHONE_LEGAL}
+          >
+            {dict.footer.credit}
+          </a>
+        </div>
+        <div
+          data-grid-hole
+          className="col-[4/span_2] row-[7] flex items-end p-(--v2-pad) md:hidden"
         >
           <Image
             src="/brand/Moment-Logotype.svg"
             alt="Moment"
             width={1437}
             height={220}
-            className="h-auto w-[78%] brightness-0"
+            className="h-auto w-full brightness-0"
           />
         </div>
       </div>
 
       {/* The legal strip in the bottom band, on the left: © and the five
           legal pages (and cookie settings, once there are categories to
-          set). Wraps onto a second line on a phone. */}
+          set) — tablet and desktop; a phone has them in its rows. */}
       <div
-        className="absolute bottom-0 flex items-center"
+        className="absolute bottom-0 hidden items-center md:flex"
         style={{
           height: "var(--grid-band)",
           left: "calc(var(--grid-margin) + var(--v2-pad))",
@@ -285,7 +342,7 @@ export function FooterCells() {
       </div>
 
       {/* The logotype in the bottom band, right-aligned on the last cell —
-          tablet and desktop; a phone has it large in its last row. */}
+          tablet and desktop; a phone has it in its last row. */}
       <div
         className="absolute bottom-0 hidden items-center md:flex"
         style={{
