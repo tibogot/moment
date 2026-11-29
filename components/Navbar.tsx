@@ -42,6 +42,13 @@ import { useNavCatalog } from "@/components/NavCatalogProvider";
  * if the visitor opens it first. The cart panel alone carries the calendar,
  * the address lookup and the cart actions.
  */
+/**
+ * The search icon and its panel. Hidden since 29 November 2026 (Thibault: keep
+ * it, but not shown for now — 35 products, browsed by family and filters).
+ * `true` brings back both icons (desktop and phone) and the panel.
+ */
+const SHOW_SEARCH = false;
+
 const CartPanel = dynamic(
   () => import("@/components/CartPanel").then((m) => m.CartPanel),
   { ssr: false },
@@ -898,22 +905,24 @@ export function Navbar() {
             >
               <Menu style={iconStyle} strokeWidth={2} />
             </button>
-            <button
-              type="button"
-              aria-label={dict.nav.search}
-              data-nav-link
-              onClick={() =>
-                withOverlayFocusRelease(() => {
-                  loadCatalog();
-                  setMenuOpen(false);
-                  setCartOpen(false);
-                  setOpenNavMenu(null);
-                  setSearchOpen(true);
-                })
-              }
-            >
-              <Search style={iconStyle} strokeWidth={2} />
-            </button>
+            {SHOW_SEARCH && (
+              <button
+                type="button"
+                aria-label={dict.nav.search}
+                data-nav-link
+                onClick={() =>
+                  withOverlayFocusRelease(() => {
+                    loadCatalog();
+                    setMenuOpen(false);
+                    setCartOpen(false);
+                    setOpenNavMenu(null);
+                    setSearchOpen(true);
+                  })
+                }
+              >
+                <Search style={iconStyle} strokeWidth={2} />
+              </button>
+            )}
           </div>
 
           <ul
@@ -1038,23 +1047,25 @@ export function Navbar() {
                 ) : null,
               )}
 
-            <button
-              type="button"
-              aria-label={dict.nav.search}
-              data-nav-link
-              className="hidden nav:block"
-              onClick={() =>
-                withOverlayFocusRelease(() => {
-                  loadCatalog();
-                  setMenuOpen(false);
-                  setCartOpen(false);
-                  setOpenNavMenu(null);
-                  setSearchOpen(true);
-                })
-              }
-            >
-              <Search style={iconStyle} strokeWidth={2} />
-            </button>
+            {SHOW_SEARCH && (
+              <button
+                type="button"
+                aria-label={dict.nav.search}
+                data-nav-link
+                className="hidden nav:block"
+                onClick={() =>
+                  withOverlayFocusRelease(() => {
+                    loadCatalog();
+                    setMenuOpen(false);
+                    setCartOpen(false);
+                    setOpenNavMenu(null);
+                    setSearchOpen(true);
+                  })
+                }
+              >
+                <Search style={iconStyle} strokeWidth={2} />
+              </button>
+            )}
 
             <Link
               href={routes.account}
@@ -1130,11 +1141,13 @@ export function Navbar() {
             onClose={() => setMenuOpen(false)}
             collections={collections}
           />
-          <SearchPanel
-            open={searchOpen}
-            onClose={() => setSearchOpen(false)}
-            products={products}
-          />
+          {SHOW_SEARCH && (
+            <SearchPanel
+              open={searchOpen}
+              onClose={() => setSearchOpen(false)}
+              products={products}
+            />
+          )}
           <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />
         </>
       )}
