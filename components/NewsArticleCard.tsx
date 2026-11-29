@@ -42,7 +42,7 @@ export function NewsArticleCard({ article, locale }: NewsArticleCardProps) {
         </div>
 
         <div className="space-y-3 px-(--grid-gutter) py-5 text-left">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] uppercase tracking-wide text-black/50">
+          <div className="text-label flex flex-wrap items-center gap-x-3 gap-y-1 text-black/50">
             {category ? <span>{category}</span> : null}
             {category && article.publishedAt ? (
               <span aria-hidden="true">·</span>
@@ -54,7 +54,7 @@ export function NewsArticleCard({ article, locale }: NewsArticleCardProps) {
             ) : null}
           </div>
 
-          <h2 className="font-owners-narrow-bold text-[6vw] leading-[0.95] tracking-[-0.005em] uppercase md:text-[min(2.8vw,4.5svh)]">
+          <h2 className="text-heading">
             {article.title}
           </h2>
 

@@ -86,7 +86,7 @@ export function ProductCard({
             />
           )}
           {!product.availableForSale && (
-            <span className="font-owners-medium absolute top-3 left-3 bg-cream px-2 py-1 text-[10px] uppercase">
+            <span className="text-badge absolute top-3 left-3 bg-cream px-2 py-1">
               {soldOutLabel}
             </span>
           )}

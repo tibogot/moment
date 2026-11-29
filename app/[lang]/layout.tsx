@@ -213,7 +213,7 @@ export default async function RootLayout({
             until focused. */}
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:bg-black focus:px-4 focus:py-3 focus:text-[14px] focus:uppercase focus:tracking-wide focus:text-cream"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:bg-black focus:px-4 focus:py-3 focus:text-label focus:text-cream"
         >
           {dictionary.common.skipToContent}
         </a>

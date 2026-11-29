@@ -241,7 +241,7 @@ export default async function FaqPage({
                   <li key={step.index} className="min-w-0 px-(--v2-pad)">
                     <span
                       aria-hidden
-                      className="font-owners-narrow-bold block text-[clamp(32px,3.2vw,52px)] leading-none text-sky tabular-nums"
+                      className="text-numeral block text-sky"
                     >
                       {step.index}
                     </span>

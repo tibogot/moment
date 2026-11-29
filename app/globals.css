@@ -201,6 +201,14 @@
   }
 }
 
+/* The big numbers in sky: the FAQ's steps, "Pourquoi nous". */
+@utility text-numeral {
+  font-family: var(--font-face-owners-narrow-bold), sans-serif;
+  font-size: clamp(32px, 3.2vw, 52px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
 /* The smallest type: badges (sold out, diets, payment methods), the
    calendar's weekdays on a phone. Never under 10px (29 November 2026). */
 @utility text-badge {

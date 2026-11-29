@@ -60,7 +60,7 @@ export function NotFoundGrid({ copy }: NotFoundGridProps) {
         <p className="text-label">
           {copy.eyebrow}
         </p>
-        <p className="font-archivo-light mt-3 max-w-[34ch] text-(length:--body-text) leading-normal">
+        <p className="text-body mt-3 max-w-[34ch]">
           {copy.lead}
         </p>
         <Link href={routes.home} className="group mt-5 inline-flex">

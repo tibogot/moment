@@ -372,7 +372,7 @@ export default async function TermsPage({
           {t.formLines.map((line) => (
             <p key={line}>— {fill(line)}</p>
           ))}
-          <p className="text-[13px]">{t.formNote}</p>
+          <p className="text-caption">{t.formNote}</p>
         </div>
       </LegalSection>
     </LegalDoc>

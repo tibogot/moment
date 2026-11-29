@@ -251,11 +251,11 @@ function CookieList({
     <ul className="divide-y divide-sky border-y border-sky">
       {cookies.map((cookie) => (
         <li key={cookie.name} className="space-y-1 py-3">
-          <p className="font-owners-medium text-[12px] tracking-wide break-all">
+          <p className="text-button normal-case break-all">
             {cookie.name}
           </p>
           <p>{cookie.purpose[locale]}</p>
-          <p className="text-[13px] text-black/60">
+          <p className="text-caption text-black/60">
             {durationLabel}
             {colon(locale)}
             {cookie.duration[locale]} · {cookie.provider}

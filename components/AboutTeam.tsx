@@ -56,7 +56,7 @@ export function AboutTeam({ copy }: { copy: Dictionary["about"]["team"] }) {
                     title is a phrase, not a number, and set beside the name it
                     wrapped into two ragged columns at every width. */}
                 <div className="mt-3 px-(--card-gutter)">
-                  <h3 className="font-owners-medium text-(length:--card-type) uppercase tracking-wide">
+                  <h3 className="text-label">
                     {member.name}
                   </h3>
                   <p className="text-body-small mt-1">

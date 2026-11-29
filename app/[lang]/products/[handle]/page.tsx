@@ -192,8 +192,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {/* The diet as the label writes it, spelt out beside it. */}
               {/* The can's line for a juice, as on its label. */}
               {!showsDietCode(product.productType) && (
-                <p className="font-owners-medium mt-3 text-[17px]">
-                  {dict.product.juiceLabel}
+                <p className="text-body-small mt-3">
+                  <span className="font-owners-medium">
+                    {dict.product.juiceLabel}
+                  </span>
                 </p>
               )}
               {showsDietCode(product.productType) &&
@@ -202,7 +204,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     <DietCode
                       tags={product.tags ?? []}
                       labels={dict.shop.filters.tags}
-                      className="mr-2 text-[17px]"
+                      className="mr-2"
                     />
                     {dietCodes(product.tags ?? [])
                       .map((key) => dict.shop.filters.tags[key])

@@ -8,10 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run i18n",
+    "check": "npm run lint && npm run typecheck && npm run i18n && npm run type-scale",
     "typegen": "sanity schema extract --force --enforce-required-fields && sanity typegen generate",
     "studio:deploy": "sanity deploy",
     "i18n": "node scripts/check-dictionaries.mjs",
+    "type-scale": "node scripts/check-type.mjs",
     "shopify:webhooks": "node scripts/shopify-webhooks.mjs",
     "shopify:policies": "node scripts/shopify-policies.mjs"
   },
