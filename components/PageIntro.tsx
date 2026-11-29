@@ -27,7 +27,7 @@ export function PageIntro({
           animateOnScroll={false}
           delay={0.15}
         >
-          <h1 className="font-owners-narrow-bold max-w-full text-[11vw] leading-[0.9] tracking-[-0.005em] wrap-break-word text-black uppercase md:text-[min(8vw,12svh)]">
+          <h1 className="text-display max-w-full wrap-break-word text-black">
             {title}
           </h1>
         </TextReveal>

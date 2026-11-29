@@ -85,7 +85,7 @@ export function PageIntroContent({
                   ? "text-headline"
                   : size === "small"
                     ? "text-[8vw] leading-[0.9] md:text-[min(5.2vw,8svh)]"
-                    : "text-[11vw] leading-[0.9] md:text-[min(8vw,12svh)]"
+                    : "text-display"
               }`}
             >
               {title}

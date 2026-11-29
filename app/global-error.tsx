@@ -59,9 +59,7 @@ export default function GlobalError({
     >
       <body className="flex min-h-svh flex-col justify-center bg-cream px-[8vw] text-black">
         <title>{t.title}</title>
-        <h1 className="font-owners-narrow-bold text-[11vw] leading-[0.9] uppercase md:text-[min(8vw,12svh)]">
-          {t.title}
-        </h1>
+        <h1 className="text-display">{t.title}</h1>
         <p className="text-body mt-8 max-w-[42ch]">{t.lead}</p>
         <button
           type="button"
