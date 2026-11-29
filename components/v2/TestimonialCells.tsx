@@ -53,7 +53,7 @@ const SWIPE_THRESHOLD = 0.12;
  * fit), there is nothing to loop: one copy, no drag, no arrows — otherwise the
  * same review would sit next to itself.
  *
- *   row 1     the label and the arrows
+ *   row 1     the label (the arrows in the margins, beside the cards)
  *   rows 2–5  the cards: 4 cells wide and 4 rows tall at every width, the
  *             same columns as the offer cards under them (OfferCards), and
  *             3/4 — never a square (27 November 2026: at 4 cells over 3 rows
@@ -223,10 +223,10 @@ export function TestimonialCells({
             data-grid-hole
             className="pointer-events-none col-[2/span_4] row-[1/-1] md:col-[2/span_12] lg:col-[2/span_16]"
           />
-          {/* Row 1: the label and the arrows. */}
+          {/* Row 1: the label. */}
           <div
             data-grid-hole
-            className="col-[2/span_4] row-[1] flex min-w-0 items-end justify-between gap-3 p-(--v2-pad) md:col-[2/span_12] lg:col-[2/span_16]"
+            className="col-[2/span_4] row-[1] flex min-w-0 items-end p-(--v2-pad) md:col-[2/span_12] lg:col-[2/span_16]"
           >
             <h2
               id="testimonials-title"
@@ -235,27 +235,35 @@ export function TestimonialCells({
               <LabelMark />
               {label}
             </h2>
-            {loops && (
-              <div className="flex border border-sky bg-cream">
+          </div>
+
+          {/* The arrows in the page's margins, level with the middle of the
+              reviews — as in the product carousels (29 November 2026). From a
+              tablet up; a phone swipes. */}
+          {loops && (
+            <>
+              <div className="col-[1] row-[2/-1] hidden items-center justify-center md:flex">
                 <button
                   type="button"
                   onClick={() => stepRef.current(-1)}
                   aria-label={prevLabel}
-                  className={cn(BUTTON, "border-r border-sky")}
+                  className={cn(BUTTON, "border border-sky bg-cream")}
                 >
                   ←
                 </button>
+              </div>
+              <div className="col-[-2/-1] row-[2/-1] hidden items-center justify-center md:flex">
                 <button
                   type="button"
                   onClick={() => stepRef.current(1)}
                   aria-label={nextLabel}
-                  className={BUTTON}
+                  className={cn(BUTTON, "border border-sky bg-cream")}
                 >
                   →
                 </button>
               </div>
-            )}
-          </div>
+            </>
+          )}
 
           {/* The strip the cards run in: rows 2 to the end, the full width. */}
           <div
