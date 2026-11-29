@@ -174,7 +174,7 @@ export function FooterGrid() {
               label={dict.footer.explore}
               className="hidden md:col-[3/span_2] md:row-[1/span_2] md:flex lg:col-[6/span_2]"
             >
-              {(["shop", "menus", "events", "coffee"] as const).map((key) => (
+              {(["shop", "events", "coffee"] as const).map((key) => (
                 <Link key={key} href={routes[key]} className={LINK}>
                   {dict.nav[key]}
                 </Link>

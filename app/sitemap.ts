@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getMenus, getNewsArticles } from "@/lib/sanity/queries";
+import { getNewsArticles } from "@/lib/sanity/queries";
 import {
   DEFAULT_LOCALE,
   INTL_LOCALE,
@@ -133,14 +133,11 @@ async function safely<T>(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, collections, menus, articlesByLocale] = await Promise.all([
+  const [products, collections, articlesByLocale] = await Promise.all([
     // One language is enough: the sitemap lists handles, and a handle is the
     // same in all three.
     safely(() => getProducts(DEFAULT_LOCALE), "products"),
     safely(() => getCollections(DEFAULT_LOCALE), "collections"),
-    // The catering menus are off the site since 27 November 2026 (redirected
-    // to /events, see next.config.ts): nothing to list.
-    Promise.resolve([] as Awaited<ReturnType<typeof getMenus>>),
     Promise.all(
       LOCALES.map(async (locale) => ({
         locale,
@@ -182,12 +179,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       localized(routes.product(product.handle), {
         ...editedAt(product.updatedAt),
         changeFrequency: "weekly",
-        priority: 0.8,
-      }),
-    ),
-    ...menus.map((menu) =>
-      localized(routes.menu(menu.slug.current), {
-        changeFrequency: "monthly",
         priority: 0.8,
       }),
     ),

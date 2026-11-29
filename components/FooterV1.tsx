@@ -137,7 +137,7 @@ export function FooterV1() {
           label={dict.footer.explore}
           className="hidden md:col-start-5 md:col-end-6 md:row-start-2 md:row-end-3 md:flex"
         >
-          {(["shop", "menus", "events", "coffee"] as const).map((key) => (
+          {(["shop", "events", "coffee"] as const).map((key) => (
             <Link key={key} href={routes[key]} className={LINK}>
               {dict.nav[key]}
             </Link>

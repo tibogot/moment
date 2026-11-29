@@ -48,7 +48,6 @@ export const routes = {
   home: "/",
   shop: "/shop",
   collections: "/collections",
-  menus: "/menus",
   events: "/events",
   coffee: "/coffee",
   about: "/about",
@@ -71,7 +70,6 @@ export const routes = {
   shipping: "/shipping",
   product: (handle: string) => `/products/${handle}`,
   collection: (handle: string) => `/collections/${handle}`,
-  menu: (slug: string) => `/menus/${slug}`,
   newsArticle: (slug: string) => `/news/${slug}`,
 } as const;
 
@@ -89,7 +87,8 @@ export const mainNav = [
   { key: "shop", menu: "shop" as const, href: routes.shop },
   // In place of Menus since 27 November 2026: the owners dropped the catering
   // menus and asked for the venue partnerships here instead. The /menus pages
-  // redirect to /events (next.config.ts); their code and Studio data are kept.
+  // redirect to /events (next.config.ts); their code was removed on 29
+  // November 2026, the Studio data is kept.
   { key: "collaborations", href: routes.collaborations },
   { key: "events", href: routes.events },
   { key: "coffee", href: routes.coffee },
