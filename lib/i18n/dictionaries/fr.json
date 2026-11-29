@@ -489,7 +489,17 @@
         "evenements": "Événements",
         "cake": "Cake",
         "petit-dejeuner": "Petit-déjeuner",
-        "epicerie": "Épicerie"
+        "epicerie": "Épicerie",
+        "jus-presses-a-froid": "Jus pressés à froid",
+        "boissons": "Boissons",
+        "salades": "Salades",
+        "dips": "Dips",
+        "bagels-sandwiches": "Bagels & sandwichs",
+        "toasts": "Toasts",
+        "cookies": "Cookies",
+        "cakes": "Cakes",
+        "desserts-sweets": "Desserts & douceurs",
+        "healthy-snacks": "Healthy snacks"
       }
     },
     "productsHeading": "Tous les produits",

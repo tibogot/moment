@@ -1,9 +1,13 @@
 import type { ShopifyProduct } from "@/lib/shopify/queries";
 
 /**
- * Customer-facing shop filters, keyed to Shopify product tags.
+ * Customer-facing shop filters.
  *
- * Occasion, type and diet are the three groups worth exposing. Temperature
+ * Occasion, type and diet are the three groups worth exposing. Diet and
+ * occasion are product tags; type is the product's Shopify type — its family,
+ * one per product (29 November 2026: the type-tags "salade", "jus"… doubled
+ * the types and drifted from them), slugged by `typeKey`, in the menu's order.
+ * A type not listed here gets no chip. Temperature
  * (froid, frais, cold-brew) and internal tags (artisanal, traiteur, …) stay
  * in Shopify for SEO / ops and never appear here.
  *
@@ -12,19 +16,17 @@ import type { ShopifyProduct } from "@/lib/shopify/queries";
  */
 export const FILTER_GROUPS = {
   type: [
-    "salade",
-    "plat",
-    "quiche",
-    "soupe",
-    "granola",
-    "porridge",
-    "jus",
-    "limonade",
-    "cafe",
-    "snack",
-    "cookie",
-    "cake",
+    "jus-presses-a-froid",
+    "boissons",
     "petit-dejeuner",
+    "salades",
+    "dips",
+    "bagels-sandwiches",
+    "toasts",
+    "cookies",
+    "cakes",
+    "desserts-sweets",
+    "healthy-snacks",
     "epicerie",
   ],
   diet: ["vegan", "vegetarien", "sans-gluten"],
@@ -54,18 +56,32 @@ export function normalizeTag(tag: string): string {
     .replace(/\s+/g, "-");
 }
 
+/** A product type as a filter key: "Bagels & Sandwiches" → "bagels-sandwiches". */
+export function typeKey(productType: string): string {
+  return normalizeTag(productType.replace(/&/g, " "))
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 function productTagSet(product: ShopifyProduct): Set<string> {
   return new Set(product.tags.map(normalizeTag));
 }
 
-/** Tags from the catalogue that actually exist, so empty chips never render. */
+/** The values a product has in a group: its type, or its tags. */
+function groupValues(product: ShopifyProduct, group: FilterGroup): string[] {
+  return group === "type"
+    ? [typeKey(product.productType)]
+    : product.tags.map(normalizeTag);
+}
+
+/** Values from the catalogue that actually exist, so empty chips never render. */
 export function presentTags<G extends FilterGroup>(
   products: ShopifyProduct[],
   group: G,
 ): FilterTag<G>[] {
   const present = new Set<string>();
   for (const product of products) {
-    for (const tag of product.tags) present.add(normalizeTag(tag));
+    for (const value of groupValues(product, group)) present.add(value);
   }
   return FILTER_GROUPS[group].filter((tag) => present.has(tag));
 }
@@ -103,7 +119,7 @@ export function hasActiveFilters(selected: SelectedFilters): boolean {
 }
 
 /**
- * Type and occasion are OR within the group (salade or plat). Diet is AND
+ * Type and occasion are OR within the group (salades or toasts). Diet is AND
  * (vegan and sans-gluten) — a plate has to satisfy every diet chip.
  */
 export function filterProducts(
@@ -117,7 +133,7 @@ export function filterProducts(
 
     if (
       selected.type.length > 0 &&
-      !selected.type.some((tag) => tags.has(tag))
+      !selected.type.some((key) => key === typeKey(product.productType))
     ) {
       return false;
     }
