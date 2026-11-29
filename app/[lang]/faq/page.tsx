@@ -216,7 +216,9 @@ export default async function FaqPage({
             style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
           >
             <div className="col-[2/-2] min-w-0 pt-[7svh] pb-[9svh] [&>*:not(ol)]:mx-(--v2-pad)">
-              <h1 className="font-owners-narrow-bold max-w-[24ch] text-[11vw] leading-[0.9] tracking-[-0.005em] uppercase md:text-[min(5vw,9svh)]">
+              {/* The headline, not the display: a long phrase as a page's
+                  title (29 November 2026). */}
+              <h1 className="text-headline max-w-[24ch]">
                 {dict.faq.title}
               </h1>
               <p className="text-body mt-[3svh] max-w-[68ch]">
