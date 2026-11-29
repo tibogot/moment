@@ -404,7 +404,7 @@ export function ContactForm({
                   ancestor opts out. */}
               <div className="min-w-0 text-left">
                 <TextReveal blockColor={REVEAL_BLOCK} stagger={0.12}>
-                  <p className="font-owners-narrow-bold max-w-full text-[10vw] leading-[0.92] tracking-[-0.005em] wrap-break-word uppercase md:text-[min(3.1vw,5svh)]">
+                  <p className="text-title max-w-full wrap-break-word">
                     {pro
                       ? dict.proAccount.body
                       : partner
@@ -499,7 +499,7 @@ export function ContactForm({
 
                 <div className="min-w-0 text-left">
                   <TextReveal blockColor={REVEAL_BLOCK} stagger={0.12}>
-                    <p className="font-owners-narrow-bold max-w-full text-[9vw] leading-[0.92] tracking-[-0.005em] wrap-break-word uppercase md:text-[min(3.4vw,5.4svh)]">
+                    <p className="text-title max-w-full wrap-break-word">
                       {t.thankYou}
                     </p>
                   </TextReveal>

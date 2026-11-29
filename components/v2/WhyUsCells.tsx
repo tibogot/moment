@@ -39,7 +39,7 @@ export function WhyUsCells({ label, headline, reasons }: WhyUsCellsProps) {
             <LabelMark />
             {label}
           </h2>
-          <p className="font-owners-narrow-bold mt-[3svh] max-w-full text-[9vw] leading-[0.92] tracking-[-0.005em] wrap-break-word uppercase md:text-[length:calc(var(--s-cell-w)*0.55)]">
+          <p className="text-title mt-[3svh] max-w-full wrap-break-word">
             {headline}
           </p>
         </div>

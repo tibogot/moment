@@ -124,9 +124,7 @@ export default async function ShopPage({
             style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
           >
             <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_6] lg:col-[2/span_8]">
-              <h2 className="font-owners-narrow-bold text-[8vw] leading-[0.95] uppercase md:text-[min(3vw,5svh)]">
-                {seo.heading}
-              </h2>
+              <h2 className="text-title">{seo.heading}</h2>
               <p className="text-body mt-6 max-w-[62ch]">{seo.body}</p>
             </div>
             <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[8/span_6] lg:col-[10/span_8]">

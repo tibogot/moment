@@ -70,7 +70,13 @@
  *               Narrow Bold, uppercase, line-height 0.9, 11vw on a phone and
  *               min(8vw, 12svh) from a tablet up (~108px at 1440).
  *
- * Still to come, one at a time: the titles (title, heading, card),
+ *   text-title  a section's title — Nos collections, Pour chaque moment,
+ *               Pourquoi nous, the story sections, the newsletter, the
+ *               forms' asides. Owners Narrow Bold, uppercase, line-height
+ *               0.92, 9vw on a phone and a little over half a cell from a
+ *               tablet up (--s-cell-w × 0.55, ~44px at 1440) — inside `.v2`.
+ *
+ * Still to come, one at a time: the titles (heading, card),
  * the small badges (9–10px);
  * and the UI bits left as they are for now (counters, quantity steppers, the
  * menus' sub-links, the footer's legal strip).
@@ -90,6 +96,19 @@
 
   @media (width >= 48rem) {
     font-size: min(8vw, 12svh);
+  }
+}
+
+@utility text-title {
+  font-family: var(--font-face-owners-narrow-bold), sans-serif;
+  font-size: 9vw;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+
+  @media (width >= 48rem) {
+    /* Never under the phone's size: a tablet's cells are narrow. */
+    font-size: max(35px, calc(var(--s-cell-w) * 0.55));
   }
 }
 

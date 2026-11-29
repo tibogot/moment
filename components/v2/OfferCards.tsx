@@ -73,9 +73,7 @@ export function OfferCards({ title, cards }: OfferCardsProps) {
           data-grid-hole
           className="col-[2/span_4] row-[1] flex items-center p-(--v2-pad) md:col-[2/span_12] md:items-end lg:col-[2/span_4] lg:row-[1/span_5] lg:items-start"
         >
-          <h2 className="font-owners-narrow-bold text-[9vw] leading-[0.9] tracking-[-0.005em] uppercase md:text-[length:calc(var(--s-cell-w)*0.55)]">
-            {title}
-          </h2>
+          <h2 className="text-title">{title}</h2>
         </div>
 
         <div

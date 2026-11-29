@@ -57,7 +57,7 @@ export function NewsletterCells({ copy }: NewsletterCellsProps) {
         <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_6] lg:col-[2/span_7]">
           <h2
             id="newsletter-title"
-            className="font-owners-narrow-bold text-[9vw] leading-[0.95] tracking-[-0.005em] text-balance text-black uppercase md:text-[min(3.6vw,5.5svh)]"
+            className="text-title text-balance text-black"
           >
             {copy.headline}
           </h2>

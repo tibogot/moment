@@ -260,9 +260,7 @@ export default async function FaqPage({
 
         {/* Still a question: the sky band, full width. */}
         <section className="w-full bg-sky px-(--grid-inset) py-[12svh] text-center">
-          <h2 className="font-owners-narrow-bold text-[8vw] leading-[0.9] tracking-[-0.005em] uppercase md:text-[min(3vw,6svh)]">
-            {cta.title}
-          </h2>
+          <h2 className="text-title">{cta.title}</h2>
           <p className="text-body mx-auto mt-[2.5svh] max-w-[46ch]">
             {cta.body}
           </p>

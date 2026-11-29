@@ -127,7 +127,7 @@ export function StoryCells({
                 blockColor={sky ? REVEAL_BLOCK_ON_SKY : REVEAL_BLOCK}
                 stagger={0.12}
               >
-                <h2 className="font-owners-narrow-bold text-[8vw] leading-[0.95] tracking-[-0.005em] text-balance wrap-break-word uppercase md:text-[min(3.2vw,5svh)]">
+                <h2 className="text-title text-balance wrap-break-word">
                   {title}
                 </h2>
               </TextReveal>

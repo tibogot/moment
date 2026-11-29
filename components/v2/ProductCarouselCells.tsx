@@ -225,9 +225,7 @@ export function ProductCarouselCells({
             data-grid-hole
             className="col-[2/span_4] row-[1] flex min-w-0 items-end p-(--v2-pad) md:col-[2/span_12] lg:col-[2/span_16]"
           >
-            <h2 className="font-owners-narrow-bold text-[9vw] leading-[0.9] tracking-[-0.005em] uppercase md:text-[length:calc(var(--s-cell-w)*0.55)]">
-              {title}
-            </h2>
+            <h2 className="text-title">{title}</h2>
           </div>
         )}
         {/* One block for the grid over the title, the tabs and the cards (29
