@@ -456,7 +456,7 @@
     "layout": "Product layout",
     "unavailable": "The catalogue is not available right now. Please try again later.",
     "recentlyViewed": "Recently viewed",
-    "lead": "Plates, salads and cold-pressed juices, prepared each morning and delivered across Brussels.",
+    "lead": "Plates, salads and cold-pressed juices, prepared each morning and delivered across Belgium.",
     "searchEmpty": "Products will appear here once the catalogue is connected.",
     "sort": {
       "label": "Sort",
@@ -506,9 +506,9 @@
     "productsHeading": "All products",
     "collectionsHeading": "All collections",
     "seo": {
-      "heading": "Fresh food delivered in Brussels",
+      "heading": "Fresh food delivered across Belgium",
       "body": "Salads, breakfasts, cold-pressed juices and sweet things, made every morning in our atelier in Forest. For an office lunch, a team meeting or a meal at home, choose the day and the time slot: we deliver ready to serve, or you collect from the atelier with click & collect.",
-      "communesHeading": "We deliver to all 19 Brussels municipalities",
+      "communesHeading": "In Brussels, all 19 municipalities",
       "communes": [
         "Anderlecht",
         "Auderghem",
@@ -767,7 +767,7 @@
     },
     "collections": {
       "title": "Catering collections",
-      "description": "Browse plates, salads and cold-pressed juices by category — prepared each morning and delivered across Brussels."
+      "description": "Browse plates, salads and cold-pressed juices by category — prepared each morning and delivered across Belgium."
     },
     "menus": {
       "title": "Catering Menus & Prices",
@@ -791,7 +791,7 @@
     },
     "coffee": {
       "title": "Coffee cart",
-      "description": "Moment's coffee cart for your events in and around Brussels: a barista, professional equipment, coffee and ceremonial matcha made on the spot.",
+      "description": "Moment's coffee cart for your events, in Brussels and across Belgium: a barista, professional equipment, coffee and ceremonial matcha made on the spot.",
       "keywords": [
         "coffee cart event",
         "event barista Brussels",
@@ -821,7 +821,7 @@
     },
     "pro": {
       "title": "Professional account",
-      "description": "Open a professional account with Moment: VAT invoices, order history and one-click reordering for companies in and around Brussels.",
+      "description": "Open a professional account with Moment: VAT invoices, order history and one-click reordering for companies, delivered across Belgium.",
       "keywords": [
         "corporate catering Brussels",
         "office lunch account Brussels",
@@ -865,8 +865,8 @@
       "collection": "{title} at Moment — made in our atelier in Forest and delivered across Belgium.",
       "article": "{title} — from the Moment kitchen in Brussels.",
       "menu": "Catering menu",
-      "productTitle": "{title} — delivery in Brussels",
-      "productSuffix": "Delivered in Brussels or collected from our atelier in Forest.",
+      "productTitle": "{title} — delivery across Belgium",
+      "productSuffix": "Delivered across Belgium or collected from our atelier in Forest.",
       "menuTitle": "{title} — catering in Brussels"
     },
     "findUs": {

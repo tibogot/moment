@@ -456,7 +456,7 @@
     "layout": "Affichage",
     "unavailable": "Le catalogue n'est pas disponible pour le moment. Merci de réessayer plus tard.",
     "recentlyViewed": "Vus récemment",
-    "lead": "Plats, salades et jus pressés à froid, préparés chaque matin et livrés partout à Bruxelles.",
+    "lead": "Plats, salades et jus pressés à froid, préparés chaque matin et livrés partout en Belgique.",
     "searchEmpty": "Les produits apparaîtront ici dès que le catalogue sera connecté.",
     "sort": {
       "label": "Trier",
@@ -506,9 +506,9 @@
     "productsHeading": "Tous les produits",
     "collectionsHeading": "Toutes les collections",
     "seo": {
-      "heading": "Livraison de repas frais à Bruxelles",
+      "heading": "Livraison de repas frais partout en Belgique",
       "body": "Salades, petits-déjeuners, jus pressés à froid et douceurs, préparés chaque matin dans notre atelier de Forest. Pour un lunch au bureau, une réunion d'équipe ou un repas à la maison, vous choisissez le jour et le créneau : nous livrons prêt à servir, ou vous passez les chercher à l'atelier en click & collect.",
-      "communesHeading": "Nous livrons dans les 19 communes de Bruxelles",
+      "communesHeading": "À Bruxelles, dans les 19 communes",
       "communes": [
         "Anderlecht",
         "Auderghem",
@@ -767,7 +767,7 @@
     },
     "collections": {
       "title": "Collections traiteur",
-      "description": "Parcourez nos plats, salades et jus pressés à froid par catégorie — préparés chaque matin et livrés dans tout Bruxelles."
+      "description": "Parcourez nos plats, salades et jus pressés à froid par catégorie — préparés chaque matin et livrés partout en Belgique."
     },
     "menus": {
       "title": "Menus traiteur et tarifs",
@@ -792,7 +792,7 @@
     },
     "coffee": {
       "title": "Comptoir café",
-      "description": "Le comptoir café de Moment pour vos événements à Bruxelles et alentours : un barista, un équipement professionnel, cafés et matcha de cérémonie préparés sur place.",
+      "description": "Le comptoir café de Moment pour vos événements, à Bruxelles et partout en Belgique : un barista, un équipement professionnel, cafés et matcha de cérémonie préparés sur place.",
       "keywords": [
         "comptoir café événement",
         "barista événement Bruxelles",
@@ -822,7 +822,7 @@
     },
     "pro": {
       "title": "Compte professionnel",
-      "description": "Ouvrez un compte professionnel chez Moment : factures avec TVA, historique des commandes et commande en un clic pour les entreprises à Bruxelles et alentours.",
+      "description": "Ouvrez un compte professionnel chez Moment : factures avec TVA, historique des commandes et commande en un clic pour les entreprises, livrées partout en Belgique.",
       "keywords": [
         "traiteur entreprise Bruxelles",
         "compte lunch bureau Bruxelles",
@@ -866,8 +866,8 @@
       "collection": "{title} chez Moment — préparé dans notre atelier à Forest et livré partout en Belgique.",
       "article": "{title} — depuis la cuisine de Moment à Bruxelles.",
       "menu": "Menu traiteur",
-      "productTitle": "{title} — livraison à Bruxelles",
-      "productSuffix": "Livraison à Bruxelles ou retrait à l'atelier de Forest.",
+      "productTitle": "{title} — livraison partout en Belgique",
+      "productSuffix": "Livraison partout en Belgique ou retrait à l'atelier de Forest.",
       "menuTitle": "{title} — traiteur à Bruxelles"
     },
     "findUs": {

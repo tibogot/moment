@@ -456,7 +456,7 @@
     "layout": "Weergave",
     "unavailable": "De catalogus is momenteel niet beschikbaar. Probeer het later opnieuw.",
     "recentlyViewed": "Recent bekeken",
-    "lead": "Gerechten, salades en koudgeperste sappen, elke ochtend bereid en in heel Brussel geleverd.",
+    "lead": "Gerechten, salades en koudgeperste sappen, elke ochtend bereid en in heel België geleverd.",
     "searchEmpty": "Producten verschijnen hier zodra de catalogus gekoppeld is.",
     "sort": {
       "label": "Sorteren",
@@ -506,9 +506,9 @@
     "productsHeading": "Alle producten",
     "collectionsHeading": "Alle collecties",
     "seo": {
-      "heading": "Verse maaltijden geleverd in Brussel",
+      "heading": "Verse maaltijden geleverd in heel België",
       "body": "Salades, ontbijt, koudgeperste sappen en zoetigheden, elke ochtend bereid in ons atelier in Vorst. Voor een lunch op kantoor, een teamvergadering of een maaltijd thuis kiest u de dag en het tijdvak: wij leveren klaar om te serveren, of u haalt af in het atelier met click & collect.",
-      "communesHeading": "We leveren in de 19 Brusselse gemeenten",
+      "communesHeading": "In Brussel, in de 19 gemeenten",
       "communes": [
         "Anderlecht",
         "Oudergem",
@@ -767,7 +767,7 @@
     },
     "collections": {
       "title": "Cateringcollecties",
-      "description": "Blader door onze gerechten, salades en koudgeperste sappen per categorie — elke ochtend bereid en in heel Brussel geleverd."
+      "description": "Blader door onze gerechten, salades en koudgeperste sappen per categorie — elke ochtend bereid en in heel België geleverd."
     },
     "menus": {
       "title": "Cateringmenu's en prijzen",
@@ -792,7 +792,7 @@
     },
     "coffee": {
       "title": "Koffiebar",
-      "description": "De koffiebar van Moment voor uw evenementen in Brussel en omgeving: een barista, professioneel materiaal, koffie en ceremoniële matcha ter plaatse bereid.",
+      "description": "De koffiebar van Moment voor uw evenementen, in Brussel en in heel België: een barista, professioneel materiaal, koffie en ceremoniële matcha ter plaatse bereid.",
       "keywords": [
         "koffiebar evenement",
         "barista evenement Brussel",
@@ -822,7 +822,7 @@
     },
     "pro": {
       "title": "Zakelijk account",
-      "description": "Open een zakelijk account bij Moment: facturen met btw, overzicht van uw bestellingen en bestellen met één klik voor bedrijven in en rond Brussel.",
+      "description": "Open een zakelijk account bij Moment: facturen met btw, overzicht van uw bestellingen en bestellen met één klik voor bedrijven, geleverd in heel België.",
       "keywords": [
         "bedrijfscatering Brussel",
         "kantoorlunch account Brussel",
@@ -866,8 +866,8 @@
       "collection": "{title} bij Moment — bereid in ons atelier in Vorst en geleverd in heel België.",
       "article": "{title} — uit de keuken van Moment in Brussel.",
       "menu": "Cateringmenu",
-      "productTitle": "{title} — levering in Brussel",
-      "productSuffix": "Levering in Brussel of afhalen in het atelier in Vorst.",
+      "productTitle": "{title} — levering in heel België",
+      "productSuffix": "Levering in heel België of afhalen in het atelier in Vorst.",
       "menuTitle": "{title} — catering in Brussel"
     },
     "findUs": {

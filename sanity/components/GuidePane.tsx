@@ -69,9 +69,8 @@ const GROUPS: Group[] = [
             remplissent les onglets « Pour chaque moment » de l&apos;accueil),
             les régimes (<code>vegan</code>, <code>vegetarien</code>,{" "}
             <code>sans-gluten</code>
-            ), les sélections (<code>maison</code>, <code>bureau</code>,{" "}
-            <code>evenements</code>) et <code>retrait-veille</code> si le
-            produit peut être retiré le lendemain.
+            ) et <code>retrait-veille</code> si le produit peut être retiré le
+            lendemain.
           </>,
           <>
             En bas de la fiche, <strong>Métachamps</strong> : ingrédients,

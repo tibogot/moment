@@ -3,8 +3,9 @@ import type { ShopifyProduct } from "@/lib/shopify/queries";
 /**
  * Customer-facing shop filters.
  *
- * Occasion, type and diet are the three groups worth exposing. Diet and
- * occasion are product tags; type is the product's Shopify type — its family,
+ * Type and diet are the two groups (the occasion — bureau / maison /
+ * evenements — left on 29 November 2026: nearly every product carried all
+ * three, and the owners never asked for it). Diet is product tags; type is the product's Shopify type — its family,
  * one per product (29 November 2026: the type-tags "salade", "jus"… doubled
  * the types and drifted from them), slugged by `typeKey`, in the menu's order.
  * A type not listed here gets no chip. Temperature
@@ -28,7 +29,6 @@ export const FILTER_GROUPS = {
     "grocery-pantry",
   ],
   diet: ["vegan", "vegetarien", "sans-gluten"],
-  occasion: ["maison", "bureau", "evenements"],
 } as const;
 
 export type FilterGroup = keyof typeof FILTER_GROUPS;
@@ -42,7 +42,6 @@ export type SelectedFilters = {
 export const EMPTY_FILTERS: SelectedFilters = {
   type: [],
   diet: [],
-  occasion: [],
 };
 
 export function normalizeTag(tag: string): string {
@@ -111,13 +110,12 @@ export function matchesSearch(product: ShopifyProduct, query: string) {
 export function hasActiveFilters(selected: SelectedFilters): boolean {
   return (
     selected.type.length > 0 ||
-    selected.diet.length > 0 ||
-    selected.occasion.length > 0
+    selected.diet.length > 0
   );
 }
 
 /**
- * Type and occasion are OR within the group (salads or toasts). Diet is AND
+ * Type is OR within the group (salads or toasts). Diet is AND
  * (vegan and sans-gluten) — a plate has to satisfy every diet chip.
  */
 export function filterProducts(
@@ -132,13 +130,6 @@ export function filterProducts(
     if (
       selected.type.length > 0 &&
       !selected.type.some((key) => key === typeKey(product.productType))
-    ) {
-      return false;
-    }
-
-    if (
-      selected.occasion.length > 0 &&
-      !selected.occasion.some((tag) => tags.has(tag))
     ) {
       return false;
     }

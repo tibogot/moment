@@ -160,14 +160,9 @@ export function ProductGrid({
     searchQuery,
     filters.type.join(","),
     filters.diet.join(","),
-    filters.occasion.join(","),
   ].join("|");
   const typeTags = useMemo(() => presentTags(products, "type"), [products]);
   const dietTags = useMemo(() => presentTags(products, "diet"), [products]);
-  const occasionTags = useMemo(
-    () => presentTags(products, "occasion"),
-    [products],
-  );
   const listRef = useRef<HTMLUListElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   /** Captured in the click handler — Flip needs the layout before React re-renders. */
@@ -338,21 +333,10 @@ export function ProductGrid({
                 onToggleOpen={() => toggleGroup("diet")}
                 onToggleTag={(tag) => toggleFilter("diet", tag)}
               />
-              <FilterAccordion
-                group="occasion"
-                label={dict.shop.filters.occasion}
-                tags={occasionTags}
-                selected={filters.occasion}
-                labels={dict.shop.filters.tags}
-                open={openGroups.includes("occasion")}
-                onToggleOpen={() => toggleGroup("occasion")}
-                onToggleTag={(tag) => toggleFilter("occasion", tag)}
-              />
             </ul>
             {collections.length > 0 &&
               typeTags.length === 0 &&
-              dietTags.length === 0 &&
-              occasionTags.length === 0 && (
+              dietTags.length === 0 && (
                 <ul className="flex flex-wrap gap-x-4 gap-y-2">
                   {collections.map((collection) => (
                     <li key={collection.id}>
