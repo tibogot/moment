@@ -1,5 +1,6 @@
 "use client";
 
+import { whenIntent } from "@/lib/when-intent";
 import {
   createContext,
   useCallback,
@@ -34,21 +35,9 @@ type NavCatalog = {
 const NavCatalogContext = createContext<NavCatalog | null>(null);
 
 /*
- * Idle rather than on mount: the point of moving this off the critical path is
- * not to put it back on. Safari has no requestIdleCallback, so it gets a timer
- * long enough to clear hydration.
+ * The first gesture rather than on mount: the point of moving this
+ * off the critical path is not to put it back on. See lib/when-intent.ts.
  */
-const IDLE_FALLBACK_MS = 1500;
-
-function whenIdle(run: () => void) {
-  if (typeof requestIdleCallback === "function") {
-    const handle = requestIdleCallback(run, { timeout: 3000 });
-    return () => cancelIdleCallback(handle);
-  }
-
-  const handle = setTimeout(run, IDLE_FALLBACK_MS);
-  return () => clearTimeout(handle);
-}
 
 export function NavCatalogProvider({
   collections: initialCollections,
@@ -81,7 +70,7 @@ export function NavCatalogProvider({
       });
   }, [locale]);
 
-  useEffect(() => whenIdle(load), [load]);
+  useEffect(() => whenIntent(load), [load]);
 
   return (
     <NavCatalogContext.Provider value={{ products, collections, load }}>

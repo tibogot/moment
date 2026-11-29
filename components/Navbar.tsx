@@ -18,6 +18,7 @@ import { useGSAP } from "@gsap/react";
 import { CircleUserRound, Handbag, Menu, Search } from "lucide-react";
 import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
+import { whenIntent } from "@/lib/when-intent";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 
 import { GridLines } from "@/components/GridLines";
@@ -39,7 +40,7 @@ import { useNavCatalog } from "@/components/NavCatalogProvider";
 /**
  * The cart panel, the search panel and the mobile menu are behind a click, so
  * they stay out of the JavaScript every page loads up front: each is fetched
- * as its own chunk and mounted (closed) once the browser is idle, or at once
+ * as its own chunk and mounted (closed) at the first gesture, or at once
  * if the visitor opens it first. The cart panel alone carries the calendar,
  * the address lookup and the cart actions.
  */
@@ -234,18 +235,11 @@ export function Navbar() {
   );
   const cartCount = cart?.totalQuantity ?? 0;
 
-  // See the note on the dynamic imports above: mount the panels once the
-  // browser is idle, or as soon as one is asked for.
+  // See the note on the dynamic imports above: mount the panels at the
+  // visitor's first gesture (lib/when-intent.ts), or as soon as one is asked
+  // for.
   const [panelsIdle, setPanelsIdle] = useState(false);
-  useEffect(() => {
-    const mount = () => setPanelsIdle(true);
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(mount, { timeout: 3000 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const timer = setTimeout(mount, 1500);
-    return () => clearTimeout(timer);
-  }, []);
+  useEffect(() => whenIntent(() => setPanelsIdle(true)), []);
   const mountPanels = panelsIdle || menuOpen || cartOpen || searchOpen;
 
   // The navbar's own drop is gated on this, and it mounts on every route, so

@@ -257,6 +257,24 @@ export function CellGrid({
               (holes.get(key(c, row)) ?? new Set()).add(index),
             );
       });
+      // Re-render only when the grid itself changed (29 November 2026,
+      // performance): the observer fires for every photo, font and reveal
+      // that settles in a block, and each re-render redrew every rule of the
+      // section — on the home, twelve grids over and over while the page
+      // loaded. Same columns, rows and blocks → nothing to draw.
+      const signature = [
+        columns,
+        rows,
+        edges.map((edge) => edge.toFixed(4)).join(","),
+        cellW.toFixed(1),
+        cellH.toFixed(1),
+        [...holes]
+          .map(([cell, blocks]) => `${cell}:${[...blocks].join(".")}`)
+          .sort()
+          .join(";"),
+      ].join("|");
+      if (signature === lastSignature) return;
+      lastSignature = signature;
       setLayout({
         columns,
         rows,
@@ -268,13 +286,27 @@ export function CellGrid({
       });
     };
 
+    let lastSignature = "";
+    // At most one measure per frame, however many blocks resize in it.
+    let frame: number | null = null;
+    const scheduleUpdate = () => {
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        update();
+      });
+    };
+
     update();
-    const observer = new ResizeObserver(update);
+    const observer = new ResizeObserver(scheduleUpdate);
     observer.observe(field);
     holeElements.forEach((element) => observer.observe(element));
     // Webfonts change the size of the type after the first measure.
-    document.fonts?.ready.then(update);
-    return () => observer.disconnect();
+    document.fonts?.ready.then(scheduleUpdate);
+    return () => {
+      observer.disconnect();
+      if (frame !== null) cancelAnimationFrame(frame);
+    };
   }, [subdivide, centreRow, fixedColumns, fixedRows]);
 
   const segments: ReactNode[] = [];
