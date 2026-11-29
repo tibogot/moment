@@ -841,6 +841,34 @@ html[data-palette="sky"] .focus-within\:bg-sky\/20:focus-within {
 }
 
 /*
+ * The shop menu's photo (29 November 2026): the À propos menu's settle —
+ * enlarged 12%, it zooms out to its size in 0.75s on GSAP's power3.out —
+ * without the colour block; a short fade stands in for the block's cover.
+ */
+@keyframes nav-photo-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.nav-photo-settle {
+  animation: nav-photo-settle 750ms cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-photo-settle {
+    animation: none;
+  }
+}
+
+/*
  * v2 grid — scoped to .v2, nothing outside the test page reads it.
  *
  * The layout grid IS the brand grid: one layout column per drawn cell. The

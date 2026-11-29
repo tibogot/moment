@@ -201,7 +201,7 @@ export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
                 alt={photo.alt}
                 fill
                 sizes="25vw"
-                className="animate-[v2-fade_400ms_ease-out] object-cover"
+                className="nav-photo-settle object-cover"
               />
             </span>
           </Link>
