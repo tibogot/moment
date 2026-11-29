@@ -1,3 +1,4 @@
+import { SHOW_ABOUT_PHOTOS } from "../features";
 import { aboutPage } from "./documents/aboutPage";
 import { announcement } from "./documents/announcement";
 import { article } from "./documents/article";
@@ -23,7 +24,8 @@ import { localeString, localeStringList, localeText } from "./objects/locale";
  * a content model; this array is.
  */
 export const schemaTypes = [
-  aboutPage,
+  // Hidden until the À propos design is settled (sanity/features.ts).
+  ...(SHOW_ABOUT_PHOTOS ? [aboutPage] : []),
   announcement,
   article,
   author,

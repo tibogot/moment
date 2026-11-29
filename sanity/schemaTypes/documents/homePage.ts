@@ -1,5 +1,6 @@
 import { defineField, defineType } from "sanity";
 import { photoRules } from "../objects/photoRules";
+import { SHOW_ABOUT_PHOTOS } from "../../features";
 import { HomeIcon } from "@sanity/icons/Home";
 import en from "@/lib/i18n/dictionaries/en.json";
 import fr from "@/lib/i18n/dictionaries/fr.json";
@@ -164,6 +165,8 @@ export const homePage = defineType({
 
     defineField({
       name: "shopMenuImage",
+      // Hidden until the À propos design is settled (sanity/features.ts).
+      hidden: !SHOW_ABOUT_PHOTOS,
       title: "Photo du menu « Nos produits »",
       type: "image",
       description:

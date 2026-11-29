@@ -1,6 +1,7 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { OlistIcon } from "@sanity/icons/Olist";
 import { photoRules } from "../objects/photoRules";
+import { SHOW_ABOUT_PHOTOS } from "../../features";
 import en from "@/lib/i18n/dictionaries/en.json";
 import fr from "@/lib/i18n/dictionaries/fr.json";
 import nl from "@/lib/i18n/dictionaries/nl.json";
@@ -115,6 +116,8 @@ export const faqPage = defineType({
 
     defineField({
       name: "orderingImage",
+      // Hidden until the À propos design is settled (sanity/features.ts).
+      hidden: !SHOW_ABOUT_PHOTOS,
       title: "Photo de « Commander & se faire livrer »",
       type: "image",
       description:

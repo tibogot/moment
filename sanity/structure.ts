@@ -13,6 +13,7 @@ import { PinIcon } from "@sanity/icons/Pin";
 import { TagIcon } from "@sanity/icons/Tag";
 import { UsersIcon } from "@sanity/icons/Users";
 import { GuidePane } from "@/sanity/components/GuidePane";
+import { SHOW_ABOUT_PHOTOS } from "@/sanity/features";
 import { ShopifyPane } from "@/sanity/components/ShopifyPane";
 
 /**
@@ -112,15 +113,20 @@ export const structure: StructureResolver = (S) =>
             .title("Page Comptoir café"),
         ),
 
-      S.listItem()
-        .title("Page À propos")
-        .icon(UsersIcon)
-        .child(
-          S.document()
-            .schemaType("aboutPage")
-            .documentId("aboutPage")
-            .title("Page À propos"),
-        ),
+      // Hidden until the À propos design is settled (sanity/features.ts).
+      ...(SHOW_ABOUT_PHOTOS
+        ? [
+            S.listItem()
+              .title("Page À propos")
+              .icon(UsersIcon)
+              .child(
+                S.document()
+                  .schemaType("aboutPage")
+                  .documentId("aboutPage")
+                  .title("Page À propos"),
+              ),
+          ]
+        : []),
 
       S.listItem()
         .title("Comment ça marche & FAQ")
