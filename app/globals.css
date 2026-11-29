@@ -59,7 +59,14 @@
  *               uppercase, 0.04em: a step under the labels, so a button
  *               stays compact (step 4, 29 November 2026; they were 11px).
  *
- * Still to come, one at a time: the small badges (9–10px), then the titles;
+ *   text-headline  the main title — the home's intro, Où nous trouver,
+ *               the À propos intro and statement, "Moment, en quelques mots",
+ *               the À propos closing band. Owners Narrow Bold, uppercase,
+ *               line-height 0.95, 7vw on a phone and min(4.4vw, 7svh) from a
+ *               tablet up (~63px at 1440) (titles step 1, 29 November 2026).
+ *
+ * Still to come, one at a time: the titles (display, title, heading, card),
+ * the small badges (9–10px);
  * and the UI bits left as they are for now (counters, quantity steppers, the
  * menus' sub-links, the footer's legal strip).
  */
@@ -67,6 +74,18 @@
   font-family: var(--font-face-archivo-light), sans-serif;
   font-size: var(--body-text);
   line-height: 1.5;
+}
+
+@utility text-headline {
+  font-family: var(--font-face-owners-narrow-bold), sans-serif;
+  font-size: 7vw;
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+
+  @media (width >= 48rem) {
+    font-size: min(4.4vw, 7svh);
+  }
 }
 
 @utility text-button {

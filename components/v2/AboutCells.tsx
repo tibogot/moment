@@ -112,7 +112,7 @@ export function FactsCells({ copy }: { copy: Dictionary["about"]["facts"] }) {
     <Frame>
       <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_12] lg:col-[2/span_7]">
         <h2 className={LABEL}>{copy.label}</h2>
-        <p className="font-owners-narrow-bold mt-[3svh] max-w-full text-[8vw] leading-[0.95] tracking-[-0.005em] wrap-break-word uppercase md:text-[min(4.4vw,7svh)]">
+        <p className="text-headline mt-[3svh] max-w-full wrap-break-word">
           {copy.headline}
         </p>
       </div>
@@ -147,7 +147,7 @@ export function CtaCells({ copy }: { copy: Dictionary["about"]["cta"] }) {
   return (
     <Frame theme="sky">
       <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_10] lg:col-[2/span_11]">
-        <h2 className="font-owners-narrow-bold max-w-full text-[9vw] leading-[0.95] tracking-[-0.005em] wrap-break-word uppercase md:text-[min(5.4vw,8svh)]">
+        <h2 className="text-headline max-w-full wrap-break-word">
           {copy.headline}
         </h2>
         <p className={`mt-[4svh] max-w-[42ch] ${BODY}`}>{copy.body}</p>

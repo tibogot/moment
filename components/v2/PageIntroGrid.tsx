@@ -82,7 +82,7 @@ export function PageIntroContent({
             <h1
               className={`font-owners-narrow-bold max-w-full tracking-[-0.005em] wrap-break-word text-black uppercase ${
                 size === "intro"
-                  ? "text-[7vw] leading-[0.95] md:text-[min(4.4vw,7svh)]"
+                  ? "text-headline"
                   : size === "small"
                     ? "text-[8vw] leading-[0.9] md:text-[min(5.2vw,8svh)]"
                     : "text-[11vw] leading-[0.9] md:text-[min(8vw,12svh)]"

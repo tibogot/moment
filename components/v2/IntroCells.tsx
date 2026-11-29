@@ -54,7 +54,7 @@ export function IntroCells({
                 the headline (12 cells less a padding each side), not px —
                 text-indent is inherited, and a px length set every word
                 TextReveal splits in by two cells. */}
-            <Heading className="font-owners-narrow-bold indent-first-line max-w-full text-[7vw] leading-[0.95] tracking-[-0.005em] text-balance wrap-break-word text-black uppercase md:text-[min(4.4vw,7svh)] lg:[--first-line-indent:calc((100%_+_2*var(--v2-pad))/6)]">
+            <Heading className="text-headline indent-first-line max-w-full text-balance wrap-break-word text-black lg:[--first-line-indent:calc((100%_+_2*var(--v2-pad))/6)]">
               {copy.headline}
             </Heading>
           </TextReveal>
