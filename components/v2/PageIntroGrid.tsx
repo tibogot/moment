@@ -72,17 +72,16 @@ export function PageIntroContent({
           {eyebrow && (
             <p className="text-label mb-6 text-black/50">{eyebrow}</p>
           )}
-          {/* No reveal on the page's title (30 November 2026): it is what
-              the visitor sees on arrival, and the sweep kept it hidden until
-              the JavaScript had run — up to 3.7 s on a slow phone, the
-              page's largest paint. The lead and the titles further down
-              keep theirs. */}
+          {/* The page's title reveals in CSS (`css-reveal`, globals.css),
+              from the first paint (30 November 2026): with TextReveal it
+              stayed hidden until the JavaScript had run — up to 3.7 s on a
+              slow phone, and the page's largest paint. */}
           <h1
             className={`font-owners-narrow-bold max-w-full tracking-[-0.005em] wrap-break-word text-black uppercase ${
               size === "intro" ? "text-headline" : "text-display"
             }`}
           >
-            {title}
+            <span className="css-reveal">{title}</span>
           </h1>
         </div>
 

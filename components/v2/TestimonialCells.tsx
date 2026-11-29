@@ -54,10 +54,12 @@ const SWIPE_THRESHOLD = 0.12;
  * same review would sit next to itself.
  *
  *   row 1     the label (the arrows in the margins, beside the cards)
- *   rows 2–5  the cards: 4 cells wide and 4 rows tall at every width, the
- *             same columns as the offer cards under them (OfferCards), and
- *             3/4 — never a square (27 November 2026: at 4 cells over 3 rows
- *             the desktop cards were exactly square). Four in view on a
+ *   rows 2–   the cards, 4 cells wide, the same columns as the offer cards
+ *             under them (OfferCards). Two rows tall on a phone and from
+ *             1280px (30 November 2026: at 4 rows a review of a line or two
+ *             left the card mostly empty; 3 rows made the desktop cards
+ *             exactly square); three between, where the cells are too short
+ *             for four lines of review in two. Four in view on a
  *             desktop, three on a tablet, one on a phone — where the arrows
  *             show too, since no cut card hints at the next one.
  *
@@ -210,7 +212,7 @@ export function TestimonialCells({
           linesOnTop
         />
         <div
-          className="relative grid [--rows:5]"
+          className="relative grid [--rows:3] md:[--rows:4] xl:[--rows:3]"
           style={{
             gridTemplateColumns: "var(--s-grid-columns)",
             gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
@@ -299,17 +301,19 @@ export function TestimonialCells({
                           like the product cards (29 November 2026): a
                           padding-wide gap between two reviews. */}
                       <figure className="flex h-full flex-col justify-between border border-sky p-(--v2-pad)">
-                        <blockquote className="text-body line-clamp-7 text-pretty">
+                        <blockquote className="text-body line-clamp-4 min-h-0 md:line-clamp-6 xl:line-clamp-4 text-pretty">
                           « {item.quote} »
                         </blockquote>
-                        <figcaption>
-                          <span className="text-label block">{item.name}</span>
-                          {/* Always there, a blank space when there is no
-                            company: the names then sit on one line across
-                            the cards. */}
-                          <span className="text-body-small mt-1 block opacity-70">
-                            {item.company || " "}
-                          </span>
+                        {/* The name and the company on one line (30
+                          November 2026), so four lines of review still fit a
+                          card two rows tall. */}
+                        <figcaption className="flex min-w-0 items-baseline gap-2">
+                          <span className="text-label shrink-0">{item.name}</span>
+                          {item.company && (
+                            <span className="text-body-small truncate opacity-70">
+                              {item.company}
+                            </span>
+                          )}
                         </figcaption>
                       </figure>
                     </li>

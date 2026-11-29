@@ -470,6 +470,99 @@ button:not(:disabled),
 }
 
 /*
+ * The block reveal in CSS only (30 November 2026), for a page's title: the
+ * one the visitor sees on arrival, which TextReveal kept hidden until the
+ * JavaScript had run (3.7 s on a slow phone). This one plays from the first
+ * paint.
+ *
+ * Same sweep as TextReveal — a block grows across each line from the left,
+ * the text appears under it, the block leaves to the right, 0.75 s each way,
+ * power4.inOut — without knowing where the lines break: the class goes on an
+ * inline <span>, and `box-decoration-break: clone` paints its background once
+ * per line. The text itself is a background too (clipped to the glyphs), so
+ * the block, the upper layer, really covers it. What CSS cannot do is the
+ * 0.15 s stagger between lines: they all sweep together.
+ *
+ * The padding is the revealer's overhang (0.15em above, 0.1em below): it
+ * widens the painted box past the accents and descenders without moving the
+ * lines.
+ */
+.css-reveal {
+  --css-reveal-block: var(--palette-reveal);
+  --css-reveal-ink: currentColor;
+  color: inherit;
+  -webkit-text-fill-color: transparent;
+  background-image:
+    linear-gradient(var(--css-reveal-block), var(--css-reveal-block)),
+    linear-gradient(var(--css-reveal-ink), var(--css-reveal-ink));
+  background-repeat: no-repeat;
+  background-clip: padding-box, text;
+  -webkit-background-clip: padding-box, text;
+  /* At rest: no block, all the ink — what reduced motion and the end of
+     the animation show. */
+  background-size:
+    0% 100%,
+    100% 100%;
+  background-position:
+    100% 0,
+    0 0;
+  padding-block: 0.15em 0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: css-reveal 1.5s both;
+  animation-delay: var(--css-reveal-delay, 0.15s);
+}
+
+.css-reveal::selection {
+  -webkit-text-fill-color: var(--color-cream);
+}
+
+@keyframes css-reveal {
+  /* In: the block grows from the left over invisible text… */
+  0% {
+    background-size:
+      0% 100%,
+      0% 0%;
+    background-position:
+      0 0,
+      0 0;
+    animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
+  }
+  49.99% {
+    background-size:
+      100% 100%,
+      0% 0%;
+    background-position:
+      0 0,
+      0 0;
+  }
+  /* …the text is there under it, and the block leaves to the right. */
+  50% {
+    background-size:
+      100% 100%,
+      100% 100%;
+    background-position:
+      100% 0,
+      0 0;
+    animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
+  }
+  100% {
+    background-size:
+      0% 100%,
+      100% 100%;
+    background-position:
+      100% 0,
+      0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .css-reveal {
+    animation: none;
+  }
+}
+
+/*
  * Indent the first line of a reveal headline, without the revealer block
  * sweeping across the empty space in front of it.
  *
