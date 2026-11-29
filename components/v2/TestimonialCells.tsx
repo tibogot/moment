@@ -300,7 +300,7 @@ export function TestimonialCells({
                       {/* A framed box set inside its cells by the padding,
                           like the product cards (29 November 2026): a
                           padding-wide gap between two reviews. */}
-                      <figure className="flex h-full flex-col justify-between border border-sky p-(--v2-pad)">
+                      <figure className="flex h-full flex-col justify-between border border-sky bg-sky p-(--v2-pad)">
                         <blockquote className="text-body line-clamp-4 min-h-0 md:line-clamp-6 xl:line-clamp-4 text-pretty">
                           « {item.quote} »
                         </blockquote>
