@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import { CdnImage as Image } from "@/components/CdnImage";
 import TextReveal from "@/components/TextReveal";
 import { CellGrid } from "@/components/v2/CellGrid";
+import { LabelMark } from "@/components/v2/LabelMark";
 import { RowSnap } from "@/components/v2/RowSnap";
 import { REVEAL_BLOCK, REVEAL_BLOCK_ON_SKY } from "@/lib/colors";
 import { cn } from "@/lib/utils";
@@ -114,17 +115,10 @@ export function StoryCells({
                 sky ? "border-cream" : "border-sky",
               )}
             >
-              <span className="text-label flex items-center gap-2">
-                {/* A small 3/4 rectangle before the label — the grid's cell
-                    as a bullet (25 November 2026, to try) — in the rules'
-                    colour: sky on cream, cream on sky. */}
-                <span
-                  aria-hidden
-                  className={cn(
-                    "inline-block h-[0.8em] w-[0.6em] shrink-0",
-                    sky ? "bg-cream" : "bg-sky",
-                  )}
-                />
+              <span className="text-label inline-flex items-baseline gap-2">
+                {/* The label's mark, in the rules' colour: sky on cream,
+                    cream on sky. */}
+                <LabelMark onSky={sky} />
                 {label}
               </span>
             </div>

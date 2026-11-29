@@ -3,6 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import { useRef, useState } from "react";
 import { CellGrid } from "@/components/v2/CellGrid";
+import { LabelMark } from "@/components/v2/LabelMark";
 import { GridSpacer } from "@/components/v2/GridSpacer";
 import { gsap } from "@/lib/gsap";
 import { loadDraggable, type DraggableInstance } from "@/lib/gsap/draggable";
@@ -227,7 +228,11 @@ export function TestimonialCells({
             data-grid-hole
             className="col-[2/span_4] row-[1] flex min-w-0 items-end justify-between gap-3 p-(--v2-pad) md:col-[2/span_12] lg:col-[2/span_16]"
           >
-            <h2 id="testimonials-title" className={LABEL}>
+            <h2
+              id="testimonials-title"
+              className={cn(LABEL, "flex items-baseline gap-2")}
+            >
+              <LabelMark />
               {label}
             </h2>
             {loops && (

@@ -1,4 +1,5 @@
 import { CellGrid } from "@/components/v2/CellGrid";
+import { LabelMark } from "@/components/v2/LabelMark";
 
 type WhyUsCellsProps = {
   label: string;
@@ -34,7 +35,10 @@ export function WhyUsCells({ label, headline, reasons }: WhyUsCellsProps) {
         style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
       >
         <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_10] lg:col-[2/span_9]">
-          <h2 className="text-label">{label}</h2>
+          <h2 className="text-label flex items-baseline gap-2">
+            <LabelMark />
+            {label}
+          </h2>
           <p className="font-owners-narrow-bold mt-[3svh] max-w-full text-[9vw] leading-[0.92] tracking-[-0.005em] wrap-break-word uppercase md:text-[length:calc(var(--s-cell-w)*0.55)]">
             {headline}
           </p>

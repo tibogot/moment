@@ -15,6 +15,7 @@ import { setDeliveryDate } from "@/app/actions/cart";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { useDictionary, useLocale } from "@/components/LocaleProvider";
 import { CellGrid } from "@/components/v2/CellGrid";
+import { LabelMark } from "@/components/v2/LabelMark";
 import { monthCells } from "@/lib/calendar";
 import { notifyCartUpdated, openCartPanel } from "@/lib/cart-store";
 import {
@@ -504,12 +505,8 @@ export function CalendarCells({
             panels, StoryCells), as far from the bar as it sits at rest. */}
         <div className="col-[2/span_4] flex min-w-0 flex-col gap-[6svh] px-(--v2-pad) md:sticky md:top-[calc(var(--grid-band)_+_var(--announcement-h,0px)_+_var(--s-cell-h)/2)] md:col-[2/span_5] md:row-[1] md:self-start lg:col-[2/span_7]">
           <div className="flex flex-col gap-[3svh]">
-            <h2 className={cn(LEGEND, "flex items-center gap-2")}>
-              {/* The site's small 3/4 rectangle before a label. */}
-              <span
-                aria-hidden
-                className="inline-block h-[0.8em] w-[0.6em] shrink-0 bg-sky"
-              />
+            <h2 className={cn(LEGEND, "flex items-baseline gap-2")}>
+              <LabelMark />
               {t.label}
             </h2>
             <p className="font-owners-narrow-bold text-[13vw] leading-[0.85] uppercase md:text-[length:calc(var(--s-cell-h)*0.8)]">
