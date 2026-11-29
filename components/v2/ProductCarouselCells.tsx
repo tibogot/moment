@@ -243,16 +243,17 @@ export function ProductCarouselCells({
           )}
         />
         {/* The arrows in the page's margins, either side of the cards and
-            level with their photos (29 November 2026: above the carousel
+            level with their middle (29 November 2026: above the carousel
             they were far from what they move). Outside the frame, so they
             cover nothing; from a tablet up, and only when there is something
-            to scroll — a phone swipes, and its margins are too narrow. */}
+            to scroll — a phone swipes, and its margins are too narrow. Centred on
+            the whole card (its box), not on its photo: the box is what reads. */}
         {(canScrollPrev || canScrollNext) && (
           <>
             <div
               className={cn(
                 "col-[1] hidden items-center justify-center md:flex",
-                title ? "md:row-[4/-1]" : "md:row-[3/-1]",
+                title ? "md:row-[3/-1]" : "md:row-[2/-1]",
               )}
             >
               <button
@@ -268,7 +269,7 @@ export function ProductCarouselCells({
             <div
               className={cn(
                 "col-[-2/-1] hidden items-center justify-center md:flex",
-                title ? "md:row-[4/-1]" : "md:row-[3/-1]",
+                title ? "md:row-[3/-1]" : "md:row-[2/-1]",
               )}
             >
               <button
