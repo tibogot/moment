@@ -64,7 +64,8 @@ const SWIPE_THRESHOLD = 0.12;
  * section under them.
  *
  * Renders nothing without a review. The cards move, so they draw their own
- * rule on the right edge; the strip is a `data-grid-hole`.
+ * framed box, inset by the padding; the label row and the strip are one
+ * `data-grid-hole`, so no grid rule runs between them.
  */
 export function TestimonialCells({
   items,
@@ -214,6 +215,13 @@ export function TestimonialCells({
             gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
           }}
         >
+          {/* One block for the grid over the label row and the reviews: the
+            boxes are framed on their own (as in the product carousels). */}
+          <div
+            aria-hidden
+            data-grid-hole
+            className="pointer-events-none col-[2/span_4] row-[1/-1] md:col-[2/span_12] lg:col-[2/span_16]"
+          />
           {/* Row 1: the label and the arrows. */}
           <div
             data-grid-hole
@@ -272,9 +280,12 @@ export function TestimonialCells({
                     <li
                       key={`${copy}-${item.id}`}
                       aria-hidden={isReal ? undefined : true}
-                      className="relative h-full w-[calc(var(--s-cell-w)*4)] shrink-0 select-none"
+                      className="relative h-full w-[calc(var(--s-cell-w)*4)] shrink-0 p-(--v2-pad) select-none"
                     >
-                      <figure className="flex h-full flex-col justify-between p-(--v2-pad)">
+                      {/* A framed box set inside its cells by the padding,
+                          like the product cards (29 November 2026): a
+                          padding-wide gap between two reviews. */}
+                      <figure className="flex h-full flex-col justify-between border border-sky p-(--v2-pad)">
                         <blockquote className="text-body line-clamp-7 text-pretty">
                           « {item.quote} »
                         </blockquote>
@@ -288,12 +299,6 @@ export function TestimonialCells({
                           </span>
                         </figcaption>
                       </figure>
-                      {/* The card's own rule on its right edge, centred on
-                        the line like the grid's. */}
-                      <span
-                        aria-hidden
-                        className="pointer-events-none absolute inset-y-0 right-0 w-(--grid-line) translate-x-1/2 bg-sky"
-                      />
                     </li>
                   );
                 }),

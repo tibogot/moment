@@ -230,15 +230,15 @@ export function ProductCarouselCells({
             </h2>
           </div>
         )}
-        {/* One block for the grid over the tabs and the cards (29 November
-            2026): the cards are framed boxes of their own, and the grid's
-            rule between the tabs and them doubled the boxes' top edge. An
-            empty element, so the rules only see one hole there. */}
+        {/* One block for the grid over the title, the tabs and the cards (29
+            November 2026): the cards are framed boxes of their own, and the
+            grid's rules between the title, the tabs and them read as
+            clutter. An empty element, so the rules only see one hole. */}
         <div
           aria-hidden
           data-grid-hole
           className={cn(
-            title ? "row-[2/-1]" : "row-[1/-1]",
+            "row-[1/-1]",
             "pointer-events-none col-[2/span_4] md:col-[2/span_12] lg:col-[2/span_16]",
           )}
         />

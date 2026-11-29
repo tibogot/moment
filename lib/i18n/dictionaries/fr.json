@@ -221,6 +221,10 @@
     },
     "testimonials": {
       "label": "Ils nous font confiance"
+    },
+    "whyMoment": {
+      "label": "Pourquoi nous",
+      "headline": "Bien manger, sans rien sacrifier au goût."
     }
   },
   "footer": {

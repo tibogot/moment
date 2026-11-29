@@ -23,6 +23,7 @@ import { urlFor } from "@/lib/sanity/image";
 import { pick, type LocaleString } from "@/lib/sanity/locale";
 import { getHomePageImages, getTestimonials } from "@/lib/sanity/queries";
 import { TestimonialCells } from "@/components/v2/TestimonialCells";
+import { WhyUsCells } from "@/components/v2/WhyUsCells";
 import { NewsletterCells } from "@/components/v2/NewsletterCells";
 import { SAMPLE_TESTIMONIALS } from "@/lib/testimonial-samples";
 import { siteIsIndexable } from "@/lib/site";
@@ -300,6 +301,18 @@ export default async function Home({
           label={home.testimonials.label}
           prevLabel={home.calendar.prev}
           nextLabel={home.calendar.next}
+        />
+        {/* Why Moment (29 November 2026, a first version): their values and
+            delivery in their own words, from the About page. */}
+        <WhyUsCells
+          label={home.whyMoment.label}
+          headline={home.whyMoment.headline}
+          reasons={[
+            dict.about.principles.items[1],
+            dict.about.principles.items[0],
+            dict.about.principles.items[2],
+            dict.about.values.cards[0],
+          ]}
         />
         <OfferCards
           title={home.offer.title}

@@ -221,6 +221,10 @@
     },
     "testimonials": {
       "label": "Zij vertrouwen ons"
+    },
+    "whyMoment": {
+      "label": "Waarom wij",
+      "headline": "Goed eten, zonder iets van smaak in te leveren."
     }
   },
   "footer": {

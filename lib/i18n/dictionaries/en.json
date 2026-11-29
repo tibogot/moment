@@ -221,6 +221,10 @@
     },
     "testimonials": {
       "label": "What our customers say"
+    },
+    "whyMoment": {
+      "label": "Why choose us",
+      "headline": "Eating well, without sacrificing taste."
     }
   },
   "footer": {
