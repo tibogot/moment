@@ -16,18 +16,16 @@ import type { ShopifyProduct } from "@/lib/shopify/queries";
  */
 export const FILTER_GROUPS = {
   type: [
-    "jus-presses-a-froid",
-    "boissons",
-    "petit-dejeuner",
-    "salades",
+    "cold-pressed-juice",
+    "other-drinks",
+    "sweet-pots",
+    "salads",
     "dips",
     "bagels-sandwiches",
     "toasts",
-    "cookies",
-    "cakes",
     "desserts-sweets",
     "healthy-snacks",
-    "epicerie",
+    "grocery-pantry",
   ],
   diet: ["vegan", "vegetarien", "sans-gluten"],
   occasion: ["maison", "bureau", "evenements"],
@@ -119,7 +117,7 @@ export function hasActiveFilters(selected: SelectedFilters): boolean {
 }
 
 /**
- * Type and occasion are OR within the group (salades or toasts). Diet is AND
+ * Type and occasion are OR within the group (salads or toasts). Diet is AND
  * (vegan and sans-gluten) — a plate has to satisfy every diet chip.
  */
 export function filterProducts(

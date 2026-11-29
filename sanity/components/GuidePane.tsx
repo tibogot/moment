@@ -55,13 +55,13 @@ const GROUPS: Group[] = [
             <strong>photo</strong>.
           </>,
           <>
-            <strong>Type de produit</strong> : écrivez-le exactement comme pour
-            les autres — Jus pressés à froid, Boissons, Petit-déjeuner, Salades,
-            Dips, Bagels &amp; Sandwiches, Toasts, Cookies, Cakes, Healthy
-            snacks ou Épicerie. C&apos;est lui qui range le produit dans vos six
-            familles du menu « Nos produits » (Cold Pressed Juice &amp; Drinks,
-            Daily Pots, Breads &amp; Toast…). Le champ « Catégorie » de Shopify,
-            lui, n&apos;est pas utilisé : vous pouvez le laisser vide.
+            <strong>Type de produit</strong> : la sous-catégorie de votre menu
+            « Nos produits », écrite exactement comme sur le site — Cold Pressed
+            Juice, Other Drinks, Sweet Pots, Salads, Dips, Bagels &amp;
+            Sandwiches, Toasts, Desserts &amp; Sweets, Healthy Snacks ou Grocery
+            &amp; Pantry. C&apos;est lui qui range le produit dans vos six
+            familles. Le champ « Catégorie » de Shopify, lui, n&apos;est pas
+            utilisé : vous pouvez le laisser vide.
           </>,
           <>
             <strong>Tags</strong>, en minuscules, sans accent : les moments (
