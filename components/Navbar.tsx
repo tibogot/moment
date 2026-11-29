@@ -17,6 +17,7 @@ import {
 import { useGSAP } from "@gsap/react";
 import { CircleUserRound, Handbag, Menu, Search } from "lucide-react";
 import { useLenis } from "lenis/react";
+import { cn } from "@/lib/utils";
 import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 
 import { GridLines } from "@/components/GridLines";
@@ -48,6 +49,11 @@ import { useNavCatalog } from "@/components/NavCatalogProvider";
  * `true` brings back both icons (desktop and phone) and the panel.
  */
 const SHOW_SEARCH = false;
+
+/* The icons are 20px; their tap area is 40px (29 November 2026, phone QA:
+   20 × 20 was half the size a thumb needs). An invisible layer around the
+   icon, so nothing in the bar moves. */
+const HIT_AREA = "relative after:absolute after:-inset-2.5";
 
 const CartPanel = dynamic(
   () => import("@/components/CartPanel").then((m) => m.CartPanel),
@@ -894,6 +900,7 @@ export function Navbar() {
               type="button"
               aria-label={dict.nav.openMenu}
               data-nav-link
+              className={HIT_AREA}
               onClick={() =>
                 withOverlayFocusRelease(() => {
                   setSearchOpen(false);
@@ -1071,7 +1078,7 @@ export function Navbar() {
               href={routes.account}
               aria-label={dict.nav.account}
               data-nav-link
-              className="hidden nav:block"
+              className={cn(HIT_AREA, "hidden nav:block")}
             >
               <CircleUserRound style={iconStyle} strokeWidth={2} />
             </Link>
@@ -1093,7 +1100,7 @@ export function Navbar() {
                   setCartOpen(true);
                 })
               }
-              className="relative"
+              className={HIT_AREA}
             >
               <Handbag style={iconStyle} strokeWidth={2} />
               {cartCount > 0 && (

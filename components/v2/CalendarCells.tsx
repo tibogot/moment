@@ -361,15 +361,16 @@ export function CalendarCells({
     const state = dayState(iso, availability);
     const number = String(day).padStart(2, "0");
     const selectedDay = selected === iso;
-    // Today, marked whatever its state: a word at the cell's foot from
-    // tablet up, a dot on a phone, where the cell is too narrow for it.
+    // Today, marked whatever its state: a word at the cell's foot on a
+    // desktop, a dot on a phone and a tablet, where the cell is too narrow
+    // for "AUJOURD'HUI" (29 November 2026: it overflowed at 820px).
     const todayMark =
       iso === availability.today ? (
         <>
-          <span className="font-owners-medium pointer-events-none absolute bottom-[8cqw] left-[9cqw] hidden text-[length:max(8px,11cqw)] leading-none tracking-wide text-black uppercase md:block">
+          <span className="font-owners-medium pointer-events-none absolute bottom-[8cqw] left-[9cqw] hidden text-[length:max(8px,11cqw)] leading-none tracking-wide text-black uppercase lg:block">
             {t.today}
           </span>
-          <span className="pointer-events-none absolute bottom-[12cqw] left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-black md:hidden" />
+          <span className="pointer-events-none absolute bottom-[12cqw] left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-black lg:hidden" />
         </>
       ) : null;
 
@@ -542,9 +543,13 @@ export function CalendarCells({
               <div
                 key={weekday}
                 aria-hidden
-                className="text-badge md:text-label pb-2 md:px-(--v2-pad)"
+                className="text-badge md:text-label pb-2 [container-type:inline-size] md:px-(--v2-pad)"
               >
-                <span className="md:hidden">{weekday.slice(0, 1)}</span>
+                {/* On a phone, in from the line like the day numbers below
+                    (9cqw of the cell), not on it (29 November 2026). */}
+                <span className="pl-[9cqw] md:hidden">
+                  {weekday.slice(0, 1)}
+                </span>
                 <span className="hidden md:inline">{weekday.slice(0, 3)}</span>
               </div>
             ))}
