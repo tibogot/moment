@@ -38,10 +38,10 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
                 })}
                 aria-current={index === activeIndex ? "true" : undefined}
                 className={cn(
-                  "relative aspect-3/4 w-full overflow-hidden border transition-colors duration-500",
+                  "relative aspect-3/4 w-full overflow-hidden border-2 transition-colors duration-500",
                   index === activeIndex
-                    ? "border-black"
-                    : "border-sky hover:border-black/40",
+                    ? "border-sky"
+                    : "border-cream hover:border-sky/50",
                   images.length === 1 && "cursor-default",
                 )}
               >
@@ -83,10 +83,10 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
                 })}
                 aria-current={index === activeIndex ? "true" : undefined}
                 className={cn(
-                  "relative aspect-3/4 w-16 overflow-hidden border transition-colors duration-500",
+                  "relative aspect-3/4 w-16 overflow-hidden border-2 transition-colors duration-500",
                   index === activeIndex
-                    ? "border-black"
-                    : "border-sky hover:border-black/40",
+                    ? "border-sky"
+                    : "border-cream hover:border-sky/50",
                 )}
               >
                 <Image
