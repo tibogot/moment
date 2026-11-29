@@ -242,6 +242,47 @@ export function ProductCarouselCells({
             "pointer-events-none col-[2/span_4] md:col-[2/span_12] lg:col-[2/span_16]",
           )}
         />
+        {/* The arrows in the page's margins, either side of the cards and
+            level with their photos (29 November 2026: above the carousel
+            they were far from what they move). Outside the frame, so they
+            cover nothing; from a tablet up, and only when there is something
+            to scroll — a phone swipes, and its margins are too narrow. */}
+        {(canScrollPrev || canScrollNext) && (
+          <>
+            <div
+              className={cn(
+                "col-[1] hidden items-center justify-center md:flex",
+                title ? "md:row-[4/-1]" : "md:row-[3/-1]",
+              )}
+            >
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                disabled={!canScrollPrev}
+                aria-label={prevLabel}
+                className={cn(BUTTON, "border border-sky bg-cream")}
+              >
+                ←
+              </button>
+            </div>
+            <div
+              className={cn(
+                "col-[-2/-1] hidden items-center justify-center md:flex",
+                title ? "md:row-[4/-1]" : "md:row-[3/-1]",
+              )}
+            >
+              <button
+                type="button"
+                onClick={() => step(1)}
+                disabled={!canScrollNext}
+                aria-label={nextLabel}
+                className={cn(BUTTON, "border border-sky bg-cream")}
+              >
+                →
+              </button>
+            </div>
+          </>
+        )}
         {/* The tabs, the arrows and "see all": row 1, or 2 under a title. */}
         <div
           data-grid-hole
@@ -298,30 +339,6 @@ export function ProductCarouselCells({
           )}
 
           <div className="flex items-center gap-5">
-            {/* The arrows only when there is something to scroll, and not on
-                a phone, where the cut card already says "swipe". */}
-            {(canScrollPrev || canScrollNext) && (
-              <div className="hidden border border-sky bg-cream md:flex">
-                <button
-                  type="button"
-                  onClick={() => step(-1)}
-                  disabled={!canScrollPrev}
-                  aria-label={prevLabel}
-                  className={cn(BUTTON, "border-r border-sky")}
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  onClick={() => step(1)}
-                  disabled={!canScrollNext}
-                  aria-label={nextLabel}
-                  className={BUTTON}
-                >
-                  →
-                </button>
-              </div>
-            )}
             {/* The whole shop, as a text link in the tabs' type: the next
                 step after the carousel, without competing with the tabs. */}
             <Link
