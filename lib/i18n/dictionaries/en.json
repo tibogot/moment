@@ -714,7 +714,7 @@
   "cookies": {
     "bannerLabel": "Cookie consent",
     "title": "Cookies",
-    "body": "We use strictly necessary cookies for cart, checkout and account features. Analytics and marketing cookies are optional — choose what you are comfortable with.",
+    "body": "The cart and checkout use essential cookies. With your consent, we also measure how the site is used, to improve it.",
     "policy": "Cookie policy",
     "privacy": "Privacy",
     "manage": "Manage",
