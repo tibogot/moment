@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 /**
  * Test bench: the 404 on the 16 / 12 / 4 grid, one version at a time
  * (30 November 2026 — stacked, the grid ran on from one to the next and
- * the screens could not be told apart). `?v=1` to `?v=5`, picked from the
+ * the screens could not be told apart). `?v=1` to `?v=4`, picked from the
  * numbers fixed at the foot of the screen; each is shown as the real page
  * would be, one screen then the footer.
  *
@@ -23,7 +23,9 @@ import { cn } from "@/lib/utils";
  *      split)
  *   3  "404" in one block of 4 × 2 cells, on whole rows (NotFoundCellsFit)
  *   4  "404" as a pattern over the screen (NotFoundScatter)
- *   5  the same, the grid to the screen's edges (NotFoundScatter fullBleed)
+ *
+ * (A fifth, the pattern with the grid to the screen's edges, was dropped on
+ * 30 November 2026.)
  *
  * Not linked, not indexed. The live 404 is version 2 (NotFoundScreen).
  */
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const VERSIONS = 5;
+const VERSIONS = 4;
 
 export default async function NotFoundV2({
   params,
@@ -54,7 +56,6 @@ export default async function NotFoundV2({
         {version === 2 && <NotFoundCellsFit copy={copy} split />}
         {version === 3 && <NotFoundCellsFit copy={copy} />}
         {version === 4 && <NotFoundScatter copy={copy} />}
-        {version === 5 && <NotFoundScatter copy={copy} fullBleed />}
       </div>
       <Footer />
 

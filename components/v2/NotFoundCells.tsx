@@ -65,17 +65,7 @@ const SCATTER: {
 export function NotFoundScatter({
   copy,
   as: Heading = "h1",
-  fullBleed = false,
-}: Omit<NotFoundCellsProps, "split"> & {
-  /**
-   * The grid to the screen's edges (25 November 2026): no side margins, no
-   * bands. The 16 / 12 / 4 cells divide the whole width; the rows, exact
-   * 3/4, run from the navbar's rule — the row above it is cut by the top of
-   * the screen, hidden under the navbar — and the last is cut by the bottom
-   * of the screen, as if the grid ran on past it.
-   */
-  fullBleed?: boolean;
-}) {
+}: Omit<NotFoundCellsProps, "split">) {
   const PLACED =
     "[grid-row:var(--r-sm)] [grid-column:var(--c-sm)] md:[grid-row:var(--r-md)] md:[grid-column:var(--c-md)] lg:[grid-row:var(--r-lg)] lg:[grid-column:var(--c-lg)]";
 
@@ -83,54 +73,21 @@ export function NotFoundScatter({
     <section
       className="relative w-full overflow-hidden bg-cream text-black"
       style={
-        (fullBleed
-          ? {
-              // No margins: the cells divide the whole width. The grid
-              // variables are redefined here, not inherited — they were
-              // computed on .v2 with the margins in.
-              "--grid-margin": "0px",
-              "--s-cell-w": "calc(100cqw / var(--s-cols))",
-              "--s-cell-h": "calc(var(--s-cell-w) * 4 / 3)",
-              // Zero-width margin columns, so cell n is still column n + 1.
-              "--s-grid-columns":
-                "0px repeat(var(--s-cols), minmax(0, 1fr)) 0px",
-              // The digits keep to the whole rows under the navbar.
-              "--field": `round(down, calc(${SCREEN} - var(--grid-band)), var(--s-cell-h))`,
-              height: SCREEN,
-            }
-          : {
-              // Whole rows in the screen, at least half a band left at the
-              // foot.
-              "--field": `round(down, calc(${SCREEN} - 1.5 * var(--grid-band)), var(--s-cell-h))`,
-              height: SCREEN,
-              "--foot": `calc(${SCREEN} - var(--grid-band) - var(--field))`,
-            }) as unknown as CSSProperties
+        {
+          // Whole rows in the screen, at least half a band left at the
+          // foot.
+          "--field": `round(down, calc(${SCREEN} - 1.5 * var(--grid-band)), var(--s-cell-h))`,
+          height: SCREEN,
+          "--foot": `calc(${SCREEN} - var(--grid-band) - var(--field))`,
+        } as unknown as CSSProperties
       }
     >
-      {fullBleed ? (
-        <>
-          <CellGrid
-            lineClassName="bg-sky"
-            subdivide={2}
-            bands={false}
-            readout={false}
-          />
-          {/* The rows are built from the navbar's rule. */}
-          <span
-            aria-hidden
-            data-grid-anchor
-            className="absolute"
-            style={{ top: "var(--grid-band)" }}
-          />
-        </>
-      ) : (
-        <CellGrid
-          lineClassName="bg-sky"
-          subdivide={2}
-          bottomBand="var(--foot)"
-          readout={false}
-        />
-      )}
+      <CellGrid
+        lineClassName="bg-sky"
+        subdivide={2}
+        bottomBand="var(--foot)"
+        readout={false}
+      />
 
       {/* The field: whole rows only; a row past it is clipped whole. */}
       <div
