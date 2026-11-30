@@ -112,6 +112,6 @@ Dans le périmètre convenu. Les cases cochées sont faites.
   de Rond Carré, et un post sur leur fiche Google, avec lien vers moment-lab.be.
   Pas sur la carte « Où nous trouver », qui ne liste que les points de vente.
 - **Pages légales** : réécrites en FR/NL/EN le 5 novembre 2026. À confirmer :
-  la division du tribunal de l'entreprise (francophone supposée, `lib/legal.ts`),
+  la division du tribunal de l'entreprise (néerlandophone depuis le 30 nov., siège à Meise, `lib/legal.ts`),
   les durées de conservation, la liste des sous-traitants, et une relecture par
   un juriste avant la mise en ligne.

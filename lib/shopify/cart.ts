@@ -329,7 +329,7 @@ function mapCartNode(locale: Locale, node: RawCart): Cart {
             ? ""
             : merchandise.title,
         imageUrl: merchandise.image?.url ?? null,
-        imageAlt: merchandise.image?.altText ?? merchandise.product.title,
+        imageAlt: merchandise.image?.altText || merchandise.product.title,
         price: formatPrice(
           locale,
           merchandise.price.amount,

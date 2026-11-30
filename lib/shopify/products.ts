@@ -108,7 +108,7 @@ export function mapProductNode(
     description: node.description,
     shortDescription: node.shortDescription?.value?.trim() ?? "",
     imageUrl: node.featuredImage?.url ?? null,
-    imageAlt: node.featuredImage?.altText ?? node.title,
+    imageAlt: node.featuredImage?.altText || node.title,
     price,
     priceAmount: amount,
     currencyCode,
@@ -131,7 +131,7 @@ function mapProductImages(
 ): ShopifyProductImage[] {
   const gallery = (node.images?.edges ?? []).map(({ node: image }) => ({
     url: image.url,
-    altText: image.altText ?? node.title,
+    altText: image.altText || node.title,
   }));
 
   if (gallery.length > 0) return gallery;
@@ -140,7 +140,7 @@ function mapProductImages(
     return [
       {
         url: node.featuredImage.url,
-        altText: node.featuredImage.altText ?? node.title,
+        altText: node.featuredImage.altText || node.title,
       },
     ];
   }

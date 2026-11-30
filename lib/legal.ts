@@ -8,16 +8,17 @@
  */
 
 /**
- * The register of legal persons and the court that keeps it. A company with
- * its seat in Forest is registered with the enterprise court of Brussels; which
- * of the two Brussels courts (French- or Dutch-speaking) follows the language
- * of the articles of association — French is assumed, confirm against the
- * statutes.
+ * The register of legal persons and the court that keeps it (corrected 30
+ * November 2026, from the KBO): the registered seat is in Meise, not Forest —
+ * Forest is the establishment unit, the atelier. Meise is in Halle-Vilvoorde,
+ * not a language-facility commune, whose companies are filed with the
+ * Dutch-speaking enterprise court of Brussels; the KBO also lists the
+ * company's names in Dutch. The KBO page does not print the court itself.
  */
 export const COMPANY_REGISTRY = {
-  fr: "RPM Bruxelles, division francophone",
-  nl: "RPR Brussel, Franstalige afdeling",
-  en: "RLE Brussels, French-speaking division",
+  fr: "RPM Bruxelles, division néerlandophone",
+  nl: "RPR Brussel, Nederlandstalige afdeling",
+  en: "RLE Brussels, Dutch-speaking division",
 } as const;
 
 /** Who serves the site. Not required by Belgian law, but cheap to say. */

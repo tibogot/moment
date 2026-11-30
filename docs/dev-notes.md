@@ -288,7 +288,7 @@ the system.
 2026 in FR/NL/EN: register and host on the legal notice, a full art. 13 GDPR
 privacy policy, an exact cookie list, and terms with withdrawal by product type,
 legal guarantee, mediation, governing law and the model withdrawal form. Still
-to confirm: the register division (French-speaking assumed, `lib/legal.ts`),
+to confirm: the register division (Dutch-speaking since 30 Nov, from the Meise seat, `lib/legal.ts`),
 the retention periods, the processors list (Resend's legal entity), that every
 newsletter email will carry an unsubscribe link, and a lawyer's read. The
 cookie banner asks only about categories in use — analytics once
