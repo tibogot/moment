@@ -4,6 +4,7 @@ import { HeroParallaxImage } from "@/components/HeroParallaxImage";
 import { CellGrid } from "@/components/v2/CellGrid";
 import { SlowHeroLayer } from "@/components/v2/SlowHeroLayer";
 import { VeilToggle } from "@/components/v2/VeilToggle";
+import { cn } from "@/lib/utils";
 
 type PhotoHeroProps = {
   /** The brand's signature, shown small in brackets: "Life is moments". */
@@ -53,6 +54,8 @@ export function PhotoHero({
   veil = true,
 }: PhotoHeroProps) {
   const light = tone === "light";
+  /** White type straight on the photo, no veil: dim it and halo the type. */
+  const dim = !light && !veil;
   const line = signature.replace(/\s+/g, " ").trim();
   const words = lead
     .split(/\s*[·•|]\s*/)
@@ -73,7 +76,15 @@ export function PhotoHero({
           veil, and the slogan, rise slower than the page (SlowHeroLayer);
           the frame stays with the page. The photo's own drift is off. */}
       <SlowHeroLayer>
-        <HeroParallaxImage src={image} blurDataURL={blurDataURL} drift={0} />
+        <HeroParallaxImage
+          src={image}
+          blurDataURL={blurDataURL}
+          drift={0}
+          // White type with no veil (30 November 2026): the photo itself a
+          // touch darker — a print a little less exposed, not a layer on
+          // top — so the type holds on its light parts.
+          className={dim ? "brightness-90" : undefined}
+        />
         {veil && !light && (
           <div
             aria-hidden
@@ -97,7 +108,16 @@ export function PhotoHero({
         readout={false}
       />
 
-      <SlowHeroLayer className="flex flex-col items-center justify-center px-(--grid-inset) text-center">
+      <SlowHeroLayer
+        className={cn(
+          "flex flex-col items-center justify-center px-(--grid-inset) text-center",
+          // And a wide, faint halo round the letters only, so they stand
+          // off a busy patch of the photo. A filter, not text-shadow: the
+          // CSS reveal paints the letters as a clipped background, which a
+          // text-shadow would cover.
+          dim && "hero-halo",
+        )}
+      >
         {/* The owners' words (30 November 2026, a trial): the Studio's line
             "Brunch · Lunch · Catering · Coffee Cart · Delivery", cut on its
             dots and stacked, one word a line, at headline size — each

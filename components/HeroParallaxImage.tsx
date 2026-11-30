@@ -28,6 +28,8 @@ type HeroParallaxImageProps = {
    * layer instead, and the two together read as one faster parallax.
    */
   drift?: number;
+  /** Classes for the frame — the home's slight dimming of its photo. */
+  className?: string;
 };
 
 export function HeroParallaxImage({
@@ -36,6 +38,7 @@ export function HeroParallaxImage({
   alt = "",
   sizes = GRID_VIEWPORT_IMAGE_SIZES,
   drift = 11.5,
+  className,
 }: HeroParallaxImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -74,7 +77,10 @@ export function HeroParallaxImage({
   );
 
   return (
-    <div ref={containerRef} className="absolute inset-0 overflow-hidden">
+    <div
+      ref={containerRef}
+      className={`absolute inset-0 overflow-hidden ${className ?? ""}`}
+    >
       <div
         ref={imageRef}
         className="absolute inset-x-0 top-[-15%] h-[130%] will-change-transform"
