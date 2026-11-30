@@ -5,7 +5,7 @@ import { CalendarCells } from "@/components/v2/CalendarCells";
 import { IntroCells } from "@/components/v2/IntroCells";
 import { OfferTrio } from "@/components/v2/OfferCards";
 import { PhotoHero } from "@/components/v2/PhotoHero";
-import { PausePhoto } from "@/components/v2/PausePhoto";
+import { PinnedStatement } from "@/components/v2/PinnedStatement";
 import { OrderRulesNote } from "@/components/OrderRulesNote";
 import { getZoneTable } from "@/lib/shopify/zones";
 import { ProductCarouselCells } from "@/components/v2/ProductCarouselCells";
@@ -44,9 +44,6 @@ import eventsImage from "@/public/images/onur-kaya.jpg";
 // enlarged until they send the originals; Studio uploads replace them.
 import kitchenImage from "@/public/images/moment-salads-crate.jpg";
 import deliveryImage from "@/public/images/moment-delivery-boxes.jpg";
-// A placeholder until a photo is chosen in the Studio: the bundled photos of
-// the house are portraits under 1000px wide, soft at full screen.
-import pauseImage from "@/public/images/svitlana.jpg";
 
 /**
  * The home, on the v2 grid since 25 November 2026 (the previous one is at
@@ -294,12 +291,10 @@ export default async function Home({
             moved up from near the foot): companies and events are a large
             part of the business, as the owners' brief says. */}
         {offerTrio}
-        {/* A pause (30 November 2026): one screen of photograph, pinned
-            while La cuisine slides up over it. */}
-        <PausePhoto
-          src={photo(images.pause, pauseImage, 2400)}
-          blurDataURL={images.pause?.lqip}
-        >
+        {/* A pause (30 November 2026): the owners' sentence on their
+            parentheses, pinned under the navbar while La cuisine slides up
+            over it. (A full-screen photo was tried first, the same day.) */}
+        <PinnedStatement text={dict.about.statement.headline}>
           {/* Two beats since La table left (27 November 2026). */}
           <StoryCells
             label={home.kitchen.label}
@@ -310,7 +305,7 @@ export default async function Home({
             // ways are the story the About page tells.
             link={{ href: routes.about, label: home.kitchen.link }}
           />
-        </PausePhoto>
+        </PinnedStatement>
         <StoryCells
           theme="sky"
           imageSide="left"

@@ -95,16 +95,6 @@ export const homePage = defineType({
     }),
 
     defineField({
-      name: "pauseImage",
-      title: "Photo plein écran",
-      type: "image",
-      description:
-        "Une photo seule, sur tout l'écran, entre les services (Événements, Entreprises, Comptoir café) et « La cuisine ». Elle reste en place pendant que la section suivante glisse par-dessus. Pas de texte dessus : choisissez une photo qui se suffit à elle-même, en largeur (paysage). Aujourd'hui, case vide : une photo d'exemple (un pique-nique, gaufres et café), en attendant la vôtre.",
-      options: { hotspot: true },
-      validation: photoRules(2400),
-    }),
-
-    defineField({
       name: "kitchenImage",
       title: "Photo « La cuisine »",
       type: "image",
