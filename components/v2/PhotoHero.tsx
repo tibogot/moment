@@ -4,7 +4,6 @@ import { HeroParallaxImage } from "@/components/HeroParallaxImage";
 import { CellGrid } from "@/components/v2/CellGrid";
 import { SlowHeroLayer } from "@/components/v2/SlowHeroLayer";
 import { VeilToggle } from "@/components/v2/VeilToggle";
-import { cn } from "@/lib/utils";
 
 type PhotoHeroProps = {
   /** The brand's signature, shown small in brackets: "Life is moments". */
@@ -23,12 +22,6 @@ type PhotoHeroProps = {
    * globals.css). Set in the Studio, "Page d'accueil".
    */
   tone?: "dark" | "light";
-  /**
-   * A light dark veil over the photo, a band under the navbar and a soft
-   * centre, so white type reads on a busy or bright photo. Dark tone only.
-   * `?veil=off` in the address hides it, to compare (temporary).
-   */
-  veil?: boolean;
 };
 
 /**
@@ -51,11 +44,8 @@ export function PhotoHero({
   image,
   blurDataURL,
   tone = "dark",
-  veil = true,
 }: PhotoHeroProps) {
   const light = tone === "light";
-  /** White type straight on the photo, no veil: dim it and halo the type. */
-  const dim = !light && !veil;
   const line = signature.replace(/\s+/g, " ").trim();
   const words = lead
     .split(/\s*[·•|]\s*/)
@@ -80,12 +70,12 @@ export function PhotoHero({
           src={image}
           blurDataURL={blurDataURL}
           drift={0}
-          // White type with no veil (30 November 2026): the photo itself a
-          // touch darker — a print a little less exposed, not a layer on
-          // top — so the type holds on its light parts.
-          className={dim ? "brightness-90" : undefined}
         />
-        {veil && !light && (
+        {/* Under white type, always (30 November 2026: no longer a Studio
+            setting): a light dark veil, a band under the navbar and a soft
+            centre, so the type reads on a busy or bright photo.
+            `?veil=off` in the address hides it, to compare (temporary). */}
+        {!light && (
           <div
             aria-hidden
             className="hero-veil pointer-events-none absolute inset-0"
@@ -108,16 +98,9 @@ export function PhotoHero({
         readout={false}
       />
 
-      <SlowHeroLayer
-        className={cn(
-          "flex flex-col items-center justify-center px-(--grid-inset) text-center",
-          // And a wide, faint halo round the letters only, so they stand
-          // off a busy patch of the photo. A filter, not text-shadow: the
-          // CSS reveal paints the letters as a clipped background, which a
-          // text-shadow would cover.
-          dim && "hero-halo",
-        )}
-      >
+      {/* No shadow or halo on the type (30 November 2026: it looks cheap);
+          the veil is what makes it read. */}
+      <SlowHeroLayer className="flex flex-col items-center justify-center px-(--grid-inset) text-center">
         {/* The owners' words (30 November 2026, a trial): the Studio's line
             "Brunch · Lunch · Catering · Coffee Cart" (Delivery dropped the same day: a way of ordering, not an offer), cut on its
             dots and stacked, one word a line, at the hero size (text-hero) — each

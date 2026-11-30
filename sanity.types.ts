@@ -262,7 +262,6 @@ export type HomePage = {
     _type: "image";
   };
   heroTone?: "dark" | "light";
-  heroVeil?: boolean;
   kitchenImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -305,6 +304,13 @@ export type HomePage = {
     crop?: SanityImageCrop;
     _type: "image";
   };
+  shopMenuImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
 };
 
 export type FaqPage = {
@@ -319,6 +325,13 @@ export type FaqPage = {
     _type: "faqStep";
     _key: string;
   }>;
+  orderingImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
   questions?: Array<{
     question?: LocaleString;
     answer?: LocaleText;
@@ -759,14 +772,13 @@ export type PastEventsQueryResult = Array<{
 
 // Source: lib/sanity/queries.ts
 // Variable: homePageQuery
-// Query: *[_id == "homePage"][0] {  heroHeadline,  heroLead,  heroImage { ..., "lqip": asset->metadata.lqip },  heroTone,  heroVeil,  kitchenImage,  deliveryImage,  hostingImage,  eventsImage,  companiesImage,  coffeeImage}
+// Query: *[_id == "homePage"][0] {  heroHeadline,  heroLead,  heroImage { ..., "lqip": asset->metadata.lqip },  heroTone,  kitchenImage,  deliveryImage,  hostingImage,  eventsImage,  companiesImage,  coffeeImage}
 export type HomePageQueryResult =
   | {
       heroHeadline: null;
       heroLead: null;
       heroImage: null;
       heroTone: null;
-      heroVeil: null;
       kitchenImage: null;
       deliveryImage: null;
       hostingImage: null;
@@ -790,7 +802,6 @@ export type HomePageQueryResult =
         lqip: string | null;
       } | null;
       heroTone: "dark" | "light" | null;
-      heroVeil: boolean | null;
       kitchenImage: {
         asset?: SanityImageAssetReference;
         media?: unknown;
@@ -889,11 +900,38 @@ export type CoffeePageQueryResult =
   | null;
 
 // Source: lib/sanity/queries.ts
+// Variable: aboutPageQuery
+// Query: *[_id == "aboutPage"][0] {  wideImage,  storyImage,  pairFirstImage,  pairSecondImage,  closingImage}
+export type AboutPageQueryResult = {
+  wideImage: null;
+  storyImage: null;
+  pairFirstImage: null;
+  pairSecondImage: null;
+  closingImage: null;
+} | null;
+
+// Source: lib/sanity/queries.ts
+// Variable: navPhotosQuery
+// Query: {  "shop": *[_id == "homePage"][0].shopMenuImage,  "aboutFirst": *[_id == "aboutPage"][0].menuFirstImage,  "aboutSecond": *[_id == "aboutPage"][0].menuSecondImage}
+export type NavPhotosQueryResult = {
+  shop: null | {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  aboutFirst: null;
+  aboutSecond: null;
+};
+
+// Source: lib/sanity/queries.ts
 // Variable: faqPageQuery
-// Query: *[_id == "faqPage"][0] {  steps[]{ _key, title, body },  "questions": questions[hidden != true]{ _key, question, answer }}
+// Query: *[_id == "faqPage"][0] {  steps[]{ _key, title, body },  orderingImage,  "questions": questions[hidden != true]{ _key, question, answer }}
 export type FaqPageQueryResult =
   | {
       steps: null;
+      orderingImage: null;
       questions: null;
     }
   | {
@@ -902,6 +940,13 @@ export type FaqPageQueryResult =
         title: LocaleString | null;
         body: LocaleText | null;
       }> | null;
+      orderingImage: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      } | null;
       questions: Array<{
         _key: string;
         question: LocaleString | null;
@@ -978,10 +1023,12 @@ declare global {
     '*[_type == "menu" && slug.current == $slug][0] {\n  \n  _id,\n  title,\n  slug,\n  format,\n  summary,\n  pricePerPerson,\n  priceNote,\n  minGuests,\n  maxGuests,\n  leadTimeDays,\n  includes,\n  excludes,\n  dietaryNote,\n  image\n,\n  \n  courses[]{\n    _key,\n    title,\n    items\n  }\n\n}': MenuBySlugQueryResult;
     '*[_type == "menu" && defined(slug.current)]{\n  "slug": slug.current\n}': MenuSlugsQueryResult;
     '*[_type == "pastEvent" && defined(images[0].asset)] | order(coalesce(featured, false) desc, date desc) {\n  \n  _id,\n  occasion,\n  guests,\n  commune,\n  venue,\n  date,\n  client,\n  note,\n  featured,\n  images,\n  menu->{ title, "slug": slug.current },\n  article->{ title, language, "slug": slug.current }\n\n}': PastEventsQueryResult;
-    '*[_id == "homePage"][0] {\n  heroHeadline,\n  heroLead,\n  heroImage { ..., "lqip": asset->metadata.lqip },\n  heroTone,\n  heroVeil,\n  kitchenImage,\n  deliveryImage,\n  hostingImage,\n  eventsImage,\n  companiesImage,\n  coffeeImage\n}': HomePageQueryResult;
+    '*[_id == "homePage"][0] {\n  heroHeadline,\n  heroLead,\n  heroImage { ..., "lqip": asset->metadata.lqip },\n  heroTone,\n  kitchenImage,\n  deliveryImage,\n  hostingImage,\n  eventsImage,\n  companiesImage,\n  coffeeImage\n}': HomePageQueryResult;
     '*[_id == "eventsPage"][0] {\n  firstImage,\n  secondImage\n}': EventsPageQueryResult;
     '*[_id == "coffeePage"][0] {\n  firstImage,\n  secondImage\n}': CoffeePageQueryResult;
-    '*[_id == "faqPage"][0] {\n  steps[]{ _key, title, body },\n  "questions": questions[hidden != true]{ _key, question, answer }\n}': FaqPageQueryResult;
+    '*[_id == "aboutPage"][0] {\n  wideImage,\n  storyImage,\n  pairFirstImage,\n  pairSecondImage,\n  closingImage\n}': AboutPageQueryResult;
+    '{\n  "shop": *[_id == "homePage"][0].shopMenuImage,\n  "aboutFirst": *[_id == "aboutPage"][0].menuFirstImage,\n  "aboutSecond": *[_id == "aboutPage"][0].menuSecondImage\n}': NavPhotosQueryResult;
+    '*[_id == "faqPage"][0] {\n  steps[]{ _key, title, body },\n  orderingImage,\n  "questions": questions[hidden != true]{ _key, question, answer }\n}': FaqPageQueryResult;
     '*[_type == "partner" && visible != false] | order(name asc) {\n  _id,\n  name,\n  kind,\n  street,\n  postalCode,\n  city,\n  url,\n  offer,\n  location\n}': PartnersQueryResult;
     '*[_type == "testimonial" && visible != false && defined(quote.fr) && defined(name)] | order(coalesce(order, 9999) asc, _createdAt desc)[0...12] {\n  _id,\n  quote,\n  name,\n  company\n}': TestimonialsQueryResult;
     '*[_id == "practicalInfo"][0] {\n  phone,\n  email,\n  opensAt,\n  closesAt,\n  openDays,\n  instagram,\n  facebook\n}': PracticalInfoQueryResult;

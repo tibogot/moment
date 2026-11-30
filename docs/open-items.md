@@ -49,8 +49,8 @@ Tout est dans le message final du 30 novembre (à envoyer par Ononto).
 ## 3. À faire de notre côté, avant la mise en ligne
 
 - [ ] Vérification sur un vrai iPhone (Safari) : accueil, panier, menu.
-- [ ] Nettoyer les pages de test (`/v1`, `/v2/*`) : garder seulement ce qui
-      sert encore à comparer.
+- [ ] Pages de test (`/v1`, `/v2/*`) : on n'y touche pas tant que le designer
+      ne le demande pas (30 nov.) ; à faire au plus tard la veille du lancement.
 - [ ] Clé Resend en production et test réel des formulaires.
 - [ ] Commande test réelle, puis remboursée : livraison avec créneau, retrait,
       Bancontact, numéro de TVA.

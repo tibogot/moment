@@ -1213,13 +1213,6 @@ html:has([data-hero-tone="light"]) [data-nav-logo] {
   filter: brightness(0);
 }
 
-/* The home hero's type on a photo with no veil (PhotoHero, 30 November
-   2026): a wide faint halo, then a tight one, round the letters only. */
-.hero-halo {
-  filter: drop-shadow(0 0 22px rgb(0 0 0 / 0.32))
-    drop-shadow(0 0 4px rgb(0 0 0 / 0.22));
-}
-
 /* The hero's veil, hidden with ?veil=off to compare (VeilToggle). */
 html[data-hero-veil="off"] .hero-veil {
   display: none;

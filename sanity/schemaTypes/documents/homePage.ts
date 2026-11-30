@@ -83,7 +83,7 @@ export const homePage = defineType({
       title: "La photo d'ouverture est…",
       type: "string",
       description:
-        "« Sombre » (texte et menu en blanc) convient à la plupart des photos, avec le voile ci-dessous. Après avoir changé la photo ou ce réglage, vérifiez sur le site, sur ordinateur et sur téléphone, que la signature et le menu se lisent bien.",
+        "« Sombre » (texte et menu en blanc) convient à la plupart des photos : un voile sombre très léger est posé dessus pour que le texte et le menu blancs se lisent. Après avoir changé la photo ou ce réglage, vérifiez sur le site, sur ordinateur et sur téléphone, que la signature et le menu se lisent bien.",
       options: {
         list: [
           { title: "Sombre : texte et menu en blanc", value: "dark" },
@@ -92,15 +92,6 @@ export const homePage = defineType({
         layout: "radio",
       },
       initialValue: "dark",
-    }),
-
-    defineField({
-      name: "heroVeil",
-      title: "Assombrir légèrement la photo",
-      type: "boolean",
-      description:
-        "Un voile sombre très léger, plus marqué au centre, pour que le texte et le menu blancs se lisent partout. Seulement avec « Sombre ». Décochez si la photo est déjà assez foncée.",
-      initialValue: true,
     }),
 
     defineField({
