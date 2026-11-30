@@ -65,6 +65,11 @@
  *               line-height 0.95, 7vw on a phone and min(4.4vw, 7svh) from a
  *               tablet up (~63px at 1440) (titles step 1, 29 November 2026).
  *
+ *   text-hero  the home hero's stacked words (Brunch / Lunch / …), between
+ *               the two: Owners Narrow Bold, uppercase, line-height 0.92,
+ *               9vw on a phone and min(6vw, 9.5svh) from a tablet up (~86px
+ *               at 1440) (30 November 2026).
+ *
  *   text-display   the bigger title — each page's own title (Nos produits,
  *               Événements, À propos, Contact, the legal pages…). Owners
  *               Narrow Bold, uppercase, line-height 0.9, 11vw on a phone and
@@ -127,6 +132,18 @@
   @media (width >= 48rem) {
     /* Never under the phone's size: a tablet's cells are narrow. */
     font-size: max(35px, calc(var(--s-cell-w) * 0.55));
+  }
+}
+
+@utility text-hero {
+  font-family: var(--font-face-owners-narrow-bold), sans-serif;
+  font-size: 9vw;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+
+  @media (width >= 48rem) {
+    font-size: min(6vw, 9.5svh);
   }
 }
 

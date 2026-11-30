@@ -3,7 +3,7 @@
  * The type scale's guard (29 November 2026): lists every font size typed by
  * hand — `text-[14px]`, `md:text-[1.2rem]`, `text-[length:…]`,
  * `text-(length:…)`, `fontSize: 14` — in the files the site actually renders,
- * instead of one of the named styles in app/globals.css (text-display,
+ * instead of one of the named styles in app/globals.css (text-hero, text-display,
  * -headline, -title, -heading, -body, -body-small, -caption, -fine, -label,
  * -button, -badge, -card-title, -card-meta).
  *
