@@ -296,6 +296,9 @@ export default async function Home({
           title={home.kitchen.title}
           body={home.kitchen.body}
           src={photo(images.kitchen, kitchenImage)}
+          // Where to read more (30 November 2026): the atelier and its
+          // ways are the story the About page tells.
+          link={{ href: routes.about, label: home.kitchen.link }}
         />
         <StoryCells
           theme="sky"
@@ -304,6 +307,8 @@ export default async function Home({
           title={home.delivery.title}
           body={home.delivery.body}
           src={photo(images.delivery, deliveryImage)}
+          // Zones, fees, slots and collection, with the live figures.
+          link={{ href: routes.faq, label: home.delivery.link }}
         />
         {/* The owners' four collections, a second way into the shop halfway
             down the page. */}

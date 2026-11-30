@@ -3,6 +3,7 @@ import { CdnImage as Image } from "@/components/CdnImage";
 import TextReveal from "@/components/TextReveal";
 import { CellGrid } from "@/components/v2/CellGrid";
 import { LabelMark } from "@/components/v2/LabelMark";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 import { RowSnap } from "@/components/v2/RowSnap";
 import { REVEAL_BLOCK, REVEAL_BLOCK_ON_SKY } from "@/lib/colors";
 import { cn } from "@/lib/utils";
@@ -17,6 +18,12 @@ type StoryCellsProps = {
   imageSide?: "left" | "right";
   /** The middle one of the three is on sky, as on the live home. */
   theme?: "cream" | "sky";
+  /**
+   * Where to read more, under the text (30 November 2026: the two home
+   * beats were dead ends). A text link, not the sky button — that stays
+   * for the page's main actions.
+   */
+  link?: { href: string; label: string };
 };
 
 /**
@@ -48,6 +55,7 @@ export function StoryCells({
   body,
   src,
   imageSide = "right",
+  link,
   theme = "cream",
 }: StoryCellsProps) {
   const sky = theme === "sky";
@@ -138,6 +146,20 @@ export function StoryCells({
               >
                 <p className="text-body max-w-[52ch] text-pretty">{body}</p>
               </TextReveal>
+              {link && (
+                <Link
+                  href={link.href}
+                  className="text-label group inline-flex items-center gap-2 self-start"
+                >
+                  <span className="animated-underline">{link.label}</span>
+                  <span
+                    className="transition-transform duration-500 group-hover:translate-x-1.5"
+                    aria-hidden
+                  >
+                    &rarr;
+                  </span>
+                </Link>
+              )}
             </div>
           </RowSnap>
         </div>

@@ -85,12 +85,14 @@
     "kitchen": {
       "label": "De keuken",
       "title": "In ons atelier in Vorst",
-      "body": "Al onze producten worden bereid in ons atelier in Vorst, waar we ook onze sappen koud persen. We kiezen verse ingrediënten met zorg en werken met uitstekende ambachtelijke bakkerijen voor het brood van onze bagels, sandwiches en toasts."
+      "body": "Al onze producten worden bereid in ons atelier in Vorst, waar we ook onze sappen koud persen. We kiezen verse ingrediënten met zorg en werken met uitstekende ambachtelijke bakkerijen voor het brood van onze bagels, sandwiches en toasts.",
+      "link": "Ons verhaal"
     },
     "delivery": {
       "label": "Levering",
       "title": "Wij leveren bij u",
-      "body": "We leveren uw bestellingen met zorg in heel België, op de gekozen datum en het gekozen tijdslot. Thuis, op kantoor of op de locatie van uw evenement: uw producten komen vers en klaar om te proeven aan."
+      "body": "We leveren uw bestellingen met zorg in heel België, op de gekozen datum en het gekozen tijdslot. Thuis, op kantoor of op de locatie van uw evenement: uw producten komen vers en klaar om te proeven aan.",
+      "link": "Hoe werkt het?"
     },
     "hosting": {
       "label": "De tafel",

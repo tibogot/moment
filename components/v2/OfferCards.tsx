@@ -83,7 +83,9 @@ export function OfferCards({ title, cards }: OfferCardsProps) {
         >
           {cards.slice(0, 3).map((card, index) => (
             <Link
-              key={card.href}
+              // By title: two cards may lead to the same page (30 November
+              // 2026, Entreprises & catering and Événements both to /events).
+              key={card.title}
               href={card.href}
               className={cn(
                 "collection-card group grid w-[calc(var(--s-cell-w)*3)] min-w-0 shrink-0 snap-start grid-rows-[3fr_1fr] border-r border-sky transition-colors duration-500 md:w-auto md:grid-rows-[4fr_1fr] md:border-r-0",
@@ -180,7 +182,9 @@ export function OfferTrio({ title, cards }: OfferCardsProps) {
         <ul className="col-[2/span_4] row-[2/-2] flex min-w-0 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:col-[2/span_12] md:grid md:grid-cols-3 md:overflow-visible lg:col-[2/span_16]">
           {cards.slice(0, 3).map((card) => (
             <li
-              key={card.href}
+              // By title: two cards may lead to the same page (30 November
+              // 2026, Entreprises & catering and Événements both to /events).
+              key={card.title}
               className="w-[calc(var(--s-cell-w)*3)] min-w-0 shrink-0 snap-start p-(--v2-pad) md:w-auto"
             >
               <Link

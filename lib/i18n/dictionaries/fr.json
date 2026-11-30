@@ -85,12 +85,14 @@
     "kitchen": {
       "label": "La cuisine",
       "title": "Dans notre atelier à Forest",
-      "body": "Tous nos produits sont préparés dans notre atelier à Forest, où nous pressons également nos jus à froid. Nous choisissons des ingrédients frais avec soin et travaillons avec des boulangeries artisanales de premier choix pour les pains de nos bagels, sandwichs et toasts."
+      "body": "Tous nos produits sont préparés dans notre atelier à Forest, où nous pressons également nos jus à froid. Nous choisissons des ingrédients frais avec soin et travaillons avec des boulangeries artisanales de premier choix pour les pains de nos bagels, sandwichs et toasts.",
+      "link": "Notre histoire"
     },
     "delivery": {
       "label": "Livraison",
       "title": "Nous vous livrons",
-      "body": "Nous livrons en Belgique vos commandes avec soin, à la date et au créneau choisis. Chez vous, au bureau ou sur le lieu de votre événement, vos produits arrivent frais et prêts à déguster."
+      "body": "Nous livrons en Belgique vos commandes avec soin, à la date et au créneau choisis. Chez vous, au bureau ou sur le lieu de votre événement, vos produits arrivent frais et prêts à déguster.",
+      "link": "Comment ça marche"
     },
     "hosting": {
       "label": "La table",
