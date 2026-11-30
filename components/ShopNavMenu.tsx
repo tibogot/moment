@@ -1,5 +1,6 @@
 "use client";
 
+import type { StaticImageData } from "next/image";
 import { CdnImage as Image } from "@/components/CdnImage";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { useMemo, useState } from "react";
@@ -9,6 +10,8 @@ import { useDictionary } from "@/components/LocaleProvider";
 import { resolveFamilies } from "@/lib/shopify/nav-groups";
 import type { ShopifyCollection, ShopifyProduct } from "@/lib/shopify/queries";
 import { useNavPhotos } from "@/components/NavPhotosProvider";
+import sandwichesImage from "@/public/images/moment-sandwiches.jpg";
+import sweetPotsImage from "@/public/images/moment-sweet-pots.jpg";
 import tableImage from "@/public/images/moment-table.jpg";
 
 type ShopNavMenuProps = {
@@ -16,6 +19,18 @@ type ShopNavMenuProps = {
   products?: ShopifyProduct[];
   collections: ShopifyCollection[];
   onNavigate?: () => void;
+};
+
+/**
+ * The owners' photos for two sub-categories, shown when they are hovered —
+ * their PDF, page 7, in the "Nos produits" menu's structure: "Photo à
+ * retrouver dans l'onglet sweets pots en haut", "Photo dans Bagels &
+ * Sandwiches" (30 November 2026; read first as the collection pages' header,
+ * where they were until then). Before the collection's own Shopify image.
+ */
+const OWNER_PHOTOS: Record<string, StaticImageData> = {
+  "sweet-pots": sweetPotsImage,
+  "bagels-sandwiches": sandwichesImage,
 };
 
 /** Families per row of the menu, each FAMILY_SPAN cells of the 16 wide. */
@@ -75,10 +90,13 @@ export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
      whole shop: the table laid with everything (the home's opening photo),
      not the first family's — "Tout" over a juice read as juices only (28
      November 2026). */
+  const ownerPhoto = hovered ? OWNER_PHOTOS[hovered] : undefined;
   const shown =
-    collections.find((c) => c.handle === hovered && c.imageUrl) ?? null;
+    collections.find(
+      (c) => c.handle === hovered && (ownerPhoto || c.imageUrl),
+    ) ?? null;
   const photo = shown
-    ? { src: shown.imageUrl!, alt: shown.imageAlt }
+    ? { src: ownerPhoto ?? shown.imageUrl!, alt: shown.imageAlt }
     : { src: navPhotos.shop ?? tableImage, alt: "" };
   const photoHref = shown ? routes.collection(shown.handle) : routes.shop;
 

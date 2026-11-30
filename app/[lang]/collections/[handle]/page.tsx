@@ -5,7 +5,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { CellGrid } from "@/components/v2/CellGrid";
 import { PageIntroContent } from "@/components/v2/PageIntroGrid";
 import { ProductGrid } from "@/components/ProductGrid";
-import { ParallaxImage } from "@/components/ParallaxImage";
 import { DEFAULT_LOCALE, toLocale } from "@/lib/i18n/config";
 import { getDictionary, interpolate } from "@/lib/i18n/dictionaries";
 import { routes } from "@/lib/routes";
@@ -15,17 +14,6 @@ import {
   getCollectionByHandle,
   getCollections,
 } from "@/lib/shopify/collections";
-
-/**
- * A photo at the top of a family until its collection has its own in Shopify
- * (the owners' text document, 27 November 2026: "photo à retrouver dans
- * l'onglet Sweet Pots en haut", "photo dans Bagels & Sandwiches"). Their
- * photos, enlarged until the originals arrive.
- */
-const COLLECTION_PHOTOS: Record<string, string> = {
-  "sweet-pots": "/images/moment-sweet-pots.jpg",
-  "bagels-sandwiches": "/images/moment-sandwiches.jpg",
-};
 
 type CollectionPageProps = {
   params: Promise<{ lang: string; handle: string }>;
@@ -87,8 +75,6 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
   if (!collection || handle === HIDDEN_COLLECTION) notFound();
 
   // Shopify's own collection photo first, else the owners' photo for it.
-  const headerPhoto =
-    collection.ownImageUrl ?? COLLECTION_PHOTOS[collection.handle] ?? null;
 
   return (
     <>
@@ -109,9 +95,11 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
       />
 
       {/* On the page's 16 / 12 / 4 grid since 28 November 2026, like the
-          shop: the frame, the title and lead on the cells, the photo as a
-          3/4 block of whole cells (6 by 6 rows on a desktop or a tablet, the
-          full 4 on a phone), then the cards. */}
+          shop: the frame, the title and lead on the cells, then the cards.
+          No photo at the top since 30 November 2026: the owners' two photos
+          ("onglet Sweet Pots", "Bagels & Sandwiches") belong to the "Nos
+          produits" menu (ShopNavMenu), and one page in five with a header
+          photo read as a mistake. */}
       <div className="v2">
         <section
           className="relative w-full bg-cream"
@@ -137,19 +125,6 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
             className="relative grid pb-[14svh]"
             style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
           >
-            {headerPhoto && (
-              <div className="col-[2/span_4] mb-[8svh] p-(--v2-pad) md:col-[2/span_6]">
-                {/* The owners' photos are portraits. */}
-                <div className="relative aspect-3/4 overflow-hidden">
-                  <ParallaxImage
-                    src={headerPhoto}
-                    alt=""
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                    className="absolute inset-0"
-                  />
-                </div>
-              </div>
-            )}
             {/* The cards are h3s; a hidden h2 keeps the outline unbroken. */}
             <h2 className="sr-only">{dict.shop.productsHeading}</h2>
             <ProductGrid
