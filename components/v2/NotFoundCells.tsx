@@ -29,123 +29,6 @@ const CELL_W = "var(--s-cell-w)";
 const CELL_H = "var(--s-cell-h)";
 
 /**
- * The 404 on the 16 / 12 / 4 grid of /v2/systeme (25 November 2026), built
- * from the centred hero there: exactly one screen (SCREEN), the number's
- * rows and the text's under them centred on it as one group, the grid built from them — exact 3/4 cells up to the
- * navbar's band and down to a band of the same height at the bottom, so the
- * rows the two bands cut are cut alike and the screen stays symmetric.
- * Under the number, what happened and the way back, centred on 8 cells (4 on a phone).
- */
-export function NotFoundCells({
-  copy,
-  split = false,
-  as: Heading = "h1",
-}: NotFoundCellsProps) {
-  const style = {
-    // The number (2 rows) and the text (2 rows) as one group, centred on
-    // the screen: a number centred alone left no room for the text under it
-    // inside one screen.
-    "--number-top": `calc(${SCREEN} / 2 - 2 * ${CELL_H})`,
-    height: SCREEN,
-  } as CSSProperties;
-
-  /** A block `span` cells wide, centred across the grid, `cells` from it. */
-  const centred = (span: number | string, from = 0): CSSProperties => ({
-    left: `calc(var(--grid-margin) + (var(--s-cols) / 2 - ${span} / 2 + ${from}) * ${CELL_W})`,
-    width: `calc(${span} * ${CELL_W})`,
-  });
-
-  const digit =
-    "font-owners-narrow-bold text-[length:calc(var(--s-cell-h)*1.6)] leading-none tracking-[-0.01em]";
-
-  return (
-    <section
-      className="relative w-full overflow-hidden bg-cream text-black"
-      style={style}
-    >
-      <CellGrid lineClassName="bg-sky" subdivide={2} readout={false} />
-
-      {/* The anchor the rows are built from: the top of the number's rows.
-          Its own element, never hidden, so the split version measures it too. */}
-      <span
-        aria-hidden
-        data-grid-anchor
-        className="absolute"
-        style={{ top: "var(--number-top)" }}
-      />
-
-      <Heading>
-        <span className="sr-only">{copy.title}</span>
-        {/* One block of 4 × 2 cells: always on a phone, everywhere when not
-            split. */}
-        <span
-          aria-hidden
-          data-grid-hole
-          className={cn(
-            "absolute flex items-center justify-center",
-            split && "md:hidden",
-          )}
-          style={{
-            ...centred(4),
-            top: "var(--number-top)",
-            height: `calc(2 * ${CELL_H})`,
-          }}
-        >
-          <span className={digit}>404</span>
-        </span>
-        {/* Split: each digit its own 2 × 2 block, tablet and desktop. */}
-        {split &&
-          ["4", "0", "4"].map((character, index) => (
-            <span
-              key={index}
-              aria-hidden
-              data-grid-hole
-              className="absolute hidden items-center justify-center md:flex"
-              style={{
-                ...centred(6, index * 2),
-                width: `calc(2 * ${CELL_W})`,
-                top: "var(--number-top)",
-                height: `calc(2 * ${CELL_H})`,
-              }}
-            >
-              <span className={digit}>{character}</span>
-            </span>
-          ))}
-      </Heading>
-
-      {/* What happened and the way back: the 2 rows right under the number,
-          centred on 8 cells (4 on a phone). */}
-      <div
-        data-grid-hole
-        className="absolute flex flex-col items-center justify-center gap-3 p-(--v2-pad) text-center [--span:4] md:[--span:8]"
-        style={{
-          ...centred("var(--span)"),
-          top: `calc(var(--number-top) + 2 * ${CELL_H})`,
-          height: `calc(2 * ${CELL_H})`,
-        }}
-      >
-        <p className="text-button">{copy.eyebrow}</p>
-        <p className="text-body max-w-[40ch]">{copy.lead}</p>
-        <Link href={routes.home} className="group mt-1 inline-flex">
-          {/* The site's own button: sky fill and rule, cream on hover. */}
-          <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
-            <span className="text-button inline-flex items-center gap-2">
-              {copy.back}
-              <span
-                className="transition-transform duration-500 group-hover:translate-x-1.5"
-                aria-hidden
-              >
-                &rarr;
-              </span>
-            </span>
-          </span>
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-/**
  * Where each "404" goes: its row and its first cell (1-based), on a phone
  * (4 cells), a tablet (12) and desktop (16). The digits take that cell and
  * the two to its right. A "404" in a row the screen has no room for is
@@ -436,9 +319,10 @@ export function NotFoundPixels({
 }
 
 /**
- * The 404 of NotFoundCells — each digit its own 2 × 2 block (`split`) or
- * "404" in one block of 4 × 2 — fitted to whole rows (30 November 2026).
- * NotFoundCells builds its rows out from the number, centred on the
+ * The 404 in the middle of the screen — each digit its own 2 × 2 block
+ * (`split`; a phone, 4 cells wide, keeps the one block) or "404" in one
+ * block of 4 × 2 — on whole rows (30 November 2026). It replaced
+ * NotFoundCells, which built its rows out from the number, centred on the
  * screen, so the first and last rows came out cut by the bands. Here, the
  * rule of /v2/systeme and NotFoundScatter: under the navbar's band, as many
  * whole rows of exact 3/4 cells as fit (keeping at least half a band below),

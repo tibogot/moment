@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import {
-  NotFoundCells,
   NotFoundCellsFit,
   NotFoundPixels,
   NotFoundScatter,
@@ -15,17 +14,16 @@ import { cn } from "@/lib/utils";
 /**
  * Test bench: the 404 on the 16 / 12 / 4 grid, one version at a time
  * (30 November 2026 — stacked, the grid ran on from one to the next and
- * the screens could not be told apart). `?v=1` to `?v=7`, picked from the
+ * the screens could not be told apart). `?v=1` to `?v=5`, picked from the
  * numbers fixed at the foot of the screen; each is shown as the real page
  * would be, one screen then the footer.
  *
  *   1  the number drawn in filled cells (NotFoundPixels)
- *   2  each digit in its own 2 × 2 block (NotFoundCells split)
- *   3  "404" in one block of 4 × 2 cells (NotFoundCells)
+ *   2  each digit in its own 2 × 2 block, on whole rows (NotFoundCellsFit
+ *      split)
+ *   3  "404" in one block of 4 × 2 cells, on whole rows (NotFoundCellsFit)
  *   4  "404" as a pattern over the screen (NotFoundScatter)
  *   5  the same, the grid to the screen's edges (NotFoundScatter fullBleed)
- *   6  2 on whole rows, none cut by the bands (NotFoundCellsFit split)
- *   7  3 on whole rows (NotFoundCellsFit)
  *
  * Not linked, not indexed. The live 404 is NotFoundGrid.
  */
@@ -34,7 +32,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const VERSIONS = 7;
+const VERSIONS = 5;
 
 export default async function NotFoundV2({
   params,
@@ -53,12 +51,10 @@ export default async function NotFoundV2({
     <>
       <div className="v2">
         {version === 1 && <NotFoundPixels copy={copy} />}
-        {version === 2 && <NotFoundCells copy={copy} split />}
-        {version === 3 && <NotFoundCells copy={copy} />}
+        {version === 2 && <NotFoundCellsFit copy={copy} split />}
+        {version === 3 && <NotFoundCellsFit copy={copy} />}
         {version === 4 && <NotFoundScatter copy={copy} />}
         {version === 5 && <NotFoundScatter copy={copy} fullBleed />}
-        {version === 6 && <NotFoundCellsFit copy={copy} split />}
-        {version === 7 && <NotFoundCellsFit copy={copy} />}
       </div>
       <Footer />
 
