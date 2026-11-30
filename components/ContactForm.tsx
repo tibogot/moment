@@ -520,6 +520,22 @@ export function ContactForm({
                       </p>
                     </li>
                   ))}
+                  {/* The notice in the fourth column (30 November 2026),
+                      level with the steps' titles: an invisible numeral
+                      keeps the height of the others. */}
+                  {!partner && !booking && (
+                    <li className="min-w-0 px-(--v2-pad)">
+                      <span
+                        aria-hidden
+                        className="text-numeral invisible block"
+                      >
+                        00
+                      </span>
+                      <p className="text-body mt-[2svh] max-w-[30ch]">
+                        {interpolate(t.notice, { days: leadTimeDays })}
+                      </p>
+                    </li>
+                  )}
                 </ol>
               ) : (
                 <ol className="mt-[4svh]">
@@ -549,13 +565,8 @@ export function ContactForm({
               {/* The delivery notice is about catering orders; a venue asking
                   to stock the products is not booking one, and an event has
                   no fixed notice any more (the owners, 27 November 2026). */}
-              {!partner && !booking && (
-                <p
-                  className={cn(
-                    "text-body mt-[4svh] max-w-[36ch]",
-                    stacked && "px-(--v2-pad)",
-                  )}
-                >
+              {!stacked && !partner && !booking && (
+                <p className="text-body mt-[4svh] max-w-[36ch]">
                   {interpolate(t.notice, { days: leadTimeDays })}
                 </p>
               )}
