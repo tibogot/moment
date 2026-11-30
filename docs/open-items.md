@@ -29,7 +29,12 @@ Tout est dans le message final du 30 novembre (à envoyer par Ononto).
 - [ ] **Mentions légales** : division néerlandophone du RPM Bruxelles, à faire
       confirmer par leur comptable.
 - [ ] **Produits** :
-  - photos du Mackerel Toast et du Radish toast ;
+  - photos du Mackerel Toast et du Radish toast. **Cachés du site depuis le
+    30 nov.** (fac0ee9 : tout produit sans photo est caché, pour la
+    conférence de Rond Carré du 2 déc.). Le 1er déc., vérifier dans Shopify
+    si Moment a ajouté les photos : ils reviennent alors tout seuls. Sinon,
+    après la conférence, décider : les remontrer sans photo, ou les laisser
+    cachés jusqu'aux photos ;
   - Yoghurt Bowl : une deuxième option (yaourt grec) avec son prix ;
   - Avocado toast aussi en Lunch ?
   - allergènes à vérifier : ROA (amande), Banana bread (avoine et tag sans
