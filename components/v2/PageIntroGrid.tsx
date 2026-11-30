@@ -1,6 +1,5 @@
-import TextReveal from "@/components/TextReveal";
+import type { CSSProperties } from "react";
 import { CellGrid } from "@/components/v2/CellGrid";
-import { REVEAL_BLOCK } from "@/lib/colors";
 
 type PageIntroGridProps = {
   title: string;
@@ -93,15 +92,16 @@ export function PageIntroContent({
                 : "col-[2/span_3] min-w-0 px-(--v2-pad) text-left md:col-[5/span_8] lg:col-[9/span_8]"
             }
           >
-            <TextReveal
-              blockColor={REVEAL_BLOCK}
-              animateOnScroll={false}
-              delay={0.35}
-            >
-              <p className="text-body max-w-full wrap-break-word text-black">
+            {/* In CSS too, a beat after the title, so the two play as one
+                sequence from the first paint. */}
+            <p className="text-body max-w-full wrap-break-word text-black">
+              <span
+                className="css-reveal"
+                style={{ "--css-reveal-delay": "0.35s" } as CSSProperties}
+              >
                 {lead}
-              </p>
-            </TextReveal>
+              </span>
+            </p>
             {action && (
               <a
                 href={action.href}
