@@ -442,17 +442,25 @@ export async function getAboutPageImages(): Promise<AboutPagePhotos> {
   }
 }
 
-/** The navbar menus' photos: one in "Nos produits", two in "À propos". */
+/**
+ * The navbar menus' photos: one in "Nos produits", two in "À propos", and
+ * two in "Événements" (30 November 2026) — the first photo of the Événements
+ * page and of the Comptoir café page, the two things that menu leads to.
+ */
 export const navPhotosQuery = defineQuery(`{
   "shop": *[_id == "homePage"][0].shopMenuImage,
   "aboutFirst": *[_id == "aboutPage"][0].menuFirstImage,
-  "aboutSecond": *[_id == "aboutPage"][0].menuSecondImage
+  "aboutSecond": *[_id == "aboutPage"][0].menuSecondImage,
+  "events": *[_id == "eventsPage"][0].firstImage,
+  "coffee": *[_id == "coffeePage"][0].firstImage
 }`);
 
 export type NavPhotos = {
   shop: SanityImage | null;
   aboutFirst: SanityImage | null;
   aboutSecond: SanityImage | null;
+  events: SanityImage | null;
+  coffee: SanityImage | null;
 };
 
 /** Never throws: an empty slot, or no document, keeps the built-in photo. */
@@ -460,14 +468,26 @@ export async function getNavPhotos(): Promise<NavPhotos> {
   try {
     const r = await sanityClient.fetch<Partial<
       Record<keyof NavPhotos, SanityImage | null>
-    > | null>(navPhotosQuery, {}, sanityCache("homePage", "aboutPage"));
+    > | null>(
+      navPhotosQuery,
+      {},
+      sanityCache("homePage", "aboutPage", "eventsPage", "coffeePage"),
+    );
     return {
       shop: uploaded(r?.shop),
       aboutFirst: uploaded(r?.aboutFirst),
       aboutSecond: uploaded(r?.aboutSecond),
+      events: uploaded(r?.events),
+      coffee: uploaded(r?.coffee),
     };
   } catch {
-    return { shop: null, aboutFirst: null, aboutSecond: null };
+    return {
+      shop: null,
+      aboutFirst: null,
+      aboutSecond: null,
+      events: null,
+      coffee: null,
+    };
   }
 }
 

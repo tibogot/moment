@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { useDictionary } from "@/components/LocaleProvider";
 import { REVEAL_BLOCK } from "@/lib/colors";
@@ -26,6 +26,13 @@ type AboutNavMenuProps = {
    * closes, so the photographs' reveal plays on each opening, not on mount.
    */
   open?: boolean;
+  /**
+   * Another menu in the same shape (30 November 2026, the Événements menu):
+   * its links, its two photos and its name. Without them, About's.
+   */
+  links?: { key: string; href: string; label: string }[];
+  photos?: [string | StaticImageData, string | StaticImageData];
+  label?: string;
 };
 
 /**
@@ -66,11 +73,28 @@ const ZOOM_DURATION = REVEAL_DURATION;
  * `data-grid-hole`, so the grid draws only the rules between them.
  */
 const ROWS = 3;
-export function AboutNavMenu({ onNavigate, open = false }: AboutNavMenuProps) {
+export function AboutNavMenu({
+  onNavigate,
+  open = false,
+  links,
+  photos,
+  label,
+}: AboutNavMenuProps) {
   const dict = useDictionary();
   const aboutNav = useAboutNav();
   // The Studio's photos ("Page À propos" → Menu), else the built-in ones.
   const navPhotos = useNavPhotos();
+  const items =
+    links ??
+    aboutNav.map(({ key, href }) => ({
+      key,
+      href,
+      label: dict.aboutNav[key],
+    }));
+  const pictures = photos ?? [
+    navPhotos.aboutFirst ?? firstImage,
+    navPhotos.aboutSecond ?? secondImage,
+  ];
   const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
   const blockRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -136,19 +160,19 @@ export function AboutNavMenu({ onNavigate, open = false }: AboutNavMenuProps) {
           }}
         >
           <nav
-            aria-label={dict.nav.about}
+            aria-label={label ?? dict.nav.about}
             data-grid-hole
             className="flex min-w-0 flex-col p-(--v2-pad)"
             style={{ gridColumn: "2 / span 10", gridRow: `1 / span ${ROWS}` }}
           >
-            {aboutNav.map(({ key, href }) => (
+            {items.map(({ key, href, label: itemLabel }) => (
               <Link
                 key={key}
                 href={href}
                 className={linkClassName}
                 onClick={onNavigate}
               >
-                <span className={linkLabelClassName}>{dict.aboutNav[key]}</span>
+                <span className={linkLabelClassName}>{itemLabel}</span>
               </Link>
             ))}
           </nav>
@@ -157,10 +181,7 @@ export function AboutNavMenu({ onNavigate, open = false }: AboutNavMenuProps) {
           padding (--v2-pad) like the carousels' product photos — so the two
           have air between them rather than meeting on one rule. Decorative:
           the links carry the meaning. */}
-          {[
-            navPhotos.aboutFirst ?? firstImage,
-            navPhotos.aboutSecond ?? secondImage,
-          ].map((image, index) => (
+          {pictures.map((image, index) => (
             <div
               key={index}
               aria-hidden

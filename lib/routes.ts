@@ -102,7 +102,17 @@ export const mainNav = [
 ] as const;
 
 /** The two nav entries that open a panel on hover (and link on click). */
-export type NavMenuKey = "shop" | "about";
+export type NavMenuKey = "shop" | "about" | "events";
+
+/**
+ * What sits behind "Événements" in the bar's cell layout (30 November
+ * 2026): the catering and events page, and the Comptoir café — an event
+ * service too, booked on a quote. Labels in `dict.eventsNav`.
+ */
+export const eventsNav = [
+  { key: "events", href: routes.events },
+  { key: "coffee", href: routes.coffee },
+] as const;
 
 /**
  * What sits behind "About".

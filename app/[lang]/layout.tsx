@@ -166,6 +166,8 @@ export default async function RootLayout({
     shop: navPhotoUrl(navPhotos.shop),
     aboutFirst: navPhotoUrl(navPhotos.aboutFirst),
     aboutSecond: navPhotoUrl(navPhotos.aboutSecond),
+    events: navPhotoUrl(navPhotos.events),
+    coffee: navPhotoUrl(navPhotos.coffee),
   };
 
   /*

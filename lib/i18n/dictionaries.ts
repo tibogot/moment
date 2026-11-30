@@ -84,6 +84,7 @@ export async function getDictionary(locale: Locale): Promise<Dictionary> {
  */
 const CLIENT_SECTIONS = [
   "aboutNav",
+  "eventsNav",
   "cart",
   "common",
   "contact",

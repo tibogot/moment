@@ -20,7 +20,7 @@ import {
   getServerCartSnapshot,
   subscribeCartCount,
 } from "@/lib/cart-store";
-import { mainNav, routes, type NavMenuKey } from "@/lib/routes";
+import { eventsNav, mainNav, routes, type NavMenuKey } from "@/lib/routes";
 import { useAboutNav } from "@/components/AboutNavProvider";
 import { useDictionary } from "@/components/LocaleProvider";
 import { interpolate } from "@/lib/i18n/dictionaries";
@@ -229,6 +229,12 @@ export function MobileNavMenu({
     about: aboutNav.map(({ key, href }) => ({
       href,
       label: dict.aboutNav[key],
+    })),
+    // The desktop bar's Événements menu (cell layout); the phone menu lists
+    // Événements and the Comptoir café as links, so this one is never shown.
+    events: eventsNav.map(({ key, href }) => ({
+      href,
+      label: dict.eventsNav[key],
     })),
   };
 

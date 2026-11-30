@@ -5,6 +5,9 @@ import { CellGrid } from "@/components/v2/CellGrid";
 import { SlowHeroLayer } from "@/components/v2/SlowHeroLayer";
 import { VeilToggle } from "@/components/v2/VeilToggle";
 
+/** The hero frame's lines: "sky" always, or "photo" (cream or sky by tone). */
+const HERO_FRAME: "sky" | "photo" = "sky";
+
 type PhotoHeroProps = {
   /** The brand's signature, shown small in brackets: "Life is moments". */
   signature: string;
@@ -91,9 +94,15 @@ export function PhotoHero({
 
       <VeilToggle />
 
-      {/* The frame only: cream over a dark photo, sky over a light one. */}
+      {/* The frame only. Sky since 30 November 2026: with the cream bar
+          kept over the hero (Navbar's NAV_OVER_HERO "solid"), the site's
+          sky lines run on down the photo. Set HERO_FRAME to "photo" for
+          the earlier choice — cream over a dark photo, sky over a light
+          one — which goes with the transparent bar. */}
       <CellGrid
-        lineClassName={light ? "bg-sky" : "bg-cream"}
+        lineClassName={
+          HERO_FRAME === "sky" || light ? "bg-sky" : "bg-cream"
+        }
         cells={false}
         readout={false}
       />

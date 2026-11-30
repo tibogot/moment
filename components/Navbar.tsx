@@ -24,6 +24,7 @@ import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import { GridLines } from "@/components/GridLines";
 
 import { AboutNavMenu } from "@/components/AboutNavMenu";
+import { EventsNavMenu } from "@/components/EventsNavMenu";
 import { ShopNavMenu } from "@/components/ShopNavMenu";
 
 import {
@@ -50,6 +51,59 @@ import { useNavCatalog } from "@/components/NavCatalogProvider";
  * `true` brings back both icons (desktop and phone) and the panel.
  */
 const SHOW_SEARCH = false;
+
+/**
+ * The desktop bar's layout, from 1440px (30 November 2026; both on the
+ * /v2/nav bench):
+ *
+ * - "cells" — version D: each entry a block of two cells that fills sky on
+ *   hover, three a side of the logo, which spans the four middle cells
+ *   (7–10) on the page's centre line: Nos produits · Collaborations ·
+ *   Événements | logo | À propos · Où nous trouver · the tools. The
+ *   Comptoir café moves under an Événements menu (EventsNavMenu).
+ * - "line" — the links as one line of text with an even gap (cells 1–7),
+ *   the logo across 8–9, "Où nous trouver" and the tools in 10–16.
+ *
+ * The phone menu is the same for both.
+ */
+const NAV_LAYOUT: "cells" | "line" = "cells";
+
+/**
+ * Over the home's photo hero: "transparent" lets the photo run under the
+ * bar until the first scroll (the cream sheet scrubs in); "solid" keeps the
+ * cream bar on every page (30 November 2026, tried with the cell layout).
+ */
+const NAV_OVER_HERO: "solid" | "transparent" = "solid";
+
+type DesktopNavItem = {
+  key: "shop" | "collaborations" | "events" | "coffee" | "about" | "findUs";
+  href: string;
+  menu?: NavMenuKey;
+};
+
+/** "line": the bar's words, left of the logo, as before. */
+const LINE_LEFT: DesktopNavItem[] = mainNav
+  .filter((item) => !("side" in item))
+  .map((item) => ({
+    key: item.key,
+    href: item.href,
+    menu: "menu" in item ? item.menu : undefined,
+  }));
+
+/** "cells": three blocks a side of the logo. */
+const CELL_LEFT: DesktopNavItem[] = [
+  { key: "shop", href: routes.shop, menu: "shop" },
+  { key: "collaborations", href: routes.collaborations },
+  { key: "events", href: routes.events, menu: "events" },
+];
+const CELL_RIGHT: DesktopNavItem[] = [
+  { key: "about", href: routes.about, menu: "about" },
+  { key: "findUs", href: routes.findUs },
+];
+
+/** A block of the cell layout: the whole block is the link and the hover. */
+const CELL_LINK_CLASS =
+  "font-owners-medium flex h-full w-full items-center px-(--v2-pad) tracking-wide whitespace-nowrap uppercase transition-colors duration-500 hover:bg-sky aria-expanded:bg-sky";
 
 /* The icons are 20px; their tap area is 40px (29 November 2026, phone QA:
    20 × 20 was half the size a thumb needs). An invisible layer around the
@@ -186,7 +240,8 @@ export function Navbar() {
   // routes these are checked against have no locale on them.
   const barePathname = useBarePathname();
   const lenis = useLenis();
-  const hasTransparentHero = TRANSPARENT_NAV_PATHS.has(barePathname);
+  const hasTransparentHero =
+    NAV_OVER_HERO === "transparent" && TRANSPARENT_NAV_PATHS.has(barePathname);
   const isMobileNav = useSyncExternalStore(
     subscribeMobileNav,
     getMobileNavSnapshot,
@@ -782,6 +837,63 @@ export function Navbar() {
     setOpenNavMenu(null);
   };
 
+  /** Hover and focus on an entry's box: its menu opens, or any menu closes. */
+  const desktopEntryHandlers = (item: DesktopNavItem) =>
+    item.menu
+      ? {
+          onMouseEnter: openNavMenuFor(item.menu),
+          onFocus: openNavMenuFor(item.menu),
+        }
+      : { onMouseEnter: closeNavMenu };
+
+  const desktopLink = (item: DesktopNavItem, className: string) => {
+    const menu = item.menu;
+    if (!menu) {
+      return (
+        <Link href={item.href} className={className} data-nav-link>
+          {dict.nav[item.key]}
+        </Link>
+      );
+    }
+    /* A link that also opens its menu (28 November 2026): hover or focus
+       opens the panel, a click goes to the page. With no hover (a touch
+       screen wide enough for the full bar) the first tap opens the menu
+       and a second one follows the link. */
+    return (
+      <Link
+        href={item.href}
+        className={className}
+        data-nav-link
+        aria-expanded={openNavMenu === menu}
+        aria-haspopup="true"
+        onPointerDown={(event) => {
+          lastPress.current = {
+            touch: event.pointerType === "touch",
+            wasOpen: openNavMenu === menu,
+          };
+        }}
+        onClick={(event) => {
+          // Judged at the press, not now: a touch also fires a
+          // compatibility mouseenter before the click, which would
+          // already have opened the menu.
+          if (lastPress.current.touch && !lastPress.current.wasOpen) {
+            event.preventDefault();
+            withOverlayFocusRelease(() => {
+              setMenuOpen(false);
+              setCartOpen(false);
+              setSearchOpen(false);
+              setOpenNavMenu(menu);
+            });
+            return;
+          }
+          closeNavMenu();
+        }}
+      >
+        {dict.nav[item.key]}
+      </Link>
+    );
+  };
+
   const handleLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (barePathname !== routes.home) return;
 
@@ -935,70 +1047,33 @@ export function Navbar() {
             // nowrap stays: without it a label that outgrows the row folds
             // onto two lines inside a box that still measures as fitting,
             // which hides the problem instead of showing it.
-            className="hidden min-w-0 whitespace-nowrap nav:col-start-2 nav:col-end-9 nav:flex nav:items-center nav:gap-3 nav:pl-(--v2-pad)"
+            className={
+              NAV_LAYOUT === "cells"
+                ? "hidden min-w-0 whitespace-nowrap nav:col-start-2 nav:col-end-8 nav:grid nav:grid-cols-3 nav:self-stretch"
+                : "hidden min-w-0 whitespace-nowrap nav:col-start-2 nav:col-end-9 nav:flex nav:items-center nav:gap-3 nav:pl-(--v2-pad)"
+            }
             style={{ fontSize: "var(--nav-text)" }}
           >
-            {mainNav
-              .filter((item) => !("side" in item))
-              .map((item) =>
-                "menu" in item ? (
-                  <li
-                    key={item.key}
-                    onMouseEnter={openNavMenuFor(item.menu)}
-                    onFocus={openNavMenuFor(item.menu)}
-                  >
-                    {/* A link that also opens its menu (28 November 2026):
-                        hover or focus opens the panel, a click goes to the
-                        page. With no hover — a touch screen wide enough for
-                        the full bar — the first tap opens the menu and a
-                        second one follows the link. */}
-                    <Link
-                      href={item.href}
-                      className={navLinkClassName}
-                      data-nav-link
-                      aria-expanded={openNavMenu === item.menu}
-                      aria-haspopup="true"
-                      onPointerDown={(event) => {
-                        lastPress.current = {
-                          touch: event.pointerType === "touch",
-                          wasOpen: openNavMenu === item.menu,
-                        };
-                      }}
-                      onClick={(event) => {
-                        // Judged at the press, not now: a touch also fires a
-                        // compatibility mouseenter before the click, which
-                        // would already have opened the menu.
-                        if (
-                          lastPress.current.touch &&
-                          !lastPress.current.wasOpen
-                        ) {
-                          event.preventDefault();
-                          withOverlayFocusRelease(() => {
-                            setMenuOpen(false);
-                            setCartOpen(false);
-                            setSearchOpen(false);
-                            setOpenNavMenu(item.menu);
-                          });
-                          return;
-                        }
-                        closeNavMenu();
-                      }}
-                    >
-                      {dict.nav[item.key]}
-                    </Link>
-                  </li>
-                ) : (
-                  <li key={item.key} onMouseEnter={closeNavMenu}>
-                    <Link
-                      href={item.href}
-                      className={navLinkClassName}
-                      data-nav-link
-                    >
-                      {dict.nav[item.key]}
-                    </Link>
-                  </li>
-                ),
-              )}
+            {(NAV_LAYOUT === "cells" ? CELL_LEFT : LINE_LEFT).map(
+              (item, index) => (
+                <li
+                  key={item.key}
+                  {...desktopEntryHandlers(item)}
+                  // Cells: a rule between blocks; the first sits on the
+                  // margin's line, which the bar already draws.
+                  className={
+                    NAV_LAYOUT === "cells"
+                      ? cn("flex", index > 0 && "border-l border-sky")
+                      : undefined
+                  }
+                >
+                  {desktopLink(
+                    item,
+                    NAV_LAYOUT === "cells" ? CELL_LINK_CLASS : navLinkClassName,
+                  )}
+                </li>
+              ),
+            )}
           </ul>
 
           {/* The -1.5px is optical, not layout. The links are uppercase, so
@@ -1011,7 +1086,15 @@ export function Navbar() {
           <Link
             href={routes.home}
             aria-label={dict.nav.home}
-            className="flex justify-center justify-self-center nav:col-start-9 nav:col-end-11 nav:translate-y-[-1.5px]"
+            className={cn(
+              "flex justify-center justify-self-center nav:translate-y-[-1.5px]",
+              NAV_LAYOUT === "cells"
+                ? // Cells 7-10, a rule each side (its own on the left, the
+                  // next block's on the right); the same width of padding
+                  // on the right keeps it on the page's centre line.
+                  "nav:col-start-8 nav:col-end-12 nav:items-center nav:self-stretch nav:justify-self-stretch nav:border-l nav:border-sky nav:pr-(--grid-line)"
+                : "nav:col-start-9 nav:col-end-11",
+            )}
             onMouseEnter={closeNavMenu}
             onClick={handleLogoClick}
           >
@@ -1030,84 +1113,114 @@ export function Navbar() {
           </Link>
 
           <div
-            className="flex items-center gap-4 justify-self-end nav:col-start-11 nav:col-end-18 nav:justify-end nav:pr-(--v2-pad)"
-            onMouseEnter={closeNavMenu}
+            className={
+              NAV_LAYOUT === "cells"
+                ? "flex items-center gap-4 justify-self-end nav:col-start-12 nav:col-end-18 nav:grid nav:grid-cols-3 nav:items-stretch nav:gap-0 nav:self-stretch nav:justify-self-stretch"
+                : "flex items-center gap-4 justify-self-end nav:col-start-11 nav:col-end-18 nav:justify-end nav:pr-(--v2-pad)"
+            }
+            onMouseEnter={NAV_LAYOUT === "cells" ? undefined : closeNavMenu}
           >
-            {/* "Où nous trouver" with the tools, the label alone (the pin
-                beside it left on 28 November 2026). */}
-            {mainNav
-              .filter((item) => "side" in item)
-              .map((item) =>
-                "href" in item ? (
-                  <Link
-                    key={item.key}
-                    href={item.href}
-                    data-nav-link
-                    className="hidden nav:block"
-                    style={{ fontSize: "var(--nav-text)" }}
-                  >
-                    <span className={navLinkClassName}>
-                      {dict.nav[item.key]}
-                    </span>
-                  </Link>
-                ) : null,
+            {/* Cells: À propos and Où nous trouver as blocks. */}
+            {NAV_LAYOUT === "cells" &&
+              CELL_RIGHT.map((item) => (
+                <div
+                  key={item.key}
+                  {...desktopEntryHandlers(item)}
+                  className="hidden border-l border-sky nav:flex"
+                  style={{ fontSize: "var(--nav-text)" }}
+                >
+                  {desktopLink(item, CELL_LINK_CLASS)}
+                </div>
+              ))}
+
+            {/* Line: "Où nous trouver" with the tools, the label alone (the
+                pin beside it left on 28 November 2026). */}
+            {NAV_LAYOUT === "line" &&
+              mainNav
+                .filter((item) => "side" in item)
+                .map((item) =>
+                  "href" in item ? (
+                    <Link
+                      key={item.key}
+                      href={item.href}
+                      data-nav-link
+                      className="hidden nav:block"
+                      style={{ fontSize: "var(--nav-text)" }}
+                    >
+                      <span className={navLinkClassName}>
+                        {dict.nav[item.key]}
+                      </span>
+                    </Link>
+                  ) : null,
+                )}
+
+            {/* The tools: on a phone and in the line layout they sit in the
+                row as before (`contents`); in the cell layout they share
+                the last block, spread across it. */}
+            <div
+              className={
+                NAV_LAYOUT === "cells"
+                  ? "contents nav:flex nav:items-center nav:justify-between nav:border-l nav:border-sky nav:px-(--v2-pad)"
+                  : "contents"
+              }
+              onMouseEnter={NAV_LAYOUT === "cells" ? closeNavMenu : undefined}
+            >
+              {SHOW_SEARCH && (
+                <button
+                  type="button"
+                  aria-label={dict.nav.search}
+                  data-nav-link
+                  className="hidden nav:block"
+                  onClick={() =>
+                    withOverlayFocusRelease(() => {
+                      loadCatalog();
+                      setMenuOpen(false);
+                      setCartOpen(false);
+                      setOpenNavMenu(null);
+                      setSearchOpen(true);
+                    })
+                  }
+                >
+                  <Search style={iconStyle} strokeWidth={2} />
+                </button>
               )}
 
-            {SHOW_SEARCH && (
-              <button
-                type="button"
-                aria-label={dict.nav.search}
+              <Link
+                href={routes.account}
+                aria-label={dict.nav.account}
                 data-nav-link
-                className="hidden nav:block"
-                onClick={() =>
-                  withOverlayFocusRelease(() => {
-                    loadCatalog();
-                    setMenuOpen(false);
-                    setCartOpen(false);
-                    setOpenNavMenu(null);
-                    setSearchOpen(true);
-                  })
-                }
+                className={cn(HIT_AREA, "hidden nav:block")}
               >
-                <Search style={iconStyle} strokeWidth={2} />
-              </button>
-            )}
+                <CircleUserRound style={iconStyle} strokeWidth={2} />
+              </Link>
 
-            <Link
-              href={routes.account}
-              aria-label={dict.nav.account}
-              data-nav-link
-              className={cn(HIT_AREA, "hidden nav:block")}
-            >
-              <CircleUserRound style={iconStyle} strokeWidth={2} />
-            </Link>
-
-            {/* Only the current language, opening onto the others — at every
+              {/* Only the current language, opening onto the others — at every
                 width since 27 November 2026: three codes side by side cost
                 the bar room for something changed once, if ever. */}
-            <CompactLanguageSwitcher />
+              <CompactLanguageSwitcher />
 
-            <button
-              type="button"
-              aria-label={`${dict.nav.cart}${cartCount ? ` (${cartCount})` : ""}`}
-              data-nav-link
-              onClick={() =>
-                withOverlayFocusRelease(() => {
-                  setMenuOpen(false);
-                  setSearchOpen(false);
-                  setOpenNavMenu(null);
-                  setCartOpen(true);
-                })
-              }
-              className={HIT_AREA}
-            >
-              <Handbag style={iconStyle} strokeWidth={2} />
-              {cartCount > 0 && (
-                <span className="font-archivo-light absolute -top-1.5 right-0 text-[10px] leading-none nav:-right-2">
-                  {cartCount}
-                </span>
-              )}
-            </button>
+              <button
+                type="button"
+                aria-label={`${dict.nav.cart}${cartCount ? ` (${cartCount})` : ""}`}
+                data-nav-link
+                onClick={() =>
+                  withOverlayFocusRelease(() => {
+                    setMenuOpen(false);
+                    setSearchOpen(false);
+                    setOpenNavMenu(null);
+                    setCartOpen(true);
+                  })
+                }
+                className={HIT_AREA}
+              >
+                <Handbag style={iconStyle} strokeWidth={2} />
+                {cartCount > 0 && (
+                  <span className="font-archivo-light absolute -top-1.5 right-0 text-[10px] leading-none nav:-right-2">
+                    {cartCount}
+                  </span>
+                )}
+              </button>
+            </div>
           </div>
         </nav>
 
@@ -1124,7 +1237,12 @@ export function Navbar() {
               while Shop's height was still applied read back Shop's height,
               and the panel never shrank. Unstretched, it measures its content. */}
           <div ref={menuInnerRef} className="self-start nav:col-span-full">
-            {shownNavMenu === "about" ? (
+            {shownNavMenu === "events" ? (
+              <EventsNavMenu
+                onNavigate={releaseShopMenuFocus}
+                open={navExpanded && openNavMenu === "events"}
+              />
+            ) : shownNavMenu === "about" ? (
               <AboutNavMenu
                 onNavigate={releaseShopMenuFocus}
                 open={navExpanded && openNavMenu === "about"}

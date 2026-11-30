@@ -11,12 +11,17 @@ export type NavPhotoUrls = {
   shop: string | null;
   aboutFirst: string | null;
   aboutSecond: string | null;
+  /** The Événements menu (30 November 2026): the two pages' first photos. */
+  events: string | null;
+  coffee: string | null;
 };
 
 const NO_PHOTOS: NavPhotoUrls = {
   shop: null,
   aboutFirst: null,
   aboutSecond: null,
+  events: null,
+  coffee: null,
 };
 
 const NavPhotosContext = createContext<NavPhotoUrls>(NO_PHOTOS);
