@@ -5,6 +5,7 @@ import { type CSSProperties, useId, useRef, useState } from "react";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import type { ProductCarouselTab } from "@/components/ProductTabsCarousel";
 import { CellGrid } from "@/components/v2/CellGrid";
+import { LabelMark } from "@/components/v2/LabelMark";
 import { useDictionary } from "@/components/LocaleProvider";
 import { gsap } from "@/lib/gsap";
 import {
@@ -38,6 +39,14 @@ type ProductCarouselCellsProps = {
    * collections", 27 November 2026). It is then the section's h2.
    */
   title?: string;
+  /**
+   * With a title (30 November 2026): the title becomes the section's small
+   * label (the sky mark, as on the reviews and "Pourquoi nous"), with this
+   * sentence under it and `lead` beside it — two rows instead of one large
+   * word on its own.
+   */
+  heading?: string;
+  lead?: string;
   /**
    * An empty row under the cards, inside the section's rule (30 November
    * 2026): the rule otherwise runs a padding under the boxes. The home's two
@@ -75,6 +84,14 @@ type ProductCarouselCellsProps = {
  * its right edge and one under its title, centred on the line like the
  * grid's own.
  */
+/** The section's rows by the extra ones above and below the tabs and cards. */
+const ROWS = [
+  "[--rows:4] md:[--rows:5]",
+  "[--rows:5] md:[--rows:6]",
+  "[--rows:6] md:[--rows:7]",
+  "[--rows:7] md:[--rows:8]",
+] as const;
+
 export function ProductCarouselCells({
   tabs,
   shopLink,
@@ -84,11 +101,17 @@ export function ProductCarouselCells({
   defaultTabId,
   joined = false,
   trailingRow = false,
+  heading,
+  lead,
   shopLinkStyle = "link",
   title,
 }: ProductCarouselCellsProps) {
   const reactId = useId();
   const dictionary = useDictionary();
+  /** Rows above the tabs: none, the title's, or the title's two. */
+  const headRows = title ? (heading ? 2 : 1) : 0;
+  const tabsRow = `${headRows + 1}`;
+  const stripRows = `${headRows + 2} / ${trailingRow ? -2 : -1}`;
   const dietLabels = dictionary.shop.filters.tags;
   const panelId = `${reactId}-carousel`;
   const [activeId, setActiveId] = useState(
@@ -226,28 +249,39 @@ export function ProductCarouselCells({
         topRule={!joined}
       />
       <div
-        className={cn(
-          "relative grid",
-          title
-            ? trailingRow
-              ? "[--rows:6] md:[--rows:7]"
-              : "[--rows:5] md:[--rows:6]"
-            : trailingRow
-              ? "[--rows:5] md:[--rows:6]"
-              : "[--rows:4] md:[--rows:5]",
-        )}
+        className={cn("relative grid", ROWS[headRows + (trailingRow ? 1 : 0)])}
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
           gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
         }}
       >
-        {title && (
+        {title && heading ? (
           <div
             data-grid-hole
-            className="col-[2/span_4] row-[1] flex min-w-0 items-end p-(--v2-pad) md:col-[2/span_12] lg:col-[2/span_16]"
+            className="col-[2/span_4] row-[1/span_2] grid min-w-0 content-end gap-x-(--grid-gutter) gap-y-4 p-(--v2-pad) md:col-[2/span_12] md:grid-cols-12 lg:col-[2/span_16] lg:grid-cols-16"
           >
-            <h2 className="text-title">{title}</h2>
+            <h2 className="text-label flex items-baseline gap-2 md:col-span-12 lg:col-span-16">
+              <LabelMark />
+              {title}
+            </h2>
+            <p className="text-heading max-w-full wrap-break-word md:col-span-6 lg:col-span-7">
+              {heading}
+            </p>
+            {lead && (
+              <p className="text-body text-pretty md:col-span-6 md:self-end lg:col-[9/span_7]">
+                {lead}
+              </p>
+            )}
           </div>
+        ) : (
+          title && (
+            <div
+              data-grid-hole
+              className="col-[2/span_4] row-[1] flex min-w-0 items-end p-(--v2-pad) md:col-[2/span_12] lg:col-[2/span_16]"
+            >
+              <h2 className="text-title">{title}</h2>
+            </div>
+          )
         )}
         {/* One block for the grid over the title, the tabs and the cards (29
             November 2026): the cards are framed boxes of their own, and the
@@ -270,16 +304,8 @@ export function ProductCarouselCells({
         {(canScrollPrev || canScrollNext) && (
           <>
             <div
-              className={cn(
-                "col-[1] hidden items-center justify-center md:flex",
-                title
-                  ? trailingRow
-                    ? "md:row-[3/-2]"
-                    : "md:row-[3/-1]"
-                  : trailingRow
-                    ? "md:row-[2/-2]"
-                    : "md:row-[2/-1]",
-              )}
+              className="col-[1] hidden items-center justify-center md:flex"
+              style={{ gridRow: stripRows }}
             >
               <button
                 type="button"
@@ -292,16 +318,8 @@ export function ProductCarouselCells({
               </button>
             </div>
             <div
-              className={cn(
-                "col-[-2/-1] hidden items-center justify-center md:flex",
-                title
-                  ? trailingRow
-                    ? "md:row-[3/-2]"
-                    : "md:row-[3/-1]"
-                  : trailingRow
-                    ? "md:row-[2/-2]"
-                    : "md:row-[2/-1]",
-              )}
+              className="col-[-2/-1] hidden items-center justify-center md:flex"
+              style={{ gridRow: stripRows }}
             >
               <button
                 type="button"
@@ -318,8 +336,8 @@ export function ProductCarouselCells({
         {/* The tabs, the arrows and "see all": row 1, or 2 under a title. */}
         <div
           data-grid-hole
+          style={{ gridRow: tabsRow }}
           className={cn(
-            title ? "row-[2]" : "row-[1]",
             "col-[2/span_4] flex min-w-0 flex-col justify-end gap-3 p-(--v2-pad) md:col-[2/span_12] md:flex-row md:items-end md:justify-between lg:col-[2/span_16]",
           )}
         >
@@ -411,17 +429,10 @@ export function ProductCarouselCells({
           role={showTabs ? "tabpanel" : undefined}
           aria-labelledby={showTabs ? `${reactId}-tab-${active.id}` : undefined}
           data-grid-hole
+          style={{ gridRow: stripRows, touchAction: "pan-y" }}
           className={cn(
-            title
-              ? trailingRow
-                ? "row-[3/-2]"
-                : "row-[3/-1]"
-              : trailingRow
-                ? "row-[2/-2]"
-                : "row-[2/-1]",
             "relative col-[2/span_4] min-w-0 overflow-hidden md:col-[2/span_12] lg:col-[2/span_16] drag-carousel",
           )}
-          style={{ touchAction: "pan-y" }}
         >
           <ul
             ref={trackRef}

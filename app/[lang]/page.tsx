@@ -265,6 +265,8 @@ export default async function Home({
         {familyTabs.length > 0 && (
           <ProductCarouselCells
             title={home.collections.label}
+            heading={home.collections.heading}
+            lead={home.collections.lead}
             trailingRow
             tabs={familyTabs}
             defaultTabId={familyTabs[0].id}

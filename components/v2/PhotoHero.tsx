@@ -98,17 +98,15 @@ export function PhotoHero({
       />
 
       <SlowHeroLayer className="flex flex-col items-center justify-center px-(--grid-inset) text-center">
-        {line && <p className="text-label">( {line} )</p>}
-
         {/* The owners' words (30 November 2026, a trial): the Studio's line
             "Brunch · Lunch · Catering · Coffee Cart · Delivery", cut on its
-            dots and stacked, one word a line, in the display face — each
+            dots and stacked, one word a line, at headline size — each
             swept in by the CSS block reveal, a beat after the one above.
             A line without dots stays a sentence. */}
         {words.length > 1 ? (
-          <p className="mt-[3svh] flex flex-col items-center">
+          <p className="flex flex-col items-center">
             {words.map((word, index) => (
-              <span key={word} className="text-display block">
+              <span key={word} className="text-headline block">
                 <span
                   className="css-reveal"
                   style={
@@ -124,11 +122,13 @@ export function PhotoHero({
           </p>
         ) : (
           lead && (
-            <p className="text-body mt-[2svh] max-w-[40ch] text-balance">
-              {lead}
-            </p>
+            <p className="text-body max-w-[40ch] text-balance">{lead}</p>
           )
         )}
+
+        {/* The signature under the words (30 November 2026, the user's
+            call): the words say what Moment does, the brackets sign it. */}
+        {line && <p className="text-label mt-[3svh]">( {line} )</p>}
       </SlowHeroLayer>
     </section>
   );
