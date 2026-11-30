@@ -240,6 +240,7 @@ export default async function Home({
               : momentTabs[0]?.id
           }
           shopLink={{ href: routes.shop, label: home.moments.shop }}
+          shopLinkStyle="button"
           soldOutLabel={dict.product.soldOut}
           prevLabel={home.calendar.prev}
           nextLabel={home.calendar.next}
@@ -268,6 +269,7 @@ export default async function Home({
             tabs={familyTabs}
             defaultTabId={familyTabs[0].id}
             shopLink={{ href: routes.shop, label: home.moments.shop }}
+            shopLinkStyle="button"
             soldOutLabel={dict.product.soldOut}
             prevLabel={home.calendar.prev}
             nextLabel={home.calendar.next}

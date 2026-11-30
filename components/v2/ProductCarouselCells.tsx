@@ -44,6 +44,13 @@ type ProductCarouselCellsProps = {
    * carousels; the product page's keeps its tight foot.
    */
   trailingRow?: boolean;
+  /**
+   * "button": the whole shop as the site's sky button (the home's two
+   * carousels, 30 November 2026 — the section's main action, lost as a small
+   * link beside the tabs). "link", the default: the text link (the product
+   * page's "you may also like", where it is secondary).
+   */
+  shopLinkStyle?: "link" | "button";
 };
 
 /**
@@ -77,6 +84,7 @@ export function ProductCarouselCells({
   defaultTabId,
   joined = false,
   trailingRow = false,
+  shopLinkStyle = "link",
   title,
 }: ProductCarouselCellsProps) {
   const reactId = useId();
@@ -363,20 +371,36 @@ export function ProductCarouselCells({
           )}
 
           <div className="flex items-center gap-5">
-            {/* The whole shop, as a text link in the tabs' type: the next
-                step after the carousel, without competing with the tabs. */}
-            <Link
-              href={shopLink.href}
-              className={cn("group inline-flex items-center gap-2", LABEL)}
-            >
-              <span className="animated-underline">{shopLink.label}</span>
-              <span
-                className="transition-transform duration-500 group-hover:translate-x-1.5"
-                aria-hidden
+            {/* The whole shop: the site's sky button where it is the
+                section's main action, else a text link in the tabs' type. */}
+            {shopLinkStyle === "button" ? (
+              <Link href={shopLink.href} className="group inline-flex">
+                <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
+                  <span className="text-button inline-flex items-center gap-2">
+                    {shopLink.label}
+                    <span
+                      className="transition-transform duration-500 group-hover:translate-x-1.5"
+                      aria-hidden
+                    >
+                      &rarr;
+                    </span>
+                  </span>
+                </span>
+              </Link>
+            ) : (
+              <Link
+                href={shopLink.href}
+                className={cn("group inline-flex items-center gap-2", LABEL)}
               >
-                &rarr;
-              </span>
-            </Link>
+                <span className="animated-underline">{shopLink.label}</span>
+                <span
+                  className="transition-transform duration-500 group-hover:translate-x-1.5"
+                  aria-hidden
+                >
+                  &rarr;
+                </span>
+              </Link>
+            )}
           </div>
         </div>
 
