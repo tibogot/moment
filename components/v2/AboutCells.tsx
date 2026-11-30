@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { CellGrid } from "@/components/v2/CellGrid";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -88,6 +89,102 @@ export function ColumnsCells({ label, lead, aside, items }: ColumnsCellsProps) {
         ))}
       </ul>
     </Frame>
+  );
+}
+
+type ValuesCellsProps = {
+  label: string;
+  lead: string;
+  aside: string;
+  items: { title: string; body: string }[];
+  /** The photograph beside the second paragraph. */
+  image: string | StaticImageData;
+};
+
+/**
+ * "Ce que nous faisons" (30 November 2026), the old À propos's values
+ * section (AboutValuesSection) brought onto the 16 / 12 / 4 grid: on the
+ * left, held under the navbar while the page scrolls (sticky), the label,
+ * the first paragraph and, at the foot, a photograph with the second
+ * paragraph beside it; on the right the four services as sky cards, 3/4,
+ * a row apart, scrolling past.
+ *
+ *   desktop  left cells 1–7 (the photo 3 cells by 3 rows); cards cells
+ *            13–16, 4 cells by 4 rows
+ *   tablet   left cells 1–6; cards cells 9–12
+ *   phone    stacked, nothing sticky; cards the 4 cells by 3 rows
+ *
+ * The cards are boxes set inside their cells by the padding, like every
+ * card on the site; the section draws the frame only (no cells), so no
+ * rule crosses the sticky text.
+ */
+export function ValuesCells({
+  label,
+  lead,
+  aside,
+  items,
+  image,
+}: ValuesCellsProps) {
+  return (
+    <section className="relative w-full bg-cream">
+      <CellGrid
+        lineClassName="bg-sky"
+        subdivide={2}
+        cells={false}
+        readout={false}
+        bands={false}
+      />
+      <div
+        className="relative grid py-(--s-cell-h)"
+        style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
+      >
+        {/* The left: sticky from a tablet up, one screen under the navbar's
+            band, the photo at its foot. */}
+        <div className="col-[2/span_4] min-w-0 md:col-[2/span_6] md:row-[1] lg:col-[2/span_7]">
+          <div className="flex flex-col justify-between gap-[5svh] md:sticky md:top-[calc(var(--grid-band)+var(--announcement-h,0px))] md:h-[calc(100svh-var(--grid-band)-var(--announcement-h,0px)-var(--s-cell-h))]">
+            <div className="px-(--v2-pad) md:pt-[4svh]">
+              <h2 className={LABEL}>{label}</h2>
+              <p className={`mt-[3svh] max-w-[46ch] ${BODY}`}>{lead}</p>
+            </div>
+            <div className="grid grid-cols-4 items-end md:grid-cols-6 lg:grid-cols-7">
+              <div className="col-span-2 h-[calc(var(--s-cell-h)*2)] p-(--v2-pad) md:col-span-3 md:h-[calc(var(--s-cell-h)*3)]">
+                <div className="relative h-full overflow-hidden">
+                  <Image
+                    src={image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 50vw, 20vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+              <p
+                className={`col-span-2 min-w-0 px-(--v2-pad) pb-(--v2-pad) md:col-span-3 lg:col-span-4 ${BODY}`}
+              >
+                {aside}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* The cards: a row apart, scrolling past the left. */}
+        <ul className="col-[2/span_4] mt-(--s-cell-h) flex min-w-0 flex-col gap-(--s-cell-h) md:col-[10/span_4] md:row-[1] md:mt-0 lg:col-[14/span_4]">
+          {items.map((item) => (
+            <li
+              key={item.title}
+              className="h-[calc(var(--s-cell-h)*3)] p-(--v2-pad) md:h-[calc(var(--s-cell-h)*4)]"
+            >
+              <div className="flex h-full flex-col justify-between bg-sky p-(--v2-pad)">
+                <h3 className="text-heading max-w-[16ch] wrap-break-word">
+                  {item.title}
+                </h3>
+                <p className="text-body-small text-pretty">{item.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 

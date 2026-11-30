@@ -1,7 +1,13 @@
 import { AboutTeam } from "@/components/AboutTeam";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
-import { ColumnsCells, CtaCells, FactsCells } from "@/components/v2/AboutCells";
+import {
+  ColumnsCells,
+  CtaCells,
+  FactsCells,
+  ValuesCells,
+} from "@/components/v2/AboutCells";
+import valuesImage from "@/public/images/oak-bond-coffee.jpg";
 import { CellGrid } from "@/components/v2/CellGrid";
 import { IntroCells } from "@/components/v2/IntroCells";
 import { PageIntroContent } from "@/components/v2/PageIntroGrid";
@@ -126,12 +132,15 @@ export default async function AboutPage({
           items={about.principles.items}
         />
 
-        {/* What Moment does, in the owners' own sentences. */}
-        <ColumnsCells
+        {/* What Moment does, in the owners' own sentences: the sticky left
+            and the sky cards of the old page, on the grid (30 November
+            2026). */}
+        <ValuesCells
           label={about.values.label}
           lead={about.values.lead}
           aside={about.values.aside}
           items={about.values.cards}
+          image={valuesImage}
         />
 
         {/* Two photographs staggered, each as many rows as columns so both
