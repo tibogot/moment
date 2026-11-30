@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
-import { CalendarCells } from "@/components/v2/CalendarCells";
 import { FooterCells } from "@/components/v2/FooterCells";
 import {
   SystemHero,
   SystemHeroCentred,
   SystemSplit,
-  SystemSteps,
 } from "@/components/v2/SystemSections";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { getDeliveryAvailability } from "@/lib/shopify/delivery";
 import eventsImage from "@/public/images/onur-kaya.jpg";
 
 /**
  * Test bench: one grid from the hero to the footer (see SystemSections).
- * Not linked, not indexed.
+ * The steps ("Commander, pas à pas") and the calendar ("Réserver votre
+ * moment") left on 30 November 2026. Not linked, not indexed.
  */
 export const metadata: Metadata = {
   title: "v2 — système",
@@ -27,10 +25,7 @@ export default async function SystemV2({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const [dict, availability] = await Promise.all([
-    getDictionary(toLocale(lang)),
-    getDeliveryAvailability(),
-  ]);
+  const dict = await getDictionary(toLocale(lang));
 
   return (
     <>
@@ -50,9 +45,6 @@ export default async function SystemV2({
           title={dict.home.panels.events.title}
           image={eventsImage}
         />
-        <SystemSteps title={dict.faq.stepsTitle} steps={dict.faq.steps} />
-        {/* The delivery calendar, every day a cell of the grid. */}
-        <CalendarCells availability={availability} />
         <FooterCells />
       </div>
     </>
