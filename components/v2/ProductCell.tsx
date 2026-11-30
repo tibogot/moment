@@ -68,7 +68,7 @@ export function ProductCell({
             2026: a cell left the code pressed under a two-line name). The
             card keeps its whole rows; only its inner rule moves down, the
             photo giving up the quarter. */}
-        <div className="flex h-[calc(var(--s-cell-h)*1.25)] shrink-0 flex-col overflow-hidden p-(--v2-pad)">
+        <div className="product-cell__head flex h-[calc(var(--s-cell-h)*1.25)] shrink-0 flex-col overflow-hidden p-(--v2-pad)">
           <h3 className="text-card-title line-clamp-2 -mt-[0.2em] shrink-0 pt-[0.2em]">
             {product.title}
           </h3>
@@ -96,7 +96,7 @@ export function ProductCell({
           className="collection-card__rule block h-(--grid-line) shrink-0"
         />
         {/* The photo: the rest of the box, inset by the padding. */}
-        <div className="min-h-0 flex-1 p-(--v2-pad)">
+        <div className="product-cell__photo min-h-0 flex-1 p-(--v2-pad)">
           <div className="collection-card__image relative h-full w-full overflow-hidden">
             {product.imageUrl && (
               <Image

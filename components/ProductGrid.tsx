@@ -58,14 +58,16 @@ const views = [
 
 /**
  * On the page's 16 / 12 / 4 cells (28 November 2026): a card is 4 cells wide
- * in the grid view — four across a desktop, three on a tablet — and 2 in the
- * index — eight, six — so every card edge is a grid line. A phone shows two
+ * in the grid view — four across a desktop, three on a tablet — and in the
+ * index 2 on a desktop (eight across) and 3 on a tablet (four across; at
+ * six, 2 small cells, a juice's "Cold Pressed Juice" ran out of its card —
+ * 30 November 2026), so every card edge is a grid line. A phone shows two
  * cards of 2 cells in both (one per row made a full screen per product), and
  * hides the switch. The height is whole rows (.product-list, globals.css).
  */
 const columns: Record<View, string> = {
   grid: "grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
-  index: "grid-cols-2 md:grid-cols-6 lg:grid-cols-8",
+  index: "grid-cols-2 md:grid-cols-4 lg:grid-cols-8",
 };
 
 const DURATION = 0.75;
