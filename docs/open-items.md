@@ -66,6 +66,15 @@ Tout est dans le message final du 30 novembre (à envoyer par Ononto).
 
 ## 4. Plus tard (décisions de design, à l'initiative du designer)
 
+- Accueil, suite de la réorganisation (30 nov.) : section « Comment ça
+  marche » (La cuisine + Livraison + calendrier, avec liens) à dessiner ;
+  collections en 6 tuiles ou retirées ; bouton « Commander » dans le hero ou
+  non ; titre « Pour chaque moment » des services, à revoir (il suit
+  maintenant le carrousel « par moment »).
+- Hero : garder le voile, ou les mots sur des blocs crème (`/v2/hero-box`,
+  option `boxed` de PhotoHero). Décision du designer, plus tard ; en ligne :
+  le voile.
+
 - Page À propos, puis `SHOW_ABOUT_PHOTOS=true` et `npx sanity deploy`.
 - Section « Pourquoi nous » à retravailler.
 - Bandeau cookies : la version 1 reste en ligne ; une version 2 sur la grille
