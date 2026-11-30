@@ -461,7 +461,7 @@ export function ContactForm({
                   ancestor opts out. */}
               <div className="min-w-0 text-left">
                 <TextReveal blockColor={REVEAL_BLOCK} stagger={0.12}>
-                  <p className="text-title max-w-full wrap-break-word">
+                  <p className="text-heading max-w-full wrap-break-word">
                     {pro
                       ? dict.proAccount.body
                       : partner
