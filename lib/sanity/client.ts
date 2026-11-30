@@ -10,7 +10,14 @@ export const sanityClient = createClient({
   projectId: sanityProjectId,
   dataset: sanityDataset,
   apiVersion: sanityApiVersion,
-  useCdn: true,
+  // The live API, not Sanity's CDN (30 November 2026). The site caches every
+  // query itself (Next's data cache, tagged, cleared by the Studio webhook),
+  // so the CDN only added a second cache that lags: the webhook fires on
+  // publish, the page rebuilds within seconds, and read through the CDN it
+  // rebuilt with the previous values — a change made in the Studio stayed
+  // invisible until the backstop. Each query still runs once per change,
+  // not per visit.
+  useCdn: false,
 });
 
 /**
