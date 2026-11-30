@@ -66,7 +66,7 @@ const SHOW_SEARCH = false;
  *
  * The phone menu is the same for both.
  */
-const NAV_LAYOUT: "cells" | "line" = "cells";
+const NAV_LAYOUT: "cells" | "line" = "line";
 
 /**
  * Over the home's photo hero: "transparent" lets the photo run under the

@@ -82,11 +82,11 @@ Tout est dans le message final du 30 novembre (à envoyer par Ononto).
 
 ## Fait récemment
 
-- 30 nov. : barre en cases (version D de `/v2/nav`) en ligne à l'essai, barre
-  crème aussi sur le hero, lignes du hero en bleu. L'ancienne barre reste dans
-  le code : `NAV_LAYOUT` et `NAV_OVER_HERO` dans `components/Navbar.tsx`,
-  `HERO_FRAME` dans `components/v2/PhotoHero.tsx`. À valider avec Moment :
-  « Comptoir café » passe dans le menu Événements.
+- 30 nov. : barre crème aussi sur le hero (`NAV_OVER_HERO` « solid ») et
+  lignes du hero en bleu (`HERO_FRAME`), gardées. La barre en cases (version D
+  de `/v2/nav`) a été essayée puis écartée par le designer : on garde la barre
+  en ligne (`NAV_LAYOUT` « line »). La version D reste dans le code, avec son
+  menu Événements (`components/EventsNavMenu.tsx`).
 
 - 30 nov. : produits sur le seul canal « Site Moment » (les 12 retirés à la
   main dans l'admin) ; règle à donner à Moment pour les nouveaux produits.
