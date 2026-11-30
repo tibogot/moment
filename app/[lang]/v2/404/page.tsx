@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
  *   4  "404" as a pattern over the screen (NotFoundScatter)
  *   5  the same, the grid to the screen's edges (NotFoundScatter fullBleed)
  *
- * Not linked, not indexed. The live 404 is NotFoundGrid.
+ * Not linked, not indexed. The live 404 is version 2 (NotFoundScreen).
  */
 export const metadata: Metadata = {
   title: "v2 — 404",

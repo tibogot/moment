@@ -62,9 +62,9 @@ const ALLOWED = {
     "text-[5.5vw]": "the accordion's questions, between heading and body",
     "text-[clamp(18px,1.7vw,28px)]": "the accordion's questions, between heading and body",
   },
-  "components/v2/NotFoundGrid.tsx": {
-    "text-[min(calc(var(--v2-col)*1.5),22svh)]": "the giant 404, sized on the columns",
-    "text-[min(calc(var(--v2-col)*1.9),26svh)]": "the giant 404, sized on the columns",
+  "components/v2/NotFoundCells.tsx": {
+    "text-[length:calc(var(--s-cell-h)*1.6)]": "the 404's digits, sized on the cells they fill",
+    "text-[length:calc(var(--s-cell-h)*0.8)]": "the pattern 404's digits (test bench), one a cell",
   },
   "components/v2/OfferCards.tsx": {
     "text-[length:max(20px,calc(var(--s-cell-h)*0.22))]":
