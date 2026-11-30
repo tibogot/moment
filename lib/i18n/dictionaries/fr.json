@@ -1189,6 +1189,14 @@
     },
     "productsOther": "Autre",
     "productsOtherPlaceholder": "Un produit précis, une demande particulière…",
+    "productsOtherChip": "Autre",
+    "productsOtherDetail": "Précisez",
+    "sections": {
+      "request": "Votre demande",
+      "venue": "Votre établissement",
+      "needs": "Vos besoins",
+      "contact": "Vous joindre"
+    },
     "frequency": "À quelle fréquence souhaitez-vous être livré ?",
     "frequencies": {
       "Several times a week": "Plusieurs fois par semaine",

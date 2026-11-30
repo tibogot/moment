@@ -245,7 +245,11 @@ export function validateContact(values: ContactValues): ContactErrors {
     // The venue is the point of the request: without its name and where it
     // is, the owners cannot tell whether it is a fit, or how far the van goes.
     if (!values.company) errors.company = "company_required";
-    if (!values.address) errors.address = "address_required";
+    // A restock comes from a venue Moment already supplies (30 November
+    // 2026): its address, VAT number and rhythm are on file, so the form
+    // hides them and they are not asked for here.
+    const restock = values.occasion === "Restock";
+    if (!restock && !values.address) errors.address = "address_required";
 
     // VAT is optional here — a first contact is not an account opening — but
     // a number that is given has to be one.
@@ -260,6 +264,7 @@ export function validateContact(values: ContactValues): ContactErrors {
       errors.products = "products_required";
     }
     if (
+      !restock &&
       !(PARTNER_FREQUENCIES as readonly string[]).includes(values.frequency)
     ) {
       errors.frequency = "frequency_required";

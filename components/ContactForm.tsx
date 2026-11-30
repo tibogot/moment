@@ -63,6 +63,21 @@ const CONTROL =
 
 const ERROR = "text-body mt-2.5";
 
+/**
+ * A numbered heading across the form (the partner form's four blocks, 30
+ * November 2026), so the visitor sees where they are and what is left. A sky
+ * band, like the field's rules: the cells are drawn on sky, so a lighter tint
+ * would show the full sky through anyway.
+ */
+function FormSection({ index, title }: { index: string; title: string }) {
+  return (
+    <div className="flex items-baseline gap-5 bg-sky px-(--v2-pad) py-[1.6svh] md:col-span-2">
+      <span className="text-caption shrink-0 tabular-nums">{index}</span>
+      <h3 className="text-label">{title}</h3>
+    </div>
+  );
+}
+
 /** Paired by position with `contact.steps` in the dictionaries. */
 const STEP_INDICES = ["01", "02", "03"] as const;
 
@@ -163,6 +178,15 @@ type OccasionChipsProps = {
   value: string;
   onChange: (value: string) => void;
   error?: string;
+  /** The label for screen readers only — a section heading says it. */
+  hideLabel?: boolean;
+  /** Two chips a row on a phone (short options), instead of wrapping. */
+  phoneColumns?: boolean;
+  /**
+   * One more chip after the options, not part of the value: the products'
+   * "Autre", which opens a text field (30 November 2026).
+   */
+  extra?: { label: string; checked: boolean; onChange: (on: boolean) => void };
 };
 
 /**
@@ -184,6 +208,9 @@ function OccasionChips({
   value,
   onChange,
   error,
+  hideLabel = false,
+  phoneColumns = false,
+  extra,
 }: OccasionChipsProps) {
   const id = `contact-${name}`;
   const chosen = multiple ? value.split(PRODUCTS_SEPARATOR) : [value];
@@ -203,11 +230,17 @@ function OccasionChips({
       aria-labelledby={`${id}-label`}
       className={cn(CELL, "md:col-span-2")}
     >
-      <p id={`${id}-label`} className={LABEL}>
+      <p id={`${id}-label`} className={hideLabel ? "sr-only" : LABEL}>
         {label}
       </p>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div
+        className={cn(
+          "flex flex-wrap gap-2",
+          !hideLabel && "mt-4",
+          phoneColumns && "max-md:grid max-md:grid-cols-2",
+        )}
+      >
         {options.map((option) => (
           <label
             key={option}
@@ -233,6 +266,23 @@ function OccasionChips({
             {labels[option]}
           </label>
         ))}
+        {extra && (
+          <label
+            className={cn(
+              "text-label cursor-pointer border border-sky px-3 py-2.5 transition-colors duration-300",
+              "hover:bg-sky/30 has-checked:bg-black has-checked:text-cream",
+              "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-black",
+            )}
+          >
+            <input
+              type="checkbox"
+              checked={extra.checked}
+              onChange={(event) => extra.onChange(event.target.checked)}
+              className="sr-only"
+            />
+            {extra.label}
+          </label>
+        )}
       </div>
 
       {error && (
@@ -356,6 +406,13 @@ export function ContactForm({
   const update = (field: ContactField) => (value: string) =>
     setValues((current) => ({ ...current, [field]: value }));
 
+  /** The products' "Autre" chip: open while ticked, or while it has text. */
+  const [otherProducts, setOtherProducts] = useState(
+    Boolean(initialValues.productsOther),
+  );
+  /** A restock: the venue's address, VAT and rhythm are already on file. */
+  const restock = partner && values.occasion === "Restock";
+
   // Either may still be empty — the block that renders them is guarded on
   // that, rather than printing a label with nothing after it.
   const { email, phone } = useSiteDetails().contact;
@@ -422,9 +479,13 @@ export function ContactForm({
                     key={index}
                     className="flex gap-5 border-t border-sky py-[2.6svh] last:border-b md:py-[3svh]"
                   >
-                    <span className="text-caption shrink-0 tabular-nums">
-                      {index}
-                    </span>
+                    {/* Not numbered beside the partner form, whose own blocks
+                        are: two 01–03 sequences side by side read as one. */}
+                    {!partner && (
+                      <span className="text-caption shrink-0 tabular-nums">
+                        {index}
+                      </span>
+                    )}
                     <div className="min-w-0">
                       {/* Same size as the form's field labels across the rule —
                           the two columns read as one row of headings. */}
@@ -534,56 +595,60 @@ export function ContactForm({
                   aria-hidden
                 />
 
-                <TextField
-                  name="name"
-                  label={t.name}
-                  value={values.name}
-                  onChange={update("name")}
-                  error={errorText(state.errors.name)}
-                  placeholder={t.namePlaceholder}
-                  autoComplete="name"
-                  required
-                />
+                {!partner && (
+                  <>
+                    <TextField
+                      name="name"
+                      label={t.name}
+                      value={values.name}
+                      onChange={update("name")}
+                      error={errorText(state.errors.name)}
+                      placeholder={t.namePlaceholder}
+                      autoComplete="name"
+                      required
+                    />
 
-                <TextField
-                  name="email"
-                  label={t.email}
-                  type="email"
-                  value={values.email}
-                  onChange={update("email")}
-                  error={errorText(state.errors.email)}
-                  placeholder={t.emailPlaceholder}
-                  autoComplete="email"
-                  required
-                />
+                    <TextField
+                      name="email"
+                      label={t.email}
+                      type="email"
+                      value={values.email}
+                      onChange={update("email")}
+                      error={errorText(state.errors.email)}
+                      placeholder={t.emailPlaceholder}
+                      autoComplete="email"
+                      required
+                    />
 
-                <TextField
-                  name="phone"
-                  label={t.phone}
-                  hint={t.optional}
-                  type="tel"
-                  value={values.phone}
-                  onChange={update("phone")}
-                  error={errorText(state.errors.phone)}
-                  placeholder={t.phonePlaceholder}
-                  autoComplete="tel"
-                />
+                    <TextField
+                      name="phone"
+                      label={t.phone}
+                      hint={t.optional}
+                      type="tel"
+                      value={values.phone}
+                      onChange={update("phone")}
+                      error={errorText(state.errors.phone)}
+                      placeholder={t.phonePlaceholder}
+                      autoComplete="tel"
+                    />
 
-                <TextField
-                  name="company"
-                  label={partner ? p.company : t.company}
-                  // Required for a venue and for a professional account (the
-                  // server asks for it); optional only on a plain enquiry.
-                  hint={partner || pro ? undefined : t.optional}
-                  value={values.company}
-                  onChange={update("company")}
-                  error={errorText(state.errors.company)}
-                  placeholder={
-                    partner ? p.companyPlaceholder : t.companyPlaceholder
-                  }
-                  autoComplete="organization"
-                  required={partner || pro}
-                />
+                    <TextField
+                      name="company"
+                      label={partner ? p.company : t.company}
+                      // Required for a venue and for a professional account (the
+                      // server asks for it); optional only on a plain enquiry.
+                      hint={partner || pro ? undefined : t.optional}
+                      value={values.company}
+                      onChange={update("company")}
+                      error={errorText(state.errors.company)}
+                      placeholder={
+                        partner ? p.companyPlaceholder : t.companyPlaceholder
+                      }
+                      autoComplete="organization"
+                      required={partner || pro}
+                    />
+                  </>
+                )}
 
                 {/* A professional application answers different questions: its occasion
                     is fixed, and a company account is not booked for a date or a
@@ -592,6 +657,13 @@ export function ContactForm({
                   <input type="hidden" name="occasion" value={PRO_OCCASION} />
                 ) : partner ? (
                   <>
+                    {/* Four blocks (30 November 2026): what kind of request
+                        first — it decides the rest — then the venue, what it
+                        needs, and only last who to reply to. A restock comes
+                        from a venue already supplied: its address, VAT and
+                        rhythm are on file, so they are not asked (lib/contact
+                        does not require them either). */}
+                    <FormSection index="01" title={p.sections.request} />
                     <OccasionChips
                       label={p.request}
                       options={PARTNER_REQUESTS}
@@ -599,31 +671,50 @@ export function ContactForm({
                       value={values.occasion}
                       onChange={update("occasion")}
                       error={errorText(state.errors.occasion)}
+                      hideLabel
                     />
 
+                    <FormSection index="02" title={p.sections.venue} />
                     <TextField
-                      name="address"
-                      label={p.address}
-                      value={values.address}
-                      onChange={update("address")}
-                      error={errorText(state.errors.address)}
-                      placeholder={p.addressPlaceholder}
-                      autoComplete="street-address"
+                      name="company"
+                      label={p.company}
+                      value={values.company}
+                      onChange={update("company")}
+                      error={errorText(state.errors.company)}
+                      placeholder={p.companyPlaceholder}
+                      autoComplete="organization"
                       required
+                      className="md:col-span-2"
                     />
+                    {!restock && (
+                      <>
+                        <TextField
+                          name="address"
+                          label={p.address}
+                          value={values.address}
+                          onChange={update("address")}
+                          error={errorText(state.errors.address)}
+                          placeholder={p.addressPlaceholder}
+                          autoComplete="street-address"
+                          required
+                        />
 
-                    <TextField
-                      name="vat"
-                      label={dict.proAccount.vat}
-                      hint={t.optional}
-                      value={values.vat}
-                      onChange={update("vat")}
-                      error={errorText(state.errors.vat)}
-                      placeholder={dict.proAccount.vatPlaceholder}
-                    />
+                        <TextField
+                          name="vat"
+                          label={dict.proAccount.vat}
+                          hint={t.optional}
+                          value={values.vat}
+                          onChange={update("vat")}
+                          error={errorText(state.errors.vat)}
+                          placeholder={dict.proAccount.vatPlaceholder}
+                        />
+                      </>
+                    )}
 
+                    <FormSection index="03" title={p.sections.needs} />
                     {/* The owners' three questions (27 November 2026): what,
-                        how often, how much. */}
+                        how often, how much. "Autre" is a chip that opens its
+                        text field. */}
                     <OccasionChips
                       name="products"
                       multiple
@@ -633,28 +724,40 @@ export function ContactForm({
                       value={values.products}
                       onChange={update("products")}
                       error={errorText(state.errors.products)}
+                      extra={{
+                        label: p.productsOtherChip,
+                        checked: otherProducts,
+                        onChange: (on) => {
+                          setOtherProducts(on);
+                          if (!on) update("productsOther")("");
+                        },
+                      }}
                     />
 
-                    <TextField
-                      name="productsOther"
-                      label={p.productsOther}
-                      hint={t.optional}
-                      value={values.productsOther}
-                      onChange={update("productsOther")}
-                      error={errorText(state.errors.productsOther)}
-                      placeholder={p.productsOtherPlaceholder}
-                      className="md:col-span-2"
-                    />
+                    {otherProducts && (
+                      <TextField
+                        name="productsOther"
+                        label={p.productsOtherDetail}
+                        value={values.productsOther}
+                        onChange={update("productsOther")}
+                        error={errorText(state.errors.productsOther)}
+                        placeholder={p.productsOtherPlaceholder}
+                        className="md:col-span-2"
+                      />
+                    )}
 
-                    <OccasionChips
-                      name="frequency"
-                      label={p.frequency}
-                      options={PARTNER_FREQUENCIES}
-                      labels={p.frequencies}
-                      value={values.frequency}
-                      onChange={update("frequency")}
-                      error={errorText(state.errors.frequency)}
-                    />
+                    {!restock && (
+                      <OccasionChips
+                        name="frequency"
+                        label={p.frequency}
+                        options={PARTNER_FREQUENCIES}
+                        labels={p.frequencies}
+                        value={values.frequency}
+                        onChange={update("frequency")}
+                        error={errorText(state.errors.frequency)}
+                        phoneColumns
+                      />
+                    )}
 
                     <TextField
                       name="quantities"
@@ -664,6 +767,43 @@ export function ContactForm({
                       onChange={update("quantities")}
                       error={errorText(state.errors.quantities)}
                       placeholder={p.quantitiesPlaceholder}
+                      className="md:col-span-2"
+                    />
+
+                    <FormSection index="04" title={p.sections.contact} />
+                    <TextField
+                      name="name"
+                      label={t.name}
+                      value={values.name}
+                      onChange={update("name")}
+                      error={errorText(state.errors.name)}
+                      placeholder={t.namePlaceholder}
+                      autoComplete="name"
+                      required
+                    />
+
+                    <TextField
+                      name="email"
+                      label={t.email}
+                      type="email"
+                      value={values.email}
+                      onChange={update("email")}
+                      error={errorText(state.errors.email)}
+                      placeholder={t.emailPlaceholder}
+                      autoComplete="email"
+                      required
+                    />
+
+                    <TextField
+                      name="phone"
+                      label={t.phone}
+                      hint={t.optional}
+                      type="tel"
+                      value={values.phone}
+                      onChange={update("phone")}
+                      error={errorText(state.errors.phone)}
+                      placeholder={t.phonePlaceholder}
+                      autoComplete="tel"
                       className="md:col-span-2"
                     />
                   </>

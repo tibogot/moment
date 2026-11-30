@@ -1189,6 +1189,14 @@
     },
     "productsOther": "Andere",
     "productsOtherPlaceholder": "Een specifiek product, een bijzondere vraag…",
+    "productsOtherChip": "Andere",
+    "productsOtherDetail": "Specificeer",
+    "sections": {
+      "request": "Uw aanvraag",
+      "venue": "Uw zaak",
+      "needs": "Uw wensen",
+      "contact": "Contactgegevens"
+    },
     "frequency": "Hoe vaak wilt u geleverd worden?",
     "frequencies": {
       "Several times a week": "Meerdere keren per week",

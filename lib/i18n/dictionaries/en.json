@@ -1188,6 +1188,14 @@
     },
     "productsOther": "Other",
     "productsOtherPlaceholder": "A specific product, a particular request…",
+    "productsOtherChip": "Other",
+    "productsOtherDetail": "Tell us more",
+    "sections": {
+      "request": "Your request",
+      "venue": "Your venue",
+      "needs": "What you need",
+      "contact": "How to reach you"
+    },
     "frequency": "How often would you like a delivery?",
     "frequencies": {
       "Several times a week": "Several times a week",
