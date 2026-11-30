@@ -5,6 +5,11 @@
  *
  *   npm run shopify:policies            # show what would change
  *   npm run shopify:policies -- --apply # write it
+ *   npm run shopify:policies -- --apply --only LEGAL_NOTICE   # just one
+ *
+ * --only matters once the owners edit a policy in the admin themselves (30
+ * November 2026: they rewrote the refund policy there), so a correction to
+ * one does not overwrite their text in another.
  *
  * The policies are the links Shopify prints at the foot of its checkout
  * (refunds, privacy, terms, shipping, legal notice, contact). The long ones
@@ -47,11 +52,18 @@ function readPolicies() {
 
 const apply = process.argv.includes("--apply");
 const policies = readPolicies();
-const types = Object.keys(policies);
-if (types.length !== 6 || types.some((type) => !policies[type].fr)) {
-  console.error(`Expected 6 policies with French text in ${FILE}, found ${types.length}.`);
+const allTypes = Object.keys(policies);
+if (allTypes.length !== 6 || allTypes.some((type) => !policies[type].fr)) {
+  console.error(`Expected 6 policies with French text in ${FILE}, found ${allTypes.length}.`);
   process.exit(1);
 }
+const onlyIndex = process.argv.indexOf("--only");
+const only = onlyIndex === -1 ? null : process.argv[onlyIndex + 1];
+if (only && !allTypes.includes(only)) {
+  console.error(`--only ${only}: not one of ${allTypes.join(", ")}.`);
+  process.exit(1);
+}
+const types = only ? [only] : allTypes;
 
 if (!apply) {
   for (const type of types) {
