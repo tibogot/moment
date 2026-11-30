@@ -13,10 +13,11 @@ minutes à une heure).
 
 - [ ] **Moment a terminé ses produits**, et la relecture complète est faite
       (allergènes, régimes, prix, traductions). Aucun produit actif à 0 €.
-- [ ] **Bancontact confirmé** dans Shopify → si oui, l'ajouter à
-      `LOCAL_METHODS` dans `lib/shopify/payments.ts`.
-- [ ] **Ononto a répondu** : Café (horaires publiés à Google), facture avec TVA
-      (page Pro), crédit Rond Carré.
+- [x] **Bancontact** confirmé et affiché (30 nov.).
+- [x] **Facture avec TVA** (champ dans le panier, Falco) et **crédit Rond
+      Carré** en bas de page : faits (30 et 28 nov.).
+- [ ] **Horaires publiés** dans le Studio par Moment (voir
+      `docs/open-items.md`, qui tient la liste de ce qui reste ouvert).
 - [ ] **Baisser le TTL du DNS** chez Combell sur les enregistrements de
       `moment-lab.be` et `www` (3600 → 300) : la bascule sera visible plus vite.
 - [ ] **Nettoyer les pages de test** : supprimer `/v1` (ancienne home) et les
