@@ -55,6 +55,10 @@ export default async function CollaborationsPage({
             title={dict.partner.title}
             lead={dict.partner.lead}
             action={{ href: "#devenir-partenaire", label: dict.partner.intro }}
+            // As the shop (30 November 2026): half the space above the title,
+            // the lead and its button on the left under it.
+            leadSide="left"
+            top="tight"
           />
         </section>
       </div>
