@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 const BENCHES = [
   "/v1",
   "/v2/hero",
+  "/v2/about-v1",
   "/v2/systeme",
   "/v2/evenements",
   "/v2/404",
