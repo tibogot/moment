@@ -315,7 +315,10 @@ export function FooterCells() {
           right: "calc(var(--grid-margin) + var(--v2-pad))",
         }}
       >
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 md:max-w-[calc(100%-var(--s-cell-w)*2.2)] md:gap-x-4">
+        {/* Centred, not on the baseline (30 November 2026): the payment
+            logos are images, whose baseline is their bottom edge, so they
+            sat off the line of the legal links. */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 md:max-w-[calc(100%-var(--s-cell-w)*2.2)] md:gap-x-4">
           <p className="text-fine">
             © {new Date().getFullYear()} <Brand />
           </p>
