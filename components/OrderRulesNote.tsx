@@ -10,6 +10,12 @@ type OrderRulesNoteProps = {
   locale: Locale;
   dict: Dictionary;
   zones: ZoneTable;
+  /**
+   * The notice period too, and the minimum pieces per product, in a first
+   * sentence (the home, 30 November 2026: the first carousel is where most
+   * visitors start choosing). From the same settings the cart applies.
+   */
+  noticeDays?: number;
   className?: string;
 };
 
@@ -26,6 +32,7 @@ export function OrderRulesNote({
   locale,
   dict,
   zones,
+  noticeDays,
   className,
 }: OrderRulesNoteProps) {
   const bands = zones.zones;
@@ -43,8 +50,17 @@ export function OrderRulesNote({
       ? interpolate(t.feeOne, { fee: money(feeMin) })
       : interpolate(t.feeRange, { min: money(feeMin), max: money(feeMax) });
 
+  const notice =
+    noticeDays === undefined
+      ? null
+      : interpolate(noticeDays === 1 ? t.noticeOneDay : t.notice, {
+          days: String(noticeDays),
+          pieces: String(zones.minimumPiecesPerProduct),
+        });
+
   return (
     <p className={cn("text-body-small opacity-80", className)}>
+      {notice && `${notice} `}
       {interpolate(t.line, {
         minimum: money(minimum),
         fee,

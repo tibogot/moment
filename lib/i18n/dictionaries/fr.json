@@ -572,6 +572,8 @@
     "minimumHint": "Minimum {minimum} pièces par produit.",
     "nextDayNote": "Disponible la veille : commandez avant {cutoff} pour un retrait à l'atelier le lendemain.",
     "orderRules": {
+      "notice": "Commande {days} jours à l'avance, {pieces} pièces minimum par produit.",
+      "noticeOneDay": "Commande 1 jour à l'avance, {pieces} pièces minimum par produit.",
       "line": "Livraison dès {minimum} de commande, {fee} · retrait gratuit à l'atelier dès {pickup}.",
       "feeOne": "frais de {fee}",
       "feeRange": "frais de {min} à {max} selon la distance",

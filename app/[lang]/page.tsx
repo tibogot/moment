@@ -5,6 +5,8 @@ import { CalendarCells } from "@/components/v2/CalendarCells";
 import { IntroCells } from "@/components/v2/IntroCells";
 import { OfferTrio } from "@/components/v2/OfferCards";
 import { PhotoHero } from "@/components/v2/PhotoHero";
+import { OrderRulesNote } from "@/components/OrderRulesNote";
+import { getZoneTable } from "@/lib/shopify/zones";
 import { ProductCarouselCells } from "@/components/v2/ProductCarouselCells";
 import { StoryCells } from "@/components/v2/StoryCells";
 import {
@@ -157,6 +159,7 @@ export default async function Home({
     availability,
     images,
     testimonials,
+    zones,
   ] = await Promise.all([
     getDictionary(locale),
     Promise.all(
@@ -173,6 +176,7 @@ export default async function Home({
     getDeliveryAvailability(),
     getHomePageImages(),
     getTestimonials(),
+    getZoneTable(),
   ]);
   const home = dict.home;
 
@@ -198,6 +202,32 @@ export default async function Home({
       },
     ];
   });
+
+  // The three services (30 November 2026, the third version, kept): the
+  // label on its own row, three cards across the width, photo first. The
+  // first version is on /v1.
+  const offerTrio = (
+    <OfferTrio
+      title={home.offer.title}
+      cards={[
+        {
+          ...home.offer.events,
+          href: routes.events,
+          image: photo(images.events, eventsImage),
+        },
+        {
+          ...home.offer.companies,
+          href: routes.proAccount,
+          image: photo(images.companies, companiesImage),
+        },
+        {
+          ...home.offer.coffee,
+          href: routes.coffee,
+          image: photo(images.coffee, coffeeImage),
+        },
+      ]}
+    />
+  );
 
   return (
     <>
@@ -243,7 +273,21 @@ export default async function Home({
           soldOutLabel={dict.product.soldOut}
           prevLabel={home.calendar.prev}
           nextLabel={home.calendar.next}
+          // The ordering rules under the products (30 November 2026): the
+          // notice, the pieces, the minimums and fees, from Shopify.
+          footnote={
+            <OrderRulesNote
+              locale={locale}
+              dict={dict}
+              zones={zones}
+              noticeDays={availability.leadTimeDays}
+            />
+          }
         />
+        {/* The three services right after the products (30 November 2026,
+            moved up from near the foot): companies and events are a large
+            part of the business, as the owners' brief says. */}
+        {offerTrio}
         {/* Two beats since La table left (27 November 2026). */}
         <StoryCells
           label={home.kitchen.label}
@@ -315,29 +359,6 @@ export default async function Home({
             dict.about.principles.items[0],
             dict.about.principles.items[2],
             dict.about.values.cards[0],
-          ]}
-        />
-        {/* The three services (30 November 2026, the third version, kept):
-            the label on its own row, three cards across the width, photo
-            first. The first version is on /v1. */}
-        <OfferTrio
-          title={home.offer.title}
-          cards={[
-            {
-              ...home.offer.events,
-              href: routes.events,
-              image: photo(images.events, eventsImage),
-            },
-            {
-              ...home.offer.companies,
-              href: routes.proAccount,
-              image: photo(images.companies, companiesImage),
-            },
-            {
-              ...home.offer.coffee,
-              href: routes.coffee,
-              image: photo(images.coffee, coffeeImage),
-            },
           ]}
         />
         {/* The delivery calendar, every day a cell. */}

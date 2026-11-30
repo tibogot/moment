@@ -572,6 +572,8 @@
     "minimumHint": "Minimum {minimum} pieces per product.",
     "nextDayNote": "Available the day before: order by {cutoff} to collect from the atelier tomorrow.",
     "orderRules": {
+      "notice": "Order {days} days ahead, at least {pieces} pieces per product.",
+      "noticeOneDay": "Order 1 day ahead, at least {pieces} pieces per product.",
       "line": "Delivery from a {minimum} order, {fee} · free collection at the atelier from {pickup}.",
       "feeOne": "fee {fee}",
       "feeRange": "fee {min} to {max} depending on distance",

@@ -1,7 +1,13 @@
 "use client";
 
 import { useGSAP } from "@gsap/react";
-import { type CSSProperties, useId, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import type { ProductCarouselTab } from "@/components/ProductTabsCarousel";
 import { CellGrid } from "@/components/v2/CellGrid";
@@ -54,6 +60,11 @@ type ProductCarouselCellsProps = {
    */
   trailingRow?: boolean;
   /**
+   * A line in that empty row (30 November 2026): the home's first carousel
+   * puts the ordering rules there, under the products they apply to.
+   */
+  footnote?: ReactNode;
+  /**
    * "button": the whole shop as the site's sky button (the home's two
    * carousels, 30 November 2026 — the section's main action, lost as a small
    * link beside the tabs). "link", the default: the text link (the product
@@ -101,6 +112,7 @@ export function ProductCarouselCells({
   defaultTabId,
   joined = false,
   trailingRow = false,
+  footnote,
   heading,
   lead,
   shopLinkStyle = "link",
@@ -463,6 +475,16 @@ export function ProductCarouselCells({
             ))}
           </ul>
         </div>
+
+        {trailingRow && footnote && (
+          <div
+            data-grid-hole
+            className="col-[2/-2] flex min-w-0 items-center p-(--v2-pad)"
+            style={{ gridRow: "-2 / -1" }}
+          >
+            {footnote}
+          </div>
+        )}
       </div>
     </section>
   );

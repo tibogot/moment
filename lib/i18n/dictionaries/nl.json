@@ -572,6 +572,8 @@
     "minimumHint": "Minimaal {minimum} stuks per product.",
     "nextDayNote": "De dag ervoor te bestellen: bestel vóór {cutoff} en haal morgen af in het atelier.",
     "orderRules": {
+      "notice": "Bestellen {days} dagen op voorhand, minimaal {pieces} stuks per product.",
+      "noticeOneDay": "Bestellen 1 dag op voorhand, minimaal {pieces} stuks per product.",
       "line": "Levering vanaf {minimum} bestelwaarde, {fee} · gratis afhalen in het atelier vanaf {pickup}.",
       "feeOne": "kosten {fee}",
       "feeRange": "kosten van {min} tot {max} afhankelijk van de afstand",
