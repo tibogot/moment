@@ -71,7 +71,9 @@ export function ProductCell({
             2026: a cell left the code pressed under a two-line name). The
             card keeps its whole rows; only its inner rule moves down, the
             photo giving up the quarter. */}
-        <div className="flex h-[calc(var(--s-cell-h)*1.25)] shrink-0 flex-col overflow-hidden p-(--v2-pad)">
+        {/* A cell high on a phone (30 November 2026): two cells wide, the
+            card's cell and a quarter of name left the photo a third of it. */}
+        <div className="flex h-(--s-cell-h) shrink-0 flex-col overflow-hidden p-(--v2-pad) md:h-[calc(var(--s-cell-h)*1.25)]">
           <h3 className="text-card-title line-clamp-2 -mt-[0.2em] shrink-0 pt-[0.2em]">
             {product.title}
           </h3>
@@ -89,7 +91,7 @@ export function ProductCell({
           )}
           {/* On sale: the old price struck through beside it (30 November
               2026). */}
-          <span className="text-card-meta mt-auto shrink-0">
+          <span className="text-card-price mt-auto shrink-0">
             {product.displayPrice}
             {product.displayCompareAtPrice && (
               <del className="ml-2 line-through opacity-50">

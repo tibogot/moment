@@ -76,9 +76,9 @@ export function ProductRow({
       </p>
 
       <div className="col-span-1 flex min-w-0 flex-col items-end justify-center gap-2 p-(--v2-pad) text-right md:col-span-2">
-        <span className="text-card-meta">{product.displayPrice}</span>
+        <span className="text-card-price">{product.displayPrice}</span>
         {product.displayCompareAtPrice && (
-          <del className="text-card-meta line-through opacity-50">
+          <del className="text-card-price line-through opacity-50">
             {product.displayCompareAtPrice}
           </del>
         )}

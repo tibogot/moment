@@ -48,11 +48,13 @@ const KNOWN: Record<string, PaymentMethod> = {
 };
 
 /**
- * Methods the API does not report. Add Bancontact here the day it is
- * confirmed active — `{ id: "bancontact", label: "Bancontact", icon: null }` —
- * first in the list: it is the one a Belgian customer looks for.
+ * Methods the API does not report. Bancontact: confirmed active by the owners
+ * on 30 November 2026 — first in the list, it is the one a Belgian customer
+ * looks for. Its name for now, no logo file yet.
  */
-const LOCAL_METHODS: PaymentMethod[] = [];
+const LOCAL_METHODS: PaymentMethod[] = [
+  { id: "bancontact", label: "Bancontact", icon: null },
+];
 
 type PaymentSettingsResponse = {
   shop: {

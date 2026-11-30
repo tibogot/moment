@@ -66,9 +66,10 @@
  *               tablet up (~63px at 1440) (titles step 1, 29 November 2026).
  *
  *   text-hero  the home hero's stacked words (Brunch / Lunch / …), between
- *               the two: Owners Narrow Bold, uppercase, line-height 0.92,
- *               9vw on a phone and min(6vw, 9.5svh) from a tablet up (~86px
- *               at 1440) (30 November 2026).
+ *               the two: Owners Narrow Bold, uppercase, line-height 1.04 and
+ *               0.005em of tracking (some air between the stacked lines),
+ *               10vw on a phone and min(6.6vw, 10.5svh) from a tablet up
+ *               (~95px at 1440) (30 November 2026).
  *
  *   text-display   the bigger title — each page's own title (Nos produits,
  *               Événements, À propos, Contact, the legal pages…). Owners
@@ -137,13 +138,13 @@
 
 @utility text-hero {
   font-family: var(--font-face-owners-narrow-bold), sans-serif;
-  font-size: 9vw;
-  line-height: 0.92;
-  letter-spacing: -0.005em;
+  font-size: 10vw;
+  line-height: 1.04;
+  letter-spacing: 0.005em;
   text-transform: uppercase;
 
   @media (width >= 48rem) {
-    font-size: min(6vw, 9.5svh);
+    font-size: min(6.6vw, 10.5svh);
   }
 }
 
@@ -202,6 +203,23 @@
   }
   @media (64rem <= width < 80rem) {
     font-size: calc(var(--s-cell-h) * 0.18);
+  }
+}
+
+/* The cards' price (30 November 2026): Archivo Light, like the product
+   page's price, rather than the Owners Medium of the line above it —
+   a figure reads calmer in the text face. A notch larger than the meta
+   line, since Archivo runs smaller at the same size. */
+@utility text-card-price {
+  font-family: var(--font-face-archivo-light), sans-serif;
+  font-size: 15px;
+  line-height: 1;
+
+  @media (48rem <= width < 64rem) {
+    font-size: 14px;
+  }
+  @media (64rem <= width < 80rem) {
+    font-size: 13px;
   }
 }
 

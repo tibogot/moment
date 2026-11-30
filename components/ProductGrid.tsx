@@ -396,7 +396,7 @@ export function ProductGrid({
             <div
               role="group"
               aria-label={dict.shop.layout}
-              className="mt-4 hidden self-end border border-sky bg-cream md:flex"
+              className="mt-4 flex self-start border border-sky bg-cream sm:self-end"
             >
               {views.map(({ id, cells }) => (
                 <button
