@@ -138,7 +138,7 @@ export default async function ShopPage({
               <p className="text-body mt-6 max-w-[62ch]">{seo.body}</p>
               {/* Belgium and the delivery bands round the atelier, from the
                   live zone table (30 November 2026). */}
-              <div className="mt-[6svh] max-w-[36rem]">
+              <div className="mt-[4svh] max-w-[18rem] md:max-w-[22rem]">
                 <BelgiumMap
                   radiiKm={zones.zones.flatMap((zone) =>
                     zone.maxDistanceKm ? [zone.maxDistanceKm] : [],
