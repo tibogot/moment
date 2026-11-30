@@ -26,10 +26,11 @@ type PhotoHeroProps = {
    */
   tone?: "dark" | "light";
   /**
-   * The words in a cream block on the photo, black type and a sky rule
-   * (30 November 2026, a trial on /v2/hero-box): the block carries the
-   * contrast, so the photo keeps its own light — no veil. Eight cells wide
-   * from a tablet up, the full four on a phone, on the page's centre line.
+   * Each word on its own cream block, black type, fitted to the word and
+   * stacked like a strip of labels; the signature on a small one under them
+   * (30 November 2026, a trial on /v2/hero-box — a first try had one block
+   * round all the words). The blocks carry the contrast, so the photo keeps
+   * its own light: no veil.
    */
   boxed?: boolean;
 };
@@ -110,24 +111,26 @@ export function PhotoHero({
       />
 
       {/* No shadow or halo on the type (30 November 2026: it looks cheap);
-          the veil is what makes it read — or, boxed, the cream block. */}
+          the veil is what makes it read — or, boxed, the cream blocks. */}
       <SlowHeroLayer className="flex flex-col items-center justify-center px-(--grid-inset) text-center">
-        <div
-          className={
-            boxed
-              ? "flex w-[calc(var(--s-cell-w)*4)] flex-col items-center border border-sky bg-cream px-(--v2-pad) py-[5svh] md:w-[calc(var(--s-cell-w)*8)]"
-              : "contents"
-          }
-        >
+        <div className="contents">
           {/* The owners' words (30 November 2026, a trial): the Studio's line
             "Brunch · Lunch · Catering · Coffee Cart" (Delivery dropped the same day: a way of ordering, not an offer), cut on its
             dots and stacked, one word a line, at the hero size (text-hero) — each
             swept in by the CSS block reveal, a beat after the one above.
             A line without dots stays a sentence. */}
           {words.length > 1 ? (
-            <p className="flex flex-col items-center">
+            <p
+              className={`flex flex-col items-center ${boxed ? "gap-[0.8svh]" : ""}`}
+            >
               {words.map((word, index) => (
-                <span key={word} className="text-hero block">
+                <span
+                  key={word}
+                  // Boxed: the block a little wider than the word, and a
+                  // touch more room above, where the capitals sit (no
+                  // descenders), so the word reads centred in it.
+                  className={`text-hero block ${boxed ? "bg-cream px-[0.2em] pt-[0.06em]" : ""}`}
+                >
                   <span
                     className="css-reveal"
                     style={
@@ -149,7 +152,13 @@ export function PhotoHero({
 
           {/* The signature under the words (30 November 2026, the user's
             call): the words say what Moment does, the brackets sign it. */}
-          {line && <p className="text-label mt-[3svh]">( {line} )</p>}
+          {line && (
+            <p
+              className={`text-label mt-[3svh] ${boxed ? "bg-cream px-(--v2-pad) py-2.5" : ""}`}
+            >
+              ( {line} )
+            </p>
+          )}
         </div>
       </SlowHeroLayer>
     </section>
