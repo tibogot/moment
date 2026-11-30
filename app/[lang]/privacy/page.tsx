@@ -259,9 +259,9 @@ const PROCESSORS: Processor[] = [
   {
     name: "Shopify International Ltd (Irlande / Ierland / Ireland)",
     role: {
-      fr: "boutique en ligne, panier, paiement, comptes clients et e-mails de commande",
-      nl: "webwinkel, winkelmand, betaling, klantenaccounts en bestelmails",
-      en: "online shop, basket, payment, customer accounts and order emails",
+      fr: "boutique en ligne, panier, paiement, comptes clients, e-mails de commande, et liste et envoi de la newsletter (Shopify Email)",
+      nl: "webwinkel, winkelmand, betaling, klantenaccounts, bestelmails, en lijst en verzending van de nieuwsbrief (Shopify Email)",
+      en: "online shop, basket, payment, customer accounts, order emails, and the newsletter's list and sending (Shopify Email)",
     },
   },
   {
@@ -275,9 +275,9 @@ const PROCESSORS: Processor[] = [
   {
     name: "Resend (Plus Five Five, Inc., États-Unis / Verenigde Staten / United States)",
     role: {
-      fr: "acheminement des e-mails envoyés par les formulaires de contact et de newsletter",
-      nl: "verzending van de e-mails van het contact- en nieuwsbriefformulier",
-      en: "delivery of the emails sent by the contact and newsletter forms",
+      fr: "acheminement des e-mails envoyés par les formulaires de contact (et des inscriptions à la newsletter, si Shopify est momentanément indisponible)",
+      nl: "verzending van de e-mails van het contactformulier (en van inschrijvingen op de nieuwsbrief, als Shopify tijdelijk onbereikbaar is)",
+      en: "delivery of the emails sent by the contact forms (and of newsletter sign-ups, should Shopify be briefly unavailable)",
     },
   },
   {

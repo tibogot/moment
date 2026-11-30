@@ -1,7 +1,12 @@
 "use server";
 
 import { HONEYPOT_FIELD, isEmailAddress } from "@/lib/contact";
+import { toLocale } from "@/lib/i18n/config";
 import { siteConfig } from "@/lib/site";
+import {
+  isShopifyNewsletterConfigured,
+  subscribeInShopify,
+} from "@/lib/shopify/newsletter";
 import { headers } from "next/headers";
 import { clientAddress, takeToken } from "@/lib/rate-limit";
 
@@ -12,14 +17,15 @@ const SUBMIT_LIMIT = { limit: 5, windowMs: 10 * 60_000 };
 export type NewsletterState = "idle" | "success" | "error";
 
 /**
- * A newsletter sign-up, sent to the kitchen's inbox.
+ * A newsletter sign-up: a Shopify customer subscribed to email marketing
+ * (30 November 2026 — the owners send it with Shopify Email; see
+ * lib/shopify/newsletter.ts).
  *
  * A form that thanks the visitor and sends the address nowhere is worse than
  * having no form: someone who asked to hear from the atelier is told they will
- * and never does. There is no mailing-list provider yet, so
- * until the client picks one, each sign-up arrives as an email through the same
- * Resend account the contact form already uses, and the list lives in that
- * inbox. When a provider is chosen, this is the one function to change.
+ * and never does. So if Shopify cannot take it (not configured, a missing
+ * scope, an outage), the sign-up still arrives as an email in the kitchen's
+ * inbox through the Resend account the contact form uses, as it did before.
  */
 export async function subscribeToNewsletter(
   _previous: NewsletterState,
@@ -38,6 +44,18 @@ export async function subscribeToNewsletter(
 
   if (!takeToken(`newsletter:${clientAddress(await headers())}`, SUBMIT_LIMIT)) {
     return "error";
+  }
+
+  if (isShopifyNewsletterConfigured()) {
+    try {
+      await subscribeInShopify(email, toLocale(read("locale") || undefined));
+      return "success";
+    } catch (error) {
+      console.error(
+        "[newsletter] Shopify did not take the sign-up, emailing it instead",
+        error,
+      );
+    }
   }
 
   const apiKey = process.env.RESEND_API_KEY;

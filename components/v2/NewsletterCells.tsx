@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { subscribeToNewsletter } from "@/app/actions/newsletter";
 import { CellGrid } from "@/components/v2/CellGrid";
+import { useLocale } from "@/components/LocaleProvider";
 import { HONEYPOT_FIELD } from "@/lib/contact";
 
 type NewsletterCellsProps = {
@@ -22,11 +23,9 @@ type NewsletterCellsProps = {
  * redesigned (26 November 2026). The v1 home's NewsletterSection, same form
  * and same action, on the page grid in sky.
  *
- * Where a sign-up goes: for now each one arrives as an e-mail in the
- * kitchen's inbox (`subscribeToNewsletter`), until the owners pick a mailing
- * tool — Shopify Email is the natural one; connecting it needs the
- * `write_customers` scope on their Admin app. That is the one function to
- * change.
+ * Where a sign-up goes (30 November 2026): a Shopify customer subscribed to
+ * email marketing, for Shopify Email — or, if Shopify cannot take it, an
+ * e-mail in the kitchen's inbox (`subscribeToNewsletter`).
  *
  *   desktop  headline and text cells 1–7; the form cells 10–16
  *   tablet   headline and text cells 1–6; the form cells 7–12
@@ -37,6 +36,7 @@ export function NewsletterCells({ copy }: NewsletterCellsProps) {
     subscribeToNewsletter,
     "idle",
   );
+  const locale = useLocale();
 
   return (
     <section
@@ -77,6 +77,8 @@ export function NewsletterCells({ copy }: NewsletterCellsProps) {
                 action={formAction}
                 className="mt-3 flex w-full items-stretch border border-cream bg-cream"
               >
+                {/* The visitor's language, kept on their Shopify customer. */}
+                <input type="hidden" name="locale" value={locale} />
                 {/* Off-screen and out of the tab order — see HONEYPOT_FIELD. */}
                 <input
                   type="text"

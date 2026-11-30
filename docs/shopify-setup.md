@@ -278,6 +278,23 @@ fee. Collection is *Pickup in store* on the same location, free.
 
 Do **not** add the fee as a cart line item. It breaks VAT treatment and refunds.
 
+### Newsletter (Shopify Email)
+
+Decided 30 November 2026: the site's newsletter form adds the address to
+Shopify as a customer **subscribed to email marketing** (single opt-in, dated,
+their language kept, tag `newsletter-site`; an existing customer is updated,
+not duplicated — `lib/shopify/newsletter.ts`). The owners write and send the
+newsletter in Shopify → Marketing → Shopify Email, to "Abonnés à l'e-mail
+marketing"; every message carries the unsubscribe link.
+
+It needs the Admin app's `read_customers` and `write_customers` scopes (Dev
+Dashboard → the app → new version with those scopes → release, then accept
+the new permissions in the shop) and, for the email address, *Protected
+customer data* access (Dev Dashboard → the app → API access → Protected
+customer data: "Email"). Without them — or whenever Shopify fails — a sign-up
+falls back to an email in the kitchen's inbox through Resend, as before, so
+none is lost.
+
 ### Google Analytics
 
 The site side is built (`lib/analytics.ts`): gtag loads only after the visitor

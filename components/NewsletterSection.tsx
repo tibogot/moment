@@ -5,6 +5,7 @@ import { subscribeToNewsletter } from "@/app/actions/newsletter";
 import { GridLines } from "@/components/GridLines";
 import TextReveal from "@/components/TextReveal";
 import { REVEAL_BLOCK_ON_SKY } from "@/lib/colors";
+import { useLocale } from "@/components/LocaleProvider";
 import { HONEYPOT_FIELD } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
@@ -25,13 +26,14 @@ type NewsletterSectionProps = {
 
 /**
  * Sky band before the footer: statement on the left, email join on the right.
- * Each sign-up goes to the kitchen's inbox — see `subscribeToNewsletter`.
+ * Each sign-up goes to Shopify's email-marketing list — see `subscribeToNewsletter`.
  */
 export function NewsletterSection({ copy, className }: NewsletterSectionProps) {
   const [state, formAction, isPending] = useActionState(
     subscribeToNewsletter,
     "idle",
   );
+  const locale = useLocale();
 
   return (
     <section className={cn("relative w-full bg-sky", className)}>
@@ -75,6 +77,8 @@ export function NewsletterSection({ copy, className }: NewsletterSectionProps) {
                 action={formAction}
                 className="mt-3 flex w-full items-stretch bg-cream p-1.5"
               >
+                {/* The visitor's language, kept on their Shopify customer. */}
+                <input type="hidden" name="locale" value={locale} />
                 {/* Off-screen and out of the tab order — see HONEYPOT_FIELD. */}
                 <input
                   type="text"
