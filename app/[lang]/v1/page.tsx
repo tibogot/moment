@@ -17,6 +17,13 @@ import { ImageGridHero } from "@/components/v2/ImageGridHero";
 import { LogoGridHero } from "@/components/v2/LogoGridHero";
 import { MonogramGridHero } from "@/components/v2/MonogramGridHero";
 import { MonogramPatternSection } from "@/components/v2/MonogramPatternSection";
+import { OfferCards } from "@/components/v2/OfferCards";
+import { routes } from "@/lib/routes";
+import { urlFor } from "@/lib/sanity/image";
+import type { SanityImage } from "@/lib/sanity/types";
+import companiesImage from "@/public/images/anita-austvika.jpg";
+import coffeeImage from "@/public/images/moment-coffee-counter.jpg";
+import eventsImage from "@/public/images/onur-kaya.jpg";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getHomePageImages } from "@/lib/sanity/queries";
@@ -40,11 +47,19 @@ import { getDeliveryAvailability } from "@/lib/shopify/delivery";
  * logo heroes, the monogram hero, Rond Carré's tissue-paper print and the
  * grid footer of that time. (Its calendar and its "Un traiteur bruxellois"
  * intro with the two panels were dropped: the home has their final versions.)
+ * And the first version of the home's "Pour chaque moment" (OfferCards: the
+ * title on the left, three photographs edge to edge), replaced on the home
+ * by OfferTrio on 30 November 2026.
  */
 export const metadata: Metadata = {
   title: "v1 — accueil",
   robots: { index: false, follow: false },
 };
+
+/** The Studio's photograph for a slot, else the built-in one (as on the home). */
+function photo<T>(image: SanityImage | null, fallback: T) {
+  return image ? urlFor(image).width(1600).auto("format").url() : fallback;
+}
 
 export default async function HomeV1({
   params,
@@ -195,6 +210,27 @@ export default async function HomeV1({
         {/* The same on the site's 16 / 12 / 4 grid (30 November 2026): 3 small
             cells a site cell, each ( m ) one site cell. */}
         <MonogramPatternSection grid="site" />
+        {/* The home's first "Pour chaque moment" (until 30 November 2026). */}
+        <OfferCards
+          title={dict.home.offer.title}
+          cards={[
+            {
+              ...dict.home.offer.events,
+              href: routes.events,
+              image: photo(images.events, eventsImage),
+            },
+            {
+              ...dict.home.offer.companies,
+              href: routes.proAccount,
+              image: photo(images.companies, companiesImage),
+            },
+            {
+              ...dict.home.offer.coffee,
+              href: routes.coffee,
+              image: photo(images.coffee, coffeeImage),
+            },
+          ]}
+        />
         <FooterGrid />
       </div>
     </>

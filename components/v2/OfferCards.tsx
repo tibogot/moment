@@ -127,89 +127,6 @@ export function OfferCards({ title, cards }: OfferCardsProps) {
 }
 
 /**
- * The three services as boxes (30 November 2026, a second version, under
- * OfferCards to compare): the same places on the grid, but each card the
- * product cards' framed box (ProductCell) — set inside its cells by the
- * padding, so the cards stand a padding-wide gap apart instead of sharing
- * the grid's rules; on top its title, its line and the arrow, then a rule,
- * then the photograph inset by the padding. Cream on hover, like them.
- *
- * Same rows as OfferCards: desktop 5 (the title beside the cards), tablet
- * 1 + 5, a phone 1 + 4 with the cards in a row you swipe, 3 cells wide.
- */
-export function OfferBoxes({ title, cards }: OfferCardsProps) {
-  return (
-    <section className="relative z-1 -mb-(--grid-line) w-full border-b border-sky bg-cream">
-      <CellGrid
-        lineClassName="bg-sky"
-        bands={false}
-        readout={false}
-        subdivide={2}
-      />
-      <div
-        className="relative grid [--rows:5] md:[--rows:6] lg:[--rows:5]"
-        style={{
-          gridTemplateColumns: "var(--s-grid-columns)",
-          gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
-        }}
-      >
-        <div
-          data-grid-hole
-          className="col-[2/span_4] row-[1] flex items-center p-(--v2-pad) md:col-[2/span_12] md:items-end lg:col-[2/span_4] lg:row-[1/span_5] lg:items-start"
-        >
-          <h2 className="text-title">{title}</h2>
-        </div>
-
-        <div
-          data-grid-hole
-          className="col-[2/span_4] row-[2/span_4] flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:col-[2/span_12] md:row-[2/span_5] md:grid md:grid-cols-3 md:overflow-visible lg:col-[6/span_12] lg:row-[1/span_5]"
-        >
-          {cards.slice(0, 3).map((card) => (
-            <div
-              key={card.href}
-              className="w-[calc(var(--s-cell-w)*3)] min-w-0 shrink-0 snap-start p-(--v2-pad) md:w-auto"
-            >
-              <Link
-                href={card.href}
-                className="collection-card group flex h-full flex-col border border-sky transition-colors duration-500"
-              >
-                <div className="flex shrink-0 flex-col gap-2 p-(--v2-pad)">
-                  <h3 className="text-card-title flex items-start justify-between gap-3">
-                    {card.title}
-                    <span
-                      aria-hidden
-                      className="text-label transition-transform duration-500 group-hover:translate-x-1.5"
-                    >
-                      &rarr;
-                    </span>
-                  </h3>
-                  <p className="text-body-small">{card.body}</p>
-                </div>
-                <span
-                  aria-hidden
-                  className="collection-card__rule block h-(--grid-line) shrink-0"
-                />
-                <div className="min-h-0 flex-1 p-(--v2-pad)">
-                  <div className="collection-card__image relative h-full w-full overflow-hidden">
-                    <Image
-                      src={card.image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 64rem) 25vw, (min-width: 48rem) 33vw, 75vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </div>
-              </Link>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/**
  * The three services, third version (30 November 2026): no title column —
  * the section's label on its own row, as on the other home sections (the
  * reviews, "Pourquoi nous"), and the three cards across the whole width.
@@ -286,7 +203,9 @@ export function OfferTrio({ title, cards }: OfferCardsProps) {
                   className="collection-card__rule block h-(--grid-line) shrink-0"
                 />
                 <div className="flex shrink-0 flex-col gap-2 p-(--v2-pad) pb-[calc(var(--v2-pad)*1.25)]">
-                  <h3 className="font-owners-narrow-bold flex items-center justify-between gap-3 text-[length:max(20px,calc(var(--s-cell-h)*0.22))] leading-[0.95] uppercase">
+                  {/* Two lines held on a phone, where "Entreprises & catering"
+                      wraps: the rule above sits level across the cards. */}
+                  <h3 className="font-owners-narrow-bold flex items-start justify-between gap-3 text-[length:max(20px,calc(var(--s-cell-h)*0.22))] leading-[0.95] uppercase max-md:min-h-[1.9em] md:items-center">
                     {card.title}
                     <span
                       aria-hidden
