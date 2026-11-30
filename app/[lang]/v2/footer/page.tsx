@@ -43,7 +43,11 @@ export default async function FooterBench({
         <Footer />
       ) : (
         <div className="v2">
-          <FooterOpen headline={dict.about.cta.headline} tone={version} />
+          <FooterOpen
+            headline={dict.about.cta.headline}
+            newsletter={dict.home.newsletter}
+            tone={version}
+          />
         </div>
       )}
 

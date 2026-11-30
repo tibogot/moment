@@ -1,16 +1,20 @@
 "use client";
 
+import { useActionState } from "react";
 import Image from "next/image";
+import { subscribeToNewsletter } from "@/app/actions/newsletter";
 import { Brand } from "@/components/Brand";
 import { CookiePreferencesButton } from "@/components/CookieConsent";
 import { LocaleLink as Link } from "@/components/LocaleLink";
-import { useDictionary } from "@/components/LocaleProvider";
+import { useDictionary, useLocale } from "@/components/LocaleProvider";
 import { useAboutNav } from "@/components/AboutNavProvider";
 import { useSiteDetails } from "@/components/SiteDetailsProvider";
 import { CellGrid } from "@/components/v2/CellGrid";
 import { PaymentMethodsRow } from "@/components/PaymentMethods";
 import { ENABLED_CONSENT_CATEGORIES } from "@/lib/consent/categories";
+import { HONEYPOT_FIELD } from "@/lib/contact";
 import { legalNav, routes } from "@/lib/routes";
+import { formatOpeningHours } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export type FooterTone = "sky" | "cream";
@@ -18,6 +22,15 @@ export type FooterTone = "sky" | "cream";
 type FooterOpenProps = {
   /** "Une question, un projet ou une occasion particulière ?" — the owners' words. */
   headline: string;
+  /** The newsletter's words, the home's (the owners kept them). */
+  newsletter: {
+    formLabel: string;
+    body: string;
+    placeholder: string;
+    submit: string;
+    success: string;
+    error: string;
+  };
   tone?: FooterTone;
 };
 
@@ -25,46 +38,65 @@ type FooterOpenProps = {
  * A footer without the drawn cells (30 November 2026, a trial on /v2/footer):
  * the same contents as FooterCells, on the 16 / 12 / 4 cells — every text a
  * cell's padding in from a line — with only the frame drawn, as on the hero:
- * the two margin lines and the top and bottom bands. The cells inside are
- * not drawn; space and type hold it together.
+ * the two margin lines and the top and bottom bands.
  *
- *   1  the owners' question large, and "Nous contacter" as the site's button
- *      (cells 1–7); the four columns beside it, two cells each (9–16)
- *   2  the logotype on six cells (four on a phone), on the left
- *   3  ©, the legal pages, the credit and the payments, in the bottom band
+ *   1  two ways to stay in touch, side by side: the owners' question and
+ *      "Nous contacter" (cells 1–7), the newsletter (cells 9–16) — on every
+ *      page, not only the home's
+ *   2  the four columns across the width, four cells each; the atelier's
+ *      opening hours under its address (from the Studio)
+ *   3  the logotype, small (three cells; four on a tablet, two on a phone)
+ *   4  ©, the legal pages, the credit and the payments, in the bottom band
  *      (taller on a phone, where they wrap)
  *
- * Phone: the question, the four columns two by two, the logotype, the small
- * print — one under the other.
- *
- * Two tones to compare: sky (cream lines) and cream (sky lines). A black
- * one was tried and dropped the same day.
+ * Two tones to compare: sky (cream lines) and cream (sky lines).
  */
 const TONES: Record<
   FooterTone,
-  { root: string; muted: string; lines: string; button: string; logo: string }
+  {
+    root: string;
+    muted: string;
+    lines: string;
+    button: string;
+    field: string;
+    submit: string;
+  }
 > = {
   sky: {
     root: "bg-sky text-black",
     muted: "text-black/60",
     lines: "bg-cream",
     button: "border-cream bg-cream text-black group-hover:bg-sky",
-    logo: "brightness-0",
+    field: "border-cream bg-cream",
+    submit: "bg-black text-cream hover:opacity-80",
   },
   cream: {
     root: "bg-cream text-black",
     muted: "text-black/55",
     lines: "bg-sky",
     button: "border-sky bg-sky text-black group-hover:bg-cream",
-    logo: "brightness-0",
+    field: "border-sky bg-cream",
+    submit: "bg-sky text-black hover:bg-black hover:text-cream",
   },
 };
 
-export function FooterOpen({ headline, tone = "sky" }: FooterOpenProps) {
+export function FooterOpen({
+  headline,
+  newsletter,
+  tone = "sky",
+}: FooterOpenProps) {
   const dict = useDictionary();
+  const locale = useLocale();
   const aboutNav = useAboutNav();
-  const { contact, social } = useSiteDetails();
+  const details = useSiteDetails();
+  const { contact, social } = details;
+  const hours = formatOpeningHours(details);
+  const everyDay = details.hours.days.length === 7;
   const t = TONES[tone];
+  const [state, formAction, isPending] = useActionState(
+    subscribeToNewsletter,
+    "idle",
+  );
   const socialLinks = [
     { label: "Instagram", href: social.instagram },
     { label: "Facebook", href: social.facebook },
@@ -93,13 +125,13 @@ export function FooterOpen({ headline, tone = "sky" }: FooterOpenProps) {
         className="relative grid"
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
-          paddingTop: "calc(var(--grid-band) + 10svh)",
+          paddingTop: "calc(var(--grid-band) + 8svh)",
         }}
       >
-        {/* 1. The question and the way to ask it. */}
-        <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_12] lg:col-[2/span_7]">
-          <p className="text-headline text-balance">{headline}</p>
-          <Link href={routes.contact} className="group mt-[4svh] inline-flex">
+        {/* 1a. The question and the way to ask it. */}
+        <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_6] lg:col-[2/span_7]">
+          <p className="text-heading max-w-[20ch] text-balance">{headline}</p>
+          <Link href={routes.contact} className="group mt-[3svh] inline-flex">
             <span
               className={cn(
                 "border px-3 py-2.5 transition-colors duration-500",
@@ -119,10 +151,60 @@ export function FooterOpen({ headline, tone = "sky" }: FooterOpenProps) {
           </Link>
         </div>
 
-        {/* The four columns: two by two on a phone, four across from a
-            tablet (beside the question on a desktop, under it on a
-            tablet). */}
-        <div className="col-[2/span_4] mt-[8svh] grid min-w-0 grid-cols-2 gap-y-[5svh] md:col-[2/span_12] md:grid-cols-4 lg:col-[10/span_8] lg:mt-0">
+        {/* 1b. The newsletter, on every page. */}
+        <div className="col-[2/span_4] mt-[6svh] min-w-0 px-(--v2-pad) md:col-[8/span_6] md:mt-0 lg:col-[10/span_8]">
+          <p className={label}>{newsletter.formLabel}</p>
+          <p className="text-body-small mt-3 max-w-[46ch]">{newsletter.body}</p>
+          {state === "success" ? (
+            <p role="status" className="text-body-small mt-4">
+              {newsletter.success}
+            </p>
+          ) : (
+            <form
+              action={formAction}
+              className={cn("mt-4 flex w-full items-stretch border", t.field)}
+            >
+              <input type="hidden" name="locale" value={locale} />
+              {/* Off-screen and out of the tab order — see HONEYPOT_FIELD. */}
+              <input
+                type="text"
+                name={HONEYPOT_FIELD}
+                tabIndex={-1}
+                autoComplete="off"
+                className="sr-only"
+                aria-hidden
+              />
+              <label className="sr-only" htmlFor="footer-newsletter-email">
+                {newsletter.placeholder}
+              </label>
+              <input
+                id="footer-newsletter-email"
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
+                placeholder={newsletter.placeholder}
+                className="text-body-small min-w-0 flex-1 bg-transparent px-3 py-3 text-black outline-none placeholder:text-black/40"
+              />
+              <button
+                type="submit"
+                disabled={isPending}
+                className={cn(
+                  "text-button shrink-0 px-4 py-3 transition-colors duration-500 disabled:cursor-wait disabled:opacity-60",
+                  t.submit,
+                )}
+              >
+                {newsletter.submit}
+              </button>
+            </form>
+          )}
+          {state === "error" && (
+            <p className="text-body-small mt-3">{newsletter.error}</p>
+          )}
+        </div>
+
+        {/* 2. The four columns across the width. */}
+        <div className="col-[2/span_4] mt-[10svh] grid min-w-0 grid-cols-2 gap-y-[5svh] md:col-[2/span_12] md:grid-cols-4 lg:col-[2/span_16]">
           <nav className="flex min-w-0 flex-col gap-2 px-(--v2-pad)">
             <p className={label}>{dict.footer.explore}</p>
             {(
@@ -150,6 +232,11 @@ export function FooterOpen({ headline, tone = "sky" }: FooterOpenProps) {
               <br />
               {contact.postalCode} {contact.city}
             </p>
+            {hours && (
+              <p className="text-body-small">
+                {everyDay ? `${dict.footer.everyDay}, ${hours}` : hours}
+              </p>
+            )}
             <Link
               href={routes.findUs}
               className={`${item} underline underline-offset-2`}
@@ -186,18 +273,18 @@ export function FooterOpen({ headline, tone = "sky" }: FooterOpenProps) {
           </div>
         </div>
 
-        {/* 2. The logotype, six cells wide (the four on a phone). */}
-        <div className="col-[2/span_4] mt-[12svh] mb-[6svh] min-w-0 px-(--v2-pad) md:col-[2/span_6]">
+        {/* 3. The logotype, small. */}
+        <div className="col-[2/span_2] mt-[10svh] mb-[5svh] min-w-0 px-(--v2-pad) md:col-[2/span_4] lg:col-[2/span_3]">
           <Image
             src="/brand/Moment-Logotype.svg"
             alt="Moment"
             width={1437}
             height={220}
-            className={cn("h-auto w-full", t.logo)}
+            className="h-auto w-full brightness-0"
           />
         </div>
 
-        {/* 3. The small print, in the bottom band. */}
+        {/* 4. The small print, in the bottom band. */}
         <div className="col-[2/-2] flex h-(--foot) min-w-0 flex-col justify-center gap-3 px-(--v2-pad) md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="text-fine">
