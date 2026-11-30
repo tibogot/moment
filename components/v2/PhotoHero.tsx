@@ -25,6 +25,13 @@ type PhotoHeroProps = {
    * globals.css). Set in the Studio, "Page d'accueil".
    */
   tone?: "dark" | "light";
+  /**
+   * The words in a cream block on the photo, black type and a sky rule
+   * (30 November 2026, a trial on /v2/hero-box): the block carries the
+   * contrast, so the photo keeps its own light — no veil. Eight cells wide
+   * from a tablet up, the full four on a phone, on the page's centre line.
+   */
+  boxed?: boolean;
 };
 
 /**
@@ -47,8 +54,9 @@ export function PhotoHero({
   image,
   blurDataURL,
   tone = "dark",
+  boxed = false,
 }: PhotoHeroProps) {
-  const light = tone === "light";
+  const light = tone === "light" || boxed;
   const line = signature.replace(/\s+/g, " ").trim();
   const words = lead
     .split(/\s*[·•|]\s*/)
@@ -69,11 +77,7 @@ export function PhotoHero({
           veil, and the slogan, rise slower than the page (SlowHeroLayer);
           the frame stays with the page. The photo's own drift is off. */}
       <SlowHeroLayer>
-        <HeroParallaxImage
-          src={image}
-          blurDataURL={blurDataURL}
-          drift={0}
-        />
+        <HeroParallaxImage src={image} blurDataURL={blurDataURL} drift={0} />
         {/* Under white type, always (30 November 2026: no longer a Studio
             setting): a light dark veil, a band under the navbar and a soft
             centre, so the type reads on a busy or bright photo.
@@ -100,47 +104,53 @@ export function PhotoHero({
           the earlier choice — cream over a dark photo, sky over a light
           one — which goes with the transparent bar. */}
       <CellGrid
-        lineClassName={
-          HERO_FRAME === "sky" || light ? "bg-sky" : "bg-cream"
-        }
+        lineClassName={HERO_FRAME === "sky" || light ? "bg-sky" : "bg-cream"}
         cells={false}
         readout={false}
       />
 
       {/* No shadow or halo on the type (30 November 2026: it looks cheap);
-          the veil is what makes it read. */}
+          the veil is what makes it read — or, boxed, the cream block. */}
       <SlowHeroLayer className="flex flex-col items-center justify-center px-(--grid-inset) text-center">
-        {/* The owners' words (30 November 2026, a trial): the Studio's line
+        <div
+          className={
+            boxed
+              ? "flex w-[calc(var(--s-cell-w)*4)] flex-col items-center border border-sky bg-cream px-(--v2-pad) py-[5svh] md:w-[calc(var(--s-cell-w)*8)]"
+              : "contents"
+          }
+        >
+          {/* The owners' words (30 November 2026, a trial): the Studio's line
             "Brunch · Lunch · Catering · Coffee Cart" (Delivery dropped the same day: a way of ordering, not an offer), cut on its
             dots and stacked, one word a line, at the hero size (text-hero) — each
             swept in by the CSS block reveal, a beat after the one above.
             A line without dots stays a sentence. */}
-        {words.length > 1 ? (
-          <p className="flex flex-col items-center">
-            {words.map((word, index) => (
-              <span key={word} className="text-hero block">
-                <span
-                  className="css-reveal"
-                  style={
-                    {
-                      "--css-reveal-delay": `${0.35 + index * 0.12}s`,
-                    } as CSSProperties
-                  }
-                >
-                  {word}
+          {words.length > 1 ? (
+            <p className="flex flex-col items-center">
+              {words.map((word, index) => (
+                <span key={word} className="text-hero block">
+                  <span
+                    className="css-reveal"
+                    style={
+                      {
+                        "--css-reveal-delay": `${0.35 + index * 0.12}s`,
+                      } as CSSProperties
+                    }
+                  >
+                    {word}
+                  </span>
                 </span>
-              </span>
-            ))}
-          </p>
-        ) : (
-          lead && (
-            <p className="text-body max-w-[40ch] text-balance">{lead}</p>
-          )
-        )}
+              ))}
+            </p>
+          ) : (
+            lead && (
+              <p className="text-body max-w-[40ch] text-balance">{lead}</p>
+            )
+          )}
 
-        {/* The signature under the words (30 November 2026, the user's
+          {/* The signature under the words (30 November 2026, the user's
             call): the words say what Moment does, the brackets sign it. */}
-        {line && <p className="text-label mt-[3svh]">( {line} )</p>}
+          {line && <p className="text-label mt-[3svh]">( {line} )</p>}
+        </div>
       </SlowHeroLayer>
     </section>
   );
