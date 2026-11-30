@@ -77,11 +77,13 @@ export default async function ShopPage({
             bottomBand="0px"
           />
           {/* The headline size, not the display one (30 November 2026, a
-              trial): "NOS PRODUITS" at display size read too big. */}
+              trial): "NOS PRODUITS" at display size read too big. The lead
+              under it on the left, aligned with the title. */}
           <PageIntroContent
             title={dict.shop.title}
             lead={dict.shop.lead}
             size="intro"
+            leadSide="left"
           />
           <div
             className="relative grid pb-[14svh]"
