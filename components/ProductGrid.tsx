@@ -82,36 +82,6 @@ const ROW_TITLE = "max(15px, calc(var(--s-cell-h) * 0.15))";
 const DURATION = 0.75;
 const EASE = "power3.inOut";
 
-/** The card metrics that differ between the two views — see globals.css. */
-const CARD_VARS = [
-  "--card-pad",
-  "--card-gutter",
-  "--card-type",
-  "--card-price",
-  "--card-title",
-] as const;
-
-type CardVars = Record<(typeof CARD_VARS)[number], string>;
-
-/**
- * Because the properties are registered as `<length>`, the computed value is
- * resolved to px — so `max(0.75rem, 3.5vw)` reads back as something tweenable.
- * Anything else means `@property` isn't supported here; the caller then leaves
- * the metrics to switch on their own rather than animating garbage.
- */
-function readCardVars(element: Element): CardVars | null {
-  const styles = getComputedStyle(element);
-  const vars = {} as CardVars;
-
-  for (const name of CARD_VARS) {
-    const value = styles.getPropertyValue(name).trim();
-    if (!/^-?[\d.]+px$/.test(value)) return null;
-    vars[name] = value;
-  }
-
-  return vars;
-}
-
 type ProductGridProps = {
   products: ShopifyProduct[];
   emptyMessage?: string;
@@ -127,9 +97,11 @@ type ProductGridProps = {
 
 /**
  * Product catalogue on a ruled grid — same border logic as the calendar and
- * collections sections so the sky lines run edge to edge. The view toggle
- * re-columns the list and Flip tweens every card from its old cell to its new
- * one, so the grid visibly redraws itself rather than snapping.
+ * collections sections so the sky lines run edge to edge. Sorting and
+ * filtering move every card (or line) from its old place to its new one with
+ * Flip, so the list visibly redraws itself rather than snapping; the
+ * grid / list toggle fades the other view in (cards and lines share no shape
+ * to tween between).
  */
 export function ProductGrid({
   products,
@@ -181,7 +153,6 @@ export function ProductGrid({
     null,
   );
   const heightRef = useRef(0);
-  const cardVarsRef = useRef<CardVars | null>(null);
   const flipRef = useRef<gsap.core.Timeline | null>(null);
   /*
    * The toggle captures state synchronously, before React re-renders, so Flip
@@ -206,7 +177,6 @@ export function ProductGrid({
 
     stateRef.current = Flip ? Flip.getState(list.children) : null;
     heightRef.current = wrapper.offsetHeight;
-    cardVarsRef.current = readCardVars(list);
   };
 
   /** Set when the view changes: the list fades in rather than flips. */
@@ -216,7 +186,6 @@ export function ProductGrid({
     if (next === view) return;
     // Cards and lines share no shape for Flip to tween between.
     stateRef.current = null;
-    cardVarsRef.current = null;
     viewChangedRef.current = true;
     setView(next);
   };
@@ -250,10 +219,8 @@ export function ProductGrid({
       const state = stateRef.current;
       const list = listRef.current;
       const wrapper = wrapperRef.current;
-      const varsFrom = cardVarsRef.current;
       const Flip = flipModuleRef.current;
       stateRef.current = null;
-      cardVarsRef.current = null;
 
       if (viewChangedRef.current) {
         viewChangedRef.current = false;
@@ -282,10 +249,8 @@ export function ProductGrid({
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       // Everything is measured before a single tween starts, while the DOM is
-      // sitting in its true destination layout — new columns, new card
-      // metrics. Read it after animating and the numbers describe a layout
-      // that is half way to somewhere else.
-      const varsTo = readCardVars(list);
+      // sitting in its true destination layout. Read it after animating and
+      // the numbers describe a layout that is half way to somewhere else.
       const heightTo = wrapper.offsetHeight;
       const heightFrom = heightRef.current;
 
@@ -298,25 +263,6 @@ export function ProductGrid({
         ease: EASE,
         stagger: { amount: 0.2, from: "start" },
       });
-
-      // Flip has its target now, so the card metrics can be sent back to where
-      // they started and tweened forward alongside it. The cards are explicitly
-      // sized for the length of the flip, so this only affects what's inside
-      // them; it can't move the destination out from under the tween.
-      if (varsFrom && varsTo) {
-        gsap.fromTo(list, varsFrom, {
-          ...varsTo,
-          duration: DURATION,
-          ease: EASE,
-          overwrite: true,
-          // Hand the properties back to the stylesheet, which holds the same
-          // values — a breakpoint change would otherwise be stuck on the px
-          // this run resolved.
-          onComplete: () => {
-            for (const name of CARD_VARS) list.style.removeProperty(name);
-          },
-        });
-      }
 
       // The cards leave their old rows the moment React re-renders, so the
       // page below would jump a full grid height while they are still moving.

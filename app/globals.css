@@ -900,52 +900,24 @@ html[data-palette="sky"] .focus-within\:bg-sky\/20:focus-within {
   }
 }
 
-/* Registering these as lengths is what makes the shop's view switch readable:
-   an unregistered custom property flips from one value to the next in a single
-   frame, so the type and the padding would snap while Flip was still carrying
-   the cards across. Registered, they interpolate like any other length. */
-@property --card-pad {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-@property --card-gutter {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-@property --card-type {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 12px;
-}
-
-@property --card-price {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 14px;
-}
-
+/* Registered so a card title has a size wherever it lands (an `initial-value`
+   to fall back on): the home's service boxes (OfferBoxes) use the cards'
+   title style without setting one. The other card metrics (pad, gutter,
+   type, price) were registered too, to tween the shop's old view switch —
+   dropped with it on 30 November 2026. */
 @property --card-title {
   syntax: "<length>";
   inherits: true;
   initial-value: 18px;
 }
 
-/* Resting values only. The switch between them is tweened by ProductGrid, not
-   by a CSS transition: Flip has to measure the destination layout with the
-   final lengths already applied, or it animates toward a stale target and the
-   cards resettle when it drops its inline sizes. */
 .product-list {
   --card-pad: 4svh;
   --card-gutter: var(--grid-gutter);
   --card-type: 12px;
   --card-price: 14px;
   /* The cards are whole rows of the grid (ProductCell): a title row and three
-     photo rows in the grid view — 4 cells by 4 rows, 3/4 — a title row and
-     two in the index (28 November 2026). */
+     photo rows — 4 cells by 4 rows, 3/4 (28 November 2026). */
   /* The name leads, as on the cans: about a quarter of a cell high. */
   --card-title: max(19px, calc(var(--s-cell-h) * 0.2));
   /* A title row and three photo rows: 4 cells by 4 rows. */
