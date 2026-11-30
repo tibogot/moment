@@ -22,6 +22,7 @@ import { routes } from "@/lib/routes";
  * That is version A: the three icons share cell 16, cramped at 1440px.
  * Version B moves "Où nous trouver" into the À propos menu, which frees a
  * cell per icon (account 14, language 15, cart 16), each with its own hover.
+ * Version C is symmetric round the logo — see VERSION_C.
  * The type stays at 12px, today's size: every label fits its two cells in
  * all three languages from 1440px up (checked 30 November 2026). The letter
  * in the left margin names the version. A static mock: the links go to
@@ -39,7 +40,7 @@ type Slot =
   | { kind: "link"; key: "shop" | "collaborations" | "events" | "coffee" | "about" | "findUs"; href: string; from: number }
   | { kind: "empty"; from: number }
   | { kind: "logo"; from: number }
-  | { kind: "icons"; from: number }
+  | { kind: "icons"; from: number; span?: number }
   | { kind: "icon"; icon: "account" | "lang" | "cart"; from: number };
 
 /** `from` is the first cell (1–16); links and the logo take two. */
@@ -63,13 +64,32 @@ const VERSION_B: Slot[] = [
   { kind: "icon", icon: "cart", from: 16 },
 ];
 
+/**
+ * Symmetric round the logo (the designer, 30 November 2026: A and B read
+ * lopsided): three two-cell blocks a side and an empty cell against the
+ * logo on each (7 and 10), the icons sharing the last block (15–16).
+ * "Où nous trouver" goes under À propos, as in B.
+ */
+const VERSION_C: Slot[] = [
+  ...VERSION_A.slice(0, 5),
+  { kind: "empty", from: 10 },
+  { kind: "link", key: "coffee", href: routes.coffee, from: 11 },
+  { kind: "link", key: "about", href: routes.about, from: 13 },
+  { kind: "icons", from: 15, span: 2 },
+];
+
 const VERSIONS = [
   { name: "A", slots: VERSION_A },
   { name: "B", slots: VERSION_B },
+  { name: "C", slots: VERSION_C },
 ];
 
 const span = (slot: Slot) =>
-  slot.kind === "link" || slot.kind === "logo" ? 2 : 1;
+  slot.kind === "link" || slot.kind === "logo"
+    ? 2
+    : slot.kind === "icons"
+      ? (slot.span ?? 1)
+      : 1;
 
 export default async function NavBench({
   params,
