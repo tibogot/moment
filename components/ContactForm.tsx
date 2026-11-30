@@ -933,6 +933,10 @@ export function ContactForm({
                     error={errorText(state.errors.vat)}
                     placeholder={dict.proAccount.vatPlaceholder}
                     required
+                    // The whole row, like the address under it: alone in
+                    // half of one, it left the other half as an empty sky
+                    // cell (30 November 2026).
+                    className="md:col-span-2"
                   />
                 )}
 

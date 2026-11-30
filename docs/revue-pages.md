@@ -58,9 +58,6 @@ dans le hero, titre « Pour chaque moment » des services, voile ou blocs crème
 - ⚠️ Rien ne montre ce qu'on obtient : pas d'exemple de buffet, pas de
   formats ni de références. Les « Réalisations » existent dans le Studio mais
   sont masquées. À rebrancher le jour où Moment en saisit.
-- ⚠️ Formulaire : le titre de la colonne de gauche est en bas d'une grande
-  colonne vide (même gabarit sur Comptoir café, Collaborations, Contact, Pro).
-  Le remonter en haut, ou le rendre collant.
 
 ## Comptoir café (`/coffee`)
 
@@ -74,8 +71,6 @@ dans le hero, titre « Pour chaque moment » des services, voile ou blocs crème
 
 - ✅ Leur texte, bouton « Devenir partenaire », formulaire avec les quatre
   questions du PDF (société, produits, fréquence, quantités), réassort.
-- ⚠️ Colonne de gauche : ≈ 600 px vides au-dessus du titre « Parlez-nous de
-  votre lieu ».
 - ⚠️ Le bouton « Devenir partenaire » mène au formulaire juste en dessous :
   utile sur téléphone, redondant sur ordinateur.
 
@@ -101,8 +96,10 @@ La page la plus longue du site (≈ 11 écrans à 1440 px).
 
 - ✅ Les 4 étapes, puis les questions ; « Zones et frais » et l'annulation
   24 h / 12 h / 50 % comme dans le PDF.
-- ⚠️ Étape 01 « Choisissez — Nos produits, chaque produit en plusieurs
-  pièces » : peu clair. Dire « 4 pièces minimum par produit », comme ailleurs.
+- ✅ Étape 01 reformulée le 30 nov. : « Vos produits, avec un minimum de
+  pièces par produit, indiqué sur chaque fiche » (sans chiffre : la page n'en
+  cite aucun dans ses textes, pour qu'un réglage Shopify ne les rende jamais
+  faux).
 - 🚪 Correct : la page finit sur « Une autre question ? Contactez-nous ».
 
 ## Contact (`/contact`)
@@ -128,15 +125,11 @@ La page la plus longue du site (≈ 11 écrans à 1440 px).
 
 ## Compte professionnel (`/pro`)
 
-- ⚠️ Page non demandée dans le PDF. C'est pourtant là que mène la carte
-  « Entreprises & catering » de l'accueil : une entreprise qui veut un
-  catering tombe sur une inscription à un compte pro (facture TVA,
-  historique). Deux options :
-  1. la carte de l'accueil mène à Événements (le catering) ou à Contact, et
-     `/pro` reste accessible depuis le bas de page ;
-  2. une vraie page « Entreprises » (déjeuners d'équipe, catering, compte
-     pro), mais c'est du contenu nouveau à demander à Moment.
-- ⚠️ Mise en page : une case bleue vide à côté du « Numéro de TVA ».
+- ✅ Page non demandée dans le PDF. La carte « Entreprises & catering » de
+  l'accueil y menait ; elle mène à Événements depuis le 30 nov. Plus tard,
+  si utile : une vraie page « Entreprises » (déjeuners d'équipe, catering,
+  compte pro), avec du contenu à demander à Moment.
+- ✅ La case bleue vide à côté du « Numéro de TVA » : corrigée le 30 nov.
 - ⚠️ La facture avec TVA passe maintenant par le champ du panier (Falco) :
   la promesse de la page reste vraie, mais le texte peut le dire plus
   simplement.
@@ -158,10 +151,11 @@ La page la plus longue du site (≈ 11 écrans à 1440 px).
 
 ## Sur tout le site
 
-- ⚠️ **Les formulaires** (Événements, Comptoir café, Collaborations, Contact,
-  Pro) ont le même gabarit : colonne de gauche avec un titre en bas et des
-  étapes, formulaire à droite. Un seul correctif de gabarit (titre en haut ou
-  collant) règle les cinq pages.
+- ✅ **Les formulaires** (Événements, Comptoir café, Collaborations, Contact,
+  Pro) : la colonne de gauche est collante et reste en haut pendant qu'on
+  remplit le formulaire. (Corrigé le 30 nov. : la première version de cette
+  revue la disait vide en haut, à tort ; les captures avaient été prises
+  après défilement jusqu'en bas.)
 - ⚠️ **Les zones de cases vides** entre les sections (Événements, Comptoir
   café, Contact, Où nous trouver) : la grille est la marque, mais de grands
   aplats vides lisent comme une page inachevée. Une rangée vide suffit comme

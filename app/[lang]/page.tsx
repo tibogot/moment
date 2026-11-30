@@ -217,7 +217,9 @@ export default async function Home({
         },
         {
           ...home.offer.companies,
-          href: routes.proAccount,
+          // Companies come for the catering (30 November 2026): the card
+          // leads to Événements, not to the pro account sign-up.
+          href: routes.events,
           image: photo(images.companies, companiesImage),
         },
         {
