@@ -15,7 +15,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { useGSAP } from "@gsap/react";
-import { CircleUserRound, Handbag, Menu, Search } from "lucide-react";
+import { CircleUserRound, Handbag, Search } from "lucide-react";
 import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
 import { whenIntent } from "@/lib/when-intent";
@@ -1021,7 +1021,10 @@ export function Navbar() {
                 })
               }
             >
-              <Menu style={iconStyle} strokeWidth={2} />
+              {/* In words, not the three-line icon (30 November 2026): the
+                  bar is all words, and the open menu's "Fermer" takes this
+                  place in the same type. */}
+              <span className="text-button">{dict.nav.menu}</span>
             </button>
             {SHOW_SEARCH && (
               <button

@@ -44,7 +44,6 @@ const ALLOWED = {
   },
   "components/MobileNavMenu.tsx": {
     "text-[10px]": "the cart counter, a digit on the bag icon",
-    "text-[10vw]": "the phone menu's big links, sized on the screen",
   },
   "components/SearchPanel.tsx": {
     "text-[9vw]": "the search field, at display size (hidden for now)",

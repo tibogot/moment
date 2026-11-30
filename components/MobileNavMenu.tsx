@@ -75,8 +75,16 @@ const CLOSE_EASE = "power3.inOut";
  * panel's first frames before staggering back in — the flicker on open.
  * `group-hover` keeps the whole padded row as the hover target.
  */
+/* The site's titles size (30 November 2026): at 10vw the links ran to
+   ~128px on a laptop and only four of six fitted on the screen. */
 const menuLabelClassName =
-  "font-owners-narrow-bold block text-[10vw] leading-[1.05] uppercase transition-opacity group-hover:opacity-60";
+  "text-headline block transition-opacity group-hover:opacity-60";
+
+/** The bar's own inset — a cell's padding in from the margin's line — so
+    "Fermer", the logo and the bag sit where "Menu", the logo and the bag
+    sit with the menu closed, and the links start where the bar's text
+    does. */
+const INSET = "px-[calc(var(--grid-margin)_+_var(--v2-pad))]";
 
 /**
  * Stays mounted and slides in and out, so there is no open/closing state to
@@ -259,7 +267,9 @@ export function MobileNavMenu({
           {/* The rule is the band's own border, not the wrapper's. On the
               wrapper it stacked under a nav already --grid-band tall and landed
               a line-width below the navbar's. */}
-          <nav className="relative grid min-h-(--grid-band) grid-cols-3 items-center border-b border-sky px-(--grid-inset)">
+          <nav
+            className={`relative grid min-h-(--grid-band) grid-cols-3 items-center border-b border-sky ${INSET}`}
+          >
             <button
               type="button"
               onClick={handleClose}
@@ -330,7 +340,7 @@ export function MobileNavMenu({
                         href={item.href}
                         data-menu-item
                         onClick={handleClose}
-                        className="group block px-(--grid-inset) py-4"
+                        className={`group block ${INSET} py-4`}
                       >
                         <span className={menuLabelClassName}>
                           {dict.nav[item.key]}
@@ -356,7 +366,7 @@ export function MobileNavMenu({
                         href={item.menu === "shop" ? routes.shop : routes.about}
                         data-menu-item
                         onClick={handleClose}
-                        className="group block px-(--grid-inset) py-4"
+                        className={`group block ${INSET} py-4`}
                       >
                         <span className={menuLabelClassName}>{label}</span>
                       </Link>
@@ -371,7 +381,7 @@ export function MobileNavMenu({
                     key={item.key}
                     className="overflow-hidden border-t border-sky"
                   >
-                    <div className="px-(--grid-inset) py-4">
+                    <div className={`${INSET} py-4`}>
                       <button
                         type="button"
                         data-menu-item
@@ -407,7 +417,9 @@ export function MobileNavMenu({
                           : "0",
                       }}
                     >
-                      <ul className="flex flex-col gap-2 border-t border-sky px-(--grid-inset) py-4">
+                      <ul
+                        className={`flex flex-col gap-2 border-t border-sky ${INSET} py-4`}
+                      >
                         {children.map((child) => (
                           <li key={child.href}>
                             {/* A sub-category in the light face, as in the
@@ -436,7 +448,7 @@ export function MobileNavMenu({
 
           <div
             data-menu-item
-            className="mt-auto shrink-0 border-t border-sky px-(--grid-inset) py-4"
+            className={`mt-auto shrink-0 border-t border-sky ${INSET} py-4`}
           >
             <div className="flex flex-col gap-3">
               {/* The panel covers the navbar, so its compact switcher is
