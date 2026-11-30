@@ -35,6 +35,7 @@ import {
 } from "@/lib/cart-store";
 import { AddressPanel } from "@/components/AddressPanel";
 import { CheckoutButton } from "@/components/CheckoutButton";
+import { CartVatField } from "@/components/CartVatField";
 import { PaymentMethodsRow } from "@/components/PaymentMethods";
 import { CheckoutBlockerNotice } from "@/components/CheckoutBlockerNotice";
 import { DeliveryMethodToggle } from "@/components/DeliveryMethodToggle";
@@ -945,7 +946,11 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                 </CheckoutNotice>
               )}
 
-              <div className="flex items-baseline justify-between">
+              {/* A company's VAT number for its invoice (Falco), folded
+                  away: most orders are not a company's. */}
+              <CartVatField key={cart.id} initial={cart.vatNumber} />
+
+              <div className="mt-5 flex items-baseline justify-between">
                 <span className="text-label">{t.total}</span>
                 <span className="text-body-small">{cart.totalPrice}</span>
               </div>

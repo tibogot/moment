@@ -44,6 +44,8 @@ import {
   DELIVERY_METHOD_ATTRIBUTE,
   DELIVERY_NOTE_ATTRIBUTE,
   DELIVERY_NOTE_MAX,
+  VAT_NUMBER_ATTRIBUTE,
+  VAT_NUMBER_MAX,
   deliveryMethodAttributeValue,
   isDeliveryMethod,
   type DeliveryMethod,
@@ -329,6 +331,30 @@ export async function setDeliveryNote(locale: Locale, value: string) {
   if (!saved.ok) return saved;
 
   return { ok: true as const, note };
+}
+
+/**
+ * The VAT number for a company's invoice. Kept as typed, minus the spaces and
+ * dots people put in it ("BE 0123.456.789" → "BE0123456789") and upper-cased,
+ * so the kitchen copies one clean string into Falco; not validated beyond
+ * that — a foreign number is as welcome as a Belgian one. Empty clears it.
+ */
+export async function setVatNumber(locale: Locale, value: string) {
+  locale = toLocale(locale);
+  if (!isShopifyConfigured()) return orderFailure("not_configured");
+  if (typeof value !== "string") return orderFailure("cart_failed");
+
+  const vat = value
+    .replace(/[\s.]/g, "")
+    .toUpperCase()
+    .slice(0, VAT_NUMBER_MAX);
+
+  const saved = await saveOrderPreferences(locale, {
+    [VAT_NUMBER_ATTRIBUTE]: vat || null,
+  });
+  if (!saved.ok) return saved;
+
+  return { ok: true as const, vat: vat || null };
 }
 
 export async function setDeliveryMethod(locale: Locale, method: DeliveryMethod) {

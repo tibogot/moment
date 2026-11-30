@@ -32,6 +32,16 @@ export const DELIVERY_NOTE_ATTRIBUTE = "Delivery note";
 export const DELIVERY_NOTE_MAX = 200;
 
 /**
+ * A company's VAT number, for its invoice (30 November 2026): Moment issues
+ * business invoices from Falco, its accounting software, and copies the number
+ * from the order page in the Shopify admin, where cart attributes land.
+ */
+export const VAT_NUMBER_ATTRIBUTE = "VAT number";
+
+/** "BE0123456789" and its peers fit in 14; room for a spaced-out form. */
+export const VAT_NUMBER_MAX = 20;
+
+/**
  * Below this the address register's fuzzy matcher just returns noise. It lives
  * here rather than next to the lookup itself so the client can read it without
  * pulling the server-side module into the browser bundle.

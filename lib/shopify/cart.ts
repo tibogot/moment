@@ -10,6 +10,7 @@ import {
 import {
   DELIVERY_ADDRESS_ATTRIBUTE,
   DELIVERY_NOTE_ATTRIBUTE,
+  VAT_NUMBER_ATTRIBUTE,
   DELIVERY_METHOD_ATTRIBUTE,
   parseDeliveryMethod,
   type DeliveryMethod,
@@ -79,6 +80,8 @@ export type Cart = {
   deliveryAddress: string | null;
   /** Free text for the driver — see DELIVERY_NOTE_ATTRIBUTE. */
   deliveryNote: string | null;
+  /** A company's VAT number for its invoice — see VAT_NUMBER_ATTRIBUTE. */
+  vatNumber: string | null;
   /**
    * The zone that address fell in, resolved when it was saved rather than on
    * every read — recomputing it would mean geocoding the stored label again on
@@ -358,6 +361,7 @@ function mapCartNode(locale: Locale, node: RawCart): Cart {
     deliveryMethod: parseDeliveryMethod(attribute(DELIVERY_METHOD_ATTRIBUTE)),
     deliveryAddress: attribute(DELIVERY_ADDRESS_ATTRIBUTE),
     deliveryNote: attribute(DELIVERY_NOTE_ATTRIBUTE),
+    vatNumber: attribute(VAT_NUMBER_ATTRIBUTE),
     deliveryZone: parseZoneAttribute(attribute(DELIVERY_ZONE_ATTRIBUTE)),
   };
 }
