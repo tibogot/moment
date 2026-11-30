@@ -5,12 +5,14 @@ import { useEffect } from "react";
 import { CellGrid } from "@/components/v2/CellGrid";
 
 /**
- * Design preview of the holding page ("Bientôt en ligne") on the v2 grid.
+ * Design preview of the holding page ("Bientôt en ligne"), on the site's
+ * 16 / 12 / 4 grid since 30 November 2026 (it was on the old 12 / 9 / 4 hero
+ * grid, the text set from the old gutters).
  *
  * The real page is a separate static site — `moment-coming-soon/index.html`
  * next to this project, with its own `/api/notify` on Vercel — and its copy
- * lives there. This is only a mock-up of what it would look like rebuilt on
- * the v2 grid, so the copy is written here rather than going through this
+ * lives there. This is only a mock-up of what it would look like on the
+ * site's grid, so the copy is written here rather than going through this
  * site's dictionaries. The form does nothing here.
  *
  * English throughout (21 November 2026): one page for every visitor, and the
@@ -18,13 +20,13 @@ import { CellGrid } from "@/components/v2/CellGrid";
  * between French and Dutch in Brussels. Only the eyebrow stays in all three
  * languages, as a nod to them.
  *
- * Full screen, the hero's grid (12 columns on desktop, 9 on tablet, 4 on a
- * phone), cells drawn. The words sit bottom-left in a cleared block, like
- * the site's titles; the bands carry the masthead and the contact line.
+ * Full screen, the cells drawn. As on the site: every text one cell padding
+ * in from a line (--v2-pad), the masthead in the top band with the logo on
+ * the centre line, the words in a cleared block of whole cells at the foot
+ * of the field (cells 1–10 on a desktop, 1–9 on a tablet, the 4 on a
+ * phone), the contact line in the bottom band. The site's named type
+ * styles, no sizes typed by hand.
  */
-
-const SMALL = "font-owners-medium text-[11px] uppercase tracking-wide";
-
 export function ComingSoonGrid() {
   // The preview is a layer over the site, which keeps a scrollbar gutter
   // (globals.css, scrollbar-gutter: stable) that a fixed layer cannot cover —
@@ -53,45 +55,50 @@ export function ComingSoonGrid() {
       className="v2 fixed inset-0 z-50 overflow-y-auto bg-cream text-black [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       <section className="relative flex min-h-svh flex-col">
-        <CellGrid lineClassName="bg-sky" readout={false} subdivide={1.5} />
+        <CellGrid lineClassName="bg-sky" readout={false} subdivide={2} />
 
-        {/* Masthead, in the top band. */}
+        {/* Masthead, in the top band: the two words a padding in from the
+            margin lines, the logo on the centre line. */}
         <header
-          className={`relative flex h-(--grid-band) shrink-0 items-center justify-between ${SMALL}`}
-          style={{ paddingInline: "var(--grid-inset)" }}
+          className="text-label relative grid h-(--grid-band) shrink-0 items-center"
+          style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
         >
-          <span className="flex-1">Catering</span>
+          <span className="col-[2/span_2] row-1 px-(--v2-pad) md:col-[2/span_4]">
+            Catering
+          </span>
           <Image
             src="/brand/Moment-Logotype.svg"
             alt="Moment"
             width={1437}
             height={220}
             priority
-            className="h-auto w-[clamp(96px,9vw,132px)] brightness-0"
+            className="col-[2/-2] row-1 h-auto w-(--nav-logo) justify-self-center brightness-0"
           />
-          <span className="flex-1 text-right">Brussels</span>
+          <span className="col-[4/span_2] row-1 px-(--v2-pad) text-right md:col-[10/span_4] lg:col-[14/span_4]">
+            Brussels
+          </span>
         </header>
 
-        {/* The field: the words bottom-left, in a cleared block. */}
+        {/* The field: the words at its foot, in a cleared block of cells. */}
         <div
-          className="relative flex flex-1 flex-col justify-end"
-          style={{ paddingInline: "var(--grid-margin)" }}
+          className="relative grid flex-1 content-end"
+          style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
         >
           <div
             data-grid-hole
-            className="w-full px-(--grid-gutter) pt-(--grid-gutter) pb-[4svh] md:w-[calc((100cqw-2*var(--grid-margin))*8/12)]"
+            className="col-[2/span_4] p-(--v2-pad) pb-[4svh] md:col-[2/span_9] lg:col-[2/span_10]"
           >
             {/* The one trilingual line. */}
-            <p className={SMALL}>
+            <p className="text-label">
               <span lang="fr">Bientôt en ligne</span> ·{" "}
               <span lang="nl">Binnenkort online</span> · Coming soon
             </p>
-            <h1 className="font-owners-narrow-bold mt-[2.5svh] text-[15vw] leading-[0.88] tracking-[-0.005em] uppercase md:text-[min(6.6vw,12svh)] md:whitespace-nowrap">
+            <h1 className="text-display mt-[2.5svh] md:whitespace-nowrap">
               Good things
               <br />
               take a moment.
             </h1>
-            <p className="font-archivo-light mt-[3svh] max-w-[40ch] text-[18px] leading-normal">
+            <p className="text-body mt-[3svh] max-w-[40ch]">
               Our new website is coming very soon. In the meantime, find us on
               Instagram or write to us.
             </p>
@@ -102,10 +109,7 @@ export function ComingSoonGrid() {
               className="mt-[3.5svh] max-w-120"
               onSubmit={(event) => event.preventDefault()}
             >
-              <label
-                htmlFor="cs-email"
-                className="font-archivo-light block text-[18px] leading-snug"
-              >
+              <label htmlFor="cs-email" className="text-body block">
                 Leave your email and be the first to know.
               </label>
               <div className="mt-3 flex border border-sky bg-cream focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-black">
@@ -114,26 +118,29 @@ export function ComingSoonGrid() {
                   type="email"
                   autoComplete="email"
                   placeholder="you@example.com"
-                  className="font-archivo-light min-w-0 flex-1 bg-transparent px-3.5 py-3 text-[16px] outline-none placeholder:text-black/50"
+                  className="text-body min-w-0 flex-1 bg-transparent px-3.5 py-3 outline-none placeholder:text-black/50"
                 />
                 <button
                   type="submit"
-                  className={`border-l border-sky bg-sky px-4.5 transition-colors duration-500 hover:bg-cream ${SMALL}`}
+                  className="text-button border-l border-sky bg-sky px-4.5 transition-colors duration-500 hover:bg-cream"
                 >
                   Notify me
                 </button>
               </div>
-              <p className="font-archivo-light mt-2.5 text-[13px] text-black/60">
+              <p className="text-body-small mt-2.5 opacity-60">
                 We&apos;ll only use it to tell you when the new site opens.
               </p>
             </form>
           </div>
         </div>
 
-        {/* Contact line, in the bottom band (it wraps on a phone). */}
+        {/* Contact line, in the bottom band, a padding in from the margin
+            lines (it wraps on a phone). */}
         <footer
-          className="font-archivo-light relative flex min-h-(--grid-band) shrink-0 flex-wrap items-center gap-x-6 gap-y-2.5 py-3 text-[14px]"
-          style={{ paddingInline: "var(--grid-inset)" }}
+          className="text-body-small relative flex min-h-(--grid-band) shrink-0 flex-wrap items-center gap-x-6 gap-y-2.5 py-3"
+          style={{
+            paddingInline: "calc(var(--grid-margin) + var(--v2-pad))",
+          }}
         >
           <span className="flex items-center gap-4">
             <a
@@ -161,7 +168,11 @@ export function ComingSoonGrid() {
           <a href="mailto:info@moment-lab.be" className="hover:opacity-60">
             info@moment-lab.be
           </a>
-          <span className="md:ml-auto">Rue des Glands 21A, 1190 Forest</span>
+          {/* The address from a tablet up: on a phone the line would wrap
+              under the band. */}
+          <span className="hidden md:ml-auto md:inline">
+            Rue des Glands 21A, 1190 Forest
+          </span>
         </footer>
       </section>
     </div>
