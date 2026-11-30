@@ -39,7 +39,7 @@ const SIZE = 12;
 type Slot =
   | { kind: "link"; key: "shop" | "collaborations" | "events" | "coffee" | "about" | "findUs"; href: string; from: number }
   | { kind: "empty"; from: number }
-  | { kind: "logo"; from: number }
+  | { kind: "logo"; from: number; span?: number }
   | { kind: "icons"; from: number; span?: number }
   | { kind: "icon"; icon: "account" | "lang" | "cart"; from: number };
 
@@ -66,13 +66,14 @@ const VERSION_B: Slot[] = [
 
 /**
  * Symmetric round the logo (the designer, 30 November 2026: A and B read
- * lopsided): three two-cell blocks a side and an empty cell against the
- * logo on each (7 and 10), the icons sharing the last block (15–16).
- * "Où nous trouver" goes under À propos, as in B.
+ * lopsided): three two-cell blocks a side, the logo across the four middle
+ * cells (7–10, no rule inside: the cell either side of it is its own room),
+ * the icons sharing the last block (15–16). "Où nous trouver" goes under
+ * À propos, as in B.
  */
 const VERSION_C: Slot[] = [
-  ...VERSION_A.slice(0, 5),
-  { kind: "empty", from: 10 },
+  ...VERSION_A.slice(0, 3),
+  { kind: "logo", from: 7, span: 4 },
   { kind: "link", key: "coffee", href: routes.coffee, from: 11 },
   { kind: "link", key: "about", href: routes.about, from: 13 },
   { kind: "icons", from: 15, span: 2 },
@@ -85,11 +86,13 @@ const VERSIONS = [
 ];
 
 const span = (slot: Slot) =>
-  slot.kind === "link" || slot.kind === "logo"
+  slot.kind === "link"
     ? 2
-    : slot.kind === "icons"
-      ? (slot.span ?? 1)
-      : 1;
+    : slot.kind === "logo"
+      ? (slot.span ?? 2)
+      : slot.kind === "icons"
+        ? (slot.span ?? 1)
+        : 1;
 
 export default async function NavBench({
   params,
@@ -133,7 +136,10 @@ export default async function NavBench({
                   href={routes.home}
                   aria-label={dict.nav.home}
                   style={{ gridColumn }}
-                  className={`${cell} flex items-center justify-center`}
+                  // The rule on its left would push the logo a line's width
+                  // off centre; the same width on its right puts it back on
+                  // the page's centre line.
+                  className={`${cell} flex items-center justify-center pr-(--grid-line)`}
                 >
                   <Image
                     src="/brand/Moment-Logotype.svg"
