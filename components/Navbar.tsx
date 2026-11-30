@@ -874,10 +874,15 @@ export function Navbar() {
 
         {/* Links, logo and icons a cell's padding in from the frame's
             lines (--v2-pad), like every v2 section's text, so the bar lines
-            up with the page under it (25 November 2026). */}
+            up with the page under it (25 November 2026). From the full bar
+            up (1440px, where the page has 16 cells) it is laid on those 16
+            cells, not on the old 7-column grid (30 November 2026): the links
+            in cells 1–7, the logo across 8–9 (the centre line), the icons in
+            10–16. The links stay one line of text with an even gap — words
+            forced one per cell would leave uneven gaps. */}
         <nav
           ref={navRef}
-          className="relative grid min-h-(--grid-band) grid-cols-3 items-center px-[calc(var(--grid-margin)_+_var(--v2-pad))] select-none nav:grid-cols-(--grid-columns) nav:px-0"
+          className="relative grid min-h-(--grid-band) grid-cols-3 items-center px-[calc(var(--grid-margin)_+_var(--v2-pad))] select-none nav:grid-cols-[var(--grid-margin)_repeat(16,minmax(0,1fr))_var(--grid-margin)] nav:px-0"
           style={{
             // Cream over the hero, unless it is a light photo (CSS var).
             color: allowsTransparentNav
@@ -930,7 +935,7 @@ export function Navbar() {
             // nowrap stays: without it a label that outgrows the row folds
             // onto two lines inside a box that still measures as fitting,
             // which hides the problem instead of showing it.
-            className="hidden min-w-0 whitespace-nowrap nav:col-start-2 nav:col-end-5 nav:flex nav:items-center nav:gap-3 nav:pl-(--v2-pad)"
+            className="hidden min-w-0 whitespace-nowrap nav:col-start-2 nav:col-end-9 nav:flex nav:items-center nav:gap-3 nav:pl-(--v2-pad)"
             style={{ fontSize: "var(--nav-text)" }}
           >
             {mainNav
@@ -1006,7 +1011,7 @@ export function Navbar() {
           <Link
             href={routes.home}
             aria-label={dict.nav.home}
-            className="flex justify-center justify-self-center nav:col-start-5 nav:col-end-6 nav:translate-y-[-1.5px]"
+            className="flex justify-center justify-self-center nav:col-start-9 nav:col-end-11 nav:translate-y-[-1.5px]"
             onMouseEnter={closeNavMenu}
             onClick={handleLogoClick}
           >
@@ -1025,7 +1030,7 @@ export function Navbar() {
           </Link>
 
           <div
-            className="flex items-center gap-4 justify-self-end nav:col-start-6 nav:col-end-9 nav:justify-end nav:pr-(--v2-pad)"
+            className="flex items-center gap-4 justify-self-end nav:col-start-11 nav:col-end-18 nav:justify-end nav:pr-(--v2-pad)"
             onMouseEnter={closeNavMenu}
           >
             {/* "Où nous trouver" with the tools, the label alone (the pin
