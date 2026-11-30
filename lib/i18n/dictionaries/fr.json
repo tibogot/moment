@@ -509,6 +509,9 @@
       "heading": "Livraison de repas frais partout en Belgique",
       "body": "Salades, petits-déjeuners, jus pressés à froid et douceurs, préparés chaque matin dans notre atelier de Forest. Pour un lunch au bureau, une réunion d'équipe ou un repas à la maison, vous choisissez le jour et le créneau : nous livrons prêt à servir, ou vous passez les chercher à l'atelier en click & collect.",
       "communesHeading": "À Bruxelles, dans les 19 communes",
+      "mapLabel": "Carte de la Belgique : nos zones de livraison autour de l'atelier, à Forest — jusqu'à 10, 25, 50 et 70 km.",
+      "mapRing": "{km} km",
+      "mapAtelier": "Notre atelier, Forest",
       "communes": [
         "Anderlecht",
         "Auderghem",

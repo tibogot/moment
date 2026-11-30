@@ -509,6 +509,9 @@
       "heading": "Verse maaltijden geleverd in heel België",
       "body": "Salades, ontbijt, koudgeperste sappen en zoetigheden, elke ochtend bereid in ons atelier in Vorst. Voor een lunch op kantoor, een teamvergadering of een maaltijd thuis kiest u de dag en het tijdvak: wij leveren klaar om te serveren, of u haalt af in het atelier met click & collect.",
       "communesHeading": "In Brussel, in de 19 gemeenten",
+      "mapLabel": "Kaart van België: onze leveringszones rond het atelier in Vorst — tot 10, 25, 50 en 70 km.",
+      "mapRing": "{km} km",
+      "mapAtelier": "Ons atelier, Vorst",
       "communes": [
         "Anderlecht",
         "Oudergem",

@@ -509,6 +509,9 @@
       "heading": "Fresh food delivered across Belgium",
       "body": "Salads, breakfasts, cold-pressed juices and sweet things, made every morning in our atelier in Forest. For an office lunch, a team meeting or a meal at home, choose the day and the time slot: we deliver ready to serve, or you collect from the atelier with click & collect.",
       "communesHeading": "In Brussels, all 19 municipalities",
+      "mapLabel": "Map of Belgium: our delivery zones around the atelier in Forest — up to 10, 25, 50 and 70 km.",
+      "mapRing": "{km} km",
+      "mapAtelier": "Our atelier, Forest",
       "communes": [
         "Anderlecht",
         "Auderghem",

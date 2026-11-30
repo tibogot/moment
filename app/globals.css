@@ -1180,6 +1180,93 @@ html[data-hero-veil="off"] .hero-veil {
   display: none;
 }
 
+/* The shop's delivery map (BelgiumMap): armed by the script, played when
+   it scrolls into view — the outline draws itself, the rings open from the
+   atelier one after another, their labels follow, then the atelier pulses.
+   Unarmed (no script, reduced motion) everything is simply drawn. */
+/* Its words, in the map's own units (it is 1000 wide, scaled to its
+   column): about 13px on a desktop, and larger units on a phone, where the
+   map is a third of the width and 22 units read at 7px. */
+.be-map .be-text {
+  font-family: var(--font-face-owners-medium), sans-serif;
+  font-size: 22px;
+}
+
+@media (width < 48rem) {
+  .be-map .be-text {
+    font-size: 36px;
+  }
+}
+
+.be-map .be-ring,
+.be-map .be-pulse {
+  transform-box: view-box;
+  transform-origin: var(--be-x) var(--be-y);
+}
+
+.be-map[data-armed] .be-outline {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.be-map[data-armed] .be-ring {
+  transform: scale(0);
+}
+
+.be-map[data-armed] .be-label {
+  opacity: 0;
+}
+
+.be-map[data-in] .be-outline {
+  animation: be-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.be-map[data-in] .be-ring {
+  animation: be-ring 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(1s + var(--be-i, 0) * 0.22s);
+}
+
+.be-map[data-in] .be-label {
+  animation: be-fade 0.5s ease-out forwards;
+  animation-delay: calc(1.4s + var(--be-i, 0) * 0.22s);
+}
+
+.be-map[data-in] .be-pulse {
+  animation: be-pulse 2.4s ease-out 2.2s infinite;
+}
+
+@keyframes be-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes be-ring {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes be-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes be-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
 /* The pixel 404 (/v2/404, NotFoundPixels): each cell of the number fills
    from the left, one after another, like days ticked on a calendar. */
 .pixel-fill {

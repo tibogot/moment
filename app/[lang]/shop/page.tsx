@@ -16,6 +16,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, graph, shopSchema } from "@/lib/schema";
 import { interpolate } from "@/lib/i18n/dictionaries";
 import { maxDeliveryDistanceKm } from "@/lib/delivery/zones";
+import { BelgiumMap } from "@/components/v2/BelgiumMap";
 
 export const generateMetadata = localizedMetadata("shop", {
   path: routes.shop,
@@ -135,6 +136,18 @@ export default async function ShopPage({
             <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_6] lg:col-[2/span_8]">
               <h2 className="text-title">{seo.heading}</h2>
               <p className="text-body mt-6 max-w-[62ch]">{seo.body}</p>
+              {/* Belgium and the delivery bands round the atelier, from the
+                  live zone table (30 November 2026). */}
+              <div className="mt-[6svh] max-w-[36rem]">
+                <BelgiumMap
+                  radiiKm={zones.zones.flatMap((zone) =>
+                    zone.maxDistanceKm ? [zone.maxDistanceKm] : [],
+                  )}
+                  ringLabel={seo.mapRing}
+                  label={seo.mapLabel}
+                  atelierLabel={seo.mapAtelier}
+                />
+              </div>
             </div>
             <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[8/span_6] lg:col-[10/span_8]">
               <h3 className="text-label">{seo.communesHeading}</h3>
