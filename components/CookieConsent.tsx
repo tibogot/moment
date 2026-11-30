@@ -157,7 +157,7 @@ function CookiePreferencesPanel({
       <div className="v2 fixed inset-0 z-95 grid grid-cols-(--s-grid-columns) content-end pb-(--v2-pad)">
         <button
           type="button"
-          className="absolute inset-0 bg-black/40"
+          className="overlay-veil absolute inset-0"
           aria-label={t.closeLabel}
           onClick={onClose}
         />
@@ -224,7 +224,7 @@ function CookiePreferencesPanel({
     <div className="fixed inset-0 z-95 flex items-end justify-center md:items-center md:p-6">
       <button
         type="button"
-        className="absolute inset-0 bg-black/40"
+        className="overlay-veil absolute inset-0"
         aria-label={t.closeLabel}
         onClick={onClose}
       />

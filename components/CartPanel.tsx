@@ -508,7 +508,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
       <div
         ref={backdropRef}
         data-overlay-backdrop
-        className="pointer-events-none fixed inset-0 z-40 bg-black/40"
+        className="overlay-veil pointer-events-none fixed inset-0 z-40"
         onClick={closePanel}
         aria-hidden
         style={{ pointerEvents: open ? "auto" : "none" }}
@@ -517,7 +517,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
       <div
         ref={panelRef}
         data-overlay-panel
-        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-110 flex-col bg-cream text-black"
+        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-110 flex-col border-sky bg-cream text-black md:border-l"
         role="dialog"
         aria-modal="true"
         aria-label={t.title}
