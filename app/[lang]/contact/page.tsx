@@ -148,11 +148,14 @@ export default async function ContactPage({
         </section>
       </div>
 
-      {/* Joined to the intro (30 November 2026): no rule between them. */}
+      {/* Joined to the intro (30 November 2026): no rule between them; and
+          stacked — the sentence as a title, the steps in a row like the
+          FAQ's, the form under them. */}
       <ContactForm
         initialValues={initialValues}
         leadTimeDays={availability.leadTimeDays}
         joined
+        stacked
       />
 
       {/* The form is the primary path, so the standing facts sit under it

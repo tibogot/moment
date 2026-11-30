@@ -334,6 +334,15 @@ type ContactFormProps = {
    * it reads on from the intro above instead of starting a new block.
    */
   joined?: boolean;
+  /**
+   * One column instead of two (30 November 2026, the Contact page): the
+   * aside's sentence as the section's title across the width, its three
+   * steps in a row numbered like the FAQ's (large sky numerals, a quarter
+   * of the grid each), and the form under them, full width. The e-mail and
+   * phone leave the aside: the page's details block under the form has
+   * them.
+   */
+  stacked?: boolean;
 };
 
 /**
@@ -346,6 +355,7 @@ export function ContactForm({
   variant = "enquiry",
   leadTimeDays,
   joined = false,
+  stacked = false,
 }: ContactFormProps) {
   const dict = useDictionary();
   const t = dict.contact;
@@ -462,13 +472,26 @@ export function ContactForm({
 
           {/* Aside — how it works, held against the top while the form scrolls
               past it, as in the kitchen section. */}
-          <div className={ASIDE_COLUMNS}>
-            <div className="px-(--v2-pad) pt-[5svh] pb-[6svh] md:sticky md:top-(--grid-band) md:pb-[5svh]">
+          <div className={stacked ? "col-[2/-2] min-w-0" : ASIDE_COLUMNS}>
+            <div
+              className={
+                stacked
+                  ? "pt-[6svh]"
+                  : "px-(--v2-pad) pt-[5svh] pb-[6svh] md:sticky md:top-(--grid-band) md:pb-[5svh]"
+              }
+            >
               {/* text-left: TextReveal centres each split line unless an
                   ancestor opts out. */}
-              <div className="min-w-0 text-left">
+              <div
+                className={cn("min-w-0 text-left", stacked && "px-(--v2-pad)")}
+              >
                 <TextReveal blockColor={REVEAL_BLOCK} stagger={0.12}>
-                  <p className="text-heading max-w-full wrap-break-word">
+                  <p
+                    className={cn(
+                      "max-w-full wrap-break-word",
+                      stacked ? "text-title" : "text-heading",
+                    )}
+                  >
                     {pro
                       ? dict.proAccount.body
                       : partner
@@ -480,39 +503,64 @@ export function ContactForm({
                 </TextReveal>
               </div>
 
-              <ol className="mt-[4svh]">
-                {STEP_INDICES.map((index, position) => (
-                  <li
-                    key={index}
-                    className="flex gap-5 border-t border-sky py-[2.6svh] last:border-b md:py-[3svh]"
-                  >
-                    {/* Not numbered beside the partner form, whose own blocks
-                        are: two 01–03 sequences side by side read as one. */}
-                    {!partner && (
-                      <span className="text-caption shrink-0 tabular-nums">
+              {stacked ? (
+                /* As the FAQ's steps: a large sky numeral, the title and
+                   the line under it, a quarter of the grid each. */
+                <ol className="mt-[6svh] grid grid-cols-2 gap-y-[5svh] md:grid-cols-4">
+                  {STEP_INDICES.map((index, position) => (
+                    <li key={index} className="min-w-0 px-(--v2-pad)">
+                      <span aria-hidden className="text-numeral block text-sky">
                         {index}
                       </span>
-                    )}
-                    <div className="min-w-0">
-                      {/* Same size as the form's field labels across the rule —
+                      <p className="text-body mt-[2svh]">
+                        {steps[position].title}
+                      </p>
+                      <p className="text-body mt-1 max-w-[30ch]">
+                        {steps[position].body}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <ol className="mt-[4svh]">
+                  {STEP_INDICES.map((index, position) => (
+                    <li
+                      key={index}
+                      className="flex gap-5 border-t border-sky py-[2.6svh] last:border-b md:py-[3svh]"
+                    >
+                      {/* Not numbered beside the partner form, whose own blocks
+                        are: two 01–03 sequences side by side read as one. */}
+                      {!partner && (
+                        <span className="text-caption shrink-0 tabular-nums">
+                          {index}
+                        </span>
+                      )}
+                      <div className="min-w-0">
+                        {/* Same size as the form's field labels across the rule —
                           the two columns read as one row of headings. */}
-                      <p className="text-label">{steps[position].title}</p>
-                      <p className="text-body mt-2">{steps[position].body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+                        <p className="text-label">{steps[position].title}</p>
+                        <p className="text-body mt-2">{steps[position].body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              )}
 
               {/* The delivery notice is about catering orders; a venue asking
                   to stock the products is not booking one, and an event has
                   no fixed notice any more (the owners, 27 November 2026). */}
               {!partner && !booking && (
-                <p className="text-body mt-[4svh] max-w-[36ch]">
+                <p
+                  className={cn(
+                    "text-body mt-[4svh] max-w-[36ch]",
+                    stacked && "px-(--v2-pad)",
+                  )}
+                >
                   {interpolate(t.notice, { days: leadTimeDays })}
                 </p>
               )}
 
-              {(email || phone) && (
+              {!stacked && (email || phone) && (
                 <ul className="mt-[3svh] flex flex-col gap-2.5">
                   {email && (
                     <li>
@@ -547,8 +595,9 @@ export function ContactForm({
               full width on mobile. */}
           <div
             className={cn(
-              FORM_COLUMNS,
-              "border-x border-sky border-t md:border-t-0",
+              stacked ? "col-[2/-2] mt-[6svh] min-w-0" : FORM_COLUMNS,
+              "border-x border-sky border-t",
+              !stacked && "md:border-t-0",
             )}
           >
             {sent ? (
