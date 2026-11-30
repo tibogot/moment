@@ -37,7 +37,14 @@ export const metadata: Metadata = {
 const SIZE = 12;
 
 type Slot =
-  | { kind: "link"; key: "shop" | "collaborations" | "events" | "coffee" | "about" | "findUs"; href: string; from: number }
+  | {
+      kind: "link";
+      key: "shop" | "collaborations" | "events" | "coffee" | "about" | "findUs";
+      href: string;
+      from: number;
+      /** Opens the sketched Événements menu on hover (version D). */
+      menu?: boolean;
+    }
   | { kind: "empty"; from: number }
   | { kind: "logo"; from: number; span?: number }
   | { kind: "icons"; from: number; span?: number }
@@ -79,10 +86,33 @@ const VERSION_C: Slot[] = [
   { kind: "icons", from: 15, span: 2 },
 ];
 
+/**
+ * C's symmetry with "Où nous trouver" back in the bar (the designer, 30
+ * November 2026: more points of sale are coming, so it has to stay): the
+ * Comptoir café goes under Événements — it is an event service, booked on a
+ * quote like the catering — and Événements opens a menu on hover, as Nos
+ * produits and À propos do. Sketched here as two cells under it.
+ */
+const VERSION_D: Slot[] = [
+  ...VERSION_A.slice(0, 2),
+  { kind: "link", key: "events", href: routes.events, from: 5, menu: true },
+  { kind: "logo", from: 7, span: 4 },
+  { kind: "link", key: "about", href: routes.about, from: 11 },
+  { kind: "link", key: "findUs", href: routes.findUs, from: 13 },
+  { kind: "icons", from: 15, span: 2 },
+];
+
+/** What the sketched Événements menu lists, under cells 5–6. */
+const EVENTS_MENU = [
+  { key: "events" as const, href: routes.events },
+  { key: "coffee" as const, href: routes.coffee },
+];
+
 const VERSIONS = [
   { name: "A", slots: VERSION_A },
   { name: "B", slots: VERSION_B },
   { name: "C", slots: VERSION_C },
+  { name: "D", slots: VERSION_D },
 ];
 
 const span = (slot: Slot) =>
@@ -105,97 +135,125 @@ export default async function NavBench({
   return (
     <div className="v2 flex flex-col gap-[12svh] pt-[22svh] pb-[20svh]">
       {VERSIONS.map(({ name, slots }) => (
-        <div
-          key={name}
-          className="grid h-(--grid-band) grid-cols-(--s-grid-columns) border-y border-sky bg-cream"
-        >
-          <span className="text-label col-start-1 flex items-center justify-center opacity-50">
-            {name}
-          </span>
-          {slots.map((slot) => {
-            // Grid column n + 1 is cell n (column 1 is the left margin).
-            const gridColumn = `${slot.from + 1} / span ${span(slot)}`;
-            const cell = "h-full border-l border-sky last:border-r";
+        <div key={name} className="group/bar relative">
+          <div className="grid h-(--grid-band) grid-cols-(--s-grid-columns) border-y border-sky bg-cream">
+            <span className="text-label col-start-1 flex items-center justify-center opacity-50">
+              {name}
+            </span>
+            {slots.map((slot) => {
+              // Grid column n + 1 is cell n (column 1 is the left margin).
+              const gridColumn = `${slot.from + 1} / span ${span(slot)}`;
+              const cell = "h-full border-l border-sky last:border-r";
 
-            if (slot.kind === "link") {
+              if (slot.kind === "link") {
+                return (
+                  <Link
+                    key={slot.from}
+                    href={slot.href}
+                    data-menu={slot.menu ? "" : undefined}
+                    style={{ gridColumn, fontSize: `${SIZE}px` }}
+                    className={`${cell} font-owners-medium flex items-center px-(--v2-pad) tracking-wide whitespace-nowrap uppercase transition-colors duration-500 hover:bg-sky`}
+                  >
+                    {dict.nav[slot.key]}
+                  </Link>
+                );
+              }
+              if (slot.kind === "logo") {
+                return (
+                  <Link
+                    key={slot.from}
+                    href={routes.home}
+                    aria-label={dict.nav.home}
+                    style={{ gridColumn }}
+                    // The rule on its left would push the logo a line's width
+                    // off centre; the same width on its right puts it back on
+                    // the page's centre line.
+                    className={`${cell} flex items-center justify-center pr-(--grid-line)`}
+                  >
+                    <Image
+                      src="/brand/Moment-Logotype.svg"
+                      alt=""
+                      width={150}
+                      height={23}
+                      unoptimized
+                      // The logotype file is cream; the bar darkens it.
+                      className="brightness-0"
+                      style={{ width: "var(--nav-logo)", height: "auto" }}
+                    />
+                  </Link>
+                );
+              }
+              if (slot.kind === "icons") {
+                return (
+                  <div
+                    key={slot.from}
+                    style={{ gridColumn, fontSize: `${SIZE}px` }}
+                    className={`${cell} font-owners-medium flex items-center justify-between px-(--v2-pad) uppercase`}
+                  >
+                    <CircleUserRound
+                      style={{
+                        width: "var(--nav-icon)",
+                        height: "var(--nav-icon)",
+                      }}
+                      strokeWidth={2}
+                    />
+                    <span>{locale}</span>
+                    <Handbag
+                      style={{
+                        width: "var(--nav-icon)",
+                        height: "var(--nav-icon)",
+                      }}
+                      strokeWidth={2}
+                    />
+                  </div>
+                );
+              }
+              if (slot.kind === "icon") {
+                const iconStyle = {
+                  width: "var(--nav-icon)",
+                  height: "var(--nav-icon)",
+                };
+                return (
+                  <div
+                    key={slot.from}
+                    style={{ gridColumn, fontSize: `${SIZE}px` }}
+                    className={`${cell} font-owners-medium flex cursor-pointer items-center justify-center uppercase transition-colors duration-500 hover:bg-sky`}
+                  >
+                    {slot.icon === "account" && (
+                      <CircleUserRound style={iconStyle} strokeWidth={2} />
+                    )}
+                    {slot.icon === "lang" && <span>{locale}</span>}
+                    {slot.icon === "cart" && (
+                      <Handbag style={iconStyle} strokeWidth={2} />
+                    )}
+                  </div>
+                );
+              }
               return (
+                <span key={slot.from} style={{ gridColumn }} className={cell} />
+              );
+            })}
+          </div>
+          {/* The sketched Événements menu: shown while the pointer is on
+              Événements or on the menu itself. */}
+          {slots.some((slot) => slot.kind === "link" && slot.menu) && (
+            <div className="absolute inset-x-0 top-full z-10 hidden grid-cols-(--s-grid-columns) group-has-[[data-menu]:hover]/bar:grid hover:grid">
+              {EVENTS_MENU.map((item, index) => (
                 <Link
-                  key={slot.from}
-                  href={slot.href}
-                  style={{ gridColumn, fontSize: `${SIZE}px` }}
-                  className={`${cell} font-owners-medium flex items-center px-(--v2-pad) tracking-wide whitespace-nowrap uppercase transition-colors duration-500 hover:bg-sky`}
+                  key={item.key}
+                  href={item.href}
+                  style={{
+                    gridColumn: "6 / span 2",
+                    gridRow: index + 1,
+                    fontSize: `${SIZE}px`,
+                  }}
+                  className="font-owners-medium flex h-(--grid-band) items-center border-x border-b border-sky bg-cream px-(--v2-pad) tracking-wide whitespace-nowrap uppercase transition-colors duration-500 hover:bg-sky"
                 >
-                  {dict.nav[slot.key]}
+                  {dict.nav[item.key]}
                 </Link>
-              );
-            }
-            if (slot.kind === "logo") {
-              return (
-                <Link
-                  key={slot.from}
-                  href={routes.home}
-                  aria-label={dict.nav.home}
-                  style={{ gridColumn }}
-                  // The rule on its left would push the logo a line's width
-                  // off centre; the same width on its right puts it back on
-                  // the page's centre line.
-                  className={`${cell} flex items-center justify-center pr-(--grid-line)`}
-                >
-                  <Image
-                    src="/brand/Moment-Logotype.svg"
-                    alt=""
-                    width={150}
-                    height={23}
-                    unoptimized
-                    // The logotype file is cream; the bar darkens it.
-                    className="brightness-0"
-                    style={{ width: "var(--nav-logo)", height: "auto" }}
-                  />
-                </Link>
-              );
-            }
-            if (slot.kind === "icons") {
-              return (
-                <div
-                  key={slot.from}
-                  style={{ gridColumn, fontSize: `${SIZE}px` }}
-                  className={`${cell} font-owners-medium flex items-center justify-between px-(--v2-pad) uppercase`}
-                >
-                  <CircleUserRound
-                    style={{ width: "var(--nav-icon)", height: "var(--nav-icon)" }}
-                    strokeWidth={2}
-                  />
-                  <span>{locale}</span>
-                  <Handbag
-                    style={{ width: "var(--nav-icon)", height: "var(--nav-icon)" }}
-                    strokeWidth={2}
-                  />
-                </div>
-              );
-            }
-            if (slot.kind === "icon") {
-              const iconStyle = {
-                width: "var(--nav-icon)",
-                height: "var(--nav-icon)",
-              };
-              return (
-                <div
-                  key={slot.from}
-                  style={{ gridColumn, fontSize: `${SIZE}px` }}
-                  className={`${cell} font-owners-medium flex cursor-pointer items-center justify-center uppercase transition-colors duration-500 hover:bg-sky`}
-                >
-                  {slot.icon === "account" && (
-                    <CircleUserRound style={iconStyle} strokeWidth={2} />
-                  )}
-                  {slot.icon === "lang" && <span>{locale}</span>}
-                  {slot.icon === "cart" && (
-                    <Handbag style={iconStyle} strokeWidth={2} />
-                  )}
-                </div>
-              );
-            }
-            return <span key={slot.from} style={{ gridColumn }} className={cell} />;
-          })}
+              ))}
+            </div>
+          )}
         </div>
       ))}
     </div>
