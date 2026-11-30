@@ -5,6 +5,7 @@ import {
   SHOPIFY_CACHE_TAG,
   SHOPIFY_CACHE_VERSION,
   SHOPIFY_REVALIDATE,
+  hasPhoto,
   mapProductNode,
 } from "./products";
 import {
@@ -39,9 +40,9 @@ function mapCollectionNode(
   node: ShopifyCollectionNode,
   language: Locale,
 ): ShopifyCollection {
-  const products = (node.products?.edges ?? []).map(({ node: productNode }) =>
-    mapProductNode(productNode, language),
-  );
+  const products = (node.products?.edges ?? [])
+    .map(({ node: productNode }) => mapProductNode(productNode, language))
+    .filter(hasPhoto);
   const productImage = products[0]?.imageUrl
     ? { url: products[0].imageUrl, altText: products[0].imageAlt }
     : null;
@@ -168,9 +169,9 @@ async function fetchCollectionByHandle(
   const collection = data.collection;
   if (!collection) return null;
 
-  const products = collection.products.edges.map(({ node }) =>
-    mapProductNode(node, language),
-  );
+  const products = collection.products.edges
+    .map(({ node }) => mapProductNode(node, language))
+    .filter(hasPhoto);
 
   return {
     id: collection.id,

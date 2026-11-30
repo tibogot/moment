@@ -48,7 +48,18 @@ export const SHOPIFY_CACHE_TAG = "shopify-products";
  * data cache outlives deployments, so without a new key the old entries keep
  * being served until the backstop expires them.
  */
-export const SHOPIFY_CACHE_VERSION = "v12";
+export const SHOPIFY_CACHE_VERSION = "v13";
+
+/**
+ * A product with no photo yet is not shown anywhere: not in the shop, the
+ * collections, the carousels or the sitemap, and its page is a 404. Moment
+ * still fills products in; a grey card looks unfinished (30 November 2026,
+ * before Rond Carré shows the site at a conference). It comes back by itself
+ * as soon as a photo is added in Shopify.
+ */
+export function hasPhoto(product: Pick<ShopifyProduct, "imageUrl">) {
+  return Boolean(product.imageUrl);
+}
 
 /**
  * The price is formatted in the page's language — "5,50 €" in French and
@@ -193,9 +204,9 @@ async function fetchProductsPage(language: Locale, after?: string | null) {
   });
 
   return {
-    products: (data.products.edges ?? []).map(({ node }) =>
-      mapProductNode(node, language),
-    ),
+    products: (data.products.edges ?? [])
+      .map(({ node }) => mapProductNode(node, language))
+      .filter(hasPhoto),
     pageInfo: data.products.pageInfo,
   };
 }
@@ -283,7 +294,10 @@ async function fetchProductByHandle(
     language: shopifyLanguage(language),
   });
 
-  return data.product ? mapProductDetailNode(data.product, language) : null;
+  const product = data.product
+    ? mapProductDetailNode(data.product, language)
+    : null;
+  return product && hasPhoto(product) ? product : null;
 }
 
 /**
