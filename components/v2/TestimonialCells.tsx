@@ -4,7 +4,6 @@ import { useGSAP } from "@gsap/react";
 import { useRef, useState } from "react";
 import { CellGrid } from "@/components/v2/CellGrid";
 import { LabelMark } from "@/components/v2/LabelMark";
-import { GridSpacer } from "@/components/v2/GridSpacer";
 import { gsap } from "@/lib/gsap";
 import { loadDraggable, type DraggableInstance } from "@/lib/gsap/draggable";
 import { cn } from "@/lib/utils";
@@ -63,8 +62,9 @@ const SWIPE_THRESHOLD = 0.12;
  *             desktop, three on a tablet, one on a phone — where the arrows
  *             show too, since no cut card hints at the next one.
  *
- * Followed by one empty row of the grid, so the reviews do not run into the
- * section under them.
+ *   last row  empty, inside the section's rule (30 November 2026): the
+ *             empty row used to follow the rule, which then ran 18px under
+ *             the cards while the label had a row above it.
  *
  * Renders nothing without a review. The cards move, so they draw their own
  * framed box, inset by the padding; the label row and the strip are one
@@ -212,7 +212,7 @@ export function TestimonialCells({
           linesOnTop
         />
         <div
-          className="relative grid [--rows:3] md:[--rows:4] xl:[--rows:3]"
+          className="relative grid [--rows:4] md:[--rows:5] xl:[--rows:4]"
           style={{
             gridTemplateColumns: "var(--s-grid-columns)",
             gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
@@ -244,7 +244,7 @@ export function TestimonialCells({
               tablet up; a phone swipes. */}
           {loops && (
             <>
-              <div className="col-[1] row-[2/-1] hidden items-center justify-center md:flex">
+              <div className="col-[1] row-[2/-2] hidden items-center justify-center md:flex">
                 <button
                   type="button"
                   onClick={() => stepRef.current(-1)}
@@ -254,7 +254,7 @@ export function TestimonialCells({
                   ←
                 </button>
               </div>
-              <div className="col-[-2/-1] row-[2/-1] hidden items-center justify-center md:flex">
+              <div className="col-[-2/-1] row-[2/-2] hidden items-center justify-center md:flex">
                 <button
                   type="button"
                   onClick={() => stepRef.current(1)}
@@ -267,12 +267,13 @@ export function TestimonialCells({
             </>
           )}
 
-          {/* The strip the cards run in: rows 2 to the end, the full width. */}
+          {/* The strip the cards run in: rows 2 to the one before last, the
+              full width. */}
           <div
             ref={viewportRef}
             data-grid-hole
             className={cn(
-              "relative col-[2/span_4] row-[2/-1] min-w-0 overflow-hidden md:col-[2/span_12] lg:col-[2/span_16]",
+              "relative col-[2/span_4] row-[2/-2] min-w-0 overflow-hidden md:col-[2/span_12] lg:col-[2/span_16]",
               loops && "drag-carousel",
             )}
             style={{ touchAction: "pan-y" }}
@@ -324,7 +325,6 @@ export function TestimonialCells({
           </div>
         </div>
       </section>
-      <GridSpacer />
     </>
   );
 }
