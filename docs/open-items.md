@@ -72,6 +72,11 @@ Tout est dans le message final du 30 novembre (à envoyer par Ononto).
   existe (`?cookies-preview=2`). Choisir, puis supprimer l'autre.
 - Images mêlées à la grille de la boutique.
 - Animation d'ouverture de l'accueil (pas de loader de page).
+- La carte du comptoir café (idée du 30 nov.) : sur la page Comptoir café, un
+  bloc « La carte » (carrousel ou grille : photo, nom, une ligne par boisson),
+  non cliquable, suivi de « Réserver le comptoir café ». Pas sur l'accueil :
+  ces boissons ne se commandent pas en ligne. Demander à Moment, au prochain
+  message, la carte du comptoir et une photo par boisson.
 
 ---
 
