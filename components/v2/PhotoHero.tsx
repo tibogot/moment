@@ -54,6 +54,10 @@ export function PhotoHero({
 }: PhotoHeroProps) {
   const light = tone === "light";
   const line = signature.replace(/\s+/g, " ").trim();
+  const words = lead
+    .split(/\s*[·•|]\s*/)
+    .map((word) => word.trim())
+    .filter(Boolean);
   return (
     <section
       className={`relative w-full overflow-hidden ${light ? "text-black" : "text-cream"}`}
@@ -96,10 +100,34 @@ export function PhotoHero({
       <SlowHeroLayer className="flex flex-col items-center justify-center px-(--grid-inset) text-center">
         {line && <p className="text-label">( {line} )</p>}
 
-        {lead && (
-          <p className="text-body mt-[2svh] max-w-[40ch] text-balance">
-            {lead}
+        {/* The owners' words (30 November 2026, a trial): the Studio's line
+            "Brunch · Lunch · Catering · Coffee Cart · Delivery", cut on its
+            dots and stacked, one word a line, in the display face — each
+            swept in by the CSS block reveal, a beat after the one above.
+            A line without dots stays a sentence. */}
+        {words.length > 1 ? (
+          <p className="mt-[3svh] flex flex-col items-center">
+            {words.map((word, index) => (
+              <span key={word} className="text-display block">
+                <span
+                  className="css-reveal"
+                  style={
+                    {
+                      "--css-reveal-delay": `${0.35 + index * 0.12}s`,
+                    } as CSSProperties
+                  }
+                >
+                  {word}
+                </span>
+              </span>
+            ))}
           </p>
+        ) : (
+          lead && (
+            <p className="text-body mt-[2svh] max-w-[40ch] text-balance">
+              {lead}
+            </p>
+          )
         )}
       </SlowHeroLayer>
     </section>
