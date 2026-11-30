@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { CellGrid } from "@/components/v2/CellGrid";
+import { cn } from "@/lib/utils";
 
 type PageIntroGridProps = {
   title: string;
@@ -20,6 +21,13 @@ type PageIntroGridProps = {
   action?: { href: string; label: string };
   /** A small line above the title (an article's category · date · author). */
   eyebrow?: string;
+  /**
+   * The space above the title, under the navbar's rule: 8svh by default;
+   * "tight" halves it (the shop, 30 November 2026, where the title is the
+   * smaller headline and the products should come up sooner). Not a grid
+   * measure either way: the cells are not drawn there.
+   */
+  top?: "default" | "tight";
 };
 
 /**
@@ -60,13 +68,19 @@ export function PageIntroContent({
   leadSide = "right",
   action,
   eyebrow,
+  top = "default",
 }: PageIntroGridProps) {
   return (
     <div
       className="relative grid"
       style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
     >
-      <div className="col-[2/span_4] grid grid-cols-subgrid gap-y-[5svh] pt-[8svh] pb-[7svh] md:col-[2/span_12] lg:col-[2/span_16]">
+      <div
+        className={cn(
+          "col-[2/span_4] grid grid-cols-subgrid gap-y-[5svh] pb-[7svh] md:col-[2/span_12] lg:col-[2/span_16]",
+          top === "tight" ? "pt-[4svh]" : "pt-[8svh]",
+        )}
+      >
         <div className="col-[1/span_4] min-w-0 px-(--v2-pad) text-left md:col-[1/span_12] lg:col-[1/span_14]">
           {eyebrow && (
             <p className="text-label mb-6 text-black/50">{eyebrow}</p>

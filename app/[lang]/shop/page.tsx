@@ -84,6 +84,7 @@ export default async function ShopPage({
             lead={dict.shop.lead}
             size="intro"
             leadSide="left"
+            top="tight"
           />
           <div
             className="relative grid pb-[14svh]"
