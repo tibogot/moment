@@ -20,8 +20,7 @@ type StoryCellsProps = {
   theme?: "cream" | "sky";
   /**
    * Where to read more, under the text (30 November 2026: the two home
-   * beats were dead ends). A text link, not the sky button — that stays
-   * for the page's main actions.
+   * beats were dead ends). The site's button, as every call to action.
    */
   link?: { href: string; label: string };
 };
@@ -146,17 +145,28 @@ export function StoryCells({
               >
                 <p className="text-body max-w-[52ch] text-pretty">{body}</p>
               </TextReveal>
+              {/* The site's button (30 November 2026: a call to action,
+                  so drawn as one): sky on cream; on the sky beat, cream,
+                  as on the FAQ's sky band. */}
               {link && (
-                <Link
-                  href={link.href}
-                  className="text-label group inline-flex items-center gap-2 self-start"
-                >
-                  <span className="animated-underline">{link.label}</span>
+                <Link href={link.href} className="group inline-flex self-start">
                   <span
-                    className="transition-transform duration-500 group-hover:translate-x-1.5"
-                    aria-hidden
+                    className={cn(
+                      "border px-3 py-2.5 transition-colors duration-500",
+                      sky
+                        ? "border-cream bg-cream group-hover:bg-sky"
+                        : "border-sky bg-sky group-hover:bg-cream",
+                    )}
                   >
-                    &rarr;
+                    <span className="text-button inline-flex items-center gap-2">
+                      {link.label}
+                      <span
+                        className="transition-transform duration-500 group-hover:translate-x-1.5"
+                        aria-hidden
+                      >
+                        &rarr;
+                      </span>
+                    </span>
                   </span>
                 </Link>
               )}
