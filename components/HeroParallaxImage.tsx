@@ -22,6 +22,12 @@ type HeroParallaxImageProps = {
   blurDataURL?: string;
   alt?: string;
   sizes?: string;
+  /**
+   * How far the photo drifts inside its frame over the hero's scroll, in
+   * percent of its height. 0: none — the home's slow hero moves the whole
+   * layer instead, and the two together read as one faster parallax.
+   */
+  drift?: number;
 };
 
 export function HeroParallaxImage({
@@ -29,6 +35,7 @@ export function HeroParallaxImage({
   blurDataURL,
   alt = "",
   sizes = GRID_VIEWPORT_IMAGE_SIZES,
+  drift = 11.5,
 }: HeroParallaxImageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -37,7 +44,7 @@ export function HeroParallaxImage({
     () => {
       const section = containerRef.current?.closest("section");
       const image = imageRef.current;
-      if (!section || !image) return;
+      if (!section || !image || drift === 0) return;
 
       const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
@@ -47,7 +54,7 @@ export function HeroParallaxImage({
       const tween = gsap.to(image, {
         // The image already starts 15% above its clipping frame in CSS.
         // Starting at yPercent: 0 avoids a visible hydration jump.
-        yPercent: 11.5,
+        yPercent: drift,
         ease: "none",
         scrollTrigger: {
           trigger: section,
@@ -63,7 +70,7 @@ export function HeroParallaxImage({
         tween.kill();
       };
     },
-    { scope: containerRef },
+    { scope: containerRef, dependencies: [drift] },
   );
 
   return (

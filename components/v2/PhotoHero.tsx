@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { StaticImageData } from "next/image";
 import { HeroParallaxImage } from "@/components/HeroParallaxImage";
 import { CellGrid } from "@/components/v2/CellGrid";
+import { SlowHeroLayer } from "@/components/v2/SlowHeroLayer";
 import { VeilToggle } from "@/components/v2/VeilToggle";
 
 type PhotoHeroProps = {
@@ -64,21 +65,26 @@ export function PhotoHero({
       data-transparent-nav
       data-hero-tone={tone}
     >
-      <HeroParallaxImage src={image} blurDataURL={blurDataURL} />
+      {/* The slow hero (30 November 2026, a trial): the photo with its
+          veil, and the slogan, rise slower than the page (SlowHeroLayer);
+          the frame stays with the page. The photo's own drift is off. */}
+      <SlowHeroLayer>
+        <HeroParallaxImage src={image} blurDataURL={blurDataURL} drift={0} />
+        {veil && !light && (
+          <div
+            aria-hidden
+            className="hero-veil pointer-events-none absolute inset-0"
+            style={{
+              background:
+                // A band under the navbar, so white links read on a bright edge,
+                // then the centre for the type.
+                "linear-gradient(to bottom, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0) 22%), radial-gradient(ellipse 70% 60% at 50% 50%, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.14) 70%, rgb(0 0 0 / 0.08))",
+            }}
+          />
+        )}
+      </SlowHeroLayer>
 
       <VeilToggle />
-      {veil && !light && (
-        <div
-          aria-hidden
-          className="hero-veil pointer-events-none absolute inset-0"
-          style={{
-            background:
-              // A band under the navbar, so white links read on a bright edge,
-              // then the centre for the type.
-              "linear-gradient(to bottom, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0) 22%), radial-gradient(ellipse 70% 60% at 50% 50%, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.14) 70%, rgb(0 0 0 / 0.08))",
-          }}
-        />
-      )}
 
       {/* The frame only: cream over a dark photo, sky over a light one. */}
       <CellGrid
@@ -87,7 +93,7 @@ export function PhotoHero({
         readout={false}
       />
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-(--grid-inset) text-center">
+      <SlowHeroLayer className="flex flex-col items-center justify-center px-(--grid-inset) text-center">
         {line && <p className="text-label">( {line} )</p>}
 
         {lead && (
@@ -95,7 +101,7 @@ export function PhotoHero({
             {lead}
           </p>
         )}
-      </div>
+      </SlowHeroLayer>
     </section>
   );
 }
