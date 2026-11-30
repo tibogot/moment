@@ -1232,6 +1232,29 @@ html[data-hero-veil="off"] .hero-veil {
   display: none;
 }
 
+/* The pixel 404 (/v2/404, NotFoundPixels): each cell of the number fills
+   from the left, one after another, like days ticked on a calendar. */
+.pixel-fill {
+  transform-origin: left center;
+  animation: pixel-fill 0.35s cubic-bezier(0.6, 0, 0.2, 1) both;
+  animation-delay: calc(0.2s + var(--pixel-index, 0) * 45ms);
+}
+
+@keyframes pixel-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-fill {
+    animation: none;
+  }
+}
+
 /* Hero lab (/v2/hero): words come in one after another, each a beat after
    the one before. */
 .hero-word {

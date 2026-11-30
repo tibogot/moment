@@ -314,3 +314,123 @@ export function NotFoundScatter({
     </section>
   );
 }
+
+/** The digits as pixels: 3 cells wide, 5 rows tall, "#" a filled cell. */
+const PIXEL_DIGITS: Record<"4" | "0", string[]> = {
+  "4": ["#.#", "#.#", "###", "..#", "..#"],
+  "0": ["###", "#.#", "#.#", "#.#", "###"],
+};
+
+/** "404": each digit's filled cells, in drawing order (row by row). */
+const PIXELS = (["4", "0", "4"] as const).flatMap((digit, index) =>
+  PIXEL_DIGITS[digit].flatMap((line, row) =>
+    [...line].flatMap((mark, column) =>
+      mark === "#" ? [{ column: index * 4 + column, row }] : [],
+    ),
+  ),
+);
+
+/**
+ * The 404, fourth way (30 November 2026): the number drawn by filling cells
+ * of the grid in sky, like days ticked on a calendar — the brief's grid is
+ * one. Each digit is 3 cells by 5, a cell between them: 11 cells across.
+ *
+ * Exactly one screen, the site's grid (sky rules on cream, exact 3/4 cells,
+ * rows built from the top of the number):
+ *   desktop (16)  the number on cells 1–11 and, on cells 13–16, what
+ *                 happened and the way back, level with its last three rows;
+ *   tablet (12)   the number on cells 1–11, the text (3 rows) a row under it;
+ *   phone         the cells split in three inside this section only — 12
+ *                 small cells, as on a tablet — since 11 cells cannot fit in
+ *                 4.
+ * The number starts on the first cell everywhere (it takes 11 of 12 on a
+ * tablet and a phone, so it reads as set left rather than off-centre).
+ *
+ * The cells fill one after another (`pixel-fill`, globals.css), digit by
+ * digit, row by row.
+ */
+export function NotFoundPixels({
+  copy,
+  as: Heading = "h1",
+}: Omit<NotFoundCellsProps, "split">) {
+  return (
+    <section
+      className={cn(
+        "relative w-full overflow-hidden bg-cream text-black",
+        // A phone: 12 small cells instead of 4 — the grid's own
+        // subdivision (CellGrid doubles a 6-column page), the cell sizes
+        // restated here since .v2 computed them with 4.
+        "max-md:[--s-cols:12] max-md:[--v2-cols:6]",
+        "[--group-rows:10] md:[--group-rows:9] lg:[--group-rows:5]",
+        "[--text-row:6] [--text-col:0] [--text-span:12] [--text-rows:4]",
+        "md:[--text-span:8] md:[--text-rows:3]",
+        "lg:[--text-row:2] lg:[--text-col:12] lg:[--text-span:4]",
+      )}
+      style={
+        {
+          "--s-cell-w": "calc((100cqw - 2 * var(--grid-margin)) / var(--s-cols))",
+          "--s-cell-h": "calc(var(--s-cell-w) * 4 / 3)",
+          "--number-top": `calc(${SCREEN} / 2 - var(--group-rows) / 2 * ${CELL_H})`,
+          height: SCREEN,
+        } as CSSProperties
+      }
+    >
+      <CellGrid lineClassName="bg-sky" subdivide={2} readout={false} />
+
+      {/* The rows are built from the top of the number. */}
+      <span
+        aria-hidden
+        data-grid-anchor
+        className="absolute"
+        style={{ top: "var(--number-top)" }}
+      />
+
+      <Heading className="sr-only">{copy.title}</Heading>
+
+      {PIXELS.map(({ column, row }, index) => (
+        <span
+          key={index}
+          aria-hidden
+          className="pixel-fill absolute bg-sky"
+          style={
+            {
+              left: `calc(var(--grid-margin) + ${column} * ${CELL_W})`,
+              top: `calc(var(--number-top) + ${row} * ${CELL_H})`,
+              width: CELL_W,
+              height: CELL_H,
+              "--pixel-index": index,
+            } as CSSProperties
+          }
+        />
+      ))}
+
+      {/* What happened and the way back. */}
+      <div
+        data-grid-hole
+        className="absolute flex flex-col items-start justify-end gap-3 p-(--v2-pad) text-left"
+        style={{
+          left: `calc(var(--grid-margin) + var(--text-col) * ${CELL_W})`,
+          width: `calc(var(--text-span) * ${CELL_W})`,
+          top: `calc(var(--number-top) + var(--text-row) * ${CELL_H})`,
+          height: `calc(var(--text-rows) * ${CELL_H})`,
+        }}
+      >
+        <p className="text-button">{copy.eyebrow}</p>
+        <p className="text-body max-w-[36ch]">{copy.lead}</p>
+        <Link href={routes.home} className="group mt-1 inline-flex">
+          <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
+            <span className="text-button inline-flex items-center gap-2">
+              {copy.back}
+              <span
+                className="transition-transform duration-500 group-hover:translate-x-1.5"
+                aria-hidden
+              >
+                &rarr;
+              </span>
+            </span>
+          </span>
+        </Link>
+      </div>
+    </section>
+  );
+}
