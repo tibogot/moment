@@ -434,3 +434,113 @@ export function NotFoundPixels({
     </section>
   );
 }
+
+/**
+ * The 404 of NotFoundCells — each digit its own 2 × 2 block (`split`) or
+ * "404" in one block of 4 × 2 — fitted to whole rows (30 November 2026).
+ * NotFoundCells builds its rows out from the number, centred on the
+ * screen, so the first and last rows came out cut by the bands. Here, the
+ * rule of /v2/systeme and NotFoundScatter: under the navbar's band, as many
+ * whole rows of exact 3/4 cells as fit (keeping at least half a band below),
+ * the bottom band taking the rest — bands absorb, cells never stretch, no
+ * row is cut. The number (2 rows) and the text (2 rows) sit on whole rows,
+ * as near the middle as whole rows allow (`--lead`, the empty rows above
+ * them: half the rows left over, rounded down).
+ */
+export function NotFoundCellsFit({
+  copy,
+  split = false,
+  as: Heading = "h1",
+}: NotFoundCellsProps) {
+  const style = {
+    "--field": `round(down, calc(${SCREEN} - 1.5 * var(--grid-band)), ${CELL_H})`,
+    "--foot": `calc(${SCREEN} - var(--grid-band) - var(--field))`,
+    "--lead": `round(down, calc((var(--field) - 4 * ${CELL_H}) / 2), ${CELL_H})`,
+    "--number-top": "calc(var(--grid-band) + var(--lead))",
+    height: SCREEN,
+  } as CSSProperties;
+
+  const centred = (span: number | string, from = 0): CSSProperties => ({
+    left: `calc(var(--grid-margin) + (var(--s-cols) / 2 - ${span} / 2 + ${from}) * ${CELL_W})`,
+    width: `calc(${span} * ${CELL_W})`,
+  });
+
+  const digit =
+    "font-owners-narrow-bold text-[length:calc(var(--s-cell-h)*1.6)] leading-none tracking-[-0.01em]";
+
+  return (
+    <section
+      className="relative w-full overflow-hidden bg-cream text-black"
+      style={style}
+    >
+      <CellGrid
+        lineClassName="bg-sky"
+        subdivide={2}
+        bottomBand="var(--foot)"
+        readout={false}
+      />
+
+      <Heading>
+        <span className="sr-only">{copy.title}</span>
+        <span
+          aria-hidden
+          data-grid-hole
+          className={cn(
+            "absolute flex items-center justify-center",
+            split && "md:hidden",
+          )}
+          style={{
+            ...centred(4),
+            top: "var(--number-top)",
+            height: `calc(2 * ${CELL_H})`,
+          }}
+        >
+          <span className={digit}>404</span>
+        </span>
+        {split &&
+          ["4", "0", "4"].map((character, index) => (
+            <span
+              key={index}
+              aria-hidden
+              data-grid-hole
+              className="absolute hidden items-center justify-center md:flex"
+              style={{
+                ...centred(6, index * 2),
+                width: `calc(2 * ${CELL_W})`,
+                top: "var(--number-top)",
+                height: `calc(2 * ${CELL_H})`,
+              }}
+            >
+              <span className={digit}>{character}</span>
+            </span>
+          ))}
+      </Heading>
+
+      <div
+        data-grid-hole
+        className="absolute flex flex-col items-center justify-center gap-3 p-(--v2-pad) text-center [--span:4] md:[--span:8]"
+        style={{
+          ...centred("var(--span)"),
+          top: `calc(var(--number-top) + 2 * ${CELL_H})`,
+          height: `calc(2 * ${CELL_H})`,
+        }}
+      >
+        <p className="text-button">{copy.eyebrow}</p>
+        <p className="text-body max-w-[40ch]">{copy.lead}</p>
+        <Link href={routes.home} className="group mt-1 inline-flex">
+          <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
+            <span className="text-button inline-flex items-center gap-2">
+              {copy.back}
+              <span
+                className="transition-transform duration-500 group-hover:translate-x-1.5"
+                aria-hidden
+              >
+                &rarr;
+              </span>
+            </span>
+          </span>
+        </Link>
+      </div>
+    </section>
+  );
+}
