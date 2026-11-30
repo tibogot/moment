@@ -119,7 +119,7 @@ export function PhotoHero({
         )}
       >
         {/* The owners' words (30 November 2026, a trial): the Studio's line
-            "Brunch · Lunch · Catering · Coffee Cart · Delivery", cut on its
+            "Brunch · Lunch · Catering · Coffee Cart" (Delivery dropped the same day: a way of ordering, not an offer), cut on its
             dots and stacked, one word a line, at the hero size (text-hero) — each
             swept in by the CSS block reveal, a beat after the one above.
             A line without dots stays a sentence. */}
