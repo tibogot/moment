@@ -33,6 +33,10 @@ type PhotoGridSectionProps = {
  *
  * Each photo fills its block of cells edge to edge and is a
  * `data-grid-hole`, so no rule crosses it; the rules around it frame it.
+ * Drawn over the photos (`linesOnTop`, 30 November 2026): under them, a
+ * photo filling its cells covered the rule on one edge and not on another,
+ * by a sub-pixel, so its frame looked broken. On top, every edge gets the
+ * full rule.
  */
 export function PhotoGridSection({
   photos,
@@ -72,7 +76,12 @@ export function PhotoGridSection({
   if (!header) {
     return (
       <section className="relative w-full bg-cream">
-        <CellGrid lineClassName="bg-sky" readout={false} subdivide={2} />
+        <CellGrid
+          lineClassName="bg-sky"
+          readout={false}
+          subdivide={2}
+          linesOnTop
+        />
         {grid}
       </section>
     );
@@ -94,6 +103,7 @@ export function PhotoGridSection({
         readout={false}
         cells={false}
         subdivide={2}
+        linesOnTop
       />
       <div className="relative">{header}</div>
       <div className="relative">
@@ -102,6 +112,7 @@ export function PhotoGridSection({
           readout={false}
           bands={false}
           subdivide={2}
+          linesOnTop
         />
         {grid}
       </div>
