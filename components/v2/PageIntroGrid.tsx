@@ -13,9 +13,10 @@ type PageIntroGridProps = {
    */
   size?: "default" | "intro";
   /**
-   * Where the lead sits under the title: pushed right (the default, the
-   * events and coffee pages), or from the left under the title's first
-   * letter (Où nous trouver, 28 November 2026).
+   * Where the lead sits under the title: from the left under the title's
+   * first letter — the default since 30 November 2026, every page alike, as
+   * the shop and Collaborations — or pushed right ("right"), as every page
+   * had it until then.
    */
   leadSide?: "right" | "left";
   /** A button under the lead (Collaborations: "Devenir partenaire"). */
@@ -23,10 +24,10 @@ type PageIntroGridProps = {
   /** A small line above the title (an article's category · date · author). */
   eyebrow?: string;
   /**
-   * The space above the title, under the navbar's rule: 8svh by default;
-   * "tight" halves it (the shop, 30 November 2026, where the title is the
-   * smaller headline and the products should come up sooner). Not a grid
-   * measure either way: the cells are not drawn there.
+   * The space above the title, under the navbar's rule: "tight", 4svh — the
+   * default since 30 November 2026, every page alike — or "default", the
+   * 8svh every page had until then. Not a grid measure either way: the cells
+   * are not drawn there.
    */
   top?: "default" | "tight";
 };
@@ -66,10 +67,10 @@ export function PageIntroContent({
   title,
   lead,
   size = "intro",
-  leadSide = "right",
+  leadSide = "left",
   action,
   eyebrow,
-  top = "default",
+  top = "tight",
 }: PageIntroGridProps) {
   return (
     <div
