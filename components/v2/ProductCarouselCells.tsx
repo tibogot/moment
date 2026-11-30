@@ -440,6 +440,7 @@ export function ProductCarouselCells({
                 <ProductCell
                   product={product}
                   soldOutLabel={soldOutLabel}
+                  saleLabel={dictionary.product.sale}
                   dietLabels={dietLabels}
                   juiceLabel={dictionary.product.juiceLabel}
                   sizes="(max-width: 768px) 75vw, 25vw"

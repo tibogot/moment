@@ -114,6 +114,11 @@ export function ProductCard({
         </Title>
         <span className="font-archivo-light text-(length:--card-price)">
           {product.displayPrice}
+          {product.displayCompareAtPrice && (
+            <del className="ml-2 line-through opacity-50">
+              {product.displayCompareAtPrice}
+            </del>
+          )}
         </span>
       </div>
     </Link>

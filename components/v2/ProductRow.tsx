@@ -8,6 +8,8 @@ import type { ShopifyProduct } from "@/lib/shopify/queries";
 type ProductRowProps = {
   product: ShopifyProduct;
   soldOutLabel: string;
+  /** "Promo", under the price of a product on sale. */
+  saleLabel?: string;
   dietLabels: DietLabels;
   /** The juice cans' line under the name: "Cold Pressed Juice". */
   juiceLabel: string;
@@ -30,6 +32,7 @@ type ProductRowProps = {
 export function ProductRow({
   product,
   soldOutLabel,
+  saleLabel,
   dietLabels,
   juiceLabel,
 }: ProductRowProps) {
@@ -74,8 +77,18 @@ export function ProductRow({
 
       <div className="col-span-1 flex min-w-0 flex-col items-end justify-center gap-2 p-(--v2-pad) text-right md:col-span-2">
         <span className="text-card-meta">{product.displayPrice}</span>
-        {!product.availableForSale && (
+        {product.displayCompareAtPrice && (
+          <del className="text-card-meta line-through opacity-50">
+            {product.displayCompareAtPrice}
+          </del>
+        )}
+        {!product.availableForSale ? (
           <span className="text-badge bg-cream px-2 py-1">{soldOutLabel}</span>
+        ) : (
+          product.onSale &&
+          saleLabel && (
+            <span className="text-badge bg-cream px-2 py-1">{saleLabel}</span>
+          )
         )}
       </div>
 

@@ -64,6 +64,10 @@ export function ProductPurchase({
     <>
       <p className="text-body-small mt-4" aria-live="polite">
         {selected?.price}
+        {/* On sale: the selected size's old price, struck through. */}
+        {selected?.compareAtPrice && (
+          <del className="ml-2 line-through opacity-50">{selected.compareAtPrice}</del>
+        )}
       </p>
 
       {children}

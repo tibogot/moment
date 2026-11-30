@@ -453,6 +453,7 @@ export function ProductGrid({
                   <ProductRow
                     product={product}
                     soldOutLabel={dict.product.soldOut}
+                    saleLabel={dict.product.sale}
                     dietLabels={dict.shop.filters.tags}
                     juiceLabel={dict.product.juiceLabel}
                   />
@@ -472,6 +473,7 @@ export function ProductGrid({
                   <ProductCell
                     product={product}
                     soldOutLabel={dict.product.soldOut}
+                    saleLabel={dict.product.sale}
                     dietLabels={dict.shop.filters.tags}
                     juiceLabel={dict.product.juiceLabel}
                     sizes="(max-width: 768px) 100vw, 25vw"

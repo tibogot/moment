@@ -48,7 +48,7 @@ export const SHOPIFY_CACHE_TAG = "shopify-products";
  * data cache outlives deployments, so without a new key the old entries keep
  * being served until the backstop expires them.
  */
-export const SHOPIFY_CACHE_VERSION = "v7";
+export const SHOPIFY_CACHE_VERSION = "v8";
 
 /**
  * The price is formatted in the page's language — "5,50 €" in French and
@@ -73,6 +73,17 @@ export function mapProductNode(
       variant.price.currencyCode,
     ),
     priceAmount: variant.price.amount,
+    // Only a real reduction: Shopify keeps a compare-at equal to (or under)
+    // the price when the owners forget to clear it.
+    compareAtPrice:
+      variant.compareAtPrice &&
+      Number(variant.compareAtPrice.amount) > Number(variant.price.amount)
+        ? formatPriceAmount(
+            language,
+            variant.compareAtPrice.amount,
+            variant.compareAtPrice.currencyCode,
+          )
+        : null,
     availableForSale: variant.availableForSale,
   }));
   const defaultVariant =
@@ -80,6 +91,14 @@ export function mapProductNode(
   const price = formatPriceAmount(language, amount, currencyCode);
   const priceVaries =
     Number(node.priceRange.maxVariantPrice?.amount ?? amount) > Number(amount);
+  // The card's price is the cheapest variant's: its compare-at goes beside it.
+  const cheapest = variants.reduce<(typeof variants)[number] | undefined>(
+    (best, variant) =>
+      !best || Number(variant.priceAmount) < Number(best.priceAmount)
+        ? variant
+        : best,
+    undefined,
+  );
 
   return {
     id: node.id,
@@ -102,6 +121,8 @@ export function mapProductNode(
     displayPrice: priceVaries
       ? PRICE_FROM[language].replace("{price}", price)
       : price,
+    displayCompareAtPrice: cheapest?.compareAtPrice ?? null,
+    onSale: variants.some((variant) => variant.compareAtPrice !== null),
   };
 }
 
@@ -153,6 +174,10 @@ export function mapProductDetailNode(
   return {
     ...mapProductNode(node, language),
     descriptionHtml: node.descriptionHtml ?? null,
+    seo: {
+      title: node.seo?.title?.trim() || null,
+      description: node.seo?.description?.trim() || null,
+    },
     images: mapProductImages(node),
     details: mapProductDetails(node),
   };

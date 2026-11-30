@@ -65,13 +65,19 @@ export async function generateMetadata({
         )
       : described;
 
+  // The product's own "Aperçu du référencement" in Shopify wins when the
+  // owners filled it in (30 November 2026); else the title and description
+  // built here.
   return pageMetadata({
     locale,
-    title: interpolate(dict.meta.fallback.productTitle, {
-      title: product.title,
-    }),
+    title:
+      product.seo?.title ??
+      interpolate(dict.meta.fallback.productTitle, {
+        title: product.title,
+      }),
     // Shopify descriptions run long; a trimmed sentence beats a hard cut.
     description:
+      product.seo?.description ??
       description ??
       interpolate(dict.meta.fallback.product, { title: product.title }),
     path: routes.product(product.handle),

@@ -58,6 +58,20 @@ export type ShopifyProduct = {
   priceVaries: boolean;
   /** `price`, or "dès 9,00 €" when the variants' prices differ — the cards'. */
   displayPrice: string;
+  /**
+   * On sale (30 November 2026): the struck-through price beside
+   * `displayPrice` — the compare-at price ("Prix barré" in Shopify) of the
+   * variant the card's price is, when it is above that price. Null when
+   * nothing is reduced.
+   */
+  displayCompareAtPrice: string | null;
+  /** Any variant with a compare-at price above its price: the "Promo" badge. */
+  onSale: boolean;
+  /**
+   * The product's own search title and description ("Aperçu du
+   * référencement" in Shopify), when filled in — product page only.
+   */
+  seo?: { title: string | null; description: string | null };
   /** Full gallery — only fetched on the product detail page. */
   images?: ShopifyProductImage[];
   /** Rich description from Shopify — only fetched on the product detail page. */
@@ -79,6 +93,8 @@ export type ShopifyVariant = {
   /** Formatted for display, e.g. "9,00 €". */
   price: string;
   priceAmount: string;
+  /** The struck-through price, when Shopify's compare-at is above `price`. */
+  compareAtPrice: string | null;
   availableForSale: boolean;
 };
 
@@ -106,6 +122,7 @@ export type ShopifyProductNode = {
         selectedOptions?: { name: string; value: string }[];
         availableForSale: boolean;
         price: { amount: string; currencyCode: string };
+        compareAtPrice?: { amount: string; currencyCode: string } | null;
       };
     }[];
   };
@@ -113,6 +130,7 @@ export type ShopifyProductNode = {
 
 export type ShopifyProductDetailNode = ShopifyProductNode & {
   descriptionHtml?: string;
+  seo?: { title: string | null; description: string | null } | null;
   images?: {
     edges: { node: { url: string; altText: string | null } }[];
   };
@@ -180,6 +198,10 @@ const PRODUCT_FIELDS = `
           amount
           currencyCode
         }
+        compareAtPrice {
+          amount
+          currencyCode
+        }
       }
     }
   }
@@ -208,6 +230,10 @@ export const PRODUCT_BY_HANDLE_QUERY = `
     product(handle: $handle) {
       ${PRODUCT_FIELDS}
       descriptionHtml
+      seo {
+        title
+        description
+      }
       images(first: 10) {
         edges {
           node {

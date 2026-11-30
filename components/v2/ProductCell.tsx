@@ -9,6 +9,8 @@ import type { ShopifyProduct } from "@/lib/shopify/queries";
 type ProductCellProps = {
   product: ShopifyProduct;
   soldOutLabel: string;
+  /** "Promo": the badge on the photo of a product on sale. */
+  saleLabel?: string;
   dietLabels: DietLabels;
   /** The juice cans' line under the name: "Cold Pressed Juice". */
   juiceLabel: string;
@@ -36,6 +38,7 @@ type ProductCellProps = {
 export function ProductCell({
   product,
   soldOutLabel,
+  saleLabel,
   dietLabels,
   juiceLabel,
   sizes,
@@ -84,8 +87,15 @@ export function ProductCell({
               {juiceLabel}
             </span>
           )}
+          {/* On sale: the old price struck through beside it (30 November
+              2026). */}
           <span className="text-card-meta mt-auto shrink-0">
             {product.displayPrice}
+            {product.displayCompareAtPrice && (
+              <del className="ml-2 line-through opacity-50">
+                {product.displayCompareAtPrice}
+              </del>
+            )}
           </span>
         </div>
         {/* A rule between the name and the photo, inside the box (28
@@ -107,10 +117,17 @@ export function ProductCell({
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
             )}
-            {!product.availableForSale && (
+            {!product.availableForSale ? (
               <span className="text-badge absolute top-3 left-3 bg-cream px-2 py-1">
                 {soldOutLabel}
               </span>
+            ) : (
+              product.onSale &&
+              saleLabel && (
+                <span className="text-badge absolute top-3 left-3 bg-cream px-2 py-1">
+                  {saleLabel}
+                </span>
+              )
             )}
           </div>
         </div>
