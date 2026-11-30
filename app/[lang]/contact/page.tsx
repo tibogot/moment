@@ -148,9 +148,11 @@ export default async function ContactPage({
         </section>
       </div>
 
+      {/* Joined to the intro (30 November 2026): no rule between them. */}
       <ContactForm
         initialValues={initialValues}
         leadTimeDays={availability.leadTimeDays}
+        joined
       />
 
       {/* The form is the primary path, so the standing facts sit under it

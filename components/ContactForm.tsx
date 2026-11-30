@@ -329,6 +329,11 @@ type ContactFormProps = {
    * none of it differs.
    */
   variant?: "enquiry" | "pro" | "partner" | "event" | "coffee";
+  /**
+   * No rule along the section's top (30 November 2026, the Contact page):
+   * it reads on from the intro above instead of starting a new block.
+   */
+  joined?: boolean;
 };
 
 /**
@@ -340,6 +345,7 @@ export function ContactForm({
   initialValues = EMPTY_CONTACT_VALUES,
   variant = "enquiry",
   leadTimeDays,
+  joined = false,
 }: ContactFormProps) {
   const dict = useDictionary();
   const t = dict.contact;
@@ -426,6 +432,7 @@ export function ContactForm({
           cells={false}
           readout={false}
           bands={false}
+          topRule={!joined}
         />
         <div
           className="relative grid pt-[8svh] pb-[16svh]"
