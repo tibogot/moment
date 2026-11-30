@@ -124,9 +124,14 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
             readout={false}
             bottomBand="0px"
           />
+          {/* As the shop (30 November 2026): the headline size, the lead
+              on the left under the title, half the space above it. */}
           <PageIntroContent
             title={collection.title}
             lead={collection.description || undefined}
+            size="intro"
+            leadSide="left"
+            top="tight"
           />
           <div
             className="relative grid pb-[14svh]"
