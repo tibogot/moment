@@ -76,7 +76,13 @@ export default async function ShopPage({
             readout={false}
             bottomBand="0px"
           />
-          <PageIntroContent title={dict.shop.title} lead={dict.shop.lead} />
+          {/* The headline size, not the display one (30 November 2026, a
+              trial): "NOS PRODUITS" at display size read too big. */}
+          <PageIntroContent
+            title={dict.shop.title}
+            lead={dict.shop.lead}
+            size="intro"
+          />
           <div
             className="relative grid pb-[14svh]"
             style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
