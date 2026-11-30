@@ -111,15 +111,18 @@ export function BelgiumMap({
         pathLength={1}
       />
 
-      {/* The rings' distances, on their top edge. */}
+      {/* The rings' distances, alternately under and over them (10 and
+          50 km under, 25 and 70 km over), so neighbouring labels do not
+          crowd at the map's small size. */}
       {radii.map((km, index) => {
-        const y = atelier.y - km * pxPerKm;
+        const r = km * pxPerKm;
+        const y = index % 2 === 0 ? atelier.y + r + 40 : atelier.y - r - 10;
         return (
           <text
             key={km}
             className="be-label be-text"
             x={atelier.x}
-            y={y - 8}
+            y={y}
             textAnchor="middle"
             fill="var(--color-black)"
             style={{ "--be-i": index } as React.CSSProperties}
@@ -134,17 +137,17 @@ export function BelgiumMap({
         className="be-pulse"
         cx={atelier.x}
         cy={atelier.y}
-        r={14}
+        r={20}
         fill="none"
         stroke="var(--color-black)"
         strokeWidth={1.5}
         vectorEffect="non-scaling-stroke"
       />
-      <circle cx={atelier.x} cy={atelier.y} r={7} fill="var(--color-black)" />
+      <circle cx={atelier.x} cy={atelier.y} r={11} fill="var(--color-black)" />
       <text
         className="be-text"
-        x={atelier.x + 18}
-        y={atelier.y + 7}
+        x={atelier.x + 26}
+        y={atelier.y + 12}
         fill="var(--color-black)"
       >
         {atelierLabel}

@@ -1185,16 +1185,15 @@ html[data-hero-veil="off"] .hero-veil {
    atelier one after another, their labels follow, then the atelier pulses.
    Unarmed (no script, reduced motion) everything is simply drawn. */
 /* Its words, in the map's own units (it is 1000 wide, scaled to its
-   column): about 13px on a desktop, and larger units on a phone, where the
-   map is a third of the width and 22 units read at 7px. */
+   width: 22rem from a tablet up, 18rem on a phone): about 12px on screen. */
 .be-map .be-text {
   font-family: var(--font-face-owners-medium), sans-serif;
-  font-size: 22px;
+  font-size: 36px;
 }
 
 @media (width < 48rem) {
   .be-map .be-text {
-    font-size: 36px;
+    font-size: 42px;
   }
 }
 
