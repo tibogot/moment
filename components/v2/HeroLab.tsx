@@ -3,10 +3,11 @@ import { CellGrid } from "@/components/v2/CellGrid";
 import { cn } from "@/lib/utils";
 
 /**
- * Hero lab (27 November 2026): three directions for the home hero without a
+ * Hero lab (27 November 2026): directions for the home hero without a
  * photograph, on the visible grid — black type that never has to fight an
  * image. The owners' five words and their signature. Test bench only
- * (app/[lang]/v2/hero); nothing here is on the real home yet.
+ * (app/[lang]/v2/hero); nothing here is on the real home yet. Direction C
+ * (one box per word) removed on 30 November 2026.
  *
  * Placement is in cells, as everywhere on /v2: cell n is grid column n + 1
  * (column 1 is the left margin) — 16 cells on desktop, 12 on a tablet, 4 on a
@@ -119,53 +120,6 @@ export function HeroLabCalendar() {
       ))}
       <p
         className="hero-word font-owners-narrow-bold col-[2/span_4] row-[3/span_2] flex items-center justify-center text-center text-[13vw] leading-[0.9] tracking-[-0.005em] uppercase md:col-[2/span_12] md:text-[min(8vw,calc(var(--s-cell-h)*1.1))] lg:col-[2/span_16]"
-        style={beat(WORDS.length + 1)}
-      >
-        {SIGNATURE}
-      </p>
-    </LabSection>
-  );
-}
-
-/**
- * C — one box per word, side by side on one row, the grid's lines between
- * them; stacked on a phone.
- */
-const BOXES = [
-  { word: "Brunch", d: [1, 3] },
-  { word: "Lunch", d: [4, 3] },
-  { word: "Catering", d: [7, 3] },
-  { word: "Coffee cart", d: [10, 4] },
-  { word: "Delivery", d: [14, 3] },
-] as const;
-
-export function HeroLabBoxes() {
-  return (
-    <LabSection label="C — Une case par mot" rows="[--rows:6] md:[--rows:5]">
-      {BOXES.map(({ word, d }, index) => (
-        <div
-          key={word}
-          data-grid-hole
-          className="hero-word col-[2/span_4] flex items-center justify-center bg-cream [grid-row:var(--r)] md:row-[2/span_2] md:[grid-column:var(--dc)/span_var(--ds)] lg:[grid-column:var(--lc)/span_var(--ls)]"
-          style={
-            {
-              "--r": index + 1,
-              // Tablet has 12 cells: the desktop placement scaled to fit.
-              "--dc": Math.round((d[0] * 12) / 16) + 1,
-              "--ds": Math.max(2, Math.round((d[1] * 12) / 16)),
-              "--lc": d[0] + 1,
-              "--ls": d[1],
-              "--hero-word-index": index,
-            } as CSSProperties
-          }
-        >
-          <span className="font-owners-narrow-bold text-[min(13vw,calc(var(--s-cell-h)*0.6))] leading-none tracking-[-0.005em] whitespace-nowrap uppercase md:text-[min(3.2vw,calc(var(--s-cell-h)*0.55))]">
-            {word}
-          </span>
-        </div>
-      ))}
-      <p
-        className="hero-word font-owners-medium col-[2/span_4] row-[6] flex items-center justify-center text-[13px] tracking-wide uppercase md:col-[2/span_12] md:row-[4] md:text-[15px] lg:col-[2/span_16]"
         style={beat(WORDS.length + 1)}
       >
         {SIGNATURE}
