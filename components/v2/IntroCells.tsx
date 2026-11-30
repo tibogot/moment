@@ -28,6 +28,12 @@ type IntroCellsProps = {
  * paragraphs; half a row above (a whole one sat the headline too far from
  * the hero) and below, where the carousel's tabs follow with no rule between
  * (it is `joined`).
+ *
+ * On a phone (30 November 2026) half a row between the headline and the
+ * paragraphs, and none below: a phone's cell is a quarter of the screen, so
+ * a whole row (117px at 390) parted the headline from its text, and the
+ * half row below plus the carousel's own top space left 100px before the
+ * tabs.
  */
 export function IntroCells({
   copy,
@@ -43,7 +49,7 @@ export function IntroCells({
         subdivide={2}
       />
       <div
-        className="relative grid gap-y-(--s-cell-h) pt-[calc(var(--s-cell-h)/2)] pb-[calc(var(--s-cell-h)/2)]"
+        className="relative grid gap-y-[calc(var(--s-cell-h)/2)] pt-[calc(var(--s-cell-h)/2)] md:gap-y-(--s-cell-h) md:pb-[calc(var(--s-cell-h)/2)]"
         style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
       >
         {/* text-left: TextReveal centres each split line unless an ancestor
