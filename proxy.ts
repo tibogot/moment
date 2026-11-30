@@ -46,6 +46,20 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
+  // A path with a file extension that is not one of the site's files
+  // (/nope.html, /old/page.php): the second matcher below lets only those
+  // through. Without a language, the first segment was read as one
+  // ("nope.html"), the locale layout refused it, and Next showed its bare
+  // default 404 instead of the site's (30 November 2026). Rewritten — not
+  // redirected — under the default language, it reaches the catch-all and
+  // answers with the designed 404, navbar included, at the same address and
+  // with a 404 status.
+  if (/\.[^/]+$/.test(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${DEFAULT_LOCALE}${pathname}`;
+    return NextResponse.rewrite(url);
+  }
+
   // The only place a preference is honoured is the bare domain, and only from
   // a cookie this site set itself when the visitor used the switcher. A
   // crawler has no cookie and therefore always sees French here, which is the
@@ -79,5 +93,8 @@ export const config = {
    */
   matcher: [
     "/((?!_next|api|studio|.*\\..*|opengraph-image|icon|robots\\.txt|sitemap\\.xml).*)",
+    // Paths with an extension that are not the site's own files: the public
+    // folders (images, brand) and the metadata routes stay out.
+    "/((?!_next|api|studio|images/|brand/|opengraph-image|icon|apple-icon|favicon|robots\\.txt|sitemap\\.xml|manifest|\\.well-known).*\\..*)",
   ],
 };

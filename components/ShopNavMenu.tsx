@@ -45,9 +45,6 @@ const PHOTO_ROWS = 2;
    bar's capitals, their sub-categories in the light text face. */
 const familyClassName = "text-label group block";
 const childClassName = "text-caption group block";
-/* "Tous les produits": the families' size (the bar's), line-height 1 so the
-   arrow, from a fallback font, does not push it off its line. */
-const smallLinkClassName = "text-label group block leading-none";
 const labelClassName = "animated-underline";
 
 /*
@@ -247,13 +244,25 @@ export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
           style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
         >
           <div className="col-[2/span_12] flex min-w-0 items-center justify-end px-(--v2-pad)">
+            {/* The site's sky button, as under the home's carousels (30
+                November 2026): the panel's way into the whole shop. */}
             <Link
               href={routes.shop}
-              className={smallLinkClassName}
+              className="group inline-flex"
               onClick={onNavigate}
               {...hover(null)}
             >
-              <span className={labelClassName}>{dict.nav.all} →</span>
+              <span className="border border-sky bg-sky px-3 py-2 transition-colors duration-500 group-hover:bg-cream">
+                <span className="text-button inline-flex items-center gap-2">
+                  {dict.nav.all}
+                  <span
+                    aria-hidden
+                    className="transition-transform duration-500 group-hover:translate-x-1.5"
+                  >
+                    &rarr;
+                  </span>
+                </span>
+              </span>
             </Link>
           </div>
         </div>

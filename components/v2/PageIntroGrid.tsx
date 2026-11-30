@@ -6,9 +6,10 @@ type PageIntroGridProps = {
   title: string;
   lead?: string;
   /**
-   * "intro": the home's intro headline ("Moment livre vos
-   * petits-déjeuners…", IntroCells), same size and leading (Où nous
-   * trouver, 28 November 2026).
+   * "intro" (the default since 30 November 2026, every page alike): the
+   * home's intro headline ("Moment livre vos petits-déjeuners…",
+   * IntroCells), same size and leading. "default": the larger display size
+   * every page had until then — kept for a page that needs it.
    */
   size?: "default" | "intro";
   /**
@@ -64,7 +65,7 @@ export function PageIntroGrid({ title, lead, size }: PageIntroGridProps) {
 export function PageIntroContent({
   title,
   lead,
-  size = "default",
+  size = "intro",
   leadSide = "right",
   action,
   eyebrow,
