@@ -12,6 +12,11 @@ import { ServicesSection } from "@/components/ServicesSection";
 import { SplitStatementSection } from "@/components/SplitStatementSection";
 import { StickyTitleSection } from "@/components/StickyTitleSection";
 import { WhyUsSection } from "@/components/WhyUsSection";
+import { FooterGrid } from "@/components/v2/FooterGrid";
+import { ImageGridHero } from "@/components/v2/ImageGridHero";
+import { LogoGridHero } from "@/components/v2/LogoGridHero";
+import { MonogramGridHero } from "@/components/v2/MonogramGridHero";
+import { MonogramPatternSection } from "@/components/v2/MonogramPatternSection";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getHomePageImages } from "@/lib/sanity/queries";
@@ -29,6 +34,12 @@ import { getDeliveryAvailability } from "@/lib/shopify/delivery";
  * (panels, statement, collections, services, why us, full-bleed image,
  * newsletter). Not linked, not indexed, no structured data of its own. The
  * navbar is transparent over its hero (its path is in Navbar).
+ *
+ * Since 30 November 2026 it also holds what was left of the /v2 test bench,
+ * after the old footer: the photo hero on the grid without its text, the two
+ * logo heroes, the monogram hero, Rond Carré's tissue-paper print and the
+ * grid footer of that time. (Its calendar and its "Un traiteur bruxellois"
+ * intro with the two panels were dropped: the home has their final versions.)
  */
 export const metadata: Metadata = {
   title: "v1 — accueil",
@@ -160,6 +171,29 @@ export default async function HomeV1({
       <CalendarSection availability={availability} />
       <NewsletterSection copy={home.newsletter} />
       <Footer />
+
+      {/* What remained of /v2 (30 November 2026). The `.v2` wrapper defines
+          the v2 grid (--v2-cols, --v2-row… in globals.css). */}
+      <div className="v2">
+        <ImageGridHero
+          copy={dict.home.hero}
+          image={images.hero}
+          withText={false}
+        />
+        {/* The logo section kept on 22 November 2026: 24 columns, exactly
+            100svh, whole odd rows (cells stretched a little to fill the
+            screen), the logo small on 4 cells of the middle row. */}
+        <LogoGridHero subdivide={3} stretch logoCells={4} logoFill={0.75} />
+        {/* To compare: 16 columns (12 on tablet), same rules, the logo on 4
+            cells, a little smaller. */}
+        <LogoGridHero subdivide={2} stretch logoCells={4} logoFill={0.65} />
+        {/* The large monogram in the grid: "m" in the centre cell, each
+            parenthesis in the cell beside it. */}
+        <MonogramGridHero />
+        {/* Rond Carré's tissue-paper print, reproduced. */}
+        <MonogramPatternSection />
+        <FooterGrid />
+      </div>
     </>
   );
 }
