@@ -952,63 +952,17 @@ html[data-palette="sky"] .focus-within\:bg-sky\/20:focus-within {
   grid-auto-rows: calc(var(--s-cell-h) * 4);
 }
 
-/* Index view: the cards drop onto the page's own column lines, so they need
-   the gutter and the padding to come in with them. */
-.product-list[data-view="index"] {
-  --card-title: max(14px, calc(var(--s-cell-h) * 0.14));
-  grid-auto-rows: calc(var(--s-cell-h) * 3);
-  --card-pad: 2.4svh;
-  --card-gutter: max(0.5rem, 1.5vw);
-  --card-type: 11px;
-  /* Barely above the title here — an index cell is a seventh of the page on
-     desktop, and the price has nowhere to wrap to. */
-  --card-price: 12px;
-}
-
 @media (width >= 48rem) {
   .product-list {
     --card-type: 13px;
     --card-price: 15px;
   }
-
-  .product-list[data-view="index"] {
-    --card-type: 11px;
-    --card-price: 12px;
-  }
 }
 
-/* The index view's cards are two cells wide: the name and the price only. */
-.product-list[data-view="index"] .product-cell__words {
-  display: none;
-}
-
-/* The index's cards, two cells wide (30 November 2026): the name block a
-   cell high — never under 5.75rem, where a two-line name, its code and the
-   price still fit — and the padding inside the box tighter, so the photo
-   gets the room. At the grid view's cell and a quarter, padded like it, the
-   name block was as tall as the photo, mostly empty, and the photo small. */
-.product-list[data-view="index"] .product-cell__head {
-  height: max(var(--s-cell-h), 5.75rem);
-  padding: 0.625rem;
-}
-
-.product-list[data-view="index"] .product-cell__photo {
-  padding: 0.625rem;
-}
-
-/* One line each under the name: on a small laptop an index card is two
-   115px cells, and "Cold Pressed Juice" in three lines ran into the price. */
-.product-list[data-view="index"] .product-cell__head .text-card-meta {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* A phone: two cards of 2 cells in either view, the index's metrics
-   (ProductGrid hides the switch there). */
+/* A phone: two cards of 2 cells, at the smaller metrics (ProductGrid hides
+   the view switch there). */
 @media (width < 48rem) {
-  .product-list,
-  .product-list[data-view="index"] {
+  .product-list {
     --card-title: max(14px, calc(var(--s-cell-h) * 0.14));
     grid-auto-rows: calc(var(--s-cell-h) * 3);
   }

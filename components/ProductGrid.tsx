@@ -4,9 +4,16 @@ import { useDictionary } from "@/components/LocaleProvider";
 import { interpolate } from "@/lib/i18n/dictionaries";
 
 import { LocaleLink as Link } from "@/components/LocaleLink";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useGSAP } from "@gsap/react";
 import { ProductCell } from "@/components/v2/ProductCell";
+import { ProductRow } from "@/components/v2/ProductRow";
 import { DIET_CODES } from "@/components/DietCode";
 import { gsap } from "@/lib/gsap";
 import { loadFlip, type FlipType } from "@/lib/gsap/flip";
@@ -58,17 +65,19 @@ const views = [
 
 /**
  * On the page's 16 / 12 / 4 cells (28 November 2026): a card is 4 cells wide
- * in the grid view — four across a desktop, three on a tablet — and in the
- * index 2 on a desktop (eight across) and 3 on a tablet (four across; at
- * six, 2 small cells, a juice's "Cold Pressed Juice" ran out of its card —
- * 30 November 2026), so every card edge is a grid line. A phone shows two
- * cards of 2 cells in both (one per row made a full screen per product), and
- * hides the switch. The height is whole rows (.product-list, globals.css).
+ * in the grid view — four across a desktop, three on a tablet — so every
+ * card edge is a grid line. A phone shows two cards of 2 cells (one per row
+ * made a full screen per product) and hides the switch. The height is whole
+ * rows (.product-list, globals.css).
+ *
+ * The other view is a list since 30 November 2026 (ProductRow): a line per
+ * product, one row high — photo, name and code, its Accroche, price — like a
+ * menu. It was the same cards at 2 cells: tall boxes, mostly empty.
  */
-const columns: Record<View, string> = {
-  grid: "grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
-  index: "grid-cols-2 md:grid-cols-4 lg:grid-cols-8",
-};
+const GRID_COLUMNS = "grid-cols-2 md:grid-cols-3 lg:grid-cols-4";
+
+/** The list's names, a notch under the grid cards' — a row is one cell. */
+const ROW_TITLE = "max(15px, calc(var(--s-cell-h) * 0.15))";
 
 const DURATION = 0.75;
 const EASE = "power3.inOut";
@@ -200,9 +209,15 @@ export function ProductGrid({
     cardVarsRef.current = readCardVars(list);
   };
 
+  /** Set when the view changes: the list fades in rather than flips. */
+  const viewChangedRef = useRef(false);
+
   const selectView = (next: View) => {
     if (next === view) return;
-    captureLayout();
+    // Cards and lines share no shape for Flip to tween between.
+    stateRef.current = null;
+    cardVarsRef.current = null;
+    viewChangedRef.current = true;
     setView(next);
   };
 
@@ -239,6 +254,29 @@ export function ProductGrid({
       const Flip = flipModuleRef.current;
       stateRef.current = null;
       cardVarsRef.current = null;
+
+      if (viewChangedRef.current) {
+        viewChangedRef.current = false;
+        if (
+          list &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          gsap.fromTo(
+            list.children,
+            { opacity: 0, y: 12 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.45,
+              ease: "power2.out",
+              stagger: { amount: 0.3, from: "start" },
+              clearProps: "opacity,transform",
+            },
+          );
+        }
+        return;
+      }
+
       if (!state || !list || !wrapper || !Flip) return;
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -458,27 +496,44 @@ export function ProductGrid({
         </p>
       ) : (
         <div ref={wrapperRef} className="relative">
-          <ul
-            ref={listRef}
-            data-view={view}
-            // The cards are boxes inset in their cells (ProductCell): the
-            // gaps between them are their padding, no grid gap needed.
-            className={cn("product-list grid", columns[view])}
-          >
-            {visibleProducts.map((product) => (
-              <li key={product.id} className="group relative">
-                {/* `sizes` stays fixed across views on purpose: changing it would
-                    swap the srcset candidate and flash the image mid-flip. */}
-                <ProductCell
-                  product={product}
-                  soldOutLabel={dict.product.soldOut}
-                  dietLabels={dict.shop.filters.tags}
-                  juiceLabel={dict.product.juiceLabel}
-                  sizes="(max-width: 768px) 100vw, 25vw"
-                />
-              </li>
-            ))}
-          </ul>
+          {view === "index" ? (
+            <ul
+              ref={listRef}
+              className="border-t border-sky"
+              style={{ "--card-title": ROW_TITLE } as CSSProperties}
+            >
+              {visibleProducts.map((product) => (
+                <li key={product.id} className="group relative">
+                  <ProductRow
+                    product={product}
+                    soldOutLabel={dict.product.soldOut}
+                    dietLabels={dict.shop.filters.tags}
+                    juiceLabel={dict.product.juiceLabel}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul
+              ref={listRef}
+              data-view={view}
+              // The cards are boxes inset in their cells (ProductCell): the
+              // gaps between them are their padding, no grid gap needed.
+              className={cn("product-list grid", GRID_COLUMNS)}
+            >
+              {visibleProducts.map((product) => (
+                <li key={product.id} className="group relative">
+                  <ProductCell
+                    product={product}
+                    soldOutLabel={dict.product.soldOut}
+                    dietLabels={dict.shop.filters.tags}
+                    juiceLabel={dict.product.juiceLabel}
+                    sizes="(max-width: 768px) 100vw, 25vw"
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
     </div>
