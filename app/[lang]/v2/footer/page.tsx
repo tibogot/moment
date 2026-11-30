@@ -7,9 +7,9 @@ import { href } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 /**
- * Test bench: a new footer without the drawn grid (30 November 2026), in
- * three tones — `?tone=black` (the default), `sky`, `cream` — picked from
- * the switcher at the foot of the screen. The site's footer (FooterCells)
+ * Test bench: a new footer without the drawn cells (30 November 2026), in
+ * two tones — `?tone=sky` (the default) and `cream` — picked from the
+ * switcher at the foot of the screen. The site's footer (FooterCells)
  * is unchanged. Not linked, not indexed.
  */
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const TONES: FooterTone[] = ["black", "sky", "cream"];
+const TONES: FooterTone[] = ["sky", "cream"];
 
 export default async function FooterBench({
   params,
@@ -28,7 +28,7 @@ export default async function FooterBench({
 }) {
   const locale = toLocale((await params).lang);
   const { tone: asked } = await searchParams;
-  const tone = TONES.find((t) => t === asked) ?? "black";
+  const tone = TONES.find((t) => t === asked) ?? "sky";
   const dict = await getDictionary(locale);
 
   return (

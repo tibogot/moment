@@ -7,12 +7,13 @@ import { LocaleLink as Link } from "@/components/LocaleLink";
 import { useDictionary } from "@/components/LocaleProvider";
 import { useAboutNav } from "@/components/AboutNavProvider";
 import { useSiteDetails } from "@/components/SiteDetailsProvider";
+import { CellGrid } from "@/components/v2/CellGrid";
 import { PaymentMethodsRow } from "@/components/PaymentMethods";
 import { ENABLED_CONSENT_CATEGORIES } from "@/lib/consent/categories";
 import { legalNav, routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
-export type FooterTone = "black" | "sky" | "cream";
+export type FooterTone = "sky" | "cream";
 
 type FooterOpenProps = {
   /** "Une question, un projet ou une occasion particulière ?" — the owners' words. */
@@ -21,51 +22,45 @@ type FooterOpenProps = {
 };
 
 /**
- * A footer without the drawn grid (30 November 2026, a trial on /v2/footer):
- * the same contents as FooterCells, still placed on the 16 / 12 / 4 cells —
- * every text a cell's padding in from a line nobody sees — but held together
- * by space and type instead of rules.
+ * A footer without the drawn cells (30 November 2026, a trial on /v2/footer):
+ * the same contents as FooterCells, on the 16 / 12 / 4 cells — every text a
+ * cell's padding in from a line — with only the frame drawn, as on the hero:
+ * the two margin lines and the top and bottom bands. The cells inside are
+ * not drawn; space and type hold it together.
  *
  *   1  the owners' question large, and "Nous contacter" as the site's button
  *      (cells 1–7); the four columns beside it, two cells each (9–16)
- *   2  the logotype across the whole width, the brand's signature
- *   3  one hairline, then ©, the legal pages, the credit and the payments
+ *   2  the logotype on six cells (four on a phone), on the left
+ *   3  ©, the legal pages, the credit and the payments, in the bottom band
+ *      (taller on a phone, where they wrap)
  *
- * Phone: the question, the four columns two by two, the logotype, the legal
- * strip — one under the other.
+ * Phone: the question, the four columns two by two, the logotype, the small
+ * print — one under the other.
  *
- * Three tones to compare: black (cream type, sky hovers), sky, cream.
+ * Two tones to compare: sky (cream lines) and cream (sky lines). A black
+ * one was tried and dropped the same day.
  */
 const TONES: Record<
   FooterTone,
-  { root: string; muted: string; rule: string; button: string; logo: string }
+  { root: string; muted: string; lines: string; button: string; logo: string }
 > = {
-  black: {
-    root: "bg-black text-cream",
-    muted: "text-cream/60",
-    rule: "border-cream/25",
-    button:
-      "border-sky bg-sky text-black group-hover:bg-cream group-hover:border-cream",
-    // The logotype file is cream: on black it needs no filter.
-    logo: "",
-  },
   sky: {
     root: "bg-sky text-black",
     muted: "text-black/60",
-    rule: "border-black/20",
+    lines: "bg-cream",
     button: "border-cream bg-cream text-black group-hover:bg-sky",
     logo: "brightness-0",
   },
   cream: {
     root: "bg-cream text-black",
     muted: "text-black/55",
-    rule: "border-sky",
+    lines: "bg-sky",
     button: "border-sky bg-sky text-black group-hover:bg-cream",
     logo: "brightness-0",
   },
 };
 
-export function FooterOpen({ headline, tone = "black" }: FooterOpenProps) {
+export function FooterOpen({ headline, tone = "sky" }: FooterOpenProps) {
   const dict = useDictionary();
   const aboutNav = useAboutNav();
   const { contact, social } = useSiteDetails();
@@ -81,10 +76,25 @@ export function FooterOpen({ headline, tone = "black" }: FooterOpenProps) {
   const fine = `text-fine transition-opacity duration-300 hover:opacity-60`;
 
   return (
-    <footer className={cn("relative w-full", t.root)}>
+    <footer
+      className={cn(
+        "relative w-full [--foot:9.5rem] md:[--foot:var(--grid-band)]",
+        t.root,
+      )}
+    >
+      {/* The frame only: the margin lines and the two bands. */}
+      <CellGrid
+        lineClassName={t.lines}
+        cells={false}
+        readout={false}
+        bottomBand="var(--foot)"
+      />
       <div
-        className="grid pt-[12svh]"
-        style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
+        className="relative grid"
+        style={{
+          gridTemplateColumns: "var(--s-grid-columns)",
+          paddingTop: "calc(var(--grid-band) + 10svh)",
+        }}
       >
         {/* 1. The question and the way to ask it. */}
         <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_12] lg:col-[2/span_7]">
@@ -176,8 +186,8 @@ export function FooterOpen({ headline, tone = "black" }: FooterOpenProps) {
           </div>
         </div>
 
-        {/* 2. The logotype across the width: the brand signs the page. */}
-        <div className="col-[2/-2] mt-[12svh] min-w-0 px-(--v2-pad)">
+        {/* 2. The logotype, six cells wide (the four on a phone). */}
+        <div className="col-[2/span_4] mt-[12svh] mb-[6svh] min-w-0 px-(--v2-pad) md:col-[2/span_6]">
           <Image
             src="/brand/Moment-Logotype.svg"
             alt="Moment"
@@ -187,13 +197,8 @@ export function FooterOpen({ headline, tone = "black" }: FooterOpenProps) {
           />
         </div>
 
-        {/* 3. One hairline, then the small print. */}
-        <div
-          className={cn(
-            "col-[2/-2] mt-[5svh] flex min-w-0 flex-col gap-4 border-t px-(--v2-pad) py-[3svh] md:flex-row md:items-center md:justify-between",
-            t.rule,
-          )}
-        >
+        {/* 3. The small print, in the bottom band. */}
+        <div className="col-[2/-2] flex h-(--foot) min-w-0 flex-col justify-center gap-3 px-(--v2-pad) md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="text-fine">
               © {new Date().getFullYear()} <Brand />
@@ -215,16 +220,7 @@ export function FooterOpen({ headline, tone = "black" }: FooterOpenProps) {
               {dict.footer.credit}
             </a>
           </div>
-          {/* On black, the logos on a cream strip: their own colours,
-              which an inverted filter would turn wrong. */}
-          <PaymentMethodsRow
-            label={dict.cart.securePayment}
-            className={
-              tone === "black"
-                ? "self-start bg-cream px-2.5 py-1.5 text-black"
-                : undefined
-            }
-          />
+          <PaymentMethodsRow label={dict.cart.securePayment} />
         </div>
       </div>
     </footer>
