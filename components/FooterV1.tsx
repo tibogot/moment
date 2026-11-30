@@ -16,8 +16,8 @@ import { SITE_DETAILS, siteConfig } from "@/lib/site";
 /**
  * The footer before v2 (replaced 15 November 2026 by `components/Footer.tsx`,
  * which renders the v2 one). Kept, not deleted, for its flip hover effect
- * (FooterGridCells) — to be brought to the v2 footer later. Unused today
- * except on the /v2/footer comparison page.
+ * (FooterGridCells) — to be brought to the v2 footer later. Unused today:
+ * its comparison page, /v2/footer, was deleted on 30 November 2026.
  *
  * Same system as the hero: a full ruled field, with a hole only where the
  * headline sits so the sky squares stay intact everywhere else.

@@ -21,7 +21,6 @@ const BENCHES = [
   "/v2/hero",
   "/v2/systeme",
   "/v2/evenements",
-  "/v2/footer",
   "/v2/404",
   "/v2/coming-soon",
 ] as const;
