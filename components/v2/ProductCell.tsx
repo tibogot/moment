@@ -71,34 +71,40 @@ export function ProductCell({
             2026: a cell left the code pressed under a two-line name). The
             card keeps its whole rows; only its inner rule moves down, the
             photo giving up the quarter. */}
-        {/* A cell high on a phone (30 November 2026): two cells wide, the
-            card's cell and a quarter of name left the photo a third of it. */}
-        <div className="flex h-(--s-cell-h) shrink-0 flex-col overflow-hidden p-(--v2-pad) md:h-[calc(var(--s-cell-h)*1.25)]">
+        {/* Three quarters of a cell on a phone (30 November 2026): the card
+            is two cells wide there and two rows and a half tall, so the
+            photo under the name stays about square; the code and the price
+            share the block's last line. */}
+        <div className="flex h-[calc(var(--s-cell-h)*0.75)] shrink-0 flex-col overflow-hidden p-(--v2-pad) md:h-[calc(var(--s-cell-h)*1.25)]">
           <h3 className="text-card-title line-clamp-2 -mt-[0.2em] shrink-0 pt-[0.2em]">
             {product.title}
           </h3>
-          {showsDietCode(product.productType) ? (
-            <DietCode
-              tags={product.tags ?? []}
-              productType={product.productType}
-              labels={dietLabels}
-              className="text-card-meta mt-2.5 block shrink-0 md:max-lg:mt-1.5 lg:max-[80rem]:mt-1.5"
-            />
-          ) : (
-            <span className="text-card-meta mt-2.5 block shrink-0 md:max-lg:mt-1.5 lg:max-[80rem]:mt-1.5">
-              {juiceLabel}
-            </span>
-          )}
-          {/* On sale: the old price struck through beside it (30 November
-              2026). */}
-          <span className="text-card-price mt-auto shrink-0">
-            {product.displayPrice}
-            {product.displayCompareAtPrice && (
-              <del className="ml-2 line-through opacity-50">
-                {product.displayCompareAtPrice}
-              </del>
+          {/* One line with the price on a phone; from a tablet the wrapper
+              steps aside (contents) and the price drops to the foot. */}
+          <div className="mt-auto flex min-w-0 items-baseline justify-between gap-2 md:contents">
+            {showsDietCode(product.productType) ? (
+              <DietCode
+                tags={product.tags ?? []}
+                productType={product.productType}
+                labels={dietLabels}
+                className="text-card-meta block min-w-0 shrink-0 truncate md:mt-2.5 md:max-lg:mt-1.5 lg:max-[80rem]:mt-1.5"
+              />
+            ) : (
+              <span className="text-card-meta block min-w-0 truncate md:mt-2.5 md:max-lg:mt-1.5 lg:max-[80rem]:mt-1.5">
+                {juiceLabel}
+              </span>
             )}
-          </span>
+            {/* On sale: the old price struck through beside it (30 November
+              2026). */}
+            <span className="text-card-price mt-auto shrink-0 max-md:ml-auto">
+              {product.displayPrice}
+              {product.displayCompareAtPrice && (
+                <del className="ml-2 line-through opacity-50">
+                  {product.displayCompareAtPrice}
+                </del>
+              )}
+            </span>
+          </div>
         </div>
         {/* A rule between the name and the photo, inside the box (28
             November 2026): with the boxes apart it can no longer be taken

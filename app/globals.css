@@ -971,7 +971,10 @@ html[data-palette="sky"] .focus-within\:bg-sky\/20:focus-within {
 @media (width < 48rem) {
   .product-list {
     --card-title: max(14px, calc(var(--s-cell-h) * 0.14));
-    grid-auto-rows: calc(var(--s-cell-h) * 3);
+    /* Two rows and a half (30 November 2026): at three, the 2-cell card
+       was twice as tall as wide. With the name block at 0.75 cell
+       (ProductCell) the photo is about square. */
+    grid-auto-rows: calc(var(--s-cell-h) * 2.5);
   }
 
   .product-list .product-cell__words {
