@@ -48,6 +48,11 @@ Tout est dans le message final du 30 novembre (à envoyer par Ononto).
 
 ## 2. En attente d'Ononto
 
+- [ ] **Photo plein écran de l'accueil** (entre les services et « La
+      cuisine », ajoutée le 30 nov.) : en attendant, une photo d'exemple
+      (pique-nique). À choisir dans le Studio, « Page d'accueil » → « Photo
+      plein écran » : une photo en largeur, sans texte, au moins 2400 px.
+
 - [ ] **Épaisseur des lignes de la grille** : Moment les veut plus fines, Ononto
       les voulait plus épaisses (mail du 28 nov.). À trancher entre eux.
 
