@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import { CdnImage as Image } from "@/components/CdnImage";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { CellGrid } from "@/components/v2/CellGrid";
+import { LabelMark } from "@/components/v2/LabelMark";
 import { cn } from "@/lib/utils";
 
 type OfferCard = {
@@ -203,6 +204,103 @@ export function OfferBoxes({ title, cards }: OfferCardsProps) {
             </div>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The three services, third version (30 November 2026): no title column —
+ * the section's label on its own row, as on the other home sections (the
+ * reviews, "Pourquoi nous"), and the three cards across the whole width.
+ *
+ * Each card a framed box like the product cards, a padding apart, the whole
+ * of it the link: the photograph first, inset by the padding, then a rule,
+ * then the name with its arrow and the line. Cream to sky on hover, the
+ * photo zooming a little and the arrow moving, as on the product cards.
+ *
+ * Rows: the label, the cards (5 rows; 4 on a phone), and an empty row
+ * inside the section's rule, so the boxes do not run into it. The cards are
+ * one grid hole: a third of the 16 cells each on a desktop (16 does not
+ * divide by three, and no rule runs inside the hole to show it), 4 cells on
+ * a tablet; on a phone a row you swipe, 3 cells a card so the next one shows.
+ */
+export function OfferTrio({ title, cards }: OfferCardsProps) {
+  return (
+    <section
+      aria-labelledby="offer-trio-title"
+      className="relative z-1 -mb-(--grid-line) w-full border-b border-sky bg-cream"
+    >
+      <CellGrid
+        lineClassName="bg-sky"
+        bands={false}
+        readout={false}
+        subdivide={2}
+      />
+      <div
+        className="relative grid [--rows:6] md:[--rows:7]"
+        style={{
+          gridTemplateColumns: "var(--s-grid-columns)",
+          gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
+        }}
+      >
+        {/* One hole over the label, the cards and the empty row. */}
+        <div
+          aria-hidden
+          data-grid-hole
+          className="pointer-events-none col-[2/span_4] row-[1/-1] md:col-[2/span_12] lg:col-[2/span_16]"
+        />
+        <div className="col-[2/span_4] row-[1] flex min-w-0 items-end p-(--v2-pad) md:col-[2/span_12] lg:col-[2/span_16]">
+          <h2
+            id="offer-trio-title"
+            className="text-label flex items-baseline gap-2"
+          >
+            <LabelMark />
+            {title}
+          </h2>
+        </div>
+
+        <ul className="col-[2/span_4] row-[2/-2] flex min-w-0 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:col-[2/span_12] md:grid md:grid-cols-3 md:overflow-visible lg:col-[2/span_16]">
+          {cards.slice(0, 3).map((card) => (
+            <li
+              key={card.href}
+              className="w-[calc(var(--s-cell-w)*3)] min-w-0 shrink-0 snap-start p-(--v2-pad) md:w-auto"
+            >
+              <Link
+                href={card.href}
+                className="collection-card group flex h-full flex-col border border-sky transition-colors duration-500"
+              >
+                <div className="min-h-0 flex-1 p-(--v2-pad)">
+                  <div className="collection-card__image relative h-full w-full overflow-hidden">
+                    <Image
+                      src={card.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 48rem) 33vw, 75vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </div>
+                <span
+                  aria-hidden
+                  className="collection-card__rule block h-(--grid-line) shrink-0"
+                />
+                <div className="flex shrink-0 flex-col gap-2 p-(--v2-pad) pb-[calc(var(--v2-pad)*1.25)]">
+                  <h3 className="font-owners-narrow-bold flex items-center justify-between gap-3 text-[length:max(20px,calc(var(--s-cell-h)*0.22))] leading-[0.95] uppercase">
+                    {card.title}
+                    <span
+                      aria-hidden
+                      className="text-label transition-transform duration-500 group-hover:translate-x-1.5"
+                    >
+                      &rarr;
+                    </span>
+                  </h3>
+                  <p className="text-body-small">{card.body}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

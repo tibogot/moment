@@ -4,7 +4,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { CalendarCells } from "@/components/v2/CalendarCells";
 import { GridSpacer } from "@/components/v2/GridSpacer";
 import { IntroCells } from "@/components/v2/IntroCells";
-import { OfferBoxes, OfferCards } from "@/components/v2/OfferCards";
+import {
+  OfferBoxes,
+  OfferCards,
+  OfferTrio,
+} from "@/components/v2/OfferCards";
 import { PhotoHero } from "@/components/v2/PhotoHero";
 import { ProductCarouselCells } from "@/components/v2/ProductCarouselCells";
 import { StoryCells } from "@/components/v2/StoryCells";
@@ -337,6 +341,28 @@ export default async function Home({
         {/* The same three services as boxes, like the product cards (30
             November 2026): a second version under the first, to compare. */}
         <OfferBoxes
+          title={home.offer.title}
+          cards={[
+            {
+              ...home.offer.events,
+              href: routes.events,
+              image: photo(images.events, eventsImage),
+            },
+            {
+              ...home.offer.companies,
+              href: routes.proAccount,
+              image: photo(images.companies, companiesImage),
+            },
+            {
+              ...home.offer.coffee,
+              href: routes.coffee,
+              image: photo(images.coffee, coffeeImage),
+            },
+          ]}
+        />
+        {/* Third version (30 November 2026): the label on its own row and
+            three cards across the width, photo first. */}
+        <OfferTrio
           title={home.offer.title}
           cards={[
             {
