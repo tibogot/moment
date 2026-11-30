@@ -18,12 +18,13 @@ type ShopNavMenuProps = {
   onNavigate?: () => void;
 };
 
-/** Families per row of the menu, each 4 cells of the 16 wide. */
-const FAMILIES_PER_ROW = 3;
+/** Families per row of the menu, each FAMILY_SPAN cells of the 16 wide. */
+const FAMILIES_PER_ROW = 6;
+const FAMILY_SPAN = 2;
 /** Grid rows a row of families takes. */
 const FAMILY_ROWS = 2;
-/** The photo: 4 cells wide, 4 rows tall — 3/4, like every cell. */
-const PHOTO_ROWS = 4;
+/** The photo: 4 cells wide, 2 rows tall, beside the line of families. */
+const PHOTO_ROWS = 2;
 
 /* Two type styles carry the hierarchy, not an indent: the families in the
    bar's capitals, their sub-categories in the light text face. */
@@ -54,6 +55,13 @@ const labelClassName = "animated-underline";
  *
  * Every block is a `data-grid-hole`, so the grid draws only the rules
  * between them; a family slot left empty is one plain block too.
+ *
+ * One line since 30 November 2026: the six families side by side, 2 cells
+ * each, the photo 4 cells by 2 rows beside them, and "Tous les produits" in
+ * the band that closes the panel. Three to a row, 2 rows each, with a row
+ * of its own for "Tout", the panel took three quarters of the screen, half
+ * of it empty boxes (three families have no sub-category). A seventh family
+ * starts a second line.
  */
 export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
   const dict = useDictionary();
@@ -78,7 +86,6 @@ export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
     PHOTO_ROWS,
     Math.ceil(families.length / FAMILIES_PER_ROW) * FAMILY_ROWS,
   );
-  const bottomRow = familyRows + 1;
 
   const hover = (handle: string | null) => ({
     onMouseEnter: () => setHovered(handle),
@@ -100,7 +107,7 @@ export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
           className="relative grid"
           style={{
             gridTemplateColumns: "var(--s-grid-columns)",
-            gridTemplateRows: `repeat(${bottomRow}, var(--s-cell-h))`,
+            gridTemplateRows: `repeat(${familyRows}, var(--s-cell-h))`,
           }}
         >
           {families.map(({ collection, children }, index) => (
@@ -109,7 +116,7 @@ export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
               data-grid-hole
               className="flex min-w-0 flex-col gap-3 p-(--v2-pad)"
               style={{
-                gridColumn: `${2 + (index % FAMILIES_PER_ROW) * 4} / span 4`,
+                gridColumn: `${2 + (index % FAMILIES_PER_ROW) * FAMILY_SPAN} / span ${FAMILY_SPAN}`,
                 gridRow: `${1 + Math.floor(index / FAMILIES_PER_ROW) * FAMILY_ROWS} / span ${FAMILY_ROWS}`,
               }}
             >
@@ -155,7 +162,7 @@ export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
                   data-grid-hole
                   aria-hidden
                   style={{
-                    gridColumn: `${2 + (index % FAMILIES_PER_ROW) * 4} / span 4`,
+                    gridColumn: `${2 + (index % FAMILIES_PER_ROW) * FAMILY_SPAN} / span ${FAMILY_SPAN}`,
                     gridRow: `${1 + Math.floor(index / FAMILIES_PER_ROW) * FAMILY_ROWS} / span ${FAMILY_ROWS}`,
                   }}
                 />
@@ -163,24 +170,9 @@ export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
             },
           )}
 
-          {/* The bottom line: everything. */}
-          <div
-            data-grid-hole
-            className="flex min-w-0 items-end justify-end p-(--v2-pad)"
-            style={{ gridColumn: "2 / span 12", gridRow: `${bottomRow}` }}
-          >
-            <Link
-              href={routes.shop}
-              className={smallLinkClassName}
-              onClick={onNavigate}
-              {...hover(null)}
-            >
-              <span className={labelClassName}>{dict.nav.all} →</span>
-            </Link>
-          </div>
-
-          {/* The photo, 3/4, and the plain cell under it. Both blocks are
-              always there, even before the catalogue has an image:
+          {/* The photo, and a plain block under it when a second line of
+              families makes the panel taller. Always there, even before the
+              catalogue has an image:
               the grid takes its holes when it mounts, and a block added later
               would get the cell rules drawn across it. The photo is inset
               by the cell padding, like the À propos menu's portraits. */}
@@ -207,24 +199,23 @@ export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
               />
             </span>
           </Link>
-          <div
-            data-grid-hole
-            aria-hidden
-            style={{
-              gridColumn: "14 / span 4",
-              gridRow: `${PHOTO_ROWS + 1} / span ${bottomRow - PHOTO_ROWS}`,
-            }}
-          />
+          {familyRows > PHOTO_ROWS && (
+            <div
+              data-grid-hole
+              aria-hidden
+              style={{
+                gridColumn: "14 / span 4",
+                gridRow: `${PHOTO_ROWS + 1} / span ${familyRows - PHOTO_ROWS}`,
+              }}
+            />
+          )}
         </nav>
       </section>
       {/* The band that closes the panel, as under the hero: the rule above,
           then a --grid-band of page with the spines running through — the
-          brand's mirror of the navbar's own band. */}
-      <section
-        aria-hidden
-        className="relative bg-cream"
-        style={{ height: "var(--grid-band)" }}
-      >
+          brand's mirror of the navbar's own band. "Tous les produits" in it,
+          at the right of the families. */}
+      <div className="relative bg-cream" style={{ height: "var(--grid-band)" }}>
         <CellGrid
           lineClassName="bg-sky"
           bands={false}
@@ -233,7 +224,22 @@ export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
           subdivide={2}
           topRule={false}
         />
-      </section>
+        <div
+          className="relative grid h-full"
+          style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
+        >
+          <div className="col-[2/span_12] flex min-w-0 items-center justify-end px-(--v2-pad)">
+            <Link
+              href={routes.shop}
+              className={smallLinkClassName}
+              onClick={onNavigate}
+              {...hover(null)}
+            >
+              <span className={labelClassName}>{dict.nav.all} →</span>
+            </Link>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
