@@ -45,7 +45,7 @@
     "notFound": {
       "title": "Page not found",
       "eyebrow": "Error 404",
-      "lead": "This page no longer exists, or never did. Our brunches, lunches and breaks are all still here.",
+      "lead": "This page no longer exists, or never did. Head back to the home page to find our products.",
       "back": "Back to home"
     },
     "error": {

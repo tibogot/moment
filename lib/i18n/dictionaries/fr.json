@@ -45,7 +45,7 @@
     "notFound": {
       "title": "Page introuvable",
       "eyebrow": "Erreur 404",
-      "lead": "Cette page n'existe plus, ou n'a jamais existé. Nos brunchs, lunchs et pauses, eux, sont toujours là.",
+      "lead": "Cette page n'existe plus, ou n'a jamais existé. Revenez à l'accueil pour retrouver nos produits.",
       "back": "Retour à l'accueil"
     },
     "error": {
