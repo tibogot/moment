@@ -18,31 +18,62 @@ import { CellGrid } from "@/components/v2/CellGrid";
  *   the margin, while the vertical rules stop at the frame and the
  *   horizontal ones run nearly full width.
  *
- * Here: 5 small cells per page column (40 across on desktop, 30 on tablet,
- * 12 on a phone at 3 per column), 20 rows, everything in --palette-line so
- * the palette preview recolours it.
+ * Here, two versions (`grid`):
+ * - "print": the print's own grid — 5 small cells per column of the first
+ *   v2 grid (40 across on desktop, 30 on tablet, 12 on a phone at 3 per
+ *   column), 2/3 cells, 20 rows. Off the site's 16 / 12 / 4 grid: 2.5 small
+ *   cells per site cell.
+ * - "site" (30 November 2026): on the site's grid — 3 small cells per site
+ *   cell (48 / 36 / 12), so a third of a site cell and 3/4 like it; each
+ *   ( m ) fills exactly one site cell, and every rule of the site is a rule
+ *   of the pattern. 24 rows: 8 rows of the site.
+ * Everything in --palette-line so the palette preview recolours it.
  */
 
-/** Width / height of a pattern cell, as on the print. */
-const PATTERN_RATIO = 2 / 3;
-const ROWS = 20;
+const GRIDS = {
+  print: {
+    ratio: 2 / 3,
+    rows: 20,
+    // Row type 0 has its blocks on columns 2–4, 8–10…; type 2 three cells
+    // further, which is what makes the brick.
+    offsets: [2, 5],
+    cols: "[--pat-cols:12] md:[--pat-cols:30] lg:[--pat-cols:40]",
+  },
+  site: {
+    ratio: 3 / 4,
+    rows: 24,
+    // On whole site cells: 3–5, 9–11… and 0–2, 6–8…
+    offsets: [3, 0],
+    cols: "[--pat-cols:12] md:[--pat-cols:36] lg:[--pat-cols:48]",
+  },
+} as const;
+
+type PatternGrid = keyof typeof GRIDS;
 
 type Measure = { width: number; left: number; cell: number; cols: number };
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 
 /**
- * Which three-cell block a column belongs to in a monogram row, or null.
- * Row type 0 has its blocks on columns 2–4, 8–10…; row type 2 on columns
- * −1–1, 5–7… — three cells further, which is what makes the brick.
+ * Which three-cell block a column belongs to in a monogram row, or null:
+ * blocks start every six columns from the row type's offset.
  */
-function blockStart(col: number, rowType: 0 | 2): number | null {
-  const offset = rowType === 0 ? 2 : 5;
+function blockStart(
+  col: number,
+  rowType: 0 | 2,
+  offsets: readonly [number, number],
+): number | null {
+  const offset = rowType === 0 ? offsets[0] : offsets[1];
   const inBlock = mod(col - offset, 6);
   return inBlock < 3 ? col - inBlock : null;
 }
 
-export function MonogramPatternSection() {
+export function MonogramPatternSection({
+  grid = "print",
+}: {
+  grid?: PatternGrid;
+} = {}) {
+  const { ratio: PATTERN_RATIO, rows: ROWS, offsets, cols: COLS } = GRIDS[grid];
   const fieldRef = useRef<HTMLDivElement>(null);
   const [m, setM] = useState<Measure | null>(null);
 
@@ -92,8 +123,8 @@ export function MonogramPatternSection() {
       const type = r % 4;
       for (let b = 1; b < cols; b++) {
         if (type === 0 || type === 2) {
-          const a = blockStart(b - 1, type);
-          if (a !== null && a === blockStart(b, type)) continue;
+          const a = blockStart(b - 1, type, offsets);
+          if (a !== null && a === blockStart(b, type, offsets)) continue;
         }
         lines.push(
           <line
@@ -115,7 +146,7 @@ export function MonogramPatternSection() {
       const type = r % 4;
       if (type !== 0 && type !== 2) continue;
       for (let c = firstCol; c <= lastCol; c++) {
-        if (blockStart(c, type) !== c) continue;
+        if (blockStart(c, type, offsets) !== c) continue;
         ["(", "m", ")"].forEach((char, i) => {
           // As on the print: only the character in the cell just outside
           // the frame spills into the margin, never one further out.
@@ -137,15 +168,20 @@ export function MonogramPatternSection() {
 
   return (
     <section
-      className="relative w-full bg-cream [--pat-cols:12] md:[--pat-cols:30] lg:[--pat-cols:40]"
+      className={`relative w-full bg-cream ${COLS}`}
       style={{
-        // Two bands plus 20 rows of 2/3 cells, the cell being the field's
+        // Two bands plus the rows of pattern cells, the cell being the field's
         // width over --pat-cols: set in CSS, so no jump before measuring.
         height: `calc(2 * var(--grid-band) + ${ROWS} * (100cqw - 2 * var(--grid-margin)) / var(--pat-cols) / ${PATTERN_RATIO})`,
       }}
       aria-hidden
     >
-      <CellGrid lineClassName="bg-sky" readout={false} cells={false} />
+      <CellGrid
+        lineClassName="bg-sky"
+        readout={false}
+        cells={false}
+        subdivide={grid === "site" ? 2 : 1}
+      />
 
       {/* The field — measured for the cell size. */}
       <div

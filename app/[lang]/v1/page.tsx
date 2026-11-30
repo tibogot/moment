@@ -192,6 +192,9 @@ export default async function HomeV1({
         <MonogramGridHero />
         {/* Rond Carré's tissue-paper print, reproduced. */}
         <MonogramPatternSection />
+        {/* The same on the site's 16 / 12 / 4 grid (30 November 2026): 3 small
+            cells a site cell, each ( m ) one site cell. */}
+        <MonogramPatternSection grid="site" />
         <FooterGrid />
       </div>
     </>
