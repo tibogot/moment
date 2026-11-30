@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { CalendarCells } from "@/components/v2/CalendarCells";
-import { GridSpacer } from "@/components/v2/GridSpacer";
 import { IntroCells } from "@/components/v2/IntroCells";
 import { OfferTrio } from "@/components/v2/OfferCards";
 import { PhotoHero } from "@/components/v2/PhotoHero";
@@ -228,9 +227,12 @@ export default async function Home({
           }}
           headingAs="h1"
         />
-        {/* Joined: it continues the intro, no rule between them. */}
+        {/* Joined: it continues the intro, no rule between them. Its empty
+            row inside the rule (it used to follow it as a GridSpacer), so
+            the rule does not run under the cards. */}
         <ProductCarouselCells
           joined
+          trailingRow
           tabs={momentTabs}
           defaultTabId={
             momentTabs.some((tab) => tab.id === DEFAULT_HANDLE)
@@ -242,9 +244,6 @@ export default async function Home({
           prevLabel={home.calendar.prev}
           nextLabel={home.calendar.next}
         />
-        {/* A row of space: without it the carousel and the beats read as
-            one block. */}
-        <GridSpacer />
         {/* Two beats since La table left (27 November 2026). */}
         <StoryCells
           label={home.kitchen.label}
@@ -265,6 +264,7 @@ export default async function Home({
         {familyTabs.length > 0 && (
           <ProductCarouselCells
             title={home.collections.label}
+            trailingRow
             tabs={familyTabs}
             defaultTabId={familyTabs[0].id}
             shopLink={{ href: routes.shop, label: home.moments.shop }}

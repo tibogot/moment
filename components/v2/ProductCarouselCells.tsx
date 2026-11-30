@@ -38,6 +38,12 @@ type ProductCarouselCellsProps = {
    * collections", 27 November 2026). It is then the section's h2.
    */
   title?: string;
+  /**
+   * An empty row under the cards, inside the section's rule (30 November
+   * 2026): the rule otherwise runs a padding under the boxes. The home's two
+   * carousels; the product page's keeps its tight foot.
+   */
+  trailingRow?: boolean;
 };
 
 /**
@@ -70,6 +76,7 @@ export function ProductCarouselCells({
   nextLabel,
   defaultTabId,
   joined = false,
+  trailingRow = false,
   title,
 }: ProductCarouselCellsProps) {
   const reactId = useId();
@@ -213,7 +220,13 @@ export function ProductCarouselCells({
       <div
         className={cn(
           "relative grid",
-          title ? "[--rows:5] md:[--rows:6]" : "[--rows:4] md:[--rows:5]",
+          title
+            ? trailingRow
+              ? "[--rows:6] md:[--rows:7]"
+              : "[--rows:5] md:[--rows:6]"
+            : trailingRow
+              ? "[--rows:5] md:[--rows:6]"
+              : "[--rows:4] md:[--rows:5]",
         )}
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
@@ -251,7 +264,13 @@ export function ProductCarouselCells({
             <div
               className={cn(
                 "col-[1] hidden items-center justify-center md:flex",
-                title ? "md:row-[3/-1]" : "md:row-[2/-1]",
+                title
+                  ? trailingRow
+                    ? "md:row-[3/-2]"
+                    : "md:row-[3/-1]"
+                  : trailingRow
+                    ? "md:row-[2/-2]"
+                    : "md:row-[2/-1]",
               )}
             >
               <button
@@ -267,7 +286,13 @@ export function ProductCarouselCells({
             <div
               className={cn(
                 "col-[-2/-1] hidden items-center justify-center md:flex",
-                title ? "md:row-[3/-1]" : "md:row-[2/-1]",
+                title
+                  ? trailingRow
+                    ? "md:row-[3/-2]"
+                    : "md:row-[3/-1]"
+                  : trailingRow
+                    ? "md:row-[2/-2]"
+                    : "md:row-[2/-1]",
               )}
             >
               <button
@@ -363,7 +388,13 @@ export function ProductCarouselCells({
           aria-labelledby={showTabs ? `${reactId}-tab-${active.id}` : undefined}
           data-grid-hole
           className={cn(
-            title ? "row-[3/-1]" : "row-[2/-1]",
+            title
+              ? trailingRow
+                ? "row-[3/-2]"
+                : "row-[3/-1]"
+              : trailingRow
+                ? "row-[2/-2]"
+                : "row-[2/-1]",
             "relative col-[2/span_4] min-w-0 overflow-hidden md:col-[2/span_12] lg:col-[2/span_16] drag-carousel",
           )}
           style={{ touchAction: "pan-y" }}
