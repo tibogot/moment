@@ -26,6 +26,7 @@ import { GridLines } from "@/components/GridLines";
 import { AboutNavMenu } from "@/components/AboutNavMenu";
 import { EventsNavMenu } from "@/components/EventsNavMenu";
 import { AboutListMenu, ShopListMenu } from "@/components/NavListMenu";
+import { AboutSimpleMenu, ShopSimpleMenu } from "@/components/NavSimpleMenu";
 import { ShopNavMenu } from "@/components/ShopNavMenu";
 
 import {
@@ -79,13 +80,16 @@ const NAV_OVER_HERO: "solid" | "transparent" = "solid";
 /**
  * The desktop menus' design (30 November 2026):
  *
+ * - "simple" — since 1 December 2026, after Grape & Fig's (NavSimpleMenu):
+ *   the links small, in the bar's own type, two large portraits on the
+ *   right; the page behind under the cream veil.
  * - "list" — one template for Nos produits and À propos (NavListMenu): the
  *   links large, one a row, sky on hover, and a photo beside them that
  *   follows the hovered link; the page behind under the cream veil.
  * - "grid" — the earlier two: the families in six columns (ShopNavMenu),
  *   the About links small beside two photos (AboutNavMenu); no veil.
  */
-const NAV_MENUS: "list" | "grid" = "list";
+const NAV_MENUS = "simple" as "simple" | "list" | "grid";
 
 type DesktopNavItem = {
   key: "shop" | "collaborations" | "events" | "coffee" | "about" | "findUs";
@@ -964,7 +968,7 @@ export function Navbar() {
     <>
       {/* The page behind an open menu (list menus): the cream veil and
         slight blur of the cart. Outside the header, which GSAP moves. */}
-      {NAV_MENUS === "list" && (
+      {NAV_MENUS !== "grid" && (
         <div
           aria-hidden
           className="overlay-veil pointer-events-none fixed inset-0 z-39 transition-opacity duration-500"
@@ -1268,6 +1272,13 @@ export function Navbar() {
                 <EventsNavMenu
                   onNavigate={releaseShopMenuFocus}
                   open={navExpanded && openNavMenu === "events"}
+                />
+              ) : NAV_MENUS === "simple" && shownNavMenu === "about" ? (
+                <AboutSimpleMenu onNavigate={releaseShopMenuFocus} />
+              ) : NAV_MENUS === "simple" ? (
+                <ShopSimpleMenu
+                  collections={collections}
+                  onNavigate={releaseShopMenuFocus}
                 />
               ) : NAV_MENUS === "list" && shownNavMenu === "about" ? (
                 <AboutListMenu onNavigate={releaseShopMenuFocus} />
