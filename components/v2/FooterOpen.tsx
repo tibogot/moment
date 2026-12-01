@@ -20,10 +20,13 @@ import { cn } from "@/lib/utils";
 export type FooterTone = "sky" | "cream";
 
 type FooterOpenProps = {
-  /** "Une question, un projet ou une occasion particulière ?" — the owners' words. */
-  headline: string;
-  /** The newsletter's words, the home's (the owners kept them). */
-  newsletter: {
+  /**
+   * "Une question, un projet ou une occasion particulière ?" — the owners'
+   * words. Defaults to the footer's copy of it (`footer.question`).
+   */
+  headline?: string;
+  /** The newsletter's words; defaults to the home's (the owners kept them). */
+  newsletter?: {
     formLabel: string;
     body: string;
     placeholder: string;
@@ -81,11 +84,13 @@ const TONES: Record<
 };
 
 export function FooterOpen({
-  headline,
-  newsletter,
+  headline: headlineProp,
+  newsletter: newsletterProp,
   tone = "sky",
 }: FooterOpenProps) {
   const dict = useDictionary();
+  const headline = headlineProp ?? dict.footer.question;
+  const newsletter = newsletterProp ?? dict.home.newsletter;
   const locale = useLocale();
   const aboutNav = useAboutNav();
   const details = useSiteDetails();

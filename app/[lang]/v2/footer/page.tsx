@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Footer } from "@/components/Footer";
+import { FooterCells } from "@/components/v2/FooterCells";
 import { FooterOpen } from "@/components/v2/FooterOpen";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -40,7 +40,9 @@ export default async function FooterBench({
       {/* A screen of page above, so the footer is seen where it lands. */}
       <div className="h-[60svh] bg-cream" />
       {version === "current" ? (
-        <Footer />
+        <div className="v2">
+          <FooterCells />
+        </div>
       ) : (
         <div className="v2">
           <FooterOpen
