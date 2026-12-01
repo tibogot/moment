@@ -88,6 +88,7 @@ export function FlipHeroReveal({
         mainEl.style.gridColumn = "auto";
         mainEl.style.gridRow = "auto";
         mainEl.style.zIndex = "10";
+        mainEl.style.padding = "0";
       };
 
       if (reduce) {
@@ -95,7 +96,11 @@ export function FlipHeroReveal({
         toDarkNav(0);
         gsap.set(q("[data-cell], [data-small]"), { autoAlpha: 0 });
         gsap.set(q("[data-veil], [data-white-frame]"), { autoAlpha: 1 });
-        gsap.set(q("[data-word], [data-sign]"), { yPercent: 0, autoAlpha: 1 });
+        gsap.set(q("[data-word], [data-sign]"), {
+          y: 0,
+          yPercent: 0,
+          autoAlpha: 1,
+        });
         return;
       }
 
@@ -109,7 +114,8 @@ export function FlipHeroReveal({
         clipPath: "inset(100% 0% 0% 0%)",
       });
       gsap.set(q("[data-veil], [data-white-frame]"), { autoAlpha: 0 });
-      gsap.set(q("[data-word]"), { yPercent: 110 });
+      // y: 0 — the CSS start state (globals.css) is read back as pixels.
+      gsap.set(q("[data-word]"), { y: 0, yPercent: 110 });
       gsap.set(q("[data-sign]"), { autoAlpha: 0, y: 12 });
 
       let flipTween: gsap.core.Animation | null = null;
@@ -145,7 +151,14 @@ export function FlipHeroReveal({
       tl.add(() => {
         loadFlip().then((Flip) => {
           const state = Flip.getState(mainEl);
+          const pad = getComputedStyle(mainEl).paddingTop;
           toFull();
+          // The padding shrinks with the growth, not at once.
+          gsap.fromTo(
+            mainEl,
+            { padding: pad },
+            { padding: 0, duration: 1.3, ease: "expo.inOut" },
+          );
           flipTween = Flip.from(state, {
             duration: 1.3,
             ease: "expo.inOut",
@@ -210,6 +223,7 @@ export function FlipHeroReveal({
     <section
       ref={sectionRef}
       // Under the transparent bar, as the home's hero.
+      data-flip-hero
       data-transparent-nav
       data-hero-tone="light"
       className="relative w-full overflow-hidden bg-cream text-cream"
@@ -262,15 +276,23 @@ export function FlipHeroReveal({
           </div>
         ))}
 
-        <div data-main className={cn("relative overflow-hidden", MAIN_PLACE)}>
-          <Image
-            src={main}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+        {/* Inset by the cell padding as the small ones, so no photo ever
+            covers a rule (1 December 2026); the padding goes to 0 as it
+            grows to the full hero. */}
+        <div
+          data-main
+          className={cn("relative overflow-hidden p-(--v2-pad)", MAIN_PLACE)}
+        >
+          <div className="relative h-full w-full overflow-hidden">
+            <Image
+              src={main}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </div>
 

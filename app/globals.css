@@ -1253,6 +1253,25 @@ html:has([data-hero-tone="light"]) [data-nav-logo] {
   filter: brightness(0);
 }
 
+/* The Flip reveal (/v2/hero-flip): its start state from the first paint,
+   so the end — veil, words, white frame, the photo full — never flashes
+   before the script hides it (1 December 2026). Only with JavaScript
+   (.reveal-js, set before paint) and full motion; the timeline's inline
+   styles take over from here. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-js [data-flip-hero] :is([data-cell], [data-veil], [data-white-frame], [data-sign]),
+  .reveal-js:has([data-flip-hero]) header {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .reveal-js [data-flip-hero] :is([data-small], [data-main]) {
+    clip-path: inset(100% 0% 0% 0%);
+  }
+  .reveal-js [data-flip-hero] [data-word] {
+    transform: translateY(110%);
+  }
+}
+
 /* The hero's veil, hidden with ?veil=off to compare (VeilToggle). */
 html[data-hero-veil="off"] .hero-veil {
   display: none;
