@@ -146,17 +146,21 @@ function Page({
   return (
     <section
       data-slide
-      className="flex h-svh w-full snap-start items-center justify-center"
-      style={{ background: sky ? SKY : CREAM }}
+      // A page is the guidelines' rectangle, centred on black, as a slide
+      // on a screen (1 December 2026, the designer): 842 × 595, never
+      // stretched, at most 1600 wide.
+      className="flex h-svh w-full snap-start items-center justify-center bg-black p-[2svh]"
     >
       <div
-        className="relative h-full w-full overflow-hidden"
+        className="relative overflow-hidden"
         style={
           {
-            containerType: "size",
+            width: `min(100%, calc((100svh - 4svh) * ${W} / ${H}), 1600px)`,
+            aspectRatio: `${W} / ${H}`,
+            containerType: "inline-size",
             "--px": `calc(100cqw / ${W})`,
-            "--py": `calc(100cqh / ${H})`,
-            "--pt": `min(var(--px), var(--py))`,
+            "--py": `calc(100cqw / ${W})`,
+            "--pt": `calc(100cqw / ${W})`,
             background: sky ? SKY : CREAM,
             color: sky ? CREAM : "#000",
           } as CSSProperties
