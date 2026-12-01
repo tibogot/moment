@@ -1,8 +1,9 @@
 import { ContactForm } from "@/components/ContactForm";
-import {
-  EventArticlesCells,
-  isEventArticle,
-} from "@/components/v2/EventArticlesCells";
+// Kept for the "Nos récits" row, commented out below.
+// import {
+//   EventArticlesCells,
+//   isEventArticle,
+// } from "@/components/v2/EventArticlesCells";
 import { Footer } from "@/components/Footer";
 import { IntroCells } from "@/components/v2/IntroCells";
 import { NoteLinkCells } from "@/components/v2/NoteLinkCells";
@@ -15,7 +16,7 @@ import {
 import { resolvePastEvent } from "@/lib/events";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { getArticlesOrSamples } from "@/lib/news-samples";
+// import { getArticlesOrSamples } from "@/lib/news-samples";
 import { routes } from "@/lib/routes";
 import { localizedMetadata } from "@/lib/seo";
 import { getEventsPageImages, getPastEvents } from "@/lib/sanity/queries";
@@ -107,7 +108,6 @@ export const generateMetadata = localizedMetadata("events", {
  *   text          the owners' own paragraph (their PDF), as the home's intro
  *   réalisations  the events already catered, from the Studio, as the
  *                 Actualités cards — sample cards while there are none
- *   articles      the Actualités articles about events, when there are any
  *   band          where they go (all of Belgium) and the coffee counter
  *   form          the quote form the owners asked for, in the contact
  *                 page's layout, with its notice
@@ -118,13 +118,11 @@ export default async function EventsPage({
   params: Promise<{ lang: string }>;
 }) {
   const locale = toLocale((await params).lang);
-  const [dict, images, availability, pastEvents, articles] = await Promise.all([
+  const [dict, images, availability, pastEvents] = await Promise.all([
     getDictionary(locale),
     getEventsPageImages(),
     getDeliveryAvailability(),
     getPastEvents(),
-    // The news's samples on the test site, as /news shows them.
-    getArticlesOrSamples(locale),
   ]);
   const intro = dict.pageIntro.events;
 
@@ -167,15 +165,17 @@ export default async function EventsPage({
           heading={intro.realisationsHeading}
           readLabel={intro.realisationsRead}
         />
-        {/* The stories of the bigger events, from Actualités (1 December
-            2026): only articles in an events category, only when there
-            are any. */}
-        <EventArticlesCells
-          locale={locale}
-          articles={articles.filter(isEventArticle)}
-          label={intro.articlesLabel}
-          allLabel={intro.articlesAll}
-        />
+        {/* "Nos récits", the Actualités articles about events, removed the
+            same day (1 December 2026, the designer: two sections of events
+            read as one too many). An article stays one click away from its
+            Réalisation ("Lire l'article"). To bring the row back:
+              const articles = await getArticlesOrSamples(locale);
+              <EventArticlesCells
+                locale={locale}
+                articles={articles.filter(isEventArticle)}
+                label={intro.articlesLabel}
+                allLabel={intro.articlesAll}
+              /> */}
         <NoteLinkCells
           note={{ label: intro.areaLabel, text: intro.areaText }}
           link={{
