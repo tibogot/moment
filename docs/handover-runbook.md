@@ -31,6 +31,9 @@ Tenu à jour ici : ce qui est acquis, pour ne plus le reposer.
       transférer.
 - [x] **Shopify** : boutique de Moment (`hhfesf-40`), accès collaborateur de
       Thibault ; l'app « Site moment » est celle de Moment. Rien à transférer.
+- [x] **Canal de vente du site dans Shopify** : il s'appelle **« Site Moment »**
+      dans l'admin (l'API le nomme « Ma Boutique Headless », catalogue
+      391484342617). Chaque produit ne doit être publié que là.
 - [x] **Resend** : équipe « moment-lab », domaine moment-lab.be vérifié, clé
       créée le 1er décembre, formulaires testés et reçus.
 - [x] **Geoapify** : projet « moment » de Moment, clés déjà en place.
