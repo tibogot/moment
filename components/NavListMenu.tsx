@@ -40,7 +40,9 @@ const ROWS = 4;
  *          row's right end
  *   right  one photograph, cells 10–16, that follows the hovered link
  *
- * Four rows of cells tall, the frame's lines drawn; the page behind under
+ * The list from the top of the panel, its first row under the navbar.s
+ * rule (1 December 2026: centred, it floated). Four rows of cells tall,
+ * the frame.s lines drawn; the page behind under
  * the cream veil (Navbar).
  */
 export function NavListMenu({
@@ -80,7 +82,7 @@ export function NavListMenu({
           <nav
             aria-label={label}
             data-grid-hole
-            className="col-[2/span_8] row-[1/span_4] flex min-w-0 flex-col justify-center"
+            className="col-[2/span_8] row-[1/span_4] flex min-w-0 flex-col justify-start"
           >
             <ul>
               {items.map((item) => (
@@ -88,7 +90,7 @@ export function NavListMenu({
                   key={item.key}
                   onMouseEnter={() => setHovered(item.key)}
                   onFocus={() => setHovered(item.key)}
-                  className="flex items-baseline justify-between gap-6 border-b border-sky px-(--v2-pad) py-[0.9svh] transition-colors duration-300 first:border-t hover:bg-sky focus-within:bg-sky"
+                  className="flex items-baseline justify-between gap-6 border-b border-sky px-(--v2-pad) py-[0.9svh] transition-colors duration-300 hover:bg-sky focus-within:bg-sky"
                 >
                   <Link
                     href={item.href}
