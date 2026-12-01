@@ -33,20 +33,20 @@ const ROWS = 3;
 
 /**
  * The navbar's menus as one template (30 November 2026, behind Navbar's
- * NAV_MENUS switch; ShopNavMenu and AboutNavMenu are the other setting).
+ * NAV_MENUS switch; ShopNavMenu and AboutNavMenu are the other setting) —
+ * a numbered index since 1 December 2026 (the designer's pick of three):
  *
- *   left   the links in the cards' title style (text-card-title, ~22px at
- *          1440 — 1 December 2026: at text-heading, ~34px, the children
- *          outweighed the bar's 12px they sit under), one a row, each row
- *          filled sky
- *          on hover — cells 1–8; a family's sub-categories small at the
- *          row's right end
- *   right  one photograph, cells 10–16, that follows the hovered link
+ *   left   one link a row, cells 1–8: its number (01, 02…) in sky, as the
+ *          FAQ's steps are numbered, then the link in the cards' title style
+ *          (text-card-title, ~22px at 1440 — at text-heading, ~34px, the
+ *          children outweighed the bar's 12px they sit under), a family's
+ *          sub-categories small at the row's end; the row filled sky on
+ *          hover, its number turning black
+ *   right  a smaller photograph, cells 13–16, that follows the hovered link
  *
- * The list from the top of the panel, its first row under the navbar.s
- * rule (1 December 2026: centred, it floated). Four rows of cells tall,
- * the frame.s lines drawn; the page behind under
- * the cream veil (Navbar).
+ * From the top of the panel, the first row under the navbar's rule. Three
+ * rows of cells tall, the frame's lines drawn; the page behind under the
+ * cream veil (Navbar).
  */
 export function NavListMenu({
   label,
@@ -97,17 +97,25 @@ export function NavListMenu({
             className="col-[2/span_8] row-[1/span_3] flex min-w-0 flex-col justify-start"
           >
             <ul>
-              {items.map((item) => (
+              {items.map((item, index) => (
                 <li
                   key={item.key}
                   onMouseEnter={() => setHovered(item.key)}
                   onFocus={() => setHovered(item.key)}
-                  className="flex items-baseline justify-between gap-6 border-b border-sky px-(--v2-pad) py-[1svh] transition-colors duration-300 hover:bg-sky focus-within:bg-sky"
+                  className="group flex items-baseline gap-6 border-b border-sky px-(--v2-pad) py-[1svh] transition-colors duration-300 hover:bg-sky focus-within:bg-sky"
                 >
+                  <span
+                    aria-hidden
+                    className="text-card-title w-[2.2ch] shrink-0 text-sky tabular-nums transition-colors duration-300 group-hover:text-black group-focus-within:text-black"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <Link
                     href={item.href}
                     onClick={onNavigate}
-                    className="text-card-title min-w-0 truncate"
+                    // Room above the capitals: the truncation clips the box, and at
+                    // this face's 0.9 line height it cut the accents off (É).
+                    className="text-card-title -mt-[0.2em] min-w-0 flex-1 truncate pt-[0.2em]"
                   >
                     {item.label}
                   </Link>
@@ -135,7 +143,7 @@ export function NavListMenu({
           <div
             aria-hidden
             data-grid-hole
-            className="col-[11/span_7] row-[1/span_3] min-w-0 p-(--v2-pad)"
+            className="col-[14/span_4] row-[1/span_3] min-w-0 p-(--v2-pad)"
           >
             <div className="relative h-full overflow-hidden">
               <Image
