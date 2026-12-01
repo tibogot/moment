@@ -1448,3 +1448,114 @@ html:has([data-deck]) header {
 html.deck-snap {
   scroll-snap-type: y mandatory;
 }
+
+/*
+ * The CTA's hover, as the block reveal (1 December 2026, a lab at /v2/cta).
+ * The button is the site's sky block; on hover a fill slides in from the
+ * left (the reveal's curve), and slides out to the right when the pointer
+ * leaves. Variants:
+ *   .cta-slide              cream fill, black type
+ *   .cta-slide.cta-ink      black fill, cream type
+ *   .cta-slide.cta-block    a black block sweeps across, the button cream
+ *                           behind it — the text reveal's two beats
+ * Touch screens and reduced motion: the colour change alone.
+ */
+.cta-slide {
+  --cta-fill: var(--color-cream);
+  --cta-ease: cubic-bezier(0.86, 0, 0.07, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-sky);
+  background: var(--color-sky);
+  color: #000;
+  transition: color 0.3s ease 0.12s;
+}
+.cta-slide::before,
+.cta-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: right center;
+}
+.cta-slide::after {
+  z-index: -2;
+  background: var(--cta-fill);
+  transition: transform 0.6s var(--cta-ease);
+}
+.cta-slide::before {
+  z-index: -1;
+  background: #000;
+}
+.cta-slide [data-cta-arrow] {
+  transition: transform 0.5s var(--cta-ease);
+}
+.cta-slide.cta-ink {
+  --cta-fill: #000;
+}
+/* On a sky section the button is cream (as StoryCells' on sky), and the
+   fill sky. */
+.cta-on-sky .cta-slide {
+  --cta-fill: var(--color-sky);
+  background: var(--color-cream);
+  border-color: var(--color-cream);
+}
+.cta-on-sky .cta-slide.cta-ink {
+  --cta-fill: #000;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cta-slide:is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  .cta-slide:is(:hover, :focus-visible) [data-cta-arrow] {
+    transform: translateX(0.375rem);
+  }
+  .cta-slide.cta-ink:is(:hover, :focus-visible) {
+    color: var(--color-cream);
+  }
+  /* The block: in from the left, out to the right; the cream under it is
+     there once the block covers the button. */
+  .cta-slide.cta-block:is(:hover, :focus-visible)::before {
+    animation: cta-block 0.8s var(--cta-ease) both;
+  }
+  .cta-slide.cta-block::after {
+    transition: transform 0.5s var(--cta-ease);
+  }
+  .cta-slide.cta-block:is(:hover, :focus-visible)::after {
+    transition: transform 0s linear 0.4s;
+  }
+}
+
+@keyframes cta-block {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  50% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  50.01% {
+    transform: scaleX(1);
+    transform-origin: right center;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .cta-slide:is(:hover, :focus-visible) {
+    background: var(--cta-fill);
+  }
+  .cta-slide.cta-ink:is(:hover, :focus-visible) {
+    color: var(--color-cream);
+  }
+}
