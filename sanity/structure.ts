@@ -9,6 +9,7 @@ import { CommentIcon } from "@sanity/icons/Comment";
 import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 import { OlistIcon } from "@sanity/icons/Olist";
 import { HomeIcon } from "@sanity/icons/Home";
+import { ImagesIcon } from "@sanity/icons/Images";
 import { PinIcon } from "@sanity/icons/Pin";
 import { TagIcon } from "@sanity/icons/Tag";
 import { UsersIcon } from "@sanity/icons/Users";
@@ -148,14 +149,17 @@ export const structure: StructureResolver = (S) =>
       //     .schemaType("menu")
       //     .child(S.documentTypeList("menu").title("Menus traiteur")),
 
-      // "Réalisations" left the sidebar on 27 November 2026: no page shows
-      // them yet, so a réalisation filled in led nowhere. The `pastEvent` type
-      // is kept; bringing it back is this item (ordered by date, newest first)
-      // and a page that renders them:
-      //   S.listItem().title("Réalisations").icon(ImagesIcon)
-      //     .schemaType("pastEvent")
-      //     .child(S.documentTypeList("pastEvent").title("Réalisations")
-      //       .defaultOrdering([{ field: "date", direction: "desc" }])),
+      // "Réalisations" back on 1 December 2026: the events page shows them
+      // (RealisationsCells), the newest first, the first one large.
+      S.listItem()
+        .title("Réalisations")
+        .icon(ImagesIcon)
+        .schemaType("pastEvent")
+        .child(
+          S.documentTypeList("pastEvent")
+            .title("Réalisations")
+            .defaultOrdering([{ field: "date", direction: "desc" }]),
+        ),
 
       /**
        * Alphabetical: this is a directory people scan for one name ("is Café X
