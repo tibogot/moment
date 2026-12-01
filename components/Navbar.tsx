@@ -25,6 +25,7 @@ import { GridLines } from "@/components/GridLines";
 
 import { AboutNavMenu } from "@/components/AboutNavMenu";
 import { EventsNavMenu } from "@/components/EventsNavMenu";
+import { NavFontToggle } from "@/components/v2/NavFontToggle";
 import { AboutListMenu, ShopListMenu } from "@/components/NavListMenu";
 import { ShopNavMenu } from "@/components/ShopNavMenu";
 
@@ -971,6 +972,7 @@ export function Navbar() {
           style={{ opacity: navExpanded ? 1 : 0 }}
         />
       )}
+      <NavFontToggle />
       <header
         ref={headerRef}
         className="fixed inset-x-0 top-(--announcement-h) z-40"
