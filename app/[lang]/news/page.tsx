@@ -27,13 +27,15 @@ export default async function NewsPage({
     <>
       <PageShell title={dict.news.title} lead={dict.news.lead}>
         {articles.length > 0 ? (
-          <ul className="col-[2/-2] grid border-t border-r border-sky md:grid-cols-3">
+          // Each card its own framed box, a cell's padding apart, as the
+          // product cards (1 December 2026: sharing their rules, the cards
+          // read as one table).
+          <ul className="col-[2/-2] grid gap-y-[2svh] md:grid-cols-3">
             {articles.map((article) => (
-              <li
-                key={article._id}
-                className="product-card border-b border-l border-sky transition-colors duration-500"
-              >
-                <NewsArticleCard article={article} locale={locale} />
+              <li key={article._id} className="p-(--v2-pad)">
+                <div className="product-card h-full border border-sky transition-colors duration-500">
+                  <NewsArticleCard article={article} locale={locale} />
+                </div>
               </li>
             ))}
           </ul>
