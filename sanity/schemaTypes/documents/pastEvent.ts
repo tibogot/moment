@@ -35,12 +35,89 @@ export const pastEvent = defineType({
   title: "Réalisation",
   type: "document",
   icon: ImagesIcon,
-  groups: [
-    { name: "facts", title: "L'événement", default: true },
-    { name: "media", title: "Photos" },
-    { name: "links", title: "Liens" },
+  // One screen, four things to fill in, then the details folded away (1
+  // December 2026, the designer: Moment will add one after every event, so
+  // it has to be quick and obvious).
+  fieldsets: [
+    {
+      name: "details",
+      title: "Détails (facultatif)",
+      description:
+        "Rien d'obligatoire ici. Le type d'événement et le nombre de convives aident Google ; ne citez un client ou un lieu qu'avec son accord.",
+      options: { collapsible: true, collapsed: true },
+    },
   ],
   fields: [
+    defineField({
+      name: "title",
+      title: "Titre",
+      type: "localeString",
+      description:
+        "Le titre de la carte, en quelques mots : « Lancement de la collection d'Archipel », « Brunch d'équipe chez … ». En français ; le néerlandais et l'anglais sont facultatifs (sans traduction, le français s'affiche).",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "date",
+      title: "Date",
+      type: "date",
+      description:
+        "Seuls le mois et l'année sont affichés. Sert aussi à classer les réalisations, de la plus récente à la plus ancienne.",
+      options: { dateFormat: "DD/MM/YYYY" },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "commune",
+      title: "Commune",
+      type: "string",
+      description:
+        "Où cela s'est passé — Ixelles, Uccle, Forest, Waterloo. Affiché sous le titre avec le mois.",
+      validation: (rule) => rule.required().max(60),
+    }),
+    defineField({
+      name: "images",
+      title: "Photos",
+      type: "array",
+      description:
+        "Glissez vos photos ici (jusqu'à 8). La première est celle de la carte. Vos propres photos uniquement, en JPEG de moins de 10 Mo.",
+      of: [
+        defineArrayMember({
+          type: "image",
+          options: { hotspot: true },
+          fields: [
+            defineField({
+              name: "alt",
+              title: "Description de la photo",
+              type: "string",
+              description:
+                "Facultatif : ce que montre la photo, en une phrase (lu aux personnes malvoyantes). Sans description, le titre de la réalisation est utilisé.",
+            }),
+          ],
+          preview: {
+            select: { title: "alt", media: "asset" },
+            prepare({ title, media }) {
+              return { title: title ?? "Photo sans description", media };
+            },
+          },
+        }),
+      ],
+      validation: (rule) => rule.required().min(1).max(8),
+    }),
+    /**
+     * The only translatable field on the document, and the only free text. One
+     * line, for the thing that made this event different from the next one.
+     *
+     * French is required inside `localeString`, which is right: French is what
+     * the site falls back to, so a note written only in English would render as
+     * nothing at all for the majority of readers. Leaving the whole field empty
+     * is fine.
+     */
+    defineField({
+      name: "note",
+      title: "Description courte",
+      type: "localeString",
+      description:
+        "Une ou deux phrases sous le titre : ce qui a été servi, ce qui rendait l'événement particulier — « un cocktail dînatoire servi debout entre les pièces ». Facultatif.",
+    }),
     /**
      * A list rather than free text, and no "Autre" on purpose.
      *
@@ -54,9 +131,9 @@ export const pastEvent = defineType({
       name: "occasion",
       title: "Type d'événement",
       type: "string",
-      group: "facts",
+      fieldset: "details",
       description:
-        "Une réalisation est un événement déjà servi, montré en exemple sur la page Événements. Prenez le type le plus proche de ce qu'était la soirée. C'est ce mot que les gens tapent dans Google — choisissez celui qu'un client emploierait, pas celui du contrat.",
+        "Facultatif. Le type le plus proche de ce qu'était l'événement — c'est le mot que les gens tapent dans Google. S'il n'y a pas de titre, c'est lui qui s'affiche.",
       options: {
         list: [
           { title: "Lancement / inauguration", value: "launch" },
@@ -72,50 +149,25 @@ export const pastEvent = defineType({
           { title: "Réception funéraire", value: "funeral" },
         ],
       },
-      validation: (rule) => rule.required(),
     }),
-
     defineField({
       name: "guests",
       title: "Nombre de convives",
       type: "number",
-      group: "facts",
+      fieldset: "details",
       description:
-        "Le chiffre réel, même s'il n'est pas rond. « 120 personnes » est ce qui rassure quelqu'un qui en attend cent.",
-      validation: (rule) => rule.required().integer().min(1).max(5000),
+        "Facultatif. Le chiffre réel, même s'il n'est pas rond.",
+      validation: (rule) => rule.integer().min(1).max(5000),
     }),
-
-    defineField({
-      name: "commune",
-      title: "Commune",
-      type: "string",
-      group: "facts",
-      description:
-        "Où cela s'est passé — Ixelles, Uccle, Forest, Waterloo. Obligatoire : c'est le mot qui fait remonter la page sur les recherches locales.",
-      validation: (rule) => rule.required().max(60),
-    }),
-
     defineField({
       name: "venue",
       title: "Lieu",
       type: "string",
-      group: "facts",
+      fieldset: "details",
       description:
         "Le nom de la salle ou du bâtiment, s'il en a un et si le lieu accepte d'être cité. Les noms de salles bruxelloises sont cherchés tels quels.",
       validation: (rule) => rule.max(80),
     }),
-
-    defineField({
-      name: "date",
-      title: "Date",
-      type: "date",
-      group: "facts",
-      description:
-        "Seuls le mois et l'année sont affichés. Sert aussi à classer les réalisations, de la plus récente à la plus ancienne.",
-      options: { dateFormat: "DD/MM/YYYY" },
-      validation: (rule) => rule.required(),
-    }),
-
     /**
      * Optional, and left empty by default for a reason that is not editorial:
      * naming a company publicly needs that company's agreement, and a caterer
@@ -125,62 +177,29 @@ export const pastEvent = defineType({
       name: "client",
       title: "Client",
       type: "string",
-      group: "facts",
+      fieldset: "details",
       description:
         "À ne remplir que si le client a explicitement accepté d'être cité. Dans le doute, laissez vide — la commune et le nombre de convives suffisent.",
       validation: (rule) => rule.max(80),
     }),
-
-    /**
-     * The only translatable field on the document, and the only free text. One
-     * line, for the thing that made this event different from the next one.
-     *
-     * French is required inside `localeString`, which is right: French is what
-     * the site falls back to, so a note written only in English would render as
-     * nothing at all for the majority of readers. Leaving the whole field empty
-     * is fine.
-     */
     defineField({
-      name: "note",
-      title: "Ce qui la distinguait",
-      type: "localeString",
-      group: "facts",
+      name: "featured",
+      title: "Mettre en avant",
+      type: "boolean",
+      fieldset: "details",
       description:
-        "Facultatif, une phrase. Le détail dont vous vous souvenez — « service en terrasse malgré la pluie », « menu entièrement végétal ». Pas de superlatifs : ils ne disent rien à quelqu'un qui hésite.",
+        "Affiche cette réalisation en grand, en premier, à la place de la plus récente.",
+      initialValue: false,
     }),
-
     defineField({
-      name: "images",
-      title: "Photos",
-      type: "array",
-      group: "media",
+      name: "article",
+      title: "Article lié",
+      type: "reference",
+      fieldset: "details",
+      to: [{ type: "article" }],
       description:
-        "La première sert de vignette dans la grille. Vos propres photos uniquement — une banque d'images sur une page de réalisations se repère, et coûte plus de confiance qu'elle n'en gagne.",
-      of: [
-        defineArrayMember({
-          type: "image",
-          options: { hotspot: true },
-          fields: [
-            defineField({
-              name: "alt",
-              title: "Description de la photo",
-              type: "string",
-              description:
-                "Ce que montre la photo, en une phrase. Lu à voix haute aux personnes malvoyantes, et c'est par là que Google Images trouve vos photos.",
-              validation: (rule) => rule.required(),
-            }),
-          ],
-          preview: {
-            select: { title: "alt", media: "asset" },
-            prepare({ title, media }) {
-              return { title: title ?? "Photo sans description", media };
-            },
-          },
-        }),
-      ],
-      validation: (rule) => rule.required().min(1).max(8),
+        "Facultatif, et rarement utile. Une actualité est écrite dans une seule langue : le lien n'apparaîtra que pour les lecteurs de cette langue-là.",
     }),
-
     /**
      * Both links are optional and both point at pages that already exist. They
      * are here because a page of proof that links nowhere is a dead end: the
@@ -192,7 +211,6 @@ export const pastEvent = defineType({
       name: "menu",
       title: "Formule servie",
       type: "reference",
-      group: "links",
       to: [{ type: "menu" }],
       // Hidden since the menus left the site (27 November 2026); kept so a
       // link already set is not reported as an unknown field.
@@ -201,25 +219,16 @@ export const pastEvent = defineType({
         "Facultatif. La formule du catalogue qui s'en rapproche le plus — la page peut alors renvoyer le lecteur vers son prix.",
     }),
 
-    defineField({
-      name: "article",
-      title: "Article lié",
-      type: "reference",
-      group: "links",
-      to: [{ type: "article" }],
-      description:
-        "Facultatif, et rarement utile. Une actualité est écrite dans une seule langue : le lien n'apparaîtra que pour les lecteurs de cette langue-là.",
-    }),
 
-    defineField({
-      name: "featured",
-      title: "Mettre en avant",
-      type: "boolean",
-      group: "links",
-      description:
-        "Place la réalisation en tête de la grille, avant les plus récentes.",
-      initialValue: false,
-    }),
+
+
+
+
+
+
+
+
+
   ],
 
   orderings: [
@@ -232,6 +241,7 @@ export const pastEvent = defineType({
 
   preview: {
     select: {
+      title: "title.fr",
       occasion: "occasion",
       guests: "guests",
       commune: "commune",
@@ -239,7 +249,7 @@ export const pastEvent = defineType({
       date: "date",
       media: "images.0",
     },
-    prepare({ occasion, guests, commune, venue, date, media }) {
+    prepare({ title, occasion, guests, commune, venue, date, media }) {
       // The Studio list reads in French, so these repeat the option titles
       // above rather than reaching into the site's dictionaries — those are the
       // visitor's words, in three languages, and this list has one reader.
@@ -271,7 +281,7 @@ export const pastEvent = defineType({
         .join(" · ");
 
       return {
-        title: labels[occasion] ?? "Réalisation",
+        title: title || labels[occasion] || "Réalisation",
         subtitle,
         media,
       };

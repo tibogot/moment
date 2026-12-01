@@ -206,6 +206,7 @@ export async function getMenuBySlug(slug: string): Promise<Menu | null> {
  */
 const pastEventFields = `
   _id,
+  title,
   occasion,
   guests,
   commune,

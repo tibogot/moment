@@ -32,7 +32,8 @@ import { pick } from "./sanity/locale";
  */
 export type PastEvent = PastEventsQueryResult[number];
 
-export type EventOccasion = PastEvent["occasion"];
+/** Optional in the Studio since 1 December 2026: null when not chosen. */
+export type EventOccasion = NonNullable<PastEvent["occasion"]>;
 
 export type PastEventImage = PastEvent["images"][number];
 
@@ -74,8 +75,13 @@ export type EventOccasionLabels = Record<EventOccasion, string>;
  * the same division of labour as `resolveMenu`: this file knows a field might
  * be missing a translation, and the components downstream render plain strings.
  */
-export type ResolvedPastEvent = Omit<PastEvent, "note" | "article"> & {
+export type ResolvedPastEvent = Omit<
+  PastEvent,
+  "note" | "article" | "title"
+> & {
   note?: string;
+  /** The card's title (Studio, 1 December 2026), in the language read. */
+  title?: string;
   /**
    * Where it happened, as one string: the venue and the commune when the venue
    * is named and cleared for publication, the commune alone otherwise.
@@ -95,13 +101,14 @@ export function resolvePastEvent(
   event: PastEvent,
   locale: Locale,
 ): ResolvedPastEvent {
-  const { note, article, venue, commune, ...rest } = event;
+  const { note, title, article, venue, commune, ...rest } = event;
 
   return {
     ...rest,
     venue,
     commune,
     note: pick(note ?? undefined, locale),
+    title: pick(title ?? undefined, locale),
     place: venue ? `${venue}, ${commune}` : commune,
     article:
       article && article.language === locale
@@ -128,8 +135,8 @@ export function formatEventCaption(
   event: ResolvedPastEvent,
 ) {
   return [
-    occasions[event.occasion],
-    formatGuests(copy, event.guests),
+    event.occasion ? occasions[event.occasion] : null,
+    event.guests ? formatGuests(copy, event.guests) : null,
     event.place,
     formatMonthYear(locale, event.date),
   ]
@@ -172,13 +179,13 @@ export function groupByOccasion(events: ResolvedPastEvent[]) {
  * correct. Returns null below two events, where a "range" would be a number
  * pretending to be evidence.
  */
-export function formatGuestRange(
-  copy: EventCopy,
-  events: ResolvedPastEvent[],
-) {
+export function formatGuestRange(copy: EventCopy, events: ResolvedPastEvent[]) {
   if (events.length < 2) return null;
 
-  const counts = events.map((event) => event.guests);
+  const counts = events
+    .map((event) => event.guests)
+    .filter((n): n is number => typeof n === "number");
+  if (counts.length < 2) return null;
   const min = Math.min(...counts);
   const max = Math.max(...counts);
   if (min === max) return null;

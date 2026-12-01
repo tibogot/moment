@@ -20,8 +20,10 @@ const MAX = 4;
 /** What a card needs: the Studio's events, or the design's samples. */
 export type RealisationCard = {
   id: string;
-  occasion: EventOccasion;
-  guests: number;
+  occasion: EventOccasion | null;
+  guests: number | null;
+  /** The Studio's title; else the kind of event. */
+  title?: string;
   place: string;
   /** ISO date, "2026-09-18". */
   date: string;
@@ -48,6 +50,7 @@ export function cardFromPastEvent(event: ResolvedPastEvent): RealisationCard {
       ? urlFor(event.images[0]).width(900).auto("format").url()
       : undefined,
     note: event.note,
+    title: event.title,
     article: event.article,
   };
 }
@@ -182,7 +185,9 @@ export function RealisationsCells({
                       )}
                     </p>
                     <h3 className={featured ? "text-title" : "text-heading"}>
-                      {card.template?.title ?? occasions[card.occasion]}
+                      {card.template?.title ??
+                        card.title ??
+                        (card.occasion ? occasions[card.occasion] : "")}
                     </h3>
                     {card.note && (
                       <p

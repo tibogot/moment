@@ -130,7 +130,20 @@ export type PastEvent = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  occasion:
+  title: LocaleString;
+  date: string;
+  commune: string;
+  images: Array<{
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+    _key: string;
+  }>;
+  note?: LocaleString;
+  occasion?:
     | "launch"
     | "reception"
     | "seminar"
@@ -142,24 +155,12 @@ export type PastEvent = {
     | "wedding"
     | "communion"
     | "funeral";
-  guests: number;
-  commune: string;
+  guests?: number;
   venue?: string;
-  date: string;
   client?: string;
-  note?: LocaleString;
-  images: Array<{
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt: string;
-    _type: "image";
-    _key: string;
-  }>;
-  menu?: MenuReference;
-  article?: ArticleReference;
   featured?: boolean;
+  article?: ArticleReference;
+  menu?: MenuReference;
 };
 
 export type SanityImageCrop = {
@@ -728,9 +729,10 @@ export type MenuSlugsQueryResult = Array<{
 
 // Source: lib/sanity/queries.ts
 // Variable: pastEventsQuery
-// Query: *[_type == "pastEvent" && defined(images[0].asset)] | order(coalesce(featured, false) desc, date desc) {    _id,  occasion,  guests,  commune,  venue,  date,  client,  note,  featured,  images,  menu->{ title, "slug": slug.current },  article->{ title, language, "slug": slug.current }}
+// Query: *[_type == "pastEvent" && defined(images[0].asset)] | order(coalesce(featured, false) desc, date desc) {    _id,  title,  occasion,  guests,  commune,  venue,  date,  client,  note,  featured,  images,  menu->{ title, "slug": slug.current },  article->{ title, language, "slug": slug.current }}
 export type PastEventsQueryResult = Array<{
   _id: string;
+  title: LocaleString;
   occasion:
     | "businessLunch"
     | "celebration"
@@ -742,8 +744,9 @@ export type PastEventsQueryResult = Array<{
     | "seminar"
     | "staffParty"
     | "teamBuilding"
-    | "wedding";
-  guests: number;
+    | "wedding"
+    | null;
+  guests: number | null;
   commune: string;
   venue: string | null;
   date: string;
@@ -755,7 +758,7 @@ export type PastEventsQueryResult = Array<{
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
-    alt: string;
+    alt?: string;
     _type: "image";
     _key: string;
   }>;
@@ -849,7 +852,7 @@ export type HomePageQueryResult =
 
 // Source: lib/sanity/queries.ts
 // Variable: eventsPageQuery
-// Query: *[_id == "eventsPage"][0] {  firstImage,  secondImage}
+// Query: *[_id == "eventsPage"][0] {  firstImage { ..., "lqip": asset->metadata.lqip },  secondImage}
 export type EventsPageQueryResult =
   | {
       firstImage: null;
@@ -862,6 +865,7 @@ export type EventsPageQueryResult =
         hotspot?: SanityImageHotspot;
         crop?: SanityImageCrop;
         _type: "image";
+        lqip: string | null;
       } | null;
       secondImage: {
         asset?: SanityImageAssetReference;
@@ -875,7 +879,7 @@ export type EventsPageQueryResult =
 
 // Source: lib/sanity/queries.ts
 // Variable: coffeePageQuery
-// Query: *[_id == "coffeePage"][0] {  firstImage,  secondImage}
+// Query: *[_id == "coffeePage"][0] {  firstImage { ..., "lqip": asset->metadata.lqip },  secondImage}
 export type CoffeePageQueryResult =
   | {
       firstImage: null;
@@ -888,6 +892,7 @@ export type CoffeePageQueryResult =
         hotspot?: SanityImageHotspot;
         crop?: SanityImageCrop;
         _type: "image";
+        lqip: string | null;
       } | null;
       secondImage: {
         asset?: SanityImageAssetReference;
@@ -1036,10 +1041,10 @@ declare global {
     '*[_type == "menu"] | order(pricePerPerson asc) {\n  \n  _id,\n  title,\n  slug,\n  format,\n  summary,\n  pricePerPerson,\n  priceNote,\n  minGuests,\n  maxGuests,\n  leadTimeDays,\n  includes,\n  excludes,\n  dietaryNote,\n  image\n,\n  \n  courses[]{\n    _key,\n    title,\n    items\n  }\n\n}': MenusQueryResult;
     '*[_type == "menu" && slug.current == $slug][0] {\n  \n  _id,\n  title,\n  slug,\n  format,\n  summary,\n  pricePerPerson,\n  priceNote,\n  minGuests,\n  maxGuests,\n  leadTimeDays,\n  includes,\n  excludes,\n  dietaryNote,\n  image\n,\n  \n  courses[]{\n    _key,\n    title,\n    items\n  }\n\n}': MenuBySlugQueryResult;
     '*[_type == "menu" && defined(slug.current)]{\n  "slug": slug.current\n}': MenuSlugsQueryResult;
-    '*[_type == "pastEvent" && defined(images[0].asset)] | order(coalesce(featured, false) desc, date desc) {\n  \n  _id,\n  occasion,\n  guests,\n  commune,\n  venue,\n  date,\n  client,\n  note,\n  featured,\n  images,\n  menu->{ title, "slug": slug.current },\n  article->{ title, language, "slug": slug.current }\n\n}': PastEventsQueryResult;
+    '*[_type == "pastEvent" && defined(images[0].asset)] | order(coalesce(featured, false) desc, date desc) {\n  \n  _id,\n  title,\n  occasion,\n  guests,\n  commune,\n  venue,\n  date,\n  client,\n  note,\n  featured,\n  images,\n  menu->{ title, "slug": slug.current },\n  article->{ title, language, "slug": slug.current }\n\n}': PastEventsQueryResult;
     '*[_id == "homePage"][0] {\n  heroHeadline,\n  heroLead,\n  heroImage { ..., "lqip": asset->metadata.lqip },\n  heroTone,\n  kitchenImage,\n  deliveryImage,\n  hostingImage,\n  eventsImage,\n  companiesImage,\n  coffeeImage\n}': HomePageQueryResult;
-    '*[_id == "eventsPage"][0] {\n  firstImage,\n  secondImage\n}': EventsPageQueryResult;
-    '*[_id == "coffeePage"][0] {\n  firstImage,\n  secondImage\n}': CoffeePageQueryResult;
+    '*[_id == "eventsPage"][0] {\n  firstImage { ..., "lqip": asset->metadata.lqip },\n  secondImage\n}': EventsPageQueryResult;
+    '*[_id == "coffeePage"][0] {\n  firstImage { ..., "lqip": asset->metadata.lqip },\n  secondImage\n}': CoffeePageQueryResult;
     '*[_id == "aboutPage"][0] {\n  wideImage,\n  storyImage,\n  pairFirstImage,\n  pairSecondImage,\n  closingImage\n}': AboutPageQueryResult;
     '{\n  "shop": *[_id == "homePage"][0].shopMenuImage,\n  "aboutFirst": *[_id == "aboutPage"][0].menuFirstImage,\n  "aboutSecond": *[_id == "aboutPage"][0].menuSecondImage,\n  "events": *[_id == "eventsPage"][0].firstImage,\n  "coffee": *[_id == "coffeePage"][0].firstImage\n}': NavPhotosQueryResult;
     '*[_id == "faqPage"][0] {\n  steps[]{ _key, title, body },\n  orderingImage,\n  "questions": questions[hidden != true]{ _key, question, answer }\n}': FaqPageQueryResult;
