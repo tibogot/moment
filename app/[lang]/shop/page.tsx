@@ -86,6 +86,9 @@ export default async function ShopPage({
             size="intro"
             leadSide="left"
             top="tight"
+            // Tighter (1 December 2026): title, lead and the order rules
+            // under them read as one block before the filters.
+            compact
           />
           <div
             className="relative grid pb-[14svh]"
@@ -99,7 +102,7 @@ export default async function ShopPage({
               locale={locale}
               dict={dict}
               zones={zones}
-              className="col-[2/-2] px-(--v2-pad) pb-[2svh]"
+              className="col-[2/-2] px-(--v2-pad) pb-[4svh]"
             />
             <Suspense
               fallback={

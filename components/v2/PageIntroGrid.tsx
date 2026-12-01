@@ -30,6 +30,11 @@ type PageIntroGridProps = {
    * are not drawn there.
    */
   top?: "default" | "tight";
+  /**
+   * Half the space between the title and the lead, and under the lead
+   * (1 December 2026, the shop: the order rules follow it as one block).
+   */
+  compact?: boolean;
 };
 
 /**
@@ -71,6 +76,7 @@ export function PageIntroContent({
   action,
   eyebrow,
   top = "tight",
+  compact = false,
 }: PageIntroGridProps) {
   return (
     <div
@@ -79,7 +85,8 @@ export function PageIntroContent({
     >
       <div
         className={cn(
-          "col-[2/span_4] grid grid-cols-subgrid gap-y-[5svh] pb-[7svh] md:col-[2/span_12] lg:col-[2/span_16]",
+          "col-[2/span_4] grid grid-cols-subgrid md:col-[2/span_12] lg:col-[2/span_16]",
+          compact ? "gap-y-[2.5svh] pb-[3svh]" : "gap-y-[5svh] pb-[7svh]",
           top === "tight" ? "pt-[4svh]" : "pt-[8svh]",
         )}
       >
