@@ -1,0 +1,145 @@
+# Transfert du site vers les comptes de Moment
+
+À suivre dans l'ordre, en cochant. Préparé le 1er décembre 2026. Aucun secret
+dans ce fichier : les valeurs sont dans le projet Vercel de test
+(`tibos-projects/moment`) et dans `.env.local`.
+
+**Le transfert n'est pas le lancement.** On déplace le code et l'hébergement
+chez Moment (leur GitHub, leur Vercel), le site reste **privé**, sur une
+adresse `…vercel.app`, et on continue à y travailler comme aujourd'hui. Le jour
+du lancement (le domaine moment-lab.be, l'indexation, les vraies commandes),
+c'est ensuite `docs/launch-runbook.md`.
+
+Qui fait quoi : **(toi)** Thibault, **(Sofiane)** Moment, **(Claude)** depuis
+le terminal. Durée : environ deux heures, dont l'essentiel en attente
+d'invitations à accepter.
+
+---
+
+## 0. Avant de commencer
+
+- [ ] **(Sofiane)** L'équipe Vercel **« Moment lab »** est en **Pro** (une
+      équipe Vercel est payante ; l'essai s'est terminé le 11 novembre). Un
+      site commercial ne peut pas être hébergé sur un compte Hobby gratuit.
+      À vérifier : vercel.com → Moment lab → Settings → Billing.
+- [ ] **(toi)** Tu es bien membre de l'équipe « Moment lab » (oui depuis le
+      9 novembre ; rôle *Member* suffit pour créer le projet, *Owner* pour la
+      facturation).
+- [ ] **(Claude)** `main` est poussé, le site de test est à jour et vert.
+- [ ] Rien de secret dans l'historique du dépôt : vérifié le 1er décembre
+      (`.env*` est ignoré, seul `.env.example` est suivi ; `DEVIS.md` et les
+      notes pour Rond Carré n'ont jamais été commités).
+
+## 1. GitHub : le dépôt chez Moment
+
+- [ ] **(toi)** github.com/tibogot/moment → **Settings → General → Danger
+      Zone → Transfer ownership** → au compte `sofiane-moment`. GitHub
+      demande de retaper le nom du dépôt.
+- [ ] **(Sofiane)** Accepte le transfert (e-mail de GitHub).
+- [ ] **(Sofiane)** Dans le dépôt transféré : **Settings → Collaborators →
+      Add people** → `tibogot`, rôle **Write** (ou *Admin* si tu dois gérer
+      les réglages). Sans cette étape, tu perds l'accès au code.
+- [ ] **(toi)** Accepte l'invitation.
+- [ ] **(Claude)** Dans le dossier local :
+      `git remote set-url origin https://github.com/sofiane-moment/moment.git`,
+      puis `git fetch` pour vérifier. (L'ancienne adresse redirige un temps,
+      mais il vaut mieux la changer tout de suite.)
+
+> Le projet Vercel de test perd son lien avec GitHub au transfert : il ne se
+> redéploie plus tout seul. C'est voulu — le nouveau projet prend le relais.
+
+## 2. Vercel : le projet chez Moment
+
+Dans l'équipe **Moment lab** :
+
+- [ ] **(Sofiane ou toi)** **Add New → Project → Import** le dépôt
+      `sofiane-moment/moment`. Si Vercel ne le voit pas : installer l'app
+      Vercel sur le compte GitHub de Sofiane (Vercel le propose à l'écran),
+      avec accès à ce dépôt.
+- [ ] **Framework** : Next.js (détecté). **Root** : la racine. Ne pas
+      déployer tout de suite si Vercel le propose : mettre d'abord les
+      variables (les `NEXT_PUBLIC_*` sont figées à la construction).
+- [ ] **Settings → General → Node.js Version : 26.x.**
+- [ ] **Settings → Environment Variables**, pour *Production* et *Preview*,
+      en type **Secret** pour les clés. Copier depuis le projet de test :
+
+| Variable | Valeur pendant le transfert |
+|---|---|
+| `SHOPIFY_STORE_DOMAIN` | copier (`hhfesf-40.myshopify.com`) |
+| `SHOPIFY_STOREFRONT_ACCESS_TOKEN` | copier |
+| `SHOPIFY_API_VERSION` | copier (`2026-10`) |
+| `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID` | copier |
+| `SHOPIFY_ADMIN_CLIENT_ID` | copier |
+| `SHOPIFY_ADMIN_CLIENT_SECRET` | copier |
+| `SHOPIFY_WEBHOOK_SECRET` | copier |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | copier |
+| `NEXT_PUBLIC_SANITY_DATASET` | copier (`production`) |
+| `SANITY_REVALIDATE_SECRET` | copier |
+| `GEOAPIFY_API_KEY` | copier |
+| `GEOAPIFY_MAP_KEY` | copier |
+| `RESEND_API_KEY` | copier (créée le 1er décembre dans le Resend de Moment) |
+| `CONTACT_EMAIL_FROM` | `Moment <site@moment-lab.be>` |
+| `CONTACT_EMAIL_TO` | `tiboguerydev@gmail.com` **jusqu'au lancement** (ensuite `info@moment-lab.be`) |
+| `SHOPIFY_APP_URL` | la nouvelle adresse du projet, `https://<projet>.vercel.app` (voir plus bas) |
+| `NEXT_PUBLIC_SITE_URL` | **ne pas la créer avant le lancement** : sans elle, le site prend son adresse vercel.app et reste non indexé |
+
+- [ ] **Deploy.** Noter l'adresse de production donnée par Vercel
+      (`https://<projet>.vercel.app`) ; la mettre dans `SHOPIFY_APP_URL`, puis
+      **Redeploy**.
+- [ ] **Settings → Deployment Protection : Standard Protection** (par défaut
+      en Pro) : le site reste privé tant qu'il n'a pas de domaine. Pour y
+      donner accès (Ononto, Moment) : les inviter dans l'équipe, ou le bouton
+      **Share** de la barre Vercel.
+
+## 3. Rebrancher les services sur la nouvelle adresse
+
+Pendant le transfert, les deux adresses coexistent : on **ajoute** la
+nouvelle, on ne retire pas l'ancienne (le site de test reste un filet).
+
+- [ ] **(toi) Sanity** — sanity.io/manage → projet Moment → **API**:
+  - **Webhooks** → dupliquer le webhook existant vers
+    `https://<projet>.vercel.app/api/revalidate/sanity`, même secret, même
+    filtre (il contient `eventsPage`, `coffeePage`, `aboutPage`).
+  - **CORS origins** → ajouter `https://<projet>.vercel.app`, « Allow
+    credentials » coché (le Studio à `/studio`).
+- [ ] **(toi, ou Claude avec ton accord explicite) Shopify** — Paramètres →
+      Notifications → **Webhooks** : recréer les 10 webhooks (produits,
+      collections, stock, commandes) vers
+      `https://<projet>.vercel.app/api/revalidate/shopify`, version 2026-10.
+- [ ] **(Claude)** Les 15 webhooks des réglages de livraison, sans retirer
+      les anciens : `npm run shopify:webhooks -- https://<projet>.vercel.app`
+      (pas de `--prune` avant le lancement).
+- [ ] **(toi)** Shopify → canal **Headless** → **Customer Account API** →
+      adresses de retour : ajouter
+      `https://<projet>.vercel.app/api/auth/callback` (connexion client).
+
+## 4. Vérifier le nouveau site
+
+Sur `https://<projet>.vercel.app`, connecté à Vercel :
+
+- [ ] Accueil, boutique, une fiche produit, Événements, Comptoir café, en
+      FR, NL et EN.
+- [ ] Un panier en livraison jusqu'à la page de paiement Shopify (sans
+      payer), un panier en retrait.
+- [ ] **Un formulaire** (Contact) : l'e-mail arrive à tiboguerydev@gmail.com.
+- [ ] **Studio** à `/studio` : une petite modification publiée apparaît sur
+      le site en moins d'une minute (le webhook Sanity marche).
+- [ ] **Shopify** : modifier une accroche de produit, elle apparaît en moins
+      d'une minute (les webhooks Shopify marchent). Vercel → Logs : les
+      appels `/api/revalidate/*` répondent 200.
+- [ ] La connexion au compte client s'ouvre et revient sur le site.
+- [ ] `/robots.txt` **interdit** l'indexation (normal avant le lancement).
+
+## 5. Après le transfert
+
+- [ ] On travaille comme avant : **(Claude)** pousse sur `main` du dépôt de
+      Moment, leur Vercel déploie. Rien ne change pour toi.
+- [ ] Le Studio hébergé (moment-lab.sanity.studio) ne change pas.
+- [ ] **(toi)** Garder le projet Vercel de test jusqu'au lancement (filet de
+      sécurité), puis le supprimer et retirer ses webhooks (`--prune` au
+      lancement le fait pour ceux de livraison).
+- [ ] Le jour du lancement : `docs/launch-runbook.md`, à partir de
+      « Jour J — 1 », en sautant la création du projet (déjà fait) : ajouter
+      `NEXT_PUBLIC_SITE_URL`, passer `SHOPIFY_APP_URL` et
+      `CONTACT_EMAIL_TO` aux valeurs du lancement, le domaine, le DNS, puis
+      repointer tous les webhooks sur www.

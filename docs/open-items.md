@@ -102,7 +102,8 @@ designer l'enverra plus tard, quand le site sera plus avancé.
       et reçus le 1er déc.)
 - [ ] Commande test réelle, puis remboursée : livraison avec créneau, retrait,
       Bancontact, numéro de TVA.
-- [ ] Bascule sur le GitHub et le Vercel de Moment, environ une semaine avant.
+- [ ] **Transfert** vers le GitHub et le Vercel de Moment, au plus tôt
+      (avant le lancement) : `docs/handover-runbook.md`.
 - [ ] **Réalisations d'exemple** (page Événements, 1er déc.) : six cartes
       inventées (photos de banque, aucun client nommé) pour dessiner la
       section. Elles disparaissent dès la première vraie Réalisation du
