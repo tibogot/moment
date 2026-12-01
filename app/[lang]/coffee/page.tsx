@@ -113,6 +113,9 @@ export default async function CoffeePage({
         {/* The same drinks as a ticker (1 December 2026, a second trial to
             compare): a loop that answers hover, drag and scroll, sky cards. */}
         <DrinkTickerCells drinks={drinks} />
+        {/* A third trial (1 December 2026): the ticker with the photos
+            alone, no card or text. */}
+        <DrinkTickerCells drinks={drinks} variant="photos" />
       </div>
 
       {/* The booking form the owners asked for (27 November 2026): private or

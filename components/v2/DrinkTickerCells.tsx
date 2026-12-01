@@ -18,6 +18,12 @@ type DrinkTickerCellsProps = {
   heading?: string;
   lead?: string;
   drinks: Drink[];
+  /**
+   * "photos" (1 December 2026, a third trial): the photographs alone, each
+   * filling its rectangle edge to edge, no card, no text; the name is the
+   * photo's alt. "cards", the default: sky cards with the name and line.
+   */
+  variant?: "cards" | "photos";
 };
 
 /** Pixels a second the strip drifts at rest. */
@@ -44,6 +50,7 @@ export function DrinkTickerCells({
   heading,
   lead,
   drinks,
+  variant = "cards",
 }: DrinkTickerCellsProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
@@ -167,7 +174,18 @@ export function DrinkTickerCells({
         linesOnTop
       />
       <div
-        className={cn("relative grid", header ? "[--rows:5]" : "[--rows:3]")}
+        className={cn(
+          "relative grid",
+          // The photos at the carousel's card size (1 December 2026): 4
+          // cells by 4 rows, 3 by 3 on a phone.
+          variant === "photos"
+            ? header
+              ? "[--rows:5] md:[--rows:6]"
+              : "[--rows:3] md:[--rows:4]"
+            : header
+              ? "[--rows:5]"
+              : "[--rows:3]",
+        )}
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
           gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
@@ -198,7 +216,10 @@ export function DrinkTickerCells({
         <div
           ref={viewportRef}
           data-grid-hole
-          className="relative col-[2/-2] row-[-4/-1] min-w-0 cursor-grab touch-pan-y overflow-hidden select-none data-dragging:cursor-grabbing"
+          className={cn(
+            "relative col-[2/-2] min-w-0 cursor-grab touch-pan-y overflow-hidden select-none data-dragging:cursor-grabbing",
+            header ? "row-[3/-1]" : "row-[1/-1]",
+          )}
         >
           <ul
             ref={trackRef}
@@ -209,28 +230,44 @@ export function DrinkTickerCells({
                 <li
                   key={`${copy}-${drink.name}`}
                   aria-hidden={copy === 1 || undefined}
-                  className="group h-full w-[calc(var(--s-cell-w)*3)] shrink-0 p-(--v2-pad)"
+                  className={cn(
+                    "group h-full w-[calc(var(--s-cell-w)*3)] shrink-0 p-(--v2-pad)",
+                    variant === "photos" && "md:w-[calc(var(--s-cell-w)*4)]",
+                  )}
                 >
-                  <div className="flex h-full flex-col bg-sky transition-colors duration-500 group-hover:bg-cream group-hover:outline group-hover:outline-sky">
-                    <div className="min-h-0 flex-1 p-(--v2-pad)">
-                      <div className="relative h-full w-full overflow-hidden">
-                        <Image
-                          src={drink.image}
-                          alt=""
-                          fill
-                          sizes="(max-width: 768px) 75vw, 20vw"
-                          draggable={false}
-                          className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
-                        />
+                  {variant === "photos" ? (
+                    <div className="relative h-full w-full overflow-hidden">
+                      <Image
+                        src={drink.image}
+                        alt={copy === 0 ? drink.name : ""}
+                        fill
+                        sizes="(max-width: 768px) 75vw, 20vw"
+                        draggable={false}
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex h-full flex-col bg-sky transition-colors duration-500 group-hover:bg-cream group-hover:outline group-hover:outline-sky">
+                      <div className="min-h-0 flex-1 p-(--v2-pad)">
+                        <div className="relative h-full w-full overflow-hidden">
+                          <Image
+                            src={drink.image}
+                            alt=""
+                            fill
+                            sizes="(max-width: 768px) 75vw, 20vw"
+                            draggable={false}
+                            className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                          />
+                        </div>
+                      </div>
+                      <div className="shrink-0 px-(--v2-pad) pb-(--v2-pad)">
+                        <h3 className="text-card-title">{drink.name}</h3>
+                        <p className="text-card-meta mt-1 line-clamp-2">
+                          {drink.line}
+                        </p>
                       </div>
                     </div>
-                    <div className="shrink-0 px-(--v2-pad) pb-(--v2-pad)">
-                      <h3 className="text-card-title">{drink.name}</h3>
-                      <p className="text-card-meta mt-1 line-clamp-2">
-                        {drink.line}
-                      </p>
-                    </div>
-                  </div>
+                  )}
                 </li>
               )),
             )}
