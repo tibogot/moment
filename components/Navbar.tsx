@@ -165,6 +165,14 @@ const TRANSPARENT_NAV_PATHS: ReadonlySet<string> = new Set([
   // The previous home, kept at /v1: its hero is a photograph too.
   "/v1",
 ]);
+/**
+ * Pages whose hero gets the transparent bar whatever NAV_OVER_HERO says (1
+ * December 2026, a trial on the coffee page: white words over the photo,
+ * the cream sheet scrubbing in on the first scroll).
+ */
+const TRANSPARENT_NAV_TRIAL_PATHS: ReadonlySet<string> = new Set([
+  routes.coffee,
+]);
 /** Must match --breakpoint-nav in app/globals.css. */
 const NAV_MOBILE_MQ = "(width < 90rem)";
 
@@ -257,7 +265,9 @@ export function Navbar() {
   const barePathname = useBarePathname();
   const lenis = useLenis();
   const hasTransparentHero =
-    NAV_OVER_HERO === "transparent" && TRANSPARENT_NAV_PATHS.has(barePathname);
+    (NAV_OVER_HERO === "transparent" &&
+      TRANSPARENT_NAV_PATHS.has(barePathname)) ||
+    TRANSPARENT_NAV_TRIAL_PATHS.has(barePathname);
   const isMobileNav = useSyncExternalStore(
     subscribeMobileNav,
     getMobileNavSnapshot,
