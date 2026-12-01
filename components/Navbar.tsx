@@ -178,6 +178,8 @@ const TRANSPARENT_NAV_TRIAL_PATHS: ReadonlySet<string> = new Set([
   routes.events,
   // The Flip reveal's test page, as the home it is drawn for.
   "/v2/hero-flip",
+  // The home hero without its veil, for Ononto (1 December 2026).
+  "/v2/hero-sans-voile",
 ]);
 /** Must match --breakpoint-nav in app/globals.css. */
 const NAV_MOBILE_MQ = "(width < 90rem)";

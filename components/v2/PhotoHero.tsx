@@ -45,6 +45,8 @@ type PhotoHeroProps = {
    * white lines with the white words).
    */
   frame?: "sky" | "cream";
+  /** The dark veil under white type; off to compare (/v2/hero-sans-voile). */
+  veil?: boolean;
 };
 
 /**
@@ -70,6 +72,7 @@ export function PhotoHero({
   boxed = false,
   caption,
   frame,
+  veil = true,
 }: PhotoHeroProps) {
   const light = tone === "light" || boxed;
   const line = signature.replace(/\s+/g, " ").trim();
@@ -97,7 +100,7 @@ export function PhotoHero({
             setting): a light dark veil, a band under the navbar and a soft
             centre, so the type reads on a busy or bright photo.
             `?veil=off` in the address hides it, to compare (temporary). */}
-        {!light && (
+        {!light && veil && (
           <div
             aria-hidden
             className="hero-veil pointer-events-none absolute inset-0"
