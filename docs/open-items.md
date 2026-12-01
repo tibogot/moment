@@ -99,8 +99,10 @@ designer l'enverra plus tard, quand le site sera plus avancé.
       ne le demande pas (30 nov.) ; à faire au plus tard la veille du lancement.
 - [ ] Test réel des formulaires : la clé Resend est en place depuis le 1er déc.
       (`CONTACT_EMAIL_TO` = tiboguerydev@gmail.com pour les tests ; le jour J,
-      passer à info@moment-lab.be). Contact testé ; reste Événements, Comptoir
-      café, Collaborations et la newsletter.
+      passer à info@moment-lab.be). Les quatre formulaires et la newsletter
+      envoyés le 1er déc. (réponse « envoyé » du site) ; à confirmer à
+      réception. La newsletter part par e-mail tant que l'app n'a pas
+      `write_customers` (aucun client Shopify créé).
 - [ ] Commande test réelle, puis remboursée : livraison avec créneau, retrait,
       Bancontact, numéro de TVA.
 - [ ] Bascule sur le GitHub et le Vercel de Moment, environ une semaine avant.
