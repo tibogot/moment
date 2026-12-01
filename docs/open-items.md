@@ -17,7 +17,9 @@ par Ononto.
 
 ## 1. En attente de Moment
 
-Tout est dans le message final du 30 novembre (à envoyer par Ononto).
+Tout est dans le brouillon `docs/message-brouillon.md` (non versionné) : le message
+final du 30 novembre et les ajouts du 1er déc., **pas encore envoyé** — le
+designer l'enverra plus tard, quand le site sera plus avancé.
 
 - [ ] **Horaires** : brouillon 8 h – 17 h tous les jours dans le Studio, jamais
       publié (publié : 8 h – 16 h). Confirmer et cliquer sur Publier.
