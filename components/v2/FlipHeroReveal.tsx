@@ -1,0 +1,283 @@
+"use client";
+
+import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
+import type { StaticImageData } from "next/image";
+import { CdnImage as Image } from "@/components/CdnImage";
+import { CellGrid } from "@/components/v2/CellGrid";
+import { gsap } from "@/lib/gsap";
+import { loadFlip } from "@/lib/gsap/flip";
+import { cn } from "@/lib/utils";
+
+type Photo = string | StaticImageData;
+
+/** Cells drawn: 16 columns by 5 rows on desktop, 12 by 8 on a tablet, 4 by 6 on a phone. */
+const COLS = 16;
+const ROWS = 8;
+
+/**
+ * Where the small photos sit in the calendar, per breakpoint (grid lines
+ * count the margin column as 1, so the first cell is column 2).
+ */
+const PLACES = [
+  "col-[2/span_2] row-[1/span_2] md:col-[3/span_2] md:row-[1/span_2] lg:col-[3/span_2] lg:row-[1/span_2]",
+  "hidden md:block md:col-[5/span_3] md:row-[5/span_3] lg:col-[5/span_3] lg:row-[3/span_3]",
+  "col-[4/span_2] row-[5/span_2] md:col-[10/span_2] md:row-[1/span_2] lg:col-[12/span_2] lg:row-[1/span_2]",
+  "hidden md:block md:col-[10/span_3] md:row-[6/span_2] lg:col-[14/span_3] lg:row-[4/span_2]",
+] as const;
+
+/** The photo that becomes the hero: centred, 2 cells by 2 (3 on a tablet). */
+const MAIN_PLACE =
+  "col-[3/span_2] row-[3/span_2] md:col-[7/span_3] md:row-[2/span_3] lg:col-[9/span_2] lg:row-[2/span_2]";
+
+/**
+ * A reveal for the home hero, on a test page (1 December 2026, the
+ * designer's question: Flip for something impressive). The brand's grid is
+ * a calendar; the story told in three seconds:
+ *
+ *   1. the calendar draws itself — the cells appear on the cream
+ *   2. the moments fill it — five photographs open in cells of different
+ *      sizes, one after another
+ *   3. one moment takes the whole screen — Flip grows the centre photo from
+ *      its cell to the full hero (its real size changing, not a scale, so
+ *      the photo stays uncropped-looking all the way), the others fade, the
+ *      frame turns white, the veil comes, the words rise one by one
+ *
+ * Reduced motion: the end state at once. Replayed by remounting (the page's
+ * button changes the key).
+ */
+export function FlipHeroReveal({
+  main,
+  photos,
+  words,
+  signature,
+}: {
+  main: Photo;
+  /** Four small ones around it. */
+  photos: Photo[];
+  words: string[];
+  signature: string;
+}) {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section) return;
+      const q = gsap.utils.selector(section);
+      const mainEl = q("[data-main]")[0] as HTMLElement;
+      const reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      const toFull = () => {
+        mainEl.style.position = "absolute";
+        mainEl.style.inset = "0";
+        mainEl.style.gridColumn = "auto";
+        mainEl.style.gridRow = "auto";
+        mainEl.style.zIndex = "10";
+      };
+
+      if (reduce) {
+        toFull();
+        gsap.set(q("[data-cell], [data-small]"), { autoAlpha: 0 });
+        gsap.set(q("[data-veil], [data-white-frame]"), { autoAlpha: 1 });
+        gsap.set(q("[data-word], [data-sign]"), { yPercent: 0, autoAlpha: 1 });
+        return;
+      }
+
+      gsap.set(q("[data-cell]"), { autoAlpha: 0 });
+      gsap.set(q("[data-small], [data-main]"), {
+        clipPath: "inset(100% 0% 0% 0%)",
+      });
+      gsap.set(q("[data-veil], [data-white-frame]"), { autoAlpha: 0 });
+      gsap.set(q("[data-word]"), { yPercent: 110 });
+      gsap.set(q("[data-sign]"), { autoAlpha: 0, y: 12 });
+
+      let flipTween: gsap.core.Animation | null = null;
+      const tl = gsap.timeline({ delay: 0.2 });
+
+      // 1. The calendar draws itself, from the centre out.
+      tl.to(q("[data-cell]"), {
+        autoAlpha: 1,
+        duration: 0.5,
+        ease: "power1.out",
+        stagger: { each: 0.006, from: "center", grid: "auto" },
+      });
+
+      // 2. The moments open, one after another, the main one in the middle
+      //    of the run.
+      tl.to(
+        [
+          q("[data-small]")[0],
+          q("[data-small]")[1],
+          mainEl,
+          ...q("[data-small]").slice(2),
+        ],
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 0.8,
+          ease: "expo.out",
+          stagger: 0.12,
+        },
+        "-=0.15",
+      );
+
+      // 3. One moment takes the screen.
+      tl.add(() => {
+        loadFlip().then((Flip) => {
+          const state = Flip.getState(mainEl);
+          toFull();
+          flipTween = Flip.from(state, {
+            duration: 1.3,
+            ease: "expo.inOut",
+          });
+        });
+      }, "+=0.35");
+      tl.to(
+        q("[data-small]"),
+        { autoAlpha: 0, scale: 0.94, duration: 0.6, ease: "power2.in" },
+        "<",
+      );
+      tl.to(q("[data-cell]"), { autoAlpha: 0, duration: 0.6 }, "<+0.3");
+      tl.to(q("[data-veil]"), { autoAlpha: 1, duration: 0.8 }, "<+0.5");
+      tl.to(q("[data-white-frame]"), { autoAlpha: 1, duration: 0.6 }, "<");
+      tl.to(
+        q("[data-word]"),
+        { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.1 },
+        "<+0.2",
+      );
+      tl.to(
+        q("[data-sign]"),
+        { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" },
+        "-=0.4",
+      );
+
+      return () => {
+        tl.kill();
+        flipTween?.kill();
+      };
+    },
+    { scope: sectionRef },
+  );
+
+  const cells: { c: number; r: number; className: string }[] = [];
+  for (let r = 1; r <= ROWS; r++)
+    for (let c = 2; c <= COLS + 1; c++)
+      cells.push({
+        c,
+        r,
+        className: cn(
+          c > 5 && "hidden md:block",
+          c > 13 && "md:hidden lg:block",
+          r > 6 && "max-md:hidden",
+          r > 5 && "lg:hidden",
+        ),
+      });
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative w-full overflow-hidden bg-cream text-cream"
+      style={{
+        height: "calc(100svh - var(--announcement-h, 0px))",
+        paddingBlock: "var(--grid-band)",
+      }}
+    >
+      {/* The frame, sky on the cream; white once the photo is full. */}
+      <CellGrid lineClassName="bg-sky" cells={false} readout={false} />
+
+      {/* The calendar: its cells and the photographs in them. */}
+      <div
+        className="relative grid h-full [--hr:6] md:[--hr:8] lg:[--hr:5]"
+        style={{
+          gridTemplateColumns: "var(--s-grid-columns)",
+          gridTemplateRows: "repeat(var(--hr), 1fr)",
+          position: "static",
+        }}
+      >
+        {cells.map(({ c, r, className }) => (
+          <span
+            key={`${c}-${r}`}
+            data-cell
+            aria-hidden
+            className={cn("border-t border-l border-sky", className)}
+            style={{ gridColumn: c, gridRow: r }}
+          />
+        ))}
+
+        {photos.slice(0, PLACES.length).map((photo, index) => (
+          <div
+            key={index}
+            data-small
+            aria-hidden
+            className={cn(
+              "relative overflow-hidden p-(--v2-pad)",
+              PLACES[index],
+            )}
+          >
+            <div className="relative h-full w-full overflow-hidden">
+              <Image
+                src={photo}
+                alt=""
+                fill
+                sizes="20vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        ))}
+
+        <div data-main className={cn("relative overflow-hidden", MAIN_PLACE)}>
+          <Image
+            src={main}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+      </div>
+
+      {/* The veil, as the home's: a band under the navbar and a soft centre. */}
+      <div
+        data-veil
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-11"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0) 22%), radial-gradient(ellipse 70% 60% at 50% 50%, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.14) 70%, rgb(0 0 0 / 0.08))",
+        }}
+      />
+
+      <div
+        data-white-frame
+        className="pointer-events-none absolute inset-0 z-12"
+      >
+        <CellGrid lineClassName="bg-cream" cells={false} readout={false} />
+      </div>
+
+      {/* The words, one a line, each rising out of its own line. */}
+      <div className="pointer-events-none absolute inset-0 z-13 flex flex-col items-center justify-center text-center">
+        <p className="flex flex-col items-center">
+          {words.map((word) => (
+            <span key={word} className="block overflow-hidden">
+              <span data-word className="text-hero block">
+                {word}
+              </span>
+            </span>
+          ))}
+        </p>
+        {signature && (
+          <p
+            data-sign
+            className="text-label mt-[3svh]"
+          >
+            ( {signature} )
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
