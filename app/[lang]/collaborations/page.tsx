@@ -54,9 +54,10 @@ export default async function CollaborationsPage({
           <PageIntroContent
             title={dict.partner.title}
             lead={dict.partner.lead}
-            action={{ href: "#devenir-partenaire", label: dict.partner.intro }}
+            // No "Devenir partenaire" button since 1 December 2026: the form
+            // is right under the lead, the button only scrolled to it.
             // As the shop (30 November 2026): half the space above the title,
-            // the lead and its button on the left under it.
+            // the lead on the left under it.
             leadSide="left"
             top="tight"
           />
@@ -66,6 +67,10 @@ export default async function CollaborationsPage({
       <div id="devenir-partenaire" className="scroll-mt-(--grid-band)">
         <ContactForm
           variant="partner"
+          // As the contact page (1 December 2026): the heading across the
+          // grid, the steps in a row as the FAQ's, the form full width.
+          joined
+          stacked
           leadTimeDays={availability.leadTimeDays}
         />
       </div>
