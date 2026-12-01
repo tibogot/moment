@@ -1314,14 +1314,6 @@
       "realisationsRead": "Read the article",
       "articlesLabel": "Our stories",
       "articlesAll": "All the news",
-      "sampleNotes": [
-        "A standing dinner for a collection launch, served among the pieces.",
-        "Two days of seminar: breakfast, lunch and treats at every break.",
-        "A savoury and sweet buffet, with the flowers and the set-up.",
-        "Lunch boxes delivered at noon for a training day.",
-        "One long shared table, plated from start to finish.",
-        "An outdoor birthday brunch, from morning to afternoon."
-      ],
       "tableLabel": "Your table",
       "tableHeadline": "From savoury to sweet, down to the flowers",
       "tableItems": [
@@ -1341,7 +1333,13 @@
           "title": "Decoration and flowers",
           "body": "The presentation and the flowers: a table made to your taste, fitted to the venue and the number of guests."
         }
-      ]
+      ],
+      "realisationTemplate": {
+        "title": "Title of the event",
+        "line": "Town · month year",
+        "text": "A sentence or two about the event — to fill in in the Studio, under Réalisations.",
+        "photo": "Photo of the event"
+      }
     },
     "coffee": {
       "title": "Coffee cart",

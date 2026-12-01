@@ -25,8 +25,14 @@ export type RealisationCard = {
   place: string;
   /** ISO date, "2026-09-18". */
   date: string;
-  image: string | StaticImageData;
+  /** None on a template card: a sky block says where the photo goes. */
+  image?: string | StaticImageData;
   note?: string;
+  /**
+   * A template card (1 December 2026, the designer: the invented events read
+   * as real ones): its title and line written out, not composed from facts.
+   */
+  template?: { title: string; line: string; photo: string };
   /** A write-up in Actualités, in the language being read. */
   article?: { title: string; slug: string } | null;
 };
@@ -38,7 +44,9 @@ export function cardFromPastEvent(event: ResolvedPastEvent): RealisationCard {
     guests: event.guests,
     place: event.place,
     date: event.date,
-    image: urlFor(event.images[0]).width(900).auto("format").url(),
+    image: event.images[0]
+      ? urlFor(event.images[0]).width(900).auto("format").url()
+      : undefined,
     note: event.note,
     article: event.article,
   };
@@ -135,17 +143,23 @@ export function RealisationsCells({
                         : "aspect-4/3",
                     )}
                   >
-                    <Image
-                      src={card.image}
-                      alt=""
-                      fill
-                      sizes={
-                        featured
-                          ? "(max-width: 1440px) 90vw, 62vw"
-                          : "(max-width: 768px) 90vw, 25vw"
-                      }
-                      className="object-cover"
-                    />
+                    {card.image ? (
+                      <Image
+                        src={card.image}
+                        alt=""
+                        fill
+                        sizes={
+                          featured
+                            ? "(max-width: 1440px) 90vw, 62vw"
+                            : "(max-width: 768px) 90vw, 25vw"
+                        }
+                        className="object-cover"
+                      />
+                    ) : (
+                      <span className="text-label absolute inset-0 flex items-center justify-center bg-sky">
+                        {card.template?.photo}
+                      </span>
+                    )}
                   </div>
                   <div
                     className={cn(
@@ -155,14 +169,20 @@ export function RealisationsCells({
                     )}
                   >
                     <p className="text-label text-black/50">
-                      {card.place}
-                      <span aria-hidden="true"> · </span>
-                      <time dateTime={card.date}>
-                        {formatMonthYear(locale, card.date)}
-                      </time>
+                      {card.template ? (
+                        card.template.line
+                      ) : (
+                        <>
+                          {card.place}
+                          <span aria-hidden="true"> · </span>
+                          <time dateTime={card.date}>
+                            {formatMonthYear(locale, card.date)}
+                          </time>
+                        </>
+                      )}
                     </p>
                     <h3 className={featured ? "text-title" : "text-heading"}>
-                      {occasions[card.occasion]}
+                      {card.template?.title ?? occasions[card.occasion]}
                     </h3>
                     {card.note && (
                       <p

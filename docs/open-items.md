@@ -104,11 +104,8 @@ designer l'enverra plus tard, quand le site sera plus avancé.
       Bancontact, numéro de TVA.
 - [ ] **Transfert** vers le GitHub et le Vercel de Moment, au plus tôt
       (avant le lancement) : `docs/handover-runbook.md`.
-- [ ] **Réalisations d'exemple** (page Événements, 1er déc.) : six cartes
-      inventées (photos de banque, aucun client nommé) pour dessiner la
-      section. Elles disparaissent dès la première vraie Réalisation du
-      Studio ; sinon, `SAMPLE_REALISATIONS = false` dans
-      `app/[lang]/events/page.tsx` avant la mise en ligne.
+- [x] Réalisations d'exemple remplacées par des cartes modèles (1er déc.) :
+      jamais sur le vrai domaine (`siteIsIndexable`), plus rien à éteindre.
 - [ ] Le jour J : `docs/launch-runbook.md`.
 - [ ] Facultatif : Rond Carré déclaré comme `designer` dans les données
       structurées (le crédit en bas de page est fait).

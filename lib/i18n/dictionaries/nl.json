@@ -1315,14 +1315,6 @@
       "realisationsRead": "Lees het artikel",
       "articlesLabel": "Onze verhalen",
       "articlesAll": "Alle nieuws",
-      "sampleNotes": [
-        "Een walking dinner voor de lancering van een collectie, staand tussen de stukken.",
-        "Twee seminariedagen: ontbijt, lunch en lekkere pauzes.",
-        "Een hartig en zoet buffet, met bloemen en opstelling.",
-        "Lunchboxen 's middags geleverd voor een opleidingsdag.",
-        "Eén lange gedeelde tafel, van begin tot eind op het bord geserveerd.",
-        "Een verjaardagsbrunch in openlucht, van de ochtend tot de namiddag."
-      ],
       "tableLabel": "Uw tafel",
       "tableHeadline": "Van hartig tot zoet, tot en met de bloemen",
       "tableItems": [
@@ -1342,7 +1334,13 @@
           "title": "Decoratie en bloemen",
           "body": "De presentatie en de bloemen: een tafel naar uw smaak, afgestemd op de locatie en het aantal gasten."
         }
-      ]
+      ],
+      "realisationTemplate": {
+        "title": "Titel van de realisatie",
+        "line": "Gemeente · maand jaar",
+        "text": "Een of twee zinnen over het evenement — in te vullen in de Studio, rubriek Realisaties.",
+        "photo": "Foto van het evenement"
+      }
     },
     "coffee": {
       "title": "Koffiebar",

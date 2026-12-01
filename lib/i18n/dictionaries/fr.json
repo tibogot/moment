@@ -1315,14 +1315,6 @@
       "realisationsRead": "Lire l'article",
       "articlesLabel": "Nos récits",
       "articlesAll": "Toutes les actualités",
-      "sampleNotes": [
-        "Un cocktail dînatoire pour le lancement d'une collection, servi debout entre les pièces.",
-        "Deux jours de séminaire : petit-déjeuner, lunch et pauses gourmandes.",
-        "Un buffet salé et sucré, avec les fleurs et la mise en place.",
-        "Des lunch boxes livrées à midi pour une journée de formation.",
-        "Une grande table partagée, servie à l'assiette du début à la fin.",
-        "Un brunch d'anniversaire en plein air, du matin à l'après-midi."
-      ],
       "tableLabel": "Votre table",
       "tableHeadline": "Du salé au sucré, jusqu'aux fleurs",
       "tableItems": [
@@ -1342,7 +1334,13 @@
           "title": "Décoration et fleurs",
           "body": "La présentation et les fleurs : une table à votre image, adaptée au lieu et au nombre d'invités."
         }
-      ]
+      ],
+      "realisationTemplate": {
+        "title": "Titre de la réalisation",
+        "line": "Commune · mois année",
+        "text": "Une ou deux phrases sur l'événement — à remplir dans le Studio, rubrique Réalisations.",
+        "photo": "Photo de l'événement"
+      }
     },
     "coffee": {
       "title": "Comptoir café",

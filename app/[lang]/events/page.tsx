@@ -23,72 +23,32 @@ import { localizedMetadata } from "@/lib/seo";
 import { getEventsPageImages, getPastEvents } from "@/lib/sanity/queries";
 import { heroPhotoUrl } from "@/lib/sanity/image";
 import { getDeliveryAvailability } from "@/lib/shopify/delivery";
-import receptionImage from "@/public/images/anita-austvika.jpg";
-import launchImage from "@/public/images/kateryna-hliznitsova.jpg";
-import seminarImage from "@/public/images/maximilian-brol-2WgI7YN7C5A-unsplash.jpg";
-import dinnerImage from "@/public/images/svitlana.jpg";
-import partyImage from "@/public/images/nicole-herrero.jpg";
-import lunchImage from "@/public/images/william-king.jpg";
+import { siteIsIndexable } from "@/lib/site";
 
 /**
- * Sample Réalisations, to draw the section while the Studio has none (1
- * December 2026, the designer). Shown ONLY while the Studio has no event, and
- * only while this is true: the first real Réalisation replaces them all.
- * Invented (stock photos, no client named): set to false before launch —
- * docs/open-items.md.
+ * Template cards, to draw the section while the Studio has no Réalisation
+ * (1 December 2026, the designer: the invented events with stock photos were
+ * taken for real ones). Each says what goes where — a sky block for the
+ * photo, "Titre de la réalisation", "Commune · mois année" — so nobody reads
+ * them as events, and Moment sees what to fill in. Never on the real domain
+ * (siteIsIndexable), and gone with the first real Réalisation.
  */
-const SAMPLE_REALISATIONS = true;
-
-const SAMPLES: RealisationCard[] = [
-  {
-    id: "s1",
-    occasion: "launch",
-    guests: 80,
-    place: "Ixelles",
-    date: "2026-09-18",
-    image: launchImage,
-  },
-  {
-    id: "s2",
-    occasion: "seminar",
-    guests: 45,
-    place: "Bruxelles",
-    date: "2026-06-12",
-    image: seminarImage,
-  },
-  {
-    id: "s3",
+function templateCards(t: {
+  title: string;
+  line: string;
+  text: string;
+  photo: string;
+}): RealisationCard[] {
+  return Array.from({ length: 4 }, (_, i) => ({
+    id: `template-${i}`,
     occasion: "reception",
-    guests: 120,
-    place: "Saint-Gilles",
-    date: "2026-05-22",
-    image: receptionImage,
-  },
-  {
-    id: "s4",
-    occasion: "businessLunch",
-    guests: 30,
-    place: "Etterbeek",
-    date: "2026-04-09",
-    image: lunchImage,
-  },
-  {
-    id: "s5",
-    occasion: "privateDinner",
-    guests: 16,
-    place: "Uccle",
-    date: "2026-03-14",
-    image: dinnerImage,
-  },
-  {
-    id: "s6",
-    occasion: "celebration",
-    guests: 60,
-    place: "Forest",
-    date: "2026-02-28",
-    image: partyImage,
-  },
-];
+    guests: 0,
+    place: "",
+    date: "2026-01-01",
+    note: t.text,
+    template: { title: t.title, line: t.line, photo: t.photo },
+  }));
+}
 
 export const generateMetadata = localizedMetadata("events", {
   path: routes.events,
@@ -162,12 +122,9 @@ export default async function EventsPage({
               ? pastEvents.map((event) =>
                   cardFromPastEvent(resolvePastEvent(event, locale)),
                 )
-              : SAMPLE_REALISATIONS
-                ? SAMPLES.map((card, index) => ({
-                    ...card,
-                    note: intro.sampleNotes[index],
-                  }))
-                : []
+              : siteIsIndexable
+                ? []
+                : templateCards(intro.realisationTemplate)
           }
           occasions={dict.eventOccasions}
           label={intro.realisationsLabel}
