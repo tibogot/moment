@@ -5,6 +5,7 @@ import { useRef } from "react";
 import type { StaticImageData } from "next/image";
 import { CdnImage as Image } from "@/components/CdnImage";
 import { CellGrid } from "@/components/v2/CellGrid";
+import { VeilToggle } from "@/components/v2/VeilToggle";
 import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
@@ -301,6 +302,8 @@ export function FlipHeroReveal({
         paddingBlock: "var(--grid-band)",
       }}
     >
+      <VeilToggle />
+
       {/* The frame, sky on the cream; white once the photo is full. */}
       <CellGrid lineClassName="bg-sky" cells={false} readout={false} />
 
@@ -373,7 +376,8 @@ export function FlipHeroReveal({
       <div
         data-veil
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-11"
+        // .hero-veil: hidden with ?veil=off, to compare (VeilToggle).
+        className="hero-veil pointer-events-none absolute inset-0 z-11"
         style={{
           background:
             "linear-gradient(to bottom, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0) 22%), radial-gradient(ellipse 70% 60% at 50% 50%, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.14) 70%, rgb(0 0 0 / 0.08))",
