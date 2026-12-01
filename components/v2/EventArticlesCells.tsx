@@ -6,8 +6,8 @@ import type { Locale } from "@/lib/i18n/config";
 import type { ArticleListItem } from "@/lib/news-samples";
 import { routes } from "@/lib/routes";
 
-/** How many articles the row shows at most: one row of four cells each. */
-const MAX = 4;
+/** One row: three on desktop, two on a tablet, one on a phone. */
+const MAX = 3;
 
 /**
  * Articles about events, from Actualités (1 December 2026, the events page,
@@ -31,8 +31,8 @@ type EventArticlesCellsProps = {
 
 /**
  * The row: a label and a link to all the news, then the Actualités cards
- * (NewsArticleCard), 4 cells wide and a padding apart as the Réalisations
- * above. Nothing at all with no article.
+ * (NewsArticleCard), one row sharing the width, a padding apart, as the
+ * Réalisations above. Nothing at all with no article.
  */
 export function EventArticlesCells({
   locale,
@@ -73,11 +73,11 @@ export function EventArticlesCells({
             </span>
           </Link>
         </div>
-        <ul className="col-[2/span_4] grid min-w-0 grid-cols-1 gap-y-[6svh] md:col-[2/span_12] md:grid-cols-12 lg:col-[2/span_16] lg:grid-cols-16">
+        <ul className="col-[2/span_4] grid min-w-0 grid-cols-1 gap-y-[6svh] md:col-[2/span_12] md:grid-cols-2 lg:col-[2/span_16] lg:grid-cols-3">
           {articles.slice(0, MAX).map((article) => (
             <li
               key={article._id}
-              className="min-w-0 px-(--v2-pad) md:col-span-5 md:even:col-start-8 lg:col-span-4 lg:even:col-start-auto lg:[&:nth-child(3n+1)]:col-start-1 lg:[&:nth-child(3n+2)]:col-start-7 lg:[&:nth-child(3n)]:col-start-13"
+              className="min-w-0 px-(--v2-pad) max-lg:[&:nth-child(3)]:hidden max-md:[&:nth-child(2)]:hidden"
             >
               <NewsArticleCard
                 article={article}

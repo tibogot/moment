@@ -14,6 +14,9 @@ import { routes } from "@/lib/routes";
 import { urlFor } from "@/lib/sanity/image";
 import { cn } from "@/lib/utils";
 
+/** The large one, then one row of three at most. */
+const MAX = 4;
+
 /** What a card needs: the Studio's events, or the design's samples. */
 export type RealisationCard = {
   id: string;
@@ -59,10 +62,9 @@ type RealisationsCellsProps = {
  * headcount left the cards, and the header's "de 16 à 120 personnes" with
  * it).
  *
- * The first (the latest, or a pinned one) large, its text beside it; the
- * others three a row on desktop, 4 cells each with two cells between them
- * (1–4, 7–10, 13–16); two on a tablet (1–5, 8–12); one on a phone. Nothing
- * at all with no cards.
+ * A preview: the first (the latest, or a pinned one) large, its text beside
+ * it, then one row of three on desktop (two on a tablet, one on a phone).
+ * Nothing at all with no cards.
  */
 export function RealisationsCells({
   locale,
@@ -97,30 +99,24 @@ export function RealisationsCells({
           </p>
         </div>
 
-        {/* The latest (or pinned) one large: its photo across cells 1–10,
-            its text beside it on 12–16, at the foot (1 December 2026, the
-            designer). The others three a row, 4 cells each with two between
-            them (1–4, 7–10, 13–16); two on a tablet (1–5, 8–12). */}
-        <ul className="col-[2/span_4] grid min-w-0 grid-cols-1 gap-y-[6svh] md:col-[2/span_12] md:grid-cols-12 lg:col-[2/span_16] lg:grid-cols-16">
-          {cards.map((card, index) => {
+        {/* A preview, not the archive (1 December 2026): the latest (or
+            pinned) one large — its photo across cells 1–10, its text beside
+            it on 12–16, at the foot — then one row: three on desktop, two
+            on a tablet, one on a phone. The row's cards share the width, a
+            padding apart (two empty cells between them read as too much). */}
+        <ul className="col-[2/span_4] grid min-w-0 grid-cols-1 gap-y-[6svh] md:col-[2/span_12] md:grid-cols-2 lg:col-[2/span_16] lg:grid-cols-3">
+          {cards.slice(0, MAX).map((card, index) => {
             const featured = index === 0;
-            const place = (index - 1) % 3;
             return (
               <li
                 key={card.id}
                 className={
                   featured
-                    ? "min-w-0 md:col-span-12 md:grid md:grid-cols-subgrid lg:col-span-16"
+                    ? "col-span-full min-w-0 md:grid md:grid-cols-12 lg:grid-cols-16"
                     : cn(
-                        "min-w-0 px-(--v2-pad) md:col-span-5 lg:col-span-4",
-                        (index - 1) % 2 === 0
-                          ? "md:col-start-1"
-                          : "md:col-start-8",
-                        place === 0
-                          ? "lg:col-start-1"
-                          : place === 1
-                            ? "lg:col-start-7"
-                            : "lg:col-start-13",
+                        "min-w-0 px-(--v2-pad)",
+                        index === 2 && "max-md:hidden",
+                        index === 3 && "max-lg:hidden",
                       )
                 }
               >
