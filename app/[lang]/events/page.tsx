@@ -100,8 +100,8 @@ export const generateMetadata = localizedMetadata("events", {
  *   hero          the Studio's first photo full screen, a title and a line
  *                 at its foot; the title is the page's h1
  *   text          the owners' own paragraph (their PDF), as the home's intro
- *   réalisations  the events already catered, from the Studio, as a
- *                 carousel — sample cards while there are none (below)
+ *   réalisations  the events already catered, from the Studio, as the
+ *                 Actualités cards — sample cards while there are none
  *   band          where they go (all of Belgium) and the coffee counter
  *   form          the quote form the owners asked for, in the contact
  *                 page's layout, with its notice
@@ -155,8 +155,7 @@ export default async function EventsPage({
           occasions={dict.eventOccasions}
           label={intro.realisationsLabel}
           heading={intro.realisationsHeading}
-          prevLabel={intro.realisationsPrev}
-          nextLabel={intro.realisationsNext}
+          readLabel={intro.realisationsRead}
         />
         <NoteLinkCells
           note={{ label: intro.areaLabel, text: intro.areaText }}
