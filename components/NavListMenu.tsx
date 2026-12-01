@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import type { StaticImageData } from "next/image";
 import { CdnImage as Image } from "@/components/CdnImage";
 import { LocaleLink as Link } from "@/components/LocaleLink";
@@ -28,14 +28,17 @@ export type NavListItem = {
   children?: { label: string; href: string }[];
 };
 
-/** Rows of cells the panel takes: four (~430px at 1440). */
-const ROWS = 4;
+/** Rows of cells the panel takes: three (~325px at 1440). */
+const ROWS = 3;
 
 /**
  * The navbar's menus as one template (30 November 2026, behind Navbar's
  * NAV_MENUS switch; ShopNavMenu and AboutNavMenu are the other setting).
  *
- *   left   the links large (text-heading), one a row, each row filled sky
+ *   left   the links in the cards' title style (text-card-title, ~22px at
+ *          1440 — 1 December 2026: at text-heading, ~34px, the children
+ *          outweighed the bar's 12px they sit under), one a row, each row
+ *          filled sky
  *          on hover — cells 1–8; a family's sub-categories small at the
  *          row's right end
  *   right  one photograph, cells 10–16, that follows the hovered link
@@ -62,7 +65,16 @@ export function NavListMenu({
   const photo = items.find((item) => item.key === hovered)?.photo ?? rest;
 
   return (
-    <div className="v2" onMouseLeave={() => setHovered(null)}>
+    <div
+      className="v2"
+      // The carousels' card title size (ProductCarouselCells).
+      style={
+        {
+          "--card-title": "max(19px, calc(var(--s-cell-h) * 0.2))",
+        } as CSSProperties
+      }
+      onMouseLeave={() => setHovered(null)}
+    >
       <section className="relative border-b border-sky bg-cream">
         <CellGrid
           lineClassName="bg-sky"
@@ -82,7 +94,7 @@ export function NavListMenu({
           <nav
             aria-label={label}
             data-grid-hole
-            className="col-[2/span_8] row-[1/span_4] flex min-w-0 flex-col justify-start"
+            className="col-[2/span_8] row-[1/span_3] flex min-w-0 flex-col justify-start"
           >
             <ul>
               {items.map((item) => (
@@ -90,12 +102,12 @@ export function NavListMenu({
                   key={item.key}
                   onMouseEnter={() => setHovered(item.key)}
                   onFocus={() => setHovered(item.key)}
-                  className="flex items-baseline justify-between gap-6 border-b border-sky px-(--v2-pad) py-[0.9svh] transition-colors duration-300 hover:bg-sky focus-within:bg-sky"
+                  className="flex items-baseline justify-between gap-6 border-b border-sky px-(--v2-pad) py-[1svh] transition-colors duration-300 hover:bg-sky focus-within:bg-sky"
                 >
                   <Link
                     href={item.href}
                     onClick={onNavigate}
-                    className="text-heading min-w-0 truncate"
+                    className="text-card-title min-w-0 truncate"
                   >
                     {item.label}
                   </Link>
@@ -123,7 +135,7 @@ export function NavListMenu({
           <div
             aria-hidden
             data-grid-hole
-            className="col-[11/span_7] row-[1/span_4] min-w-0 p-(--v2-pad)"
+            className="col-[11/span_7] row-[1/span_3] min-w-0 p-(--v2-pad)"
           >
             <div className="relative h-full overflow-hidden">
               <Image
