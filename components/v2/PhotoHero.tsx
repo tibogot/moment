@@ -39,6 +39,12 @@ type PhotoHeroProps = {
    * the coffee page's hero).
    */
   caption?: { title: string; text: string };
+  /**
+   * The frame's lines on this hero, over HERO_FRAME: "cream" with the
+   * transparent bar over it (1 December 2026, the coffee page's trial —
+   * white lines with the white words).
+   */
+  frame?: "sky" | "cream";
 };
 
 /**
@@ -63,6 +69,7 @@ export function PhotoHero({
   tone = "dark",
   boxed = false,
   caption,
+  frame,
 }: PhotoHeroProps) {
   const light = tone === "light" || boxed;
   const line = signature.replace(/\s+/g, " ").trim();
@@ -115,7 +122,15 @@ export function PhotoHero({
           the earlier choice — cream over a dark photo, sky over a light
           one — which goes with the transparent bar. */}
       <CellGrid
-        lineClassName={HERO_FRAME === "sky" || light ? "bg-sky" : "bg-cream"}
+        lineClassName={
+          frame
+            ? frame === "cream"
+              ? "bg-cream"
+              : "bg-sky"
+            : HERO_FRAME === "sky" || light
+              ? "bg-sky"
+              : "bg-cream"
+        }
         cells={false}
         readout={false}
       />

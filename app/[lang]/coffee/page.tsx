@@ -84,6 +84,9 @@ export default async function CoffeePage({
           image={photo(images.first, "/images/moment-coffee-counter.jpg", 2400)}
           // White type (1 December 2026), over a shade rising from the foot.
           tone="dark"
+          // White lines with the transparent bar's white words (Navbar's
+          // TRANSPARENT_NAV_TRIAL_PATHS), 1 December 2026.
+          frame="cream"
           caption={{
             title: dict.pageIntro.coffee.heroTitle,
             text: dict.pageIntro.coffee.heroText,
