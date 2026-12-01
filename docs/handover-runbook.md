@@ -16,19 +16,33 @@ d'invitations à accepter.
 
 ---
 
-## 0. Avant de commencer
+## 0. Déjà réglé — ne pas redemander
 
-- [ ] **(Sofiane)** L'équipe Vercel **« Moment lab »** est en **Pro** (une
-      équipe Vercel est payante ; l'essai s'est terminé le 11 novembre). Un
-      site commercial ne peut pas être hébergé sur un compte Hobby gratuit.
-      À vérifier : vercel.com → Moment lab → Settings → Billing.
-- [ ] **(toi)** Tu es bien membre de l'équipe « Moment lab » (oui depuis le
-      9 novembre ; rôle *Member* suffit pour créer le projet, *Owner* pour la
-      facturation).
-- [ ] **(Claude)** `main` est poussé, le site de test est à jour et vert.
-- [ ] Rien de secret dans l'historique du dépôt : vérifié le 1er décembre
-      (`.env*` est ignoré, seul `.env.example` est suivi ; `DEVIS.md` et les
-      notes pour Rond Carré n'ont jamais été commités).
+Tenu à jour ici : ce qui est acquis, pour ne plus le reposer.
+
+- [x] **Vercel** : l'équipe **« Moment lab »** est en **Pro** (confirmé par
+      Thibault). Thibault (tiboguerydev) en est membre depuis le 9 novembre.
+      Elle n'a encore aucun projet.
+- [x] **GitHub** : le compte de Moment est **`sofiane-moment`** ; le dépôt
+      est aujourd'hui `tibogot/moment` (compte GitHub de Thibault : `tibogot`).
+- [x] **Sanity** : projet `msn9ulmx`, déjà dans l'organisation de Moment
+      depuis le 9 novembre ; membres administrateurs : Thibault, Sofiane
+      (info@moment-lab.be), Rond Carré (hello@rondcarrestudio.com). Rien à
+      transférer.
+- [x] **Shopify** : boutique de Moment (`hhfesf-40`), accès collaborateur de
+      Thibault ; l'app « Site moment » est celle de Moment. Rien à transférer.
+- [x] **Resend** : équipe « moment-lab », domaine moment-lab.be vérifié, clé
+      créée le 1er décembre, formulaires testés et reçus.
+- [x] **Geoapify** : projet « moment » de Moment, clés déjà en place.
+- [x] **Combell** (DNS) : accès donné à Thibault ; utile seulement au
+      lancement.
+- [x] Rien de secret dans l'historique du dépôt (vérifié le 1er décembre :
+      `.env*` ignoré, seul `.env.example` suivi ; `DEVIS.md` et les notes
+      pour Rond Carré jamais commités).
+
+Il ne reste donc, avant de commencer, qu'à **prévenir Sofiane** qu'il va
+recevoir deux e-mails à accepter : le transfert GitHub (étape 1) et, si on
+passe par son compte, l'installation de l'app Vercel sur GitHub (étape 2).
 
 ## 1. GitHub : le dépôt chez Moment
 
