@@ -6,8 +6,8 @@ date (et le commit s'il y en a un), puis disparaît à la mise à jour suivante.
 Avant d'écrire à Moment ou à Ononto, on part d'ici, et on vérifie dans le code
 ou dans Shopify qu'un point est vraiment encore ouvert.
 
-Mise à jour : **1er décembre 2026**. L'ancienne version (5 novembre) est dans
-l'historique git.
+Mise à jour : **2 décembre 2026**. L'ancienne version est dans l'historique
+git.
 
 Rappel du cadre : Rond Carré Studio commande le site pour son client Moment
 (MOMENT LAB SRL). Pas de contrat de maintenance. Les messages au client passent
@@ -17,65 +17,30 @@ par Ononto.
 
 ## 1. En attente de Moment
 
-Tout est dans le brouillon `docs/message-brouillon.md` (non versionné) : le message
-final du 30 novembre et les ajouts du 1er déc., **pas encore envoyé** — le
-designer l'enverra plus tard, quand le site sera plus avancé.
+Message **envoyé le 2 déc.** (via Ononto ; texte dans `docs/message-brouillon.md`,
+non versionné). Il leur demande aussi de relire allergènes, régimes et
+ingrédients avec une IA (Sidekick, ChatGPT, Claude) : on ne leur envoie plus de
+liste d'erreurs, on ajuste après.
 
-- [ ] **Horaires** : brouillon 8 h – 17 h tous les jours dans le Studio, jamais
-      publié (publié : 8 h – 16 h). Confirmer et cliquer sur Publier.
 - [ ] **Newsletter** : ajouter `read_customers,write_customers` à l'app
-      « Site moment » (Dev Dashboard de Moment), puis accepter dans l'admin.
-      Ensuite : nous testons une inscription et supprimons le client test.
-      Le code est prêt (dbcbc0f) ; d'ici là, les inscriptions arrivent par e-mail.
+      « Site moment », puis accepter dans l'admin. Ensuite : nous testons une
+      inscription et supprimons le client test. Le code est prêt (dbcbc0f) ;
+      d'ici là, les inscriptions arrivent par e-mail.
 - [ ] **Annulation** (24 h / 12 h / 50 %) : confirmation écrite du texte légal.
 - [ ] **Mentions légales** : division néerlandophone du RPM Bruxelles, à faire
       confirmer par leur comptable.
-- [ ] **Produits** :
-  - photos du Mackerel Toast et du Radish toast. **Cachés du site depuis le
-    30 nov.** (fac0ee9 : tout produit sans photo est caché, pour la
-    conférence de Rond Carré du 2 déc.). Le 1er déc., vérifier dans Shopify
-    si Moment a ajouté les photos : ils reviennent alors tout seuls. Sinon,
-    après la conférence, décider : les remontrer sans photo, ou les laisser
-    cachés jusqu'aux photos ;
-  - Yoghurt Bowl : une deuxième option (yaourt grec) avec son prix ;
-  - Avocado toast aussi en Lunch ?
-  - allergènes à vérifier : ROA (amande), Banana bread (avoine et tag sans
-    gluten, champ Régimes), Granola (pécan), Green Orzo (crème, moutarde),
-    Matcha Latte (soja), Cookie noisettes (noix), Mackerel Toast (sans gluten
-    comme le Radish ?) ;
-  - Accroches manquantes ou qui répètent le nom ; ingrédients manquants ;
-    Boules d'énergie (phrase dans Ingrédients) ; `retrait-veille` sur Cookie
-    miso, Pain bio, Matcha.
-- [ ] **Après leurs corrections** : retraduire en NL/EN les textes modifiés.
-- [ ] **Photos qui manquent au site** (ajouté le 1er déc., au message final) :
-      aujourd'hui toutes les photos d'ambiance sont des photos de banque, pas
-      Moment. Demander d'abord à Ononto ce que Rond Carré a déjà (ils tiennent
-      les photos de la marque), sinon proposer une demi-journée de prises de
-      vue (l'atelier + un vrai événement). Par priorité :
-  - la cuisine à Forest : l'équipe qui cuisine, les mains, le dressage ;
-  - l'équipe / les fondateurs (au moins un portrait) — la page À propos
-    l'attend (`SHOW_ABOUT_PHOTOS`) ;
-  - le lieu : la façade ou l'intérieur de l'atelier, le comptoir de retrait ;
-  - de vrais événements : un buffet installé, le comptoir café en service
-    (avec du monde), un lunch d'entreprise livré ;
-  - la livraison : les boîtes à l'arrivée, le vélo ou la camionnette.
-- [ ] **Comptoir café** (au message final) : ce qu'ils apportent vraiment à un
-      événement (boissons, pâtisseries, pour combien de personnes). La page
-      montre pour l'instant leurs produits Shopify (Café Latte, Matcha Latte,
-      Desserts & Sweets), sans prix ni lien.
-- [ ] **Comptoir café, détails pratiques** (au message final) : ce qui est
-      compris, durée d'un service, besoins sur place (électricité, eau,
-      place).
-- [ ] **Événements** (au message final) : les photos de tables et de buffet
-      qu'ils avaient promises ; « 20 à 200 invités, lancements, dîners
-      assis » toujours vrai ?
-- [ ] **Fournisseurs** (au message final) : noms des boulangeries ; accord
-      pour nommer MOK Coffee, Matcha Mates (et les boulangeries) sur le site.
-- [ ] **Chiffres pratiques** (au message final) : combien de personnes ils
-      peuvent servir, minimum de commande pour un événement.
-- [ ] **Avis clients** : quelques phrases de vrais clients (entreprises,
-      événements), avec leur accord, quand ils en ont — la section reste
-      cachée d'ici là.
+- [ ] **Produits** : Yoghurt Bowl (2e option yaourt grec) ; Avocado toast en
+      Lunch ? ; `retrait-veille` sur Cookie miso, Pain bio, Matcha, Cinnamon
+      roll cookie ; noms en anglais ou en français ?
+- [ ] **Comptoir café** : la page montre Café Latte, Matcha Latte et les
+      Desserts & Sweets. Est-ce bien ce qu'ils servent au comptoir ?
+- [ ] **Photos** : cuisine à Forest, équipe (portrait — À propos attend
+      `SHOW_ABOUT_PHOTOS`), vrais événements (buffet, comptoir en service),
+      livraison. Toutes les photos d'ambiance sont encore des photos de banque.
+- [ ] **Avis clients** : quelques phrases des clients de leurs événements, avec
+      leur accord — la section reste cachée d'ici là.
+- [ ] **Quand ils modifient des textes FR** : rien à promettre (pas de
+      maintenance) ; on retraduit seulement ce qu'on voit avant la remise.
 
 ## 2. En attente d'Ononto
 
@@ -136,13 +101,17 @@ designer l'enverra plus tard, quand le site sera plus avancé.
   Mobile : formes simples sur 4 colonnes. Où : À propos d'abord, ou une
   page à part. À faire quand les vraies photos arrivent (avec des photos de
   banque, elle ferait faux). Changement Studio → `npx sanity deploy`.
-- Page Comptoir café (1er déc.) : trois essais l'un sous l'autre pour les
-  produits du comptoir — carrousel (cartes crème), défilant (cartes bleues),
-  défilant photos seules. Le designer choisit, on retire les deux autres.
+- Page Comptoir café : le défilant photos seules est choisi (1er déc.) ; les
+  deux autres essais sont en commentaire dans la page, à supprimer un jour.
 
 ---
 
 ## Fait récemment
+
+- 2 déc. : message à Moment envoyé (via Ononto). Corrigé nous-mêmes dans
+  Shopify : tags des 5 nouveaux produits, 22 accroches tirées de leurs
+  ingrédients + ingrédients des Boules d'énergie (fr/nl/en) ; canaux limités à
+  « Site Moment » (par le designer) ; horaires 8 h – 17 h publiés dans le Studio.
 
 - 1er déc. : clé Resend en production ; les cinq formulaires (Contact,
   Événements, Comptoir café, Collaborations, newsletter) testés et reçus.
