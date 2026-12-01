@@ -6,7 +6,6 @@ import type { StaticImageData } from "next/image";
 import { CdnImage as Image } from "@/components/CdnImage";
 import { CellGrid } from "@/components/v2/CellGrid";
 import { gsap } from "@/lib/gsap";
-import { loadFlip } from "@/lib/gsap/flip";
 import { cn } from "@/lib/utils";
 
 type Photo = string | StaticImageData;
@@ -30,31 +29,38 @@ const PLACES = [
 const MAIN_PLACE =
   "col-[3/span_2] row-[3/span_2] md:col-[7/span_3] md:row-[2/span_3] lg:col-[9/span_2] lg:row-[2/span_2]";
 
-/**
- * A reveal for the home hero, on a test page (1 December 2026, the
- * designer's question: Flip for something impressive). The brand's grid is
- * a calendar; the story told in three seconds:
- *
- *   1. the calendar draws itself — the cells appear on the cream
- *   2. the moments fill it — five photographs open in cells of different
- *      sizes, one after another
- *   3. one moment takes the whole screen — Flip grows the centre photo from
- *      its cell to the full hero (its real size changing, not a scale, so
- *      the photo stays uncropped-looking all the way), the others fade, the
- *      frame turns white, the veil comes, the words rise one by one
- *
- * The photo never changes size while it grows (1 December 2026: resized on
- * every frame, its crop was recomputed and it shook): it is laid out at the
- * full hero's size from the start, inside a frame that Flip grows, and only
- * a uniform scale — on the compositor — keeps it covering that frame.
- *
- * Reduced motion: the end state at once. Replayed by remounting (the test
- * page's button changes the key).
- */
 /** sessionStorage key, and the class the layout's guard puts on <html>. */
 const PLAYED_KEY = "moment-hero-played";
 const PLAYED_CLASS = "hero-played";
 
+type Rect = { top: number; left: number; width: number; height: number };
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/**
+ * The home hero's reveal (1 December 2026, the designer's question: Flip for
+ * something impressive). The brand's grid is a calendar; the story told in
+ * three seconds:
+ *
+ *   1. the calendar draws itself — the cells appear on the cream
+ *   2. the moments fill it — five photographs open in cells of different
+ *      sizes, one after another
+ *   3. one moment takes the whole screen — the centre photo grows from its
+ *      cell to the full hero, the others fade, the frame turns white, the
+ *      veil comes, the words rise one by one, the bar comes last
+ *
+ * How the growth is drawn, without a single layout change (1 December 2026:
+ * resizing the photo, then its frame, made it shake — each frame the
+ * browser rounded the box to the pixel): the main photo is a full-hero layer
+ * from the start; a clip-path cuts the visible window — its cell, inset by
+ * the padding, then the whole hero — and the photo inside is moved and
+ * scaled by transform to cover that window. Window and photo are computed
+ * from the same rectangle each frame, so they cannot drift (the technique
+ * GreenSock's forum gives for a picture that shakes as it grows).
+ *
+ * Reduced motion: the end state at once. On the home (`once`) it plays on
+ * the first visit of the session; afterwards the hero as it ends.
+ */
 export function FlipHeroReveal({
   main,
   photos,
@@ -68,9 +74,9 @@ export function FlipHeroReveal({
   words: string[];
   signature: string;
   /**
-   * The home (1 December 2026): played on the first visit of the session
-   * only; afterwards the hero is shown as it ends, from the first paint (the
-   * layout's guard sets `hero-played` on <html> before paint, globals.css).
+   * The home: played on the first visit of the session only; afterwards
+   * shown as it ends, from the first paint (the layout's guard sets
+   * `hero-played` on <html> before paint, globals.css).
    */
   once?: boolean;
 }) {
@@ -81,31 +87,41 @@ export function FlipHeroReveal({
       const section = sectionRef.current;
       if (!section) return;
       const q = gsap.utils.selector(section);
-      const mainEl = q("[data-main]")[0] as HTMLElement;
+      const layer = q("[data-main]")[0] as HTMLElement;
+      const photo = q("[data-main-photo]")[0] as HTMLElement;
+      const slot = q("[data-main-slot]")[0] as HTMLElement;
       const reduce = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
-      const clip = q("[data-main-clip]")[0] as HTMLElement;
-      const photo = q("[data-main-photo]")[0] as HTMLElement;
-      // The scale at which the full-size photo just covers its frame.
-      const fit = () => {
-        const box = clip.getBoundingClientRect();
-        const w = photo.offsetWidth || 1;
-        const h = photo.offsetHeight || 1;
-        return Math.max(box.width / w, box.height / h);
+      // open: the photo rising into its cell; grow: cell → whole hero.
+      const state = { open: 0, grow: 0 };
+      const render = () => {
+        const box = section.getBoundingClientRect();
+        const cell = slot.getBoundingClientRect();
+        const W = box.width;
+        const H = box.height;
+        const r: Rect = {
+          top: lerp(cell.top - box.top, 0, state.grow),
+          left: lerp(cell.left - box.left, 0, state.grow),
+          width: lerp(cell.width, W, state.grow),
+          height: lerp(cell.height, H, state.grow),
+        };
+        // The window, opened from its foot while it rises.
+        const top = r.top + r.height * (1 - state.open);
+        layer.style.clipPath = `inset(${top}px ${W - r.left - r.width}px ${H - r.top - r.height}px ${r.left}px)`;
+        // The photo covering the window, centred in it.
+        const s = Math.max(r.width / W, r.height / H);
+        gsap.set(photo, {
+          x: r.left + (r.width - W * s) / 2,
+          y: r.top + (r.height - H * s) / 2,
+          scale: s,
+          transformOrigin: "0 0",
+          force3D: true,
+        });
       };
-      const coverFrame = () =>
-        gsap.set(photo, { xPercent: -50, yPercent: -50, scale: fit() });
-
-      const toFull = () => {
-        mainEl.style.position = "absolute";
-        mainEl.style.inset = "0";
-        mainEl.style.gridColumn = "auto";
-        mainEl.style.gridRow = "auto";
-        mainEl.style.zIndex = "10";
-        mainEl.style.padding = "0";
-      };
+      const observer = new ResizeObserver(render);
+      observer.observe(section);
 
       let played = false;
       if (once) {
@@ -117,18 +133,11 @@ export function FlipHeroReveal({
           // No storage (private mode): play it every time.
         }
       }
-      if (played) {
-        // Shown as it ends: the CSS has it from the first paint; this only
-        // covers a return to the home without a reload.
-        document.documentElement.classList.add(PLAYED_CLASS);
-        toFull();
-        coverFrame();
-        return;
-      }
 
-      if (reduce) {
-        toFull();
-        coverFrame();
+      const showEnd = () => {
+        state.open = 1;
+        state.grow = 1;
+        render();
         gsap.set(q("[data-cell], [data-small]"), { autoAlpha: 0 });
         gsap.set(q("[data-veil], [data-white-frame]"), { autoAlpha: 1 });
         gsap.set(q("[data-word], [data-sign]"), {
@@ -136,25 +145,32 @@ export function FlipHeroReveal({
           yPercent: 0,
           autoAlpha: 1,
         });
-        return;
+      };
+
+      if (played) {
+        // Shown as it ends: the CSS has it from the first paint; this covers
+        // a return to the home without a reload.
+        document.documentElement.classList.add(PLAYED_CLASS);
+        showEnd();
+        return () => observer.disconnect();
+      }
+      if (reduce) {
+        showEnd();
+        return () => observer.disconnect();
       }
 
-      // The bar comes last (1 December 2026, the designer): hidden while
-      // the calendar fills, in with the words.
+      // The bar comes last: hidden while the calendar fills.
       const header = document.querySelector("header");
       if (header) gsap.set(header, { autoAlpha: 0, y: -12 });
 
       gsap.set(q("[data-cell]"), { autoAlpha: 0 });
-      coverFrame();
-      gsap.set(q("[data-small], [data-main]"), {
-        clipPath: "inset(100% 0% 0% 0%)",
-      });
+      render();
+      gsap.set(q("[data-small]"), { clipPath: "inset(100% 0% 0% 0%)" });
       gsap.set(q("[data-veil], [data-white-frame]"), { autoAlpha: 0 });
       // y: 0 — the CSS start state (globals.css) is read back as pixels.
       gsap.set(q("[data-word]"), { y: 0, yPercent: 110 });
       gsap.set(q("[data-sign]"), { autoAlpha: 0, y: 12 });
 
-      let flipTween: gsap.core.Animation | null = null;
       const tl = gsap.timeline({ delay: 0.2 });
 
       // 1. The calendar draws itself, from the centre out.
@@ -165,65 +181,45 @@ export function FlipHeroReveal({
         stagger: { each: 0.006, from: "center", grid: "auto" },
       });
 
-      // 2. The moments open, one after another, the main one in the middle
-      //    of the run.
+      // 2. The moments open, one after another, the main one third.
+      const small = q("[data-small]");
+      tl.addLabel("open", "-=0.15");
+      small.forEach((el, index) => {
+        tl.to(
+          el,
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "expo.out" },
+          `open+=${(index < 2 ? index : index + 1) * 0.12}`,
+        );
+      });
       tl.to(
-        [
-          q("[data-small]")[0],
-          q("[data-small]")[1],
-          mainEl,
-          ...q("[data-small]").slice(2),
-        ],
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 0.8,
-          ease: "expo.out",
-          stagger: 0.12,
-        },
-        "-=0.15",
+        state,
+        { open: 1, duration: 0.8, ease: "expo.out", onUpdate: render },
+        "open+=0.24",
       );
 
       // 3. One moment takes the screen.
-      tl.add(() => {
-        loadFlip().then((Flip) => {
-          const state = Flip.getState(mainEl);
-          const pad = getComputedStyle(mainEl).paddingTop;
-          toFull();
-          // The padding shrinks with the growth, not at once; both tweens
-          // keep the photo covering the frame as it grows.
-          gsap.fromTo(
-            mainEl,
-            { padding: pad },
-            {
-              padding: 0,
-              duration: 1.3,
-              ease: "expo.inOut",
-              onUpdate: coverFrame,
-            },
-          );
-          flipTween = Flip.from(state, {
-            duration: 1.3,
-            ease: "expo.inOut",
-            onUpdate: coverFrame,
-            onComplete: coverFrame,
-          });
-          // Flip has put the frame back to its small size this instant: the
-          // photo follows now, not a frame later (a one-frame jolt).
-          coverFrame();
-        });
-      }, "+=0.35");
+      tl.addLabel("grow", "+=0.35");
       tl.to(
-        q("[data-small]"),
-        { autoAlpha: 0, scale: 0.94, duration: 0.6, ease: "power2.in" },
-        "<",
+        state,
+        { grow: 1, duration: 1.3, ease: "expo.inOut", onUpdate: render },
+        "grow",
       );
-      tl.to(q("[data-cell]"), { autoAlpha: 0, duration: 0.6 }, "<+0.3");
-      tl.to(q("[data-veil]"), { autoAlpha: 1, duration: 0.8 }, "<+0.5");
-      tl.to(q("[data-white-frame]"), { autoAlpha: 1, duration: 0.6 }, "<");
+      tl.to(
+        small,
+        { autoAlpha: 0, scale: 0.94, duration: 0.6, ease: "power2.in" },
+        "grow",
+      );
+      tl.to(q("[data-cell]"), { autoAlpha: 0, duration: 0.6 }, "grow+=0.3");
+      tl.to(q("[data-veil]"), { autoAlpha: 1, duration: 0.8 }, "grow+=0.8");
+      tl.to(
+        q("[data-white-frame]"),
+        { autoAlpha: 1, duration: 0.6 },
+        "grow+=0.8",
+      );
       tl.to(
         q("[data-word]"),
         { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.1 },
-        "<+0.2",
+        "grow+=1",
       );
       tl.to(
         q("[data-sign]"),
@@ -250,7 +246,7 @@ export function FlipHeroReveal({
 
       return () => {
         tl.kill();
-        flipTween?.kill();
+        observer.disconnect();
         if (header)
           gsap.set(header, { clearProps: "opacity,visibility,transform" });
       };
@@ -266,8 +262,7 @@ export function FlipHeroReveal({
         r,
         className: cn(
           // The first row has no top rule of its own: the frame draws it on
-          // the navbar's (1 December 2026: drawn here too, the two stacked
-          // into a thick line under the bar).
+          // the navbar's (drawn here too, the two stacked into a thick line).
           r > 1 && "border-t",
           c > 5 && "hidden md:block",
           c > 13 && "md:hidden lg:block",
@@ -294,11 +289,10 @@ export function FlipHeroReveal({
 
       {/* The calendar: its cells and the photographs in them. */}
       <div
-        className="relative grid h-full [--hr:6] md:[--hr:8] lg:[--hr:5]"
+        className="grid h-full [--hr:6] md:[--hr:8] lg:[--hr:5]"
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
           gridTemplateRows: "repeat(var(--hr), 1fr)",
-          position: "static",
         }}
       >
         {cells.map(({ c, r, className }) => (
@@ -333,38 +327,28 @@ export function FlipHeroReveal({
           </div>
         ))}
 
-        {/* Inset by the cell padding as the small ones, so no photo ever
-            covers a rule (1 December 2026); the padding goes to 0 as it
-            grows to the full hero. */}
-        <div
-          data-main
-          className={cn("relative overflow-hidden p-(--v2-pad)", MAIN_PLACE)}
-        >
-          <div
-            data-main-clip
-            className="relative h-full w-full overflow-hidden"
-          >
-            {/* Laid out at the full hero's size, centred; scaled down to
-                cover the frame while it is small. */}
-            <div
-              data-main-photo
-              className="absolute top-1/2 left-1/2 will-change-transform"
-              style={{
-                width: "100vw",
-                height: "calc(100svh - var(--announcement-h, 0px))",
-                transform: "translate(-50%, -50%)",
-              }}
-            >
-              <Image
-                src={main}
-                alt=""
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
+        {/* The main photo's cell, measured, never drawn: inset by the cell
+            padding as the small ones, so no photo covers a rule. */}
+        <div aria-hidden className={cn("p-(--v2-pad)", MAIN_PLACE)}>
+          <div data-main-slot className="h-full w-full" />
+        </div>
+      </div>
+
+      {/* The main photo: a full-hero layer, its window cut by clip-path. */}
+      <div
+        data-main
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+      >
+        <div data-main-photo className="absolute inset-0 will-change-transform">
+          <Image
+            src={main}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
         </div>
       </div>
 

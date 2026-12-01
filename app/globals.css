@@ -1279,11 +1279,7 @@ html:has([data-hero-tone="light"]) [data-nav-logo] {
 /* The home's reveal once played this session (the layout's guard sets
    .hero-played before paint): the hero as it ends, no calendar. */
 .hero-played [data-flip-once] [data-main] {
-  position: absolute;
-  inset: 0;
-  padding: 0;
-  z-index: 10;
-  grid-area: auto;
+  clip-path: none;
 }
 .hero-played [data-flip-once] :is([data-cell], [data-small]) {
   visibility: hidden;
