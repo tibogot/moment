@@ -168,6 +168,10 @@ export function FlipHeroReveal({
         c,
         r,
         className: cn(
+          // The first row has no top rule of its own: the frame draws it on
+          // the navbar's (1 December 2026: drawn here too, the two stacked
+          // into a thick line under the bar).
+          r > 1 && "border-t",
           c > 5 && "hidden md:block",
           c > 13 && "md:hidden lg:block",
           r > 6 && "max-md:hidden",
@@ -201,7 +205,7 @@ export function FlipHeroReveal({
             key={`${c}-${r}`}
             data-cell
             aria-hidden
-            className={cn("border-t border-l border-sky", className)}
+            className={cn("border-l border-sky", className)}
             style={{ gridColumn: c, gridRow: r }}
           />
         ))}
