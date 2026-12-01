@@ -43,20 +43,36 @@ const MAIN_PLACE =
  *      the photo stays uncropped-looking all the way), the others fade, the
  *      frame turns white, the veil comes, the words rise one by one
  *
- * Reduced motion: the end state at once. Replayed by remounting (the page's
- * button changes the key).
+ * The photo never changes size while it grows (1 December 2026: resized on
+ * every frame, its crop was recomputed and it shook): it is laid out at the
+ * full hero's size from the start, inside a frame that Flip grows, and only
+ * a uniform scale — on the compositor — keeps it covering that frame.
+ *
+ * Reduced motion: the end state at once. Replayed by remounting (the test
+ * page's button changes the key).
  */
+/** sessionStorage key, and the class the layout's guard puts on <html>. */
+const PLAYED_KEY = "moment-hero-played";
+const PLAYED_CLASS = "hero-played";
+
 export function FlipHeroReveal({
   main,
   photos,
   words,
   signature,
+  once = false,
 }: {
   main: Photo;
   /** Four small ones around it. */
   photos: Photo[];
   words: string[];
   signature: string;
+  /**
+   * The home (1 December 2026): played on the first visit of the session
+   * only; afterwards the hero is shown as it ends, from the first paint (the
+   * layout's guard sets `hero-played` on <html> before paint, globals.css).
+   */
+  once?: boolean;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -70,17 +86,17 @@ export function FlipHeroReveal({
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
-      // The transparent bar: black words over the cream calendar (the light
-      // hero's mode, read by the Navbar), white once the photo fills.
-      const navWords = document.querySelectorAll(
-        "header [data-nav-link], header [data-nav-shell] nav",
-      );
-      const navLogo = document.querySelectorAll("header [data-nav-logo]");
-      const toDarkNav = (duration: number) => {
-        section.setAttribute("data-hero-tone", "dark");
-        gsap.to(navWords, { color: "#f8f7f2", duration });
-        gsap.to(navLogo, { filter: "brightness(1)", duration });
+      const clip = q("[data-main-clip]")[0] as HTMLElement;
+      const photo = q("[data-main-photo]")[0] as HTMLElement;
+      // The scale at which the full-size photo just covers its frame.
+      const fit = () => {
+        const box = clip.getBoundingClientRect();
+        const w = photo.offsetWidth || 1;
+        const h = photo.offsetHeight || 1;
+        return Math.max(box.width / w, box.height / h);
       };
+      const coverFrame = () =>
+        gsap.set(photo, { xPercent: -50, yPercent: -50, scale: fit() });
 
       const toFull = () => {
         mainEl.style.position = "absolute";
@@ -91,9 +107,28 @@ export function FlipHeroReveal({
         mainEl.style.padding = "0";
       };
 
+      let played = false;
+      if (once) {
+        try {
+          played =
+            document.documentElement.classList.contains(PLAYED_CLASS) ||
+            sessionStorage.getItem(PLAYED_KEY) === "1";
+        } catch {
+          // No storage (private mode): play it every time.
+        }
+      }
+      if (played) {
+        // Shown as it ends: the CSS has it from the first paint; this only
+        // covers a return to the home without a reload.
+        document.documentElement.classList.add(PLAYED_CLASS);
+        toFull();
+        coverFrame();
+        return;
+      }
+
       if (reduce) {
         toFull();
-        toDarkNav(0);
+        coverFrame();
         gsap.set(q("[data-cell], [data-small]"), { autoAlpha: 0 });
         gsap.set(q("[data-veil], [data-white-frame]"), { autoAlpha: 1 });
         gsap.set(q("[data-word], [data-sign]"), {
@@ -110,6 +145,7 @@ export function FlipHeroReveal({
       if (header) gsap.set(header, { autoAlpha: 0, y: -12 });
 
       gsap.set(q("[data-cell]"), { autoAlpha: 0 });
+      coverFrame();
       gsap.set(q("[data-small], [data-main]"), {
         clipPath: "inset(100% 0% 0% 0%)",
       });
@@ -153,16 +189,27 @@ export function FlipHeroReveal({
           const state = Flip.getState(mainEl);
           const pad = getComputedStyle(mainEl).paddingTop;
           toFull();
-          // The padding shrinks with the growth, not at once.
+          // The padding shrinks with the growth, not at once; both tweens
+          // keep the photo covering the frame as it grows.
           gsap.fromTo(
             mainEl,
             { padding: pad },
-            { padding: 0, duration: 1.3, ease: "expo.inOut" },
+            {
+              padding: 0,
+              duration: 1.3,
+              ease: "expo.inOut",
+              onUpdate: coverFrame,
+            },
           );
           flipTween = Flip.from(state, {
             duration: 1.3,
             ease: "expo.inOut",
+            onUpdate: coverFrame,
+            onComplete: coverFrame,
           });
+          // Flip has put the frame back to its small size this instant: the
+          // photo follows now, not a frame later (a one-frame jolt).
+          coverFrame();
         });
       }, "+=0.35");
       tl.to(
@@ -172,7 +219,6 @@ export function FlipHeroReveal({
       );
       tl.to(q("[data-cell]"), { autoAlpha: 0, duration: 0.6 }, "<+0.3");
       tl.to(q("[data-veil]"), { autoAlpha: 1, duration: 0.8 }, "<+0.5");
-      tl.add(() => toDarkNav(0.6), "<");
       tl.to(q("[data-white-frame]"), { autoAlpha: 1, duration: 0.6 }, "<");
       tl.to(
         q("[data-word]"),
@@ -191,6 +237,17 @@ export function FlipHeroReveal({
           "<",
         );
 
+      // Marked as played once it has run to the end (not at its start: in
+      // development React mounts twice, and a reload halfway replays it).
+      if (once)
+        tl.eventCallback("onComplete", () => {
+          try {
+            sessionStorage.setItem(PLAYED_KEY, "1");
+          } catch {
+            // No storage: it plays every time.
+          }
+        });
+
       return () => {
         tl.kill();
         flipTween?.kill();
@@ -198,7 +255,7 @@ export function FlipHeroReveal({
           gsap.set(header, { clearProps: "opacity,visibility,transform" });
       };
     },
-    { scope: sectionRef },
+    { scope: sectionRef, dependencies: [once] },
   );
 
   const cells: { c: number; r: number; className: string }[] = [];
@@ -224,8 +281,8 @@ export function FlipHeroReveal({
       ref={sectionRef}
       // Under the transparent bar, as the home's hero.
       data-flip-hero
+      data-flip-once={once || undefined}
       data-transparent-nav
-      data-hero-tone="light"
       className="relative w-full overflow-hidden bg-cream text-cream"
       style={{
         height: "calc(100svh - var(--announcement-h, 0px))",
@@ -283,15 +340,30 @@ export function FlipHeroReveal({
           data-main
           className={cn("relative overflow-hidden p-(--v2-pad)", MAIN_PLACE)}
         >
-          <div className="relative h-full w-full overflow-hidden">
-            <Image
-              src={main}
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-            />
+          <div
+            data-main-clip
+            className="relative h-full w-full overflow-hidden"
+          >
+            {/* Laid out at the full hero's size, centred; scaled down to
+                cover the frame while it is small. */}
+            <div
+              data-main-photo
+              className="absolute top-1/2 left-1/2 will-change-transform"
+              style={{
+                width: "100vw",
+                height: "calc(100svh - var(--announcement-h, 0px))",
+                transform: "translate(-50%, -50%)",
+              }}
+            >
+              <Image
+                src={main}
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </div>

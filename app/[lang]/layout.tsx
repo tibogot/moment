@@ -38,7 +38,7 @@ import {
 } from "../fonts";
 import "../globals.css";
 
-const REVEAL_GUARD = `(function(){try{document.documentElement.classList.add("reveal-js")}catch(e){}})()`;
+const REVEAL_GUARD = `(function(){try{var d=document.documentElement;d.classList.add("reveal-js");if(sessionStorage.getItem("moment-hero-played")==="1")d.classList.add("hero-played")}catch(e){}})()`;
 const PALETTE_GUARD = `(function(){try{var p=localStorage.getItem("moment-palette");if(p==="sky")document.documentElement.dataset.palette="sky"}catch(e){}})()`;
 
 /**

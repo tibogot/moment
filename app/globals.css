@@ -1259,17 +1259,35 @@ html:has([data-hero-tone="light"]) [data-nav-logo] {
    (.reveal-js, set before paint) and full motion; the timeline's inline
    styles take over from here. */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-js [data-flip-hero] :is([data-cell], [data-veil], [data-white-frame], [data-sign]),
-  .reveal-js:has([data-flip-hero]) header {
+  :is(.reveal-js:not(.hero-played) [data-flip-hero], .reveal-js [data-flip-hero]:not([data-flip-once]))
+    :is([data-cell], [data-veil], [data-white-frame], [data-sign]),
+  .reveal-js:not(.hero-played):has([data-flip-hero]) header,
+  .reveal-js:has([data-flip-hero]:not([data-flip-once])) header {
     visibility: hidden;
     opacity: 0;
   }
-  .reveal-js [data-flip-hero] :is([data-small], [data-main]) {
+  :is(.reveal-js:not(.hero-played) [data-flip-hero], .reveal-js [data-flip-hero]:not([data-flip-once]))
+    :is([data-small], [data-main]) {
     clip-path: inset(100% 0% 0% 0%);
   }
-  .reveal-js [data-flip-hero] [data-word] {
+  :is(.reveal-js:not(.hero-played) [data-flip-hero], .reveal-js [data-flip-hero]:not([data-flip-once]))
+    [data-word] {
     transform: translateY(110%);
   }
+}
+
+/* The home's reveal once played this session (the layout's guard sets
+   .hero-played before paint): the hero as it ends, no calendar. */
+.hero-played [data-flip-once] [data-main] {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  z-index: 10;
+  grid-area: auto;
+}
+.hero-played [data-flip-once] :is([data-cell], [data-small]) {
+  visibility: hidden;
+  opacity: 0;
 }
 
 /* The hero's veil, hidden with ?veil=off to compare (VeilToggle). */

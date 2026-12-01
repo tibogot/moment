@@ -4,7 +4,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { CalendarCells } from "@/components/v2/CalendarCells";
 import { IntroCells } from "@/components/v2/IntroCells";
 import { OfferTrio } from "@/components/v2/OfferCards";
-import { PhotoHero } from "@/components/v2/PhotoHero";
+import { FlipHeroReveal } from "@/components/v2/FlipHeroReveal";
+import sweetPotsImage from "@/public/images/moment-sweet-pots.jpg";
+import sandwichesImage from "@/public/images/moment-sandwiches.jpg";
+import coffeeCounterImage from "@/public/images/moment-coffee-counter.jpg";
+import saladsImage from "@/public/images/moment-salads-crate.jpg";
 // Off the home since 1 December 2026 — see the note above La cuisine.
 // import { PinnedStatement } from "@/components/v2/PinnedStatement";
 import { OrderRulesNote } from "@/components/OrderRulesNote";
@@ -242,19 +246,26 @@ export default async function Home({
       <JsonLd data={siteGraph(siteDetails, dict.meta.home.description)} />
 
       <div className="v2">
-        <PhotoHero
-          // The slogan small in brackets, one value for all three languages,
-          // from the Studio — the only text until the new hero design.
+        {/* The Flip reveal since 1 December 2026 (the designer, from
+            /v2/hero-flip): the calendar fills with five moments, the centre
+            one grows to the full hero, the words rise — on the first visit
+            of the session; afterwards the hero as it ends. The Studio's
+            photo and words. The previous hero (PhotoHero) is kept:
+              <PhotoHero signature=… lead=… image=… tone=… frame="cream" /> */}
+        <FlipHeroReveal
+          once
+          main={photo(images.hero, heroImage, 2400)}
+          photos={[
+            sweetPotsImage,
+            sandwichesImage,
+            coffeeCounterImage,
+            saladsImage,
+          ]}
+          words={studioText(images.heroLead, locale, home.heroPhoto.lead)
+            .split(/\s*[·•|]\s*/)
+            .map((word) => word.trim())
+            .filter(Boolean)}
           signature={images.heroHeadline?.trim() || home.heroPhoto.headline}
-          lead={studioText(images.heroLead, locale, home.heroPhoto.lead)}
-          // Full-bleed, and oversized again for the parallax drift.
-          image={photo(images.hero, heroImage, 2400)}
-          blurDataURL={images.hero?.lqip}
-          // White type over the photo, with a light veil (27 November 2026).
-          tone={images.hero ? images.heroTone : "dark"}
-          // White lines with the transparent bar (1 December 2026), as the
-          // coffee and events heroes.
-          frame="cream"
         />
         {/* The live home's intro, on the grid. Its headline is the page's h1:
             it names the trade and the city, the hero's slogan does not. */}
