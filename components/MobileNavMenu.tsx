@@ -75,10 +75,11 @@ const CLOSE_EASE = "power3.inOut";
  * panel's first frames before staggering back in — the flicker on open.
  * `group-hover` keeps the whole padded row as the hover target.
  */
-/* The site's titles size (30 November 2026): at 10vw the links ran to
-   ~128px on a laptop and only four of six fitted on the screen. */
+/* A section heading's size (1 December 2026): at the titles' size
+   (text-headline, ~60px on a laptop under 1440) they still read too big; at
+   10vw before that (30 November) only four of six fitted on the screen. */
 const menuLabelClassName =
-  "text-headline block transition-opacity group-hover:opacity-60";
+  "text-heading block transition-opacity group-hover:opacity-60";
 
 /** The bar's own inset — a cell's padding in from the margin's line — so
     "Fermer", the logo and the bag sit where "Menu", the logo and the bag
