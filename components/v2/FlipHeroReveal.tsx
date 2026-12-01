@@ -170,7 +170,10 @@ export function FlipHeroReveal({
             trigger: section,
             start: "top top",
             end: "bottom top",
-            scrub: true,
+            // A number, not `true`: started while the page is already
+            // scrolled, the layers glide to their place in 0.6s instead of
+            // jumping there (1 December 2026, the designer).
+            scrub: 0.6,
             invalidateOnRefresh: true,
           },
         });
@@ -288,10 +291,19 @@ export function FlipHeroReveal({
           "<",
         );
 
+      // Scrolled during the reveal: the visitor wants the page, so the reveal
+      // finishes four times faster rather than holding the scroll (never
+      // locked: four seconds stuck on the home would be worse).
+      const hurry = () => {
+        if (window.scrollY > 8 && tl.isActive()) tl.timeScale(4);
+      };
+      window.addEventListener("scroll", hurry, { passive: true });
+
       // At the end: the parallax starts, and — on the home — the reveal is
       // marked as played (not at its start: in development React mounts
       // twice, and a reload halfway replays it).
       tl.eventCallback("onComplete", () => {
+        window.removeEventListener("scroll", hurry);
         startParallax();
         if (!once) return;
         try {
@@ -302,6 +314,7 @@ export function FlipHeroReveal({
       });
 
       return () => {
+        window.removeEventListener("scroll", hurry);
         tl.kill();
         stopParallax();
         observer.disconnect();
