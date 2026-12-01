@@ -1320,6 +1320,26 @@
         "Lunch boxes delivered at noon for a training day.",
         "One long shared table, plated from start to finish.",
         "An outdoor birthday brunch, from morning to afternoon."
+      ],
+      "tableLabel": "Your table",
+      "tableHeadline": "From savoury to sweet, down to the flowers",
+      "tableItems": [
+        {
+          "title": "Savoury buffet",
+          "body": "Salads, sandwiches, bagels and toasts, made in our kitchen in Forest."
+        },
+        {
+          "title": "Sweet buffet",
+          "body": "Cakes, cookies and homemade treats, for the break or for dessert."
+        },
+        {
+          "title": "Delivery and set-up",
+          "body": "We deliver and lay the table at your event's venue, anywhere in Belgium."
+        },
+        {
+          "title": "Decoration and flowers",
+          "body": "The presentation and the flowers: a table made to your taste, fitted to the venue and the number of guests."
+        }
       ]
     },
     "coffee": {

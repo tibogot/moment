@@ -1321,6 +1321,26 @@
         "Lunchboxen 's middags geleverd voor een opleidingsdag.",
         "Eén lange gedeelde tafel, van begin tot eind op het bord geserveerd.",
         "Een verjaardagsbrunch in openlucht, van de ochtend tot de namiddag."
+      ],
+      "tableLabel": "Uw tafel",
+      "tableHeadline": "Van hartig tot zoet, tot en met de bloemen",
+      "tableItems": [
+        {
+          "title": "Hartig buffet",
+          "body": "Salades, sandwiches, bagels en toasts, bereid in ons atelier in Vorst."
+        },
+        {
+          "title": "Zoet buffet",
+          "body": "Cakes, cookies en huisgemaakte lekkernijen, voor de pauze en als dessert."
+        },
+        {
+          "title": "Levering en opstelling",
+          "body": "We leveren en dekken de tafel op de locatie van uw evenement, in heel België."
+        },
+        {
+          "title": "Decoratie en bloemen",
+          "body": "De presentatie en de bloemen: een tafel naar uw smaak, afgestemd op de locatie en het aantal gasten."
+        }
       ]
     },
     "coffee": {

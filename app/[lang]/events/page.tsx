@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { IntroCells } from "@/components/v2/IntroCells";
 import { NoteLinkCells } from "@/components/v2/NoteLinkCells";
 import { PhotoHero } from "@/components/v2/PhotoHero";
+import { WhyUsCells } from "@/components/v2/WhyUsCells";
 import {
   cardFromPastEvent,
   RealisationsCells,
@@ -106,6 +107,7 @@ export const generateMetadata = localizedMetadata("events", {
  *   hero          the Studio's first photo full screen, a title and a line
  *                 at its foot; the title is the page's h1
  *   text          the owners' own paragraph (their PDF), as the home's intro
+ *   table         what a table is made of, the owners' four words
  *   réalisations  the events already catered, from the Studio, as the
  *                 Actualités cards — sample cards while there are none
  *   band          where they go (all of Belgium) and the coffee counter
@@ -145,6 +147,14 @@ export default async function EventsPage({
             headline: intro.introTitle,
             body: [intro.lead, intro.introSecond],
           }}
+        />
+        {/* What a table is made of (1 December 2026): the four things the
+            owners' text names — savoury, sweet, delivery and set-up,
+            decoration and flowers — as the home's "Pourquoi nous". */}
+        <WhyUsCells
+          label={intro.tableLabel}
+          headline={intro.tableHeadline}
+          reasons={intro.tableItems}
         />
         <RealisationsCells
           locale={locale}
