@@ -33,6 +33,12 @@ type PhotoHeroProps = {
    * its own light: no veil.
    */
   boxed?: boolean;
+  /**
+   * A title at the bottom left and a sentence at the bottom right, on the
+   * grid, a cell's padding above the frame's bottom band (1 December 2026,
+   * the coffee page's hero).
+   */
+  caption?: { title: string; text: string };
 };
 
 /**
@@ -56,6 +62,7 @@ export function PhotoHero({
   blurDataURL,
   tone = "dark",
   boxed = false,
+  caption,
 }: PhotoHeroProps) {
   const light = tone === "light" || boxed;
   const line = signature.replace(/\s+/g, " ").trim();
@@ -109,6 +116,27 @@ export function PhotoHero({
         cells={false}
         readout={false}
       />
+
+      {/* The caption, with the frame (not the slow layer): its bottom line
+          stays a cell's padding above the bottom band. Title on cells 1–8
+          (1–6 on a tablet), the sentence on 13–16 (9–12); stacked on a
+          phone. */}
+      {caption && (
+        <div
+          className="absolute inset-x-0 grid items-end gap-y-[2svh]"
+          style={{
+            bottom: "var(--grid-band)",
+            gridTemplateColumns: "var(--s-grid-columns)",
+          }}
+        >
+          <p className="text-headline col-[2/span_4] min-w-0 p-(--v2-pad) pb-0 md:col-[2/span_6] md:pb-(--v2-pad) lg:col-[2/span_8]">
+            {caption.title}
+          </p>
+          <p className="text-body col-[2/span_4] min-w-0 p-(--v2-pad) md:col-[8/span_6] lg:col-[14/span_4]">
+            {caption.text}
+          </p>
+        </div>
+      )}
 
       {/* No shadow or halo on the type (30 November 2026: it looks cheap);
           the veil is what makes it read — or, boxed, the cream blocks. */}

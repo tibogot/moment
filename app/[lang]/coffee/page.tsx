@@ -42,7 +42,8 @@ export default async function CoffeePage({
     <>
       <div className="v2">
         {/* A full-screen photograph first, as the home's (1 December 2026):
-            the counter, no type over it (so no veil) and the frame's lines;
+            the counter, black type at its foot (so no veil) and the frame's
+            lines;
             the page's title and photos follow under it unchanged. */}
         <PhotoHero
           signature=""
@@ -53,6 +54,10 @@ export default async function CoffeePage({
             2400,
           )}
           tone="light"
+          caption={{
+            title: dict.pageIntro.coffee.heroTitle,
+            text: dict.pageIntro.coffee.heroText,
+          }}
         />
         {/* Two photographs staggered, each as many rows as columns so both
             are 3/4 portraits, on the page grid (16 / 12 / 4 cells, like the

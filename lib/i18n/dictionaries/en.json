@@ -1301,7 +1301,9 @@
     },
     "coffee": {
       "title": "Coffee cart",
-      "lead": "We bring a true coffee experience to the heart of your event, thought through down to the smallest detail. With full professional equipment and a barista on hand, our coffee cart offers a wide choice of coffee drinks and ceremonial matcha, made on the spot for your guests."
+      "lead": "We bring a true coffee experience to the heart of your event, thought through down to the smallest detail. With full professional equipment and a barista on hand, our coffee cart offers a wide choice of coffee drinks and ceremonial matcha, made on the spot for your guests.",
+      "heroTitle": "Our coffee cart",
+      "heroText": "A barista, professional equipment and a wide choice of coffee drinks and matcha, at the heart of your event."
     },
     "menus": {
       "title": "Menus"
