@@ -86,10 +86,15 @@ designer l'enverra plus tard, quand le site sera plus avancé.
 ## 3. À faire de notre côté, avant la mise en ligne
 
 - [ ] Vérification sur un vrai iPhone (Safari) : accueil, panier, menu.
-- [ ] **Références** (1er déc.) : relever sur l'Instagram de Moment les
-      partenaires et les événements qu'ils montrent déjà (noms, dates,
-      photos), pour les Réalisations et une ligne de références. Pas besoin
-      de le leur demander ; leur faire confirmer seulement ce qu'on publie.
+- [ ] **Références** (1er déc.) : relevé par le designer sur l'Instagram de
+      Moment — un événement avec Rond Carré pour la Design Week, et des
+      événements ou collaborations avec Archipel Magazine (@archipelmagazine),
+      @anyulistudio, @unitedstatesoffuture, @claire.rdb,
+      @angelicacreativestudio, @materiatek… Pour en faire des Réalisations
+      (page Événements), il faut pour chacun : le type d'événement, le nombre
+      d'invités, la commune, la date, 3 à 5 photos, et l'accord de Moment
+      (et du client) pour le nommer. Demandé dans le message ; Rond Carré a
+      sûrement les photos de la Design Week.
 - [ ] Pages de test (`/v1`, `/v2/*`) : on n'y touche pas tant que le designer
       ne le demande pas (30 nov.) ; à faire au plus tard la veille du lancement.
 - [ ] Clé Resend en production et test réel des formulaires.
