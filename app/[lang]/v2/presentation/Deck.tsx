@@ -23,7 +23,12 @@ const RIGHT = 785;
 const TOP = 85;
 const FOOT = 510;
 
+/** Sizes (type, padding): the smaller of the two scales, so nothing overflows. */
 const pt = (n: number) => `calc(var(--pt) * ${n})`;
+/** Positions: across in the screen's width, down in its height — the page
+    fills the screen and its lines meet its edges (1 December 2026). */
+const px = (n: number) => `calc(var(--px) * ${n})`;
+const py = (n: number) => `calc(var(--py) * ${n})`;
 const SKY = "#a7c5ee";
 const CREAM = "#f8f7f2";
 const LINE = `max(1px, var(--pt))`;
@@ -50,10 +55,10 @@ function Line({
       aria-hidden
       style={{
         position: "absolute",
-        left: pt(x),
-        top: pt(y),
-        width: w === undefined ? LINE : pt(w),
-        height: h === undefined ? LINE : pt(h),
+        left: px(x),
+        top: py(y),
+        width: w === undefined ? LINE : px(w),
+        height: h === undefined ? LINE : py(h),
         background: color,
       }}
     />
@@ -81,10 +86,10 @@ function Diagonal({
       preserveAspectRatio="none"
       style={{
         position: "absolute",
-        left: pt(x),
-        top: pt(y),
-        width: pt(w),
-        height: pt(h),
+        left: px(x),
+        top: py(y),
+        width: px(w),
+        height: py(h),
         overflow: "visible",
       }}
     >
@@ -107,9 +112,9 @@ function Monogram({ color }: { color: string }) {
       aria-hidden
       style={{
         position: "absolute",
-        top: pt(544),
-        left: pt(655),
-        width: pt(115),
+        top: py(544),
+        left: px(655),
+        width: px(115),
         display: "flex",
         justifyContent: "space-between",
         fontFamily: MEDIUM,
@@ -145,13 +150,13 @@ function Page({
       style={{ background: sky ? SKY : CREAM }}
     >
       <div
-        className="relative overflow-hidden"
+        className="relative h-full w-full overflow-hidden"
         style={
           {
-            width: `min(100vw, calc(100svh * ${W} / ${H}))`,
-            aspectRatio: `${W} / ${H}`,
-            containerType: "inline-size",
-            "--pt": `calc(100cqw / ${W})`,
+            containerType: "size",
+            "--px": `calc(100cqw / ${W})`,
+            "--py": `calc(100cqh / ${H})`,
+            "--pt": `min(var(--px), var(--py))`,
             background: sky ? SKY : CREAM,
             color: sky ? CREAM : "#000",
           } as CSSProperties
@@ -169,8 +174,8 @@ function Page({
           <h2
             style={{
               position: "absolute",
-              left: pt(93),
-              top: pt(32),
+              left: px(93),
+              top: py(32),
               fontFamily: NARROW,
               fontSize: pt(22.5),
               lineHeight: 1,
@@ -208,10 +213,10 @@ function At({
     <div
       style={{
         position: "absolute",
-        left: pt(x),
-        top: pt(y),
-        width: pt(w),
-        height: h === undefined ? undefined : pt(h),
+        left: px(x),
+        top: py(y),
+        width: px(w),
+        height: h === undefined ? undefined : py(h),
         ...style,
       }}
     >
@@ -298,15 +303,18 @@ const CONTENTS = [
   { n: "03", label: "Commander", row: 1, col: 1 },
   { n: "04", label: "Gérer", row: 1, col: 6 },
   { n: "05", label: "Sous le capot", row: 2, col: 2 },
-  { n: "06", label: "Face à WordPress", row: 2, col: 7 },
+  { n: "06", label: "Au-delà de Shopify", row: 2, col: 7 },
   { n: "07", label: "Le site", row: 3, col: 0 },
   { n: "08", label: "Merci", row: 3, col: 5 },
 ];
 
+/** The comparison's row height: seven rows under its header. */
+const ROW = (FOOT - TOP - 40) / 7;
+
 const FIGURES = [
   {
     n: "0",
-    t: "extension ou plugin payant : chaque fonction est codée pour Moment",
+    t: "app Shopify ou plugin payant : chaque fonction est codée pour Moment",
   },
   { n: "3", t: "langues complètes, français, néerlandais, anglais" },
   { n: "40+", t: "produits, filtrés par moment de la journée et par régime" },
@@ -317,36 +325,44 @@ const FIGURES = [
   { n: "100%", t: "du design dessiné pour Moment, sans thème" },
 ];
 
+/* Against what such a client is usually sold: a Shopify store on a theme,
+   with apps, and a WordPress beside it for the content (1 December 2026,
+   the designer: Rond Carré is after clients who ask for big Shopify sites). */
 const COMPARE = [
   [
     "Design",
-    "Un thème acheté, adapté",
+    "Un thème Shopify adapté, les gabarits de milliers de boutiques",
     "Dessiné et codé pour la marque, sur sa grille",
   ],
   [
+    "Commande",
+    "Panier standard ; date et créneau par une app payante",
+    "Calendrier, créneaux à capacité, zones sur carte, délais par produit, natifs",
+  ],
+  [
     "Fonctions",
-    "Une extension par besoin, souvent sous abonnement",
-    "Écrites pour le métier de traiteur, aucune licence",
+    "Une app par besoin, des abonnements qui s'additionnent",
+    "Codées pour le métier de traiteur, aucun abonnement",
   ],
   [
-    "Entretien",
-    "Extensions à mettre à jour, conflits, failles",
-    "Aucune extension tierce à surveiller",
+    "Contenus",
+    "Pages et blog limités, ou un WordPress à côté : deux outils",
+    "Un Studio unique (Sanity), dans les mots de Moment",
   ],
   [
-    "Back-office",
-    "Générique, des menus pour tout faire",
-    "Seulement ce que Moment modifie, dans ses mots",
+    "Langues",
+    "Une app de traduction, souvent payante",
+    "Trois langues natives, vérifiées à chaque version",
   ],
   [
     "Vitesse",
-    "Page fabriquée à chaque visite",
-    "Page prête d'avance, à jour en quelques secondes",
+    "Un thème chargé d'apps et de scripts",
+    "Pages préparées d'avance, chargement instantané",
   ],
   [
-    "Paiement",
-    "WooCommerce et ses modules",
-    "Shopify, paiement et comptes clients éprouvés",
+    "Shopify",
+    "Tout : vitrine, panier, contenus",
+    "Ce qu'il fait le mieux : paiement, commandes, stocks, comptes clients",
   ],
 ];
 
@@ -392,7 +408,7 @@ export function Deck() {
     <div ref={ref} data-deck>
       {/* Cover: sky, cream lines, the title, the logo at the foot. */}
       <Page sky>
-        <At x={57} y={92} w={600}>
+        <At x={93} y={113} w={600}>
           <h1
             style={{
               fontFamily: NARROW,
@@ -663,7 +679,8 @@ export function Deck() {
           w={244}
           heading="Rapide"
           items={[
-            "Next.js et React : pages préparées d'avance, servies instantanément.",
+            "Shopify en headless : le site est le nôtre, Shopify ne gère que le paiement et les commandes.",
+            "Next.js et React : pages préparées d’avance, servies instantanément.",
             "Images optimisées à la volée pour chaque écran.",
           ]}
         />
@@ -687,13 +704,13 @@ export function Deck() {
         />
       </Page>
 
-      {/* 06 — against a typical WordPress site, as a ruled table. */}
-      <Page title="06. Face à WordPress">
+      {/* 06 — against a Shopify store and a WordPress, as a ruled table. */}
+      <Page title="06. Au-delà d'une boutique Shopify">
         {COMPARE.map((_, i) => (
           <Line
             key={i}
             x={LEFT}
-            y={TOP + 40 + i * 64}
+            y={TOP + 40 + i * ROW}
             w={RIGHT - LEFT}
             color={SKY}
           />
@@ -702,14 +719,16 @@ export function Deck() {
         <Line x={492} y={TOP} h={FOOT - TOP} color={SKY} />
         <At x={214} y={TOP + 14} w={260}>
           <span style={{ ...HEADING, fontSize: pt(12) }}>
-            WordPress typique
+            Boutique Shopify + WordPress
           </span>
         </At>
         <At x={506} y={TOP + 14} w={260}>
-          <span style={{ ...HEADING, fontSize: pt(12) }}>Moment</span>
+          <span style={{ ...HEADING, fontSize: pt(12) }}>
+            Moment, sur mesure
+          </span>
         </At>
         {COMPARE.map(([k, wp, m], i) => {
-          const y = TOP + 40 + i * 64;
+          const y = TOP + 40 + i * ROW;
           return (
             <div key={k}>
               <At x={93} y={y + 14} w={100}>
@@ -718,8 +737,14 @@ export function Deck() {
               <At x={214} y={y + 14} w={260}>
                 <p style={BODY}>{wp}</p>
               </At>
-              <At x={493} y={y + 1} w={291} h={63} style={{ background: SKY }}>
-                <p style={{ ...BODY, padding: `${pt(13)} ${pt(13)}` }}>{m}</p>
+              <At
+                x={493}
+                y={y + 1}
+                w={291}
+                h={ROW - 1}
+                style={{ background: SKY }}
+              >
+                <p style={{ ...BODY, padding: `${pt(12)} ${pt(13)}` }}>{m}</p>
               </At>
             </div>
           );
