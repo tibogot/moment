@@ -161,7 +161,7 @@ export default async function NewsArticlePage({
         <div className={`${READING} px-(--v2-pad)`}>
           <Link
             href={routes.news}
-            className="text-button inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
+            className="text-button inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
           >
             {dict.news.back}
           </Link>

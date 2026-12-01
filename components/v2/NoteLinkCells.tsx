@@ -39,7 +39,7 @@ export function NoteLinkCells({ note, link }: NoteLinkCellsProps) {
         <div className="col-[2/span_4] flex min-w-0 flex-col items-start gap-4 px-(--v2-pad) md:col-[8/span_6] lg:col-[10/span_8]">
           <p className="text-body max-w-[40ch] text-pretty">{link.text}</p>
           <Link href={link.href} className="group inline-flex">
-            <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
+            <span className="border border-sky bg-sky px-3 py-2.5 cta-slide">
               <span className="text-button inline-flex items-center gap-2">
                 {link.label}
                 <span

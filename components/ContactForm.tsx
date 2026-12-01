@@ -666,7 +666,7 @@ export function ContactForm({
                 <button
                   type="button"
                   onClick={reopen}
-                  className="mt-[5svh] inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
+                  className="mt-[5svh] inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
                 >
                   <span className="text-label inline-flex items-center">
                     {t.sendAnother}
@@ -1109,7 +1109,7 @@ export function ContactForm({
                   <button
                     type="submit"
                     disabled={pending}
-                    className="shrink-0 self-start border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream disabled:opacity-40 md:self-auto"
+                    className="shrink-0 self-start border border-sky bg-sky px-3 py-2.5 cta-slide disabled:opacity-40 md:self-auto"
                   >
                     <span className="text-label inline-flex items-center">
                       {pending

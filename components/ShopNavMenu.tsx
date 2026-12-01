@@ -252,7 +252,7 @@ export function ShopNavMenu({ collections, onNavigate }: ShopNavMenuProps) {
               onClick={onNavigate}
               {...hover(null)}
             >
-              <span className="border border-sky bg-sky px-3 py-2 transition-colors duration-500 group-hover:bg-cream">
+              <span className="border border-sky bg-sky px-3 py-2 cta-slide">
                 <span className="text-button inline-flex items-center gap-2">
                   {dict.nav.all}
                   <span

@@ -55,7 +55,7 @@ function CookieCtaButton({
     <button
       type={type}
       onClick={onClick}
-      className="group inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
+      className="group inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
     >
       <span className="text-button inline-flex items-center gap-2">
         {children}
@@ -86,7 +86,7 @@ function CellButton({
       onClick={onClick}
       className={cn(
         "group text-button flex items-center justify-between gap-2 border-sky px-(--v2-pad) text-left transition-colors duration-500 not-last:border-r",
-        filled ? "bg-sky hover:bg-cream" : "hover:bg-sky",
+        filled ? "cta-slide" : "hover:bg-sky",
       )}
     >
       {children}

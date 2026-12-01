@@ -249,31 +249,6 @@ const TOKENS = [
   },
 ];
 
-function OldButton({ sky = false, label }: { sky?: boolean; label: string }) {
-  return (
-    <Link href="#" className="group inline-flex">
-      <span
-        className={cn(
-          "border px-3 py-2.5 transition-colors duration-500",
-          sky
-            ? "border-cream bg-cream group-hover:bg-sky"
-            : "border-sky bg-sky group-hover:bg-cream",
-        )}
-      >
-        <span className="text-button inline-flex items-center gap-2">
-          {label}
-          <span
-            className="transition-transform duration-500 group-hover:translate-x-1.5"
-            aria-hidden
-          >
-            &rarr;
-          </span>
-        </span>
-      </span>
-    </Link>
-  );
-}
-
 function SlideButton({
   variant,
   label,
@@ -285,7 +260,7 @@ function SlideButton({
     <Link
       href="#"
       className={cn(
-        "cta-slide px-3 py-3.5",
+        "cta-slide inline-flex items-center border px-3 py-3.5",
         variant === "ink" && "cta-ink",
         variant === "block" && "cta-block",
       )}
@@ -502,50 +477,55 @@ export default async function DesignSystem({
         <Section
           index="05"
           title="Boutons"
-          lead="Un seul bouton : le bloc bleu, ses capitales, sa flèche. Sur une section bleue, il devient crème."
+          lead="Un seul bouton : le bloc bleu, ses capitales, sa flèche. Au survol, le crème entre par la gauche, sur la courbe de la révélation des titres, et ressort par la droite. Sur une section bleue, le bouton est crème et le bleu y entre. Survolez-les."
         >
           <div className="grid gap-x-(--grid-gutter) md:grid-cols-2 lg:grid-cols-4">
             <Spec
-              name="Actuel"
-              note="Le fond passe au crème en fondu ; la flèche avance."
-            >
-              <OldButton label="Choisir vos plats" />
-            </Spec>
-            <Spec
-              name="A — Glisse crème"
-              note="Proposition : le crème entre par la gauche, ressort par la droite."
+              name="Bouton"
+              note="Le lien principal d'une section : Choisir vos plats, Nous contacter, Tous les produits. Classe .cta-slide."
             >
               <SlideButton label="Choisir vos plats" />
             </Spec>
             <Spec
-              name="B — Glisse noire"
-              note="Proposition : le noir entre par la gauche, le texte passe en crème."
+              name="Pleine largeur"
+              note="Dans le panier et sur la fiche produit : Ajouter au panier, Passer commande."
             >
-              <SlideButton variant="ink" label="Choisir vos plats" />
+              <Link
+                href="#"
+                className="cta-slide text-button block w-full border px-3 py-3.5 text-center"
+              >
+                Ajouter au panier
+              </Link>
             </Spec>
             <Spec
-              name="C — Bloc"
-              note="Proposition : un bloc noir traverse le bouton, comme la révélation des titres."
+              name="Désactivé"
+              note="Tant qu'il manque une information : 40 % d'opacité, pas de survol."
             >
-              <SlideButton variant="block" label="Choisir vos plats" />
+              <span className="text-button inline-flex items-center gap-2 border border-sky bg-sky px-3 py-3.5 opacity-40">
+                Ajouter au panier
+              </span>
+            </Spec>
+            <Spec
+              name="Mouvement réduit"
+              note="Sur écran tactile, ou si le visiteur réduit les animations : le fond change de couleur, sans glisser."
+            >
+              <span className="text-body-small">Automatique</span>
             </Spec>
           </div>
         </Section>
         <Section index="05" title="Boutons sur bleu" sky>
           <div className="grid gap-x-(--grid-gutter) md:grid-cols-2 lg:grid-cols-4">
-            <Spec name="Actuel" note="Crème, survol bleu.">
-              <OldButton sky label="Nous contacter" />
-            </Spec>
-            <Spec name="A — Glisse" note="Le bleu entre par la gauche.">
+            <Spec
+              name="Bouton sur bleu"
+              note="Crème sur une section bleue (Livraison, le pied de page bleu) ; le bleu entre au survol. Classe .cta-slide.cta-slide-sky."
+            >
               <SlideButton label="Nous contacter" />
             </Spec>
-            <Spec name="B — Glisse noire" note="Le noir entre par la gauche.">
-              <SlideButton variant="ink" label="Nous contacter" />
-            </Spec>
-            <Spec name="C — Bloc" note="Le bloc noir traverse.">
-              <SlideButton variant="block" label="Nous contacter" />
-            </Spec>
           </div>
+          <p className="text-body-small mt-[3svh] max-w-[60ch]">
+            Les autres pistes essayées (glisse noire, bloc) restent sur la page
+            de travail /v2/cta.
+          </p>
         </Section>
 
         <Section

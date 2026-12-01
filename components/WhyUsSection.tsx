@@ -97,7 +97,7 @@ export function WhyUsSection({ copy, ctaLabel }: WhyUsSectionProps) {
         <div className="px-(--grid-gutter) pt-[5svh]">
           <Link
             href={routes.contact}
-            className="group inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
+            className="group inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
           >
             <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] uppercase tracking-wide">
               {ctaLabel}

@@ -424,7 +424,7 @@ export function OrderPreferencesBar({ className }: { className?: string }) {
           action={
             <Link
               href={`${routes.contact}?occasion=Delivery&address=${encodeURIComponent(quote.address)}&km=${quote.km}`}
-              className="group mt-4 inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
+              className="group mt-4 inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
             >
               <span className="text-button inline-flex items-center gap-2">
                 {dict.quote.cta}

@@ -51,7 +51,7 @@ const BAR_DURATION = 0.55;
 // one control group rather than two unrelated buttons.
 const CTA_BASE =
   "group inline-block border border-sky px-3 py-2.5 transition-colors duration-500";
-const CTA_PRIMARY = cn(CTA_BASE, "bg-sky hover:bg-cream");
+const CTA_PRIMARY = cn(CTA_BASE, "cta-slide");
 const CTA_SECONDARY = cn(CTA_BASE, "bg-cream hover:bg-sky");
 
 function CtaLabel({ children }: { children: React.ReactNode }) {

@@ -405,7 +405,7 @@ export function ProductCarouselCells({
                 section's main action, else a text link in the tabs' type. */}
             {shopLinkStyle === "button" ? (
               <Link href={shopLink.href} className="group inline-flex">
-                <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
+                <span className="border border-sky bg-sky px-3 py-2.5 cta-slide">
                   <span className="text-button inline-flex items-center gap-2">
                     {shopLink.label}
                     <span

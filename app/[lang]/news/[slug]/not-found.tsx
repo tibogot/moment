@@ -27,7 +27,7 @@ export default function NewsArticleNotFound() {
         <div className="col-[3/span_3] px-(--v2-pad) md:col-[6/span_8] lg:col-[10/span_8]">
           <Link
             href={routes.news}
-            className="text-button inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
+            className="text-button inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
           >
             {t.back}
           </Link>

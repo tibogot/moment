@@ -56,7 +56,7 @@ export function PageIntro({
           {action && (
             <a
               href={action.href}
-              className="mt-[4svh] inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
+              className="mt-[4svh] inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
             >
               <span className="text-label">{action.label}</span>
             </a>

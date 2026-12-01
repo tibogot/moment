@@ -98,8 +98,10 @@ export function AddToCartButton({
           disabled={disabled}
           className={cn(
             "min-w-0 flex-1 px-3 py-2.5",
-            controlClass,
-            disabled ? "cursor-not-allowed" : "",
+            // The site's button hover: the cream slides in from the left
+            // (1 December 2026); the stepper beside it keeps its fade.
+            "border border-sky",
+            disabled ? "cursor-not-allowed bg-sky opacity-40" : "cta-slide",
           )}
         >
           <span className="text-button inline-flex w-full items-center justify-center">

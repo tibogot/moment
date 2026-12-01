@@ -79,7 +79,7 @@ export default async function SignInPage({
 
                 <a
                   href={signInHref(locale)}
-                  className="group mt-6 inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
+                  className="group mt-6 inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
                 >
                   <span className="text-button inline-flex items-center gap-2">
                     {t.personalCta}
@@ -96,7 +96,7 @@ export default async function SignInPage({
                     like any other; the tag is what changes their account. */}
                 <a
                   href={signInHref(locale)}
-                  className="group mt-6 inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
+                  className="group mt-6 inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
                 >
                   <span className="text-button inline-flex items-center gap-2">
                     {t.proCta}

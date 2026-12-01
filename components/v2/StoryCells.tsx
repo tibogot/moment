@@ -154,8 +154,8 @@ export function StoryCells({
                     className={cn(
                       "border px-3 py-2.5 transition-colors duration-500",
                       sky
-                        ? "border-cream bg-cream group-hover:bg-sky"
-                        : "border-sky bg-sky group-hover:bg-cream",
+                        ? "cta-slide cta-slide-sky"
+                        : "cta-slide",
                     )}
                   >
                     <span className="text-button inline-flex items-center gap-2">

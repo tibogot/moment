@@ -122,7 +122,7 @@ export function ComingSoonGrid() {
                 />
                 <button
                   type="submit"
-                  className="text-button border-l border-sky bg-sky px-4.5 transition-colors duration-500 hover:bg-cream"
+                  className="text-button border-l border-sky bg-sky px-4.5 cta-slide"
                 >
                   Notify me
                 </button>

@@ -250,7 +250,7 @@ export function ProductTabsCarousel({
           {active.viewAllHref && (
             <Link
               href={active.viewAllHref}
-              className="group inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
+              className="group inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
             >
               <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] uppercase tracking-wide">
                 {viewAllLabel}

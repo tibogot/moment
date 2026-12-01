@@ -642,7 +642,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                   <Link
                     href={`${routes.contact}?occasion=Delivery&address=${encodeURIComponent(quote.address)}&km=${quote.km}`}
                     onClick={closePanel}
-                    className="group mt-4 inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
+                    className="group mt-4 inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
                   >
                     <span className="text-button inline-flex items-center gap-2">
                       {dict.quote.cta}
@@ -672,7 +672,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
               <Link
                 href={routes.shop}
                 onClick={closePanel}
-                className="group mt-6 inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 hover:bg-cream"
+                className="group mt-6 inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
               >
                 <span className="text-button inline-flex items-center gap-2">
                   {t.browseShop}
@@ -996,7 +996,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                 <button
                   type="button"
                   onClick={() => setView("date")}
-                  className="group mt-4 block w-full border border-sky bg-sky px-3 py-2.5 text-center transition-colors duration-500 hover:bg-cream"
+                  className="group mt-4 block w-full border border-sky bg-sky px-3 py-2.5 text-center cta-slide"
                 >
                   <span className="text-button inline-flex items-center justify-center gap-2">
                     {pickup ? t.chooseDatePickup : t.chooseDate}
@@ -1013,7 +1013,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                 <button
                   type="button"
                   onClick={blockerAction.onClick}
-                  className="group mt-4 block w-full border border-sky bg-sky px-3 py-2.5 text-center transition-colors duration-500 hover:bg-cream"
+                  className="group mt-4 block w-full border border-sky bg-sky px-3 py-2.5 text-center cta-slide"
                 >
                   <span className="text-button inline-flex items-center justify-center gap-2">
                     {blockerAction.label}
@@ -1036,7 +1036,7 @@ export function CartPanel({ open, onClose }: CartPanelProps) {
                 </span>
               ) : (
                 <CheckoutButton
-                  className="mt-4 block w-full border border-sky bg-sky px-3 py-2.5 text-center transition-colors duration-500 hover:bg-cream"
+                  className="mt-4 block w-full border border-sky bg-sky px-3 py-2.5 text-center cta-slide"
                   labelClassName="justify-center"
                   onRefused={(message) => {
                     setError(message);

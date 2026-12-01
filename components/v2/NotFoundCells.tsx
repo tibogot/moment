@@ -136,7 +136,7 @@ export function NotFoundScatter({
             <p className="text-button">{copy.eyebrow}</p>
             <p className="text-body max-w-[36ch]">{copy.lead}</p>
             <Link href={routes.home} className="group mt-1 inline-flex">
-              <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
+              <span className="border border-sky bg-sky px-3 py-2.5 cta-slide">
                 <span className="text-button inline-flex items-center gap-2">
                   {copy.back}
                   <span
@@ -258,7 +258,7 @@ export function NotFoundPixels({
         <p className="text-button">{copy.eyebrow}</p>
         <p className="text-body max-w-[36ch]">{copy.lead}</p>
         <Link href={routes.home} className="group mt-1 inline-flex">
-          <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
+          <span className="border border-sky bg-sky px-3 py-2.5 cta-slide">
             <span className="text-button inline-flex items-center gap-2">
               {copy.back}
               <span
@@ -369,7 +369,7 @@ export function NotFoundCellsFit({
         <p className="text-button">{copy.eyebrow}</p>
         <p className="text-body max-w-[40ch]">{copy.lead}</p>
         <Link href={routes.home} className="group mt-1 inline-flex">
-          <span className="border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
+          <span className="border border-sky bg-sky px-3 py-2.5 cta-slide">
             <span className="text-button inline-flex items-center gap-2">
               {copy.back}
               <span

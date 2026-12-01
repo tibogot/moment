@@ -74,7 +74,7 @@ function Cta({
     <Link
       href="#"
       className={cn(
-        "cta-slide px-3 py-3.5",
+        "cta-slide inline-flex items-center border px-3 py-3.5",
         variant === "ink" && "cta-ink",
         variant === "block" && "cta-block",
       )}

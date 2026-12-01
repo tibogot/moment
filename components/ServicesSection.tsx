@@ -281,7 +281,7 @@ export function ServicesSection() {
                         </p>
                       </TextReveal>
 
-                      <div className="mt-5 inline-block border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream">
+                      <div className="mt-5 inline-block border border-sky bg-sky px-3 py-2.5 cta-slide">
                         <span className="font-owners-medium inline-flex items-center gap-2 text-[11px] uppercase tracking-wide">
                           {copy[index].cta}
                           <span
