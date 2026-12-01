@@ -172,6 +172,8 @@ const TRANSPARENT_NAV_PATHS: ReadonlySet<string> = new Set([
  */
 const TRANSPARENT_NAV_TRIAL_PATHS: ReadonlySet<string> = new Set([
   routes.coffee,
+  // The events page too, the same day.
+  routes.events,
 ]);
 /** Must match --breakpoint-nav in app/globals.css. */
 const NAV_MOBILE_MQ = "(width < 90rem)";

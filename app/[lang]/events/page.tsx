@@ -129,6 +129,9 @@ export default async function EventsPage({
           // The owners' own tables, from Studio → Page Événements.
           image={photo(images.first, "/images/anita-austvika.jpg", 2400)}
           tone="dark"
+          // White lines with the transparent bar's white words (Navbar's
+          // TRANSPARENT_NAV_TRIAL_PATHS), as the coffee page, 1 December 2026.
+          frame="cream"
           caption={{ title: intro.heroTitle, text: intro.heroText }}
         />
         <IntroCells
