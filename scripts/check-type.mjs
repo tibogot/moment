@@ -39,6 +39,10 @@ const ALLOWED = {
     "text-[length:max(9px,16cqw)]": "the day numbers, sized on their cell",
     "text-[13vw]": "the month's title on a phone, sized on the screen",
   },
+  "components/v2/PhotoHero.tsx": {
+    "md:text-[min(5.4vw,8.6svh)]":
+      "the coffee hero's title, a step under text-hero (the designer, 1 December 2026)",
+  },
   "components/Navbar.tsx": {
     "text-[10px]": "the cart counter, a digit on the bag icon",
   },

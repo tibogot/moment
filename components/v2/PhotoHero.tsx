@@ -121,8 +121,8 @@ export function PhotoHero({
       />
 
       {/* The caption, with the frame (not the slow layer): its bottom line
-          stays a cell's padding above the bottom band. Title on cells 1–11
-          (1–8 on a tablet), the sentence on 13–16 (9–12); stacked on a
+          stays a cell's padding above the bottom band. Title on cells 1–8
+          (1–7 on a tablet), the text on 12–16 (8–12); stacked on a
           phone. */}
       {caption && (
         <div
@@ -133,13 +133,15 @@ export function PhotoHero({
           }}
         >
           <p
-            // The hero size (1 December 2026: the headline read small), with
-            // more air between the lines than its own 1.04.
-            className="text-hero col-[2/span_4] min-w-0 p-(--v2-pad) pb-0 leading-[1.12] md:col-[2/span_8] md:pb-(--v2-pad) lg:col-[2/span_11]"
+            // The hero's face a step under its size (1 December 2026: the
+            // headline read small, the hero size large; ~78px at 1440), more
+            // air between the lines than its own 1.04, and narrower: cells
+            // 1–8 (1–7 on a tablet).
+            className="text-hero col-[2/span_4] min-w-0 p-(--v2-pad) pb-0 leading-[1.12] md:col-[2/span_7] md:pb-(--v2-pad) md:text-[min(5.4vw,8.6svh)] lg:col-[2/span_8]"
           >
             {caption.title}
           </p>
-          <p className="text-body col-[2/span_4] min-w-0 p-(--v2-pad) md:col-[10/span_4] lg:col-[14/span_4]">
+          <p className="text-body col-[2/span_4] min-w-0 p-(--v2-pad) text-pretty md:col-[9/span_5] lg:col-[13/span_5]">
             {caption.text}
           </p>
         </div>
