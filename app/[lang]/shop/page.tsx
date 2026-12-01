@@ -70,12 +70,16 @@ export default async function ShopPage({
           className="relative w-full bg-cream"
           style={{ paddingTop: "var(--grid-band)" }}
         >
+          {/* Lines over the content (1 December 2026): the list's rows are
+              opaque cream (for the Flip), and drawn under them the frame's
+              two side lines vanished in the list view. */}
           <CellGrid
             lineClassName="bg-sky"
             subdivide={2}
             cells={false}
             readout={false}
             bottomBand="0px"
+            linesOnTop
           />
           {/* The headline size, not the display one (30 November 2026, a
               trial): "NOS PRODUITS" at display size read too big. The lead

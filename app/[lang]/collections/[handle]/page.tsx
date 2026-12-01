@@ -105,12 +105,15 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
           className="relative w-full bg-cream"
           style={{ paddingTop: "var(--grid-band)" }}
         >
+          {/* Lines over the content, as the shop's: the list view's opaque
+              rows hid the frame's side lines (1 December 2026). */}
           <CellGrid
             lineClassName="bg-sky"
             subdivide={2}
             cells={false}
             readout={false}
             bottomBand="0px"
+            linesOnTop
           />
           {/* As the shop (30 November 2026): the headline size, the lead
               on the left under the title, half the space above it. */}
