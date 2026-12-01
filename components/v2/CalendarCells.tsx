@@ -374,14 +374,26 @@ export function CalendarCells({
         </>
       ) : null;
 
-    if (state !== "open") {
-      // Closed, full, too soon or gone: the diagonal, the number small in
-      // the corner the "/" never reaches; the tint tells "too soon / gone"
-      // from "closed or full".
-      const tinted = state === "past" || state === "beyond";
+    // Too soon (inside the notice, or gone) or too far: "not yet", not
+    // "closed" (1 December 2026, the designer — the two read alike): no
+    // diagonal, the number at its full size, faded.
+    if (state === "past" || state === "beyond") {
       return (
         <div key={day} className={base} aria-hidden>
-          <div className={cn("absolute inset-0", tinted && "bg-sky/25")}>
+          <span className="font-owners-narrow-bold relative flex h-full items-center justify-center text-[length:42cqw] leading-none tracking-[-0.01em] whitespace-nowrap text-black/25">
+            {number}
+          </span>
+          {todayMark}
+        </div>
+      );
+    }
+
+    if (state !== "open") {
+      // Closed or full: the diagonal, the number small in the corner the
+      // "/" never reaches.
+      return (
+        <div key={day} className={base} aria-hidden>
+          <div className="absolute inset-0">
             <Diagonal />
           </div>
           <span className="font-owners-medium absolute top-[8cqw] left-[9cqw] text-[length:max(9px,16cqw)] leading-none text-black/60">
@@ -470,11 +482,12 @@ export function CalendarCells({
         <span className={LEGEND}>{t.legendClosed}</span>
       </li>
       <li className="flex items-center gap-2.5">
+        {/* As in the month: a faded number, no diagonal. */}
         <span
-          className="relative h-4 w-3 shrink-0 border border-sky bg-sky/25"
+          className="text-badge flex h-4 w-3 shrink-0 items-center justify-center border border-sky text-black/30"
           aria-hidden
         >
-          <Diagonal />
+          1
         </span>
         <span className={LEGEND}>{t.legendTooSoon}</span>
       </li>
