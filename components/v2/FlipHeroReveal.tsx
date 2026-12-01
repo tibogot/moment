@@ -7,7 +7,7 @@ import { CdnImage as Image } from "@/components/CdnImage";
 import { CellGrid } from "@/components/v2/CellGrid";
 import { HeroPhoto } from "@/components/HeroPhoto";
 import { VeilToggle } from "@/components/v2/VeilToggle";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 type Photo = string | StaticImageData;
@@ -152,48 +152,16 @@ export function FlipHeroReveal({
         });
       };
 
-      /*
-       * The slow hero, once the reveal is over (1 December 2026, the
-       * designer: the home's old hero had it): the photo, its veil and the
-       * words rise slower than the page — 60% of its speed — so the intro
-       * slides up over them; the frame's lines stay with the page. Never
-       * during the reveal, where it would fight the photo's growth; never
-       * with reduced motion.
-       */
-      let parallax: gsap.core.Tween | null = null;
-      const startParallax = () => {
-        if (reduce || parallax) return;
-        parallax = gsap.to(q("[data-main], [data-veil], [data-words]"), {
-          yPercent: 40,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "bottom top",
-            // A number, not `true`: started while the page is already
-            // scrolled, the layers glide to their place in 0.6s instead of
-            // jumping there (1 December 2026, the designer).
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-          },
-        });
-        ScrollTrigger.refresh();
-      };
-      const stopParallax = () => {
-        parallax?.scrollTrigger?.kill();
-        parallax?.kill();
-      };
+      // No parallax (1 December 2026, the designer): started after the
+      // reveal, it jumped on a page already scrolled; the hero scrolls with
+      // the page.
 
       if (played) {
         // Shown as it ends: the CSS has it from the first paint; this covers
         // a return to the home without a reload.
         document.documentElement.classList.add(PLAYED_CLASS);
         showEnd();
-        startParallax();
-        return () => {
-          stopParallax();
-          observer.disconnect();
-        };
+        return () => observer.disconnect();
       }
       if (reduce) {
         showEnd();
@@ -299,12 +267,10 @@ export function FlipHeroReveal({
       };
       window.addEventListener("scroll", hurry, { passive: true });
 
-      // At the end: the parallax starts, and — on the home — the reveal is
-      // marked as played (not at its start: in development React mounts
+      // At the end, on the home: the reveal is marked as played (not at its start: in development React mounts
       // twice, and a reload halfway replays it).
       tl.eventCallback("onComplete", () => {
         window.removeEventListener("scroll", hurry);
-        startParallax();
         if (!once) return;
         try {
           sessionStorage.setItem(PLAYED_KEY, "1");
@@ -316,7 +282,6 @@ export function FlipHeroReveal({
       return () => {
         window.removeEventListener("scroll", hurry);
         tl.kill();
-        stopParallax();
         observer.disconnect();
         if (header)
           gsap.set(header, { clearProps: "opacity,visibility,transform" });
