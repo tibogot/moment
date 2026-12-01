@@ -118,7 +118,15 @@ export default async function CoffeePage({
 
       {/* The booking form the owners asked for (27 November 2026): private or
           professional, date, guests, place, service hours. */}
-      <ContactForm variant="coffee" leadTimeDays={availability.leadTimeDays} />
+      <ContactForm
+        variant="coffee"
+        // As the contact and collaborations pages (1 December 2026): the
+        // heading across the grid, the steps as the FAQ's, the form full
+        // width.
+        joined
+        stacked
+        leadTimeDays={availability.leadTimeDays}
+      />
 
       <Footer />
     </>
