@@ -1315,35 +1315,9 @@
   },
   "coffeeDrinks": {
     "label": "Au comptoir",
-    "heading": "Ce que notre barista prépare",
-    "lead": "Des classiques à base d'espresso, des boissons fraîches et du matcha de cérémonie, préparés à la minute devant vos invités.",
+    "heading": "Café, matcha et pâtisseries",
+    "lead": "Un aperçu de ce que le comptoir apporte à votre événement, à côté des boissons préparées par notre barista.",
     "prev": "Boisson précédente",
-    "next": "Boisson suivante",
-    "items": [
-      {
-        "name": "Espresso",
-        "line": "Court et intense, notre café de spécialité"
-      },
-      {
-        "name": "Cappuccino",
-        "line": "Espresso, lait chaud et mousse de lait"
-      },
-      {
-        "name": "Café latte",
-        "line": "Espresso allongé de lait chaud"
-      },
-      {
-        "name": "Iced latte",
-        "line": "Espresso et lait sur glace"
-      },
-      {
-        "name": "Matcha de cérémonie",
-        "line": "Fouetté sur place, chaud ou glacé"
-      },
-      {
-        "name": "Filtre",
-        "line": "Café doux, préparé à la méthode douce"
-      }
-    ]
+    "next": "Boisson suivante"
   }
 }

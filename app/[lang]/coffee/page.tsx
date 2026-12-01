@@ -13,24 +13,35 @@ import { getCoffeePageImages } from "@/lib/sanity/queries";
 import { urlFor } from "@/lib/sanity/image";
 import type { SanityImage } from "@/lib/sanity/types";
 import { getDeliveryAvailability } from "@/lib/shopify/delivery";
-import counterImage from "@/public/images/moment-coffee-counter.jpg";
-import beansImage from "@/public/images/dan-smedley.jpg";
-import icedImage from "@/public/images/oak-bond-coffee.jpg";
-import tableImage from "@/public/images/maximilian-brol-2WgI7YN7C5A-unsplash.jpg";
+import { getProducts } from "@/lib/shopify/products";
+import type { ShopifyProduct } from "@/lib/shopify/queries";
 
 /**
- * Test photographs for the drinks (1 December 2026): what the site already
- * has, until Moment send theirs. Nothing in the Studio while the pages are
- * still being tried; the list and its texts are in the dictionaries.
+ * What the counter brings (1 December 2026): Moment's own products from
+ * Shopify — their two lattes, then everything in Desserts & Sweets (the cakes
+ * on the counter in their photo). Names, photos and lines in the visitor's
+ * language, straight from the store; shown as a menu, no price or link.
  */
-const DRINK_PHOTOS = [
-  counterImage,
-  tableImage,
-  beansImage,
-  icedImage,
-  counterImage,
-  beansImage,
-];
+const COUNTER_DRINKS = ["cafe-latte", "matcha-latte"];
+const COUNTER_TYPE = "Desserts & Sweets";
+
+function counterProducts(products: ShopifyProduct[]) {
+  const drinks = COUNTER_DRINKS.map((handle) =>
+    products.find((product) => product.handle === handle),
+  );
+  const sweets = products.filter(
+    (product) => product.productType === COUNTER_TYPE,
+  );
+  return [...drinks, ...sweets]
+    .filter((product): product is ShopifyProduct =>
+      Boolean(product?.imageUrl),
+    )
+    .map((product) => ({
+      name: product.title,
+      line: product.shortDescription || product.description,
+      image: product.imageUrl as string,
+    }));
+}
 
 /** The Studio's photo for a slot, or the built-in one while it is empty. */
 function photo(image: SanityImage | null, fallback: string, width = 1600) {
@@ -52,16 +63,15 @@ export default async function CoffeePage({
 }: {
   params: Promise<{ lang: string }>;
 }) {
-  const [dict, images, availability] = await Promise.all([
-    getDictionary(toLocale((await params).lang)),
+  const locale = toLocale((await params).lang);
+  const [dict, images, availability, products] = await Promise.all([
+    getDictionary(locale),
     getCoffeePageImages(),
     getDeliveryAvailability(),
+    getProducts(locale),
   ]);
 
-  const drinks = dict.coffeeDrinks.items.map((drink, index) => ({
-    ...drink,
-    image: DRINK_PHOTOS[index % DRINK_PHOTOS.length],
-  }));
+  const drinks = counterProducts(products);
 
   return (
     <>
