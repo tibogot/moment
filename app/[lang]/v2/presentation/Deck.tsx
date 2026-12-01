@@ -308,8 +308,65 @@ const CONTENTS = [
   { n: "04", label: "Gérer", row: 1, col: 6 },
   { n: "05", label: "Sous le capot", row: 2, col: 2 },
   { n: "06", label: "Au-delà de Shopify", row: 2, col: 7 },
-  { n: "07", label: "Le site", row: 3, col: 0 },
-  { n: "08", label: "Merci", row: 3, col: 5 },
+  { n: "07", label: "De la charte au site", row: 3, col: 0 },
+  { n: "08", label: "Sur mobile", row: 3, col: 5 },
+];
+
+/** The ordering page: four steps across the frame. */
+const STEP_W = (RIGHT - LEFT) / 4;
+const JOURNEY = [
+  {
+    n: "01",
+    title: "Choisir son moment",
+    text: "Filtres par moment de la journée et par régime, en grille ou en liste.",
+    src: "/images/presentation/j1-shop.jpg",
+    position: "center top",
+  },
+  {
+    n: "02",
+    title: "Le produit",
+    text: "Allergènes, ingrédients, minimum de pièces, retrait la veille.",
+    src: "/images/presentation/j2-product.jpg",
+    position: "60% top",
+  },
+  {
+    n: "03",
+    title: "Date et créneau",
+    text: "Jours fermés ou complets, créneaux à capacité, délais par produit.",
+    src: "/images/presentation/j3-date.jpg",
+    position: "15% 20%",
+  },
+  {
+    n: "04",
+    title: "Le panier",
+    text: "Livraison par zones et par distance, devis au-delà de 70 km, numéro de TVA.",
+    src: "/images/presentation/j4-cart.jpg",
+    position: "right top",
+  },
+];
+
+/** The guidelines' pages next to the site's. */
+const PAIRS = [
+  {
+    label: "La grille",
+    site_label: "le papier de soie, sur la grille",
+    charte: "/images/presentation/charte-grid.jpg",
+    site: "/images/presentation/site-grid.jpg",
+    position: ["center", "center top"],
+  },
+  {
+    label: "Packaging",
+    site_label: "les cartes produits",
+    charte: "/images/presentation/charte-packaging.jpg",
+    site: "/images/presentation/site-cards.jpg",
+    position: ["center", "center top"],
+  },
+];
+
+const PHONES = [
+  "/images/presentation/mobile.jpg",
+  "/images/presentation/m2-product.jpg",
+  "/images/presentation/m3-shop.jpg",
 ];
 
 /** The comparison's row height: seven rows under its header. */
@@ -607,38 +664,52 @@ export function Deck() {
         })}
       </Page>
 
-      {/* 03 — ordering, in three columns as the guidelines' logo pages. */}
+      {/* 03 — ordering, as a customer goes: four screens, four steps. */}
       <Page title="03. Commander">
-        <Line x={301} y={TOP} h={FOOT - TOP} color={SKY} />
-        <Line x={543} y={TOP} h={FOOT - TOP} color={SKY} />
-        <Column
-          x={LEFT}
-          w={244}
-          heading="Le calendrier"
-          items={[
-            "Date et créneau choisis dans un calendrier, en livraison ou retrait à l'atelier.",
-            "Un créneau complet se ferme tout seul : la capacité de la cuisine est respectée.",
-            "Délais de commande et retrait la veille, réglés produit par produit.",
-          ]}
-        />
-        <Column
-          x={301}
-          w={242}
-          heading="La livraison"
-          items={[
-            "Partout en Belgique, par zones sur une carte, chacune avec ses frais.",
-            "Au-delà de 70 km, une demande de devis, directement depuis le panier.",
-            "Allergènes, ingrédients et régimes sur chaque produit, filtres et recherche.",
-          ]}
-        />
-        <Shot
-          src="/images/presentation/calendar.jpg"
-          x={553}
-          y={95}
-          w={222}
-          h={405}
-          position="70% top"
-        />
+        {[1, 2, 3].map((c) => (
+          <Line
+            key={c}
+            x={LEFT + c * STEP_W}
+            y={TOP}
+            h={FOOT - TOP}
+            color={SKY}
+          />
+        ))}
+        <Line x={LEFT} y={392} w={RIGHT - LEFT} color={SKY} />
+        {JOURNEY.map((step, i) => {
+          const x = LEFT + i * STEP_W;
+          return (
+            <div key={step.n}>
+              <Shot
+                src={step.src}
+                x={x + 10}
+                y={TOP + 10}
+                w={STEP_W - 20}
+                h={392 - TOP - 20}
+                position={step.position}
+              />
+              <At x={x + 14} y={404} w={STEP_W - 28}>
+                <p
+                  style={{
+                    fontFamily: NARROW,
+                    fontSize: pt(20),
+                    lineHeight: 1,
+                    color: SKY,
+                    margin: 0,
+                  }}
+                >
+                  {step.n}
+                </p>
+                <h3 style={{ ...HEADING, fontSize: pt(12), marginTop: pt(8) }}>
+                  {step.title}
+                </h3>
+                <p style={{ ...BODY, fontSize: pt(9.5), marginTop: pt(5) }}>
+                  {step.text}
+                </p>
+              </At>
+            </div>
+          );
+        })}
       </Page>
 
       {/* 04 — managing. */}
@@ -755,43 +826,132 @@ export function Deck() {
         })}
       </Page>
 
-      {/* 07 — the site, in pictures. */}
-      <Page title="07. Le site">
+      {/* 07 — from the guidelines to the site: the agency's pages and
+          the site's, side by side. */}
+      <Page title="07. De la charte au site">
         <Line x={421} y={TOP} h={FOOT - TOP} color={SKY} />
-        <Line x={639} y={TOP} h={FOOT - TOP} color={SKY} />
-        <Line x={421} y={297} w={RIGHT - 421} color={SKY} />
-        <Shot
-          src="/images/presentation/shop.jpg"
-          x={67}
-          y={95}
-          w={344}
-          h={405}
-          position="center top"
+        <Line x={LEFT} y={297} w={RIGHT - LEFT} color={SKY} />
+        {PAIRS.map((pair, row) =>
+          (["charte", "site"] as const).map((side, col) => {
+            const x = col === 0 ? LEFT : 421;
+            const y = row === 0 ? TOP : 297;
+            return (
+              <div key={`${row}-${side}`}>
+                <Shot
+                  src={pair[side]}
+                  x={x + 10}
+                  y={y + 26}
+                  w={354}
+                  h={212 - 36}
+                  position={pair.position[col]}
+                />
+                <At x={x + 10} y={y + 9} w={300}>
+                  <span
+                    style={{
+                      fontFamily: MEDIUM,
+                      fontSize: pt(8),
+                      textTransform: "uppercase",
+                      letterSpacing: "0.04em",
+                    }}
+                  >
+                    {col === 0
+                      ? `Charte · ${pair.label}`
+                      : `Site · ${pair.site_label}`}
+                  </span>
+                </At>
+              </div>
+            );
+          }),
+        )}
+      </Page>
+
+      {/* 08 — on a phone: the text on the left, three screens. */}
+      <Page title="08. Sur mobile">
+        <Line x={236} y={TOP} h={FOOT - TOP} color={SKY} />
+        <At x={93} y={113} w={128}>
+          <h3 style={HEADING}>Pensé pour le téléphone</h3>
+          <div style={{ marginTop: pt(26), display: "grid", gap: pt(12) }}>
+            <p style={BODY}>
+              La plupart des commandes se passent sur un téléphone. La grille
+              passe de 16 colonnes à 4, sans perdre sa structure.
+            </p>
+            <p style={BODY}>
+              Le menu, le panier et le calendrier sont dessinés pour le pouce,
+              pas réduits depuis l’ordinateur.
+            </p>
+          </div>
+        </At>
+        {PHONES.map((src, i) => (
+          <Shot
+            key={src}
+            src={src}
+            x={262 + i * 176}
+            y={TOP + 14}
+            w={160}
+            h={346}
+            position="center top"
+          />
+        ))}
+      </Page>
+
+      {/* For you: what the agency does, and how to reach it. */}
+      <Page title="Et pour vous ?">
+        <Line x={301} y={TOP} h={392 - TOP} color={SKY} />
+        <Line x={543} y={TOP} h={392 - TOP} color={SKY} />
+        <Line x={LEFT} y={392} w={RIGHT - LEFT} color={SKY} />
+        <Column
+          x={LEFT}
+          w={244}
+          heading="Identité visuelle"
+          items={[
+            "La marque, sa grille, ses couleurs et sa typographie, comme pour Moment.",
+          ]}
         />
-        <Shot
-          src="/images/presentation/product.jpg"
-          x={431}
-          y={95}
-          w={198}
-          h={192}
-          position="center 30%"
+        <Column
+          x={301}
+          w={242}
+          heading="Site sur mesure"
+          items={[
+            "Dessiné sur votre identité, codé pour votre métier, sans thème ni extension payante.",
+          ]}
         />
-        <Shot
-          src="/images/presentation/coffee.jpg"
-          x={431}
-          y={307}
-          w={198}
-          h={193}
-          position="left center"
+        <Column
+          x={543}
+          w={242}
+          heading="Shopify headless"
+          items={[
+            "La boutique que vous gérez dans Shopify, avec un site qui va bien au-delà d’un thème.",
+          ]}
         />
-        <Shot
-          src="/images/presentation/mobile.jpg"
-          x={649}
-          y={95}
-          w={126}
-          h={405}
-          position="center top"
-        />
+        <At x={93} y={412} w={420}>
+          <p
+            style={{
+              fontFamily: NARROW,
+              fontSize: pt(22),
+              lineHeight: 1,
+              textTransform: "uppercase",
+              margin: 0,
+            }}
+          >
+            Parlons de votre projet
+          </p>
+          <p style={{ ...BODY, marginTop: pt(12) }}>
+            hello@rondcarrestudio.com
+          </p>
+          <p style={BODY}>
+            <a href="https://rondcarre.com" style={{ color: "inherit" }}>
+              rondcarre.com
+            </a>
+          </p>
+        </At>
+        <At x={697} y={404} w={74} h={74}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a test deck */}
+          <img
+            src="/images/presentation/qr-rondcarre.svg"
+            alt="rondcarre.com"
+            style={{ width: "100%", height: "100%" }}
+          />
+        </At>
       </Page>
 
       {/* The end, as the guidelines': sky, the signature. */}

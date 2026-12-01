@@ -1452,6 +1452,33 @@ html:has([data-deck]) body {
 html.deck-snap {
   scroll-snap-type: y mandatory;
 }
+/* The deck as a PDF (print): each page the guidelines' 842 × 595 points,
+   one a sheet, no black around it. */
+@media print {
+  @page {
+    size: 842pt 595pt;
+    margin: 0;
+  }
+  html:has([data-deck]),
+  html:has([data-deck]) body {
+    background: none;
+  }
+  [data-deck] [data-slide] {
+    display: block;
+    width: 842pt;
+    height: 595pt;
+    padding: 0;
+    background: none;
+    break-after: page;
+    overflow: hidden;
+  }
+  [data-deck] [data-slide] > div {
+    width: 842pt !important;
+  }
+  html:has([data-deck]) :is(nextjs-portal, [data-cookie-consent]) {
+    display: none !important;
+  }
+}
 
 /*
  * The site's button hover (1 December 2026, version A of the lab at /v2/cta,
