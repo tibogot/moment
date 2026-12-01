@@ -291,8 +291,8 @@ export default async function Home({
         />
         {/* Rond Carré's tissue paper as a band between the products and the
             services (1 December 2026, a trial): the ( m ) pattern on the
-            site's grid, two site rows high, stopping at the frame. */}
-        <MonogramPatternSection grid="site" rows={6} bands={false} />
+            site's grid, four site rows high, ending at the frame. */}
+        <MonogramPatternSection grid="site" rows={12} bands={false} boxed />
         {/* The three services right after the products (30 November 2026,
             moved up from near the foot): companies and events are a large
             part of the business, as the owners' brief says. */}

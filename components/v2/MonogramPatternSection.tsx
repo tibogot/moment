@@ -77,6 +77,7 @@ export function MonogramPatternSection({
   grid = "print",
   rows,
   bands = true,
+  boxed = false,
 }: {
   grid?: PatternGrid;
   /**
@@ -86,6 +87,12 @@ export function MonogramPatternSection({
   rows?: number;
   /** The frame's empty bands above and below; off for a band in a page. */
   bands?: boolean;
+  /**
+   * The band ends at the frame (1 December 2026, the designer): the rules
+   * above and below it — the neighbouring sections' — are hidden in the
+   * margins beside it, so its outline is the frame's rectangle.
+   */
+  boxed?: boolean;
 } = {}) {
   const { ratio: PATTERN_RATIO, offsets, cols: COLS } = GRIDS[grid];
   const ROWS = rows ?? GRIDS[grid].rows;
@@ -126,8 +133,9 @@ export function MonogramPatternSection({
     const h = cell / PATTERN_RATIO;
     const x = (c: number) => left + c * cell;
 
-    // Horizontal rules: every row boundary, inside the frame.
-    for (let r = 1; r < ROWS; r++)
+    // Horizontal rules: every row boundary, inside the frame — boxed, its
+    // top and bottom edges too (the frame's full-width rule is off).
+    for (let r = boxed ? 0 : 1; r < (boxed ? ROWS + 1 : ROWS); r++)
       lines.push(
         <line key={`h${r}`} x1={x(0)} x2={x(cols)} y1={r * h} y2={r * h} />,
       );
@@ -177,7 +185,7 @@ export function MonogramPatternSection({
 
   return (
     <section
-      className={`relative w-full bg-cream ${COLS}`}
+      className={`relative w-full bg-cream ${COLS} ${boxed ? "z-2" : ""}`}
       style={{
         // Two bands plus the rows of pattern cells, the cell being the field's
         // width over --pat-cols: set in CSS, so no jump before measuring.
@@ -185,11 +193,27 @@ export function MonogramPatternSection({
       }}
       aria-hidden
     >
+      {/* Cream over the margins, a few pixels past the band's top and
+          bottom: the full-width rules of the sections around it stop at the
+          frame here. The frame's spines, on the margin's inner edge, stay. */}
+      {boxed &&
+        (["left", "right"] as const).map((side) => (
+          <span
+            key={side}
+            aria-hidden
+            className="pointer-events-none absolute -inset-y-1 bg-cream"
+            style={{
+              [side]: 0,
+              width: "calc(var(--grid-margin) - var(--grid-line) / 2)",
+            }}
+          />
+        ))}
       <CellGrid
         lineClassName="bg-sky"
         readout={false}
         cells={false}
         bands={bands}
+        topRule={!boxed}
         subdivide={grid === "site" ? 2 : 1}
       />
 
@@ -208,7 +232,7 @@ export function MonogramPatternSection({
       {m && (
         <svg
           className="pointer-events-none absolute inset-x-0 animate-[v2-fade_0.6s_ease-out]"
-          style={{ top: band }}
+          style={{ top: band, overflow: "visible" }}
           width={m.width}
           height={height}
         >
