@@ -1,6 +1,7 @@
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
 import { PageIntroContent } from "@/components/v2/PageIntroGrid";
+import { PhotoHero } from "@/components/v2/PhotoHero";
 import { PhotoGridSection } from "@/components/v2/PhotoGridSection";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -12,8 +13,8 @@ import type { SanityImage } from "@/lib/sanity/types";
 import { getDeliveryAvailability } from "@/lib/shopify/delivery";
 
 /** The Studio's photo for a slot, or the built-in one while it is empty. */
-function photo(image: SanityImage | null, fallback: string) {
-  return image ? urlFor(image).width(1600).auto("format").url() : fallback;
+function photo(image: SanityImage | null, fallback: string, width = 1600) {
+  return image ? urlFor(image).width(width).auto("format").url() : fallback;
 }
 
 export const generateMetadata = localizedMetadata("coffee", {
@@ -40,6 +41,19 @@ export default async function CoffeePage({
   return (
     <>
       <div className="v2">
+        {/* A full-screen photograph first, as the home's (1 December 2026):
+            the counter, no type over it (so no veil) and the frame's lines;
+            the page's title and photos follow under it unchanged. */}
+        <PhotoHero
+          signature=""
+          lead=""
+          image={photo(
+            images.first,
+            "/images/moment-coffee-counter.jpg",
+            2400,
+          )}
+          tone="light"
+        />
         {/* Two photographs staggered, each as many rows as columns so both
             are 3/4 portraits, on the page grid (16 / 12 / 4 cells, like the
             home and the FAQ). Cells, columns · rows:
