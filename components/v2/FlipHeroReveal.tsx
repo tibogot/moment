@@ -229,7 +229,24 @@ export function FlipHeroReveal({
       if (header)
         tl.to(
           header,
-          { autoAlpha: 1, y: 0, duration: 0.7, ease: "power2.out" },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.7,
+            ease: "power2.out",
+            // Cleared once in (1 December 2026): a transform left on the
+            // header makes it the containing block of its fixed children —
+            // the cart and the phone menu were laid out in the bar's height,
+            // their cream background covering nothing.
+            // The CSS start state hides the header until .hero-played:
+            // set it first, or the cleared header would vanish again.
+            onComplete: () => {
+              document.documentElement.classList.add(PLAYED_CLASS);
+              gsap.set(header, {
+                clearProps: "transform,opacity,visibility",
+              });
+            },
+          },
           "<",
         );
 
