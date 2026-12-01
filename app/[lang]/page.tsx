@@ -251,6 +251,9 @@ export default async function Home({
           blurDataURL={images.hero?.lqip}
           // White type over the photo, with a light veil (27 November 2026).
           tone={images.hero ? images.heroTone : "dark"}
+          // White lines with the transparent bar (1 December 2026), as the
+          // coffee and events heroes.
+          frame="cream"
         />
         {/* The live home's intro, on the grid. Its headline is the page's h1:
             it names the trade and the city, the hero's slogan does not. */}

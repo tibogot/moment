@@ -75,7 +75,9 @@ const NAV_LAYOUT: "cells" | "line" = "line";
  * bar until the first scroll (the cream sheet scrubs in); "solid" keeps the
  * cream bar on every page (30 November 2026, tried with the cell layout).
  */
-const NAV_OVER_HERO: "solid" | "transparent" = "solid";
+// "transparent" again since 1 December 2026, as on the coffee and events
+// pages (white words and lines over the photo).
+const NAV_OVER_HERO: "solid" | "transparent" = "transparent";
 
 /**
  * The desktop menus' design (30 November 2026):
