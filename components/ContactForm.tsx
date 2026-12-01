@@ -522,8 +522,10 @@ export function ContactForm({
                   ))}
                   {/* The notice in the fourth column (30 November 2026),
                       level with the steps' titles: an invisible numeral
-                      keeps the height of the others. */}
-                  {!partner && !booking && (
+                      keeps the height of the others. The coffee counter's
+                      own (1 December 2026): no fixed notice, as the owners
+                      said of events. */}
+                  {!partner && (!booking || coffee) && (
                     <li className="min-w-0 px-(--v2-pad)">
                       <span
                         aria-hidden
@@ -532,7 +534,9 @@ export function ContactForm({
                         00
                       </span>
                       <p className="text-body mt-[2svh] max-w-[30ch]">
-                        {interpolate(t.notice, { days: leadTimeDays })}
+                        {coffee
+                          ? dict.coffeeForm.notice
+                          : interpolate(t.notice, { days: leadTimeDays })}
                       </p>
                     </li>
                   )}

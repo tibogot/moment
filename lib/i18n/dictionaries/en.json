@@ -1288,7 +1288,8 @@
     "hoursPlaceholder": "For example: 9am – 12pm",
     "message": "Anything else to tell us?",
     "messagePlaceholder": "The kind of event, access to the venue, what you have in mind…",
-    "submit": "Book the coffee cart"
+    "submit": "Book the coffee cart",
+    "notice": "No fixed notice for the coffee cart: tell us the date and we'll let you know straight away if it works."
   },
   "pageIntro": {
     "collections": {

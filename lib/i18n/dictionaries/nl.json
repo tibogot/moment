@@ -1289,7 +1289,8 @@
     "hoursPlaceholder": "Bijvoorbeeld: 9 – 12 uur",
     "message": "Wilt u ons nog iets vertellen?",
     "messagePlaceholder": "Het soort evenement, de toegang tot de locatie, uw wensen…",
-    "submit": "Koffiebar reserveren"
+    "submit": "Koffiebar reserveren",
+    "notice": "Geen vaste termijn voor de koffiebar: geef ons de datum, we laten u meteen weten of het lukt."
   },
   "pageIntro": {
     "collections": {

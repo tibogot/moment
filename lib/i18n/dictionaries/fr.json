@@ -1289,7 +1289,8 @@
     "hoursPlaceholder": "Par exemple : 9 h – 12 h",
     "message": "Autre chose à nous dire ?",
     "messagePlaceholder": "Le type d'événement, l'accès au lieu, vos envies…",
-    "submit": "Réserver le comptoir"
+    "submit": "Réserver le comptoir",
+    "notice": "Pas de préavis fixe pour le comptoir : dites-nous la date, nous vous dirons tout de suite si c'est jouable."
   },
   "pageIntro": {
     "collections": {
