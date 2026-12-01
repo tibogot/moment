@@ -45,8 +45,8 @@ const CHILD = "text-caption transition-opacity hover:opacity-60";
  *   cells 1–8    the links, in two columns; a family's sub-categories under
  *                it in the light face. No box round each family: the boxes
  *                were what made the first grid menu read as empty
- *   cells 9–10   the grid drawn, three rows of cells — the brand's calendar,
- *                the one place in the panel it shows
+ *   cells 9–10   left empty (1 December 2026: the drawn cells there read
+ *                as empty boxes; only the frame's lines now)
  *   cells 11–16  two portraits of 3 cells by 3 rows (3/4), inset by the
  *                cell padding, framed by the grid's lines
  *
@@ -71,6 +71,7 @@ function NavSimpleMenu({
         <CellGrid
           lineClassName="bg-sky"
           bands={false}
+          cells={false}
           readout={false}
           subdivide={2}
           linesOnTop
