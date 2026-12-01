@@ -1313,7 +1313,15 @@
       "coffeeLink": "Voir le comptoir café",
       "realisationsRead": "Lire l'article",
       "articlesLabel": "Nos récits",
-      "articlesAll": "Toutes les actualités"
+      "articlesAll": "Toutes les actualités",
+      "sampleNotes": [
+        "Un cocktail dînatoire pour le lancement d'une collection, servi debout entre les pièces.",
+        "Deux jours de séminaire : petit-déjeuner, lunch et pauses gourmandes.",
+        "Un buffet salé et sucré, avec les fleurs et la mise en place.",
+        "Des lunch boxes livrées à midi pour une journée de formation.",
+        "Une grande table partagée, servie à l'assiette du début à la fin.",
+        "Un brunch d'anniversaire en plein air, du matin à l'après-midi."
+      ]
     },
     "coffee": {
       "title": "Comptoir café",

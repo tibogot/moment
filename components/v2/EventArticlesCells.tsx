@@ -73,9 +73,12 @@ export function EventArticlesCells({
             </span>
           </Link>
         </div>
-        <ul className="col-[2/span_4] grid min-w-0 grid-cols-1 gap-y-[4svh] md:col-[2/span_12] md:grid-cols-3 lg:col-[2/span_16] lg:grid-cols-4">
+        <ul className="col-[2/span_4] grid min-w-0 grid-cols-1 gap-y-[6svh] md:col-[2/span_12] md:grid-cols-12 lg:col-[2/span_16] lg:grid-cols-16">
           {articles.slice(0, MAX).map((article) => (
-            <li key={article._id} className="min-w-0 px-(--v2-pad)">
+            <li
+              key={article._id}
+              className="min-w-0 px-(--v2-pad) md:col-span-5 md:even:col-start-8 lg:col-span-4 lg:even:col-start-auto lg:[&:nth-child(3n+1)]:col-start-1 lg:[&:nth-child(3n+2)]:col-start-7 lg:[&:nth-child(3n)]:col-start-13"
+            >
               <NewsArticleCard
                 article={article}
                 locale={locale}

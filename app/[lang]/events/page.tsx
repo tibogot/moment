@@ -156,7 +156,10 @@ export default async function EventsPage({
                   cardFromPastEvent(resolvePastEvent(event, locale)),
                 )
               : SAMPLE_REALISATIONS
-                ? SAMPLES
+                ? SAMPLES.map((card, index) => ({
+                    ...card,
+                    note: intro.sampleNotes[index],
+                  }))
                 : []
           }
           copy={dict.events}

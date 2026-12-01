@@ -1313,7 +1313,15 @@
       "coffeeLink": "Bekijk de koffiebar",
       "realisationsRead": "Lees het artikel",
       "articlesLabel": "Onze verhalen",
-      "articlesAll": "Alle nieuws"
+      "articlesAll": "Alle nieuws",
+      "sampleNotes": [
+        "Een walking dinner voor de lancering van een collectie, staand tussen de stukken.",
+        "Twee seminariedagen: ontbijt, lunch en lekkere pauzes.",
+        "Een hartig en zoet buffet, met bloemen en opstelling.",
+        "Lunchboxen 's middags geleverd voor een opleidingsdag.",
+        "Eén lange gedeelde tafel, van begin tot eind op het bord geserveerd.",
+        "Een verjaardagsbrunch in openlucht, van de ochtend tot de namiddag."
+      ]
     },
     "coffee": {
       "title": "Koffiebar",
