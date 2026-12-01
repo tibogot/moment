@@ -1,19 +1,22 @@
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
-import { PageIntroContent } from "@/components/v2/PageIntroGrid";
-import { PhotoGridSection } from "@/components/v2/PhotoGridSection";
+import { IntroCells } from "@/components/v2/IntroCells";
+import { NoteLinkCells } from "@/components/v2/NoteLinkCells";
+import { PhotoHero } from "@/components/v2/PhotoHero";
+import { RealisationsCells } from "@/components/v2/RealisationsCells";
+import { resolvePastEvent } from "@/lib/events";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { routes } from "@/lib/routes";
 import { localizedMetadata } from "@/lib/seo";
-import { getEventsPageImages } from "@/lib/sanity/queries";
+import { getEventsPageImages, getPastEvents } from "@/lib/sanity/queries";
 import { urlFor } from "@/lib/sanity/image";
 import type { SanityImage } from "@/lib/sanity/types";
 import { getDeliveryAvailability } from "@/lib/shopify/delivery";
 
 /** The Studio's photo for a slot, or the built-in one while it is empty. */
-function photo(image: SanityImage | null, fallback: string) {
-  return image ? urlFor(image).width(1600).auto("format").url() : fallback;
+function photo(image: SanityImage | null, fallback: string, width = 1600) {
+  return image ? urlFor(image).width(width).auto("format").url() : fallback;
 }
 
 export const generateMetadata = localizedMetadata("events", {
@@ -21,61 +24,76 @@ export const generateMetadata = localizedMetadata("events", {
 });
 
 /**
- * The first page moved onto the v2 grid (15 November 2026): same title, lead
- * and photographs as before, placed in the brand's portrait cells. The
- * footer is still the current one until its v2 version replaces it.
+ * Événements (1 December 2026, on the coffee page's structure, so the two
+ * read as a pair):
+ *
+ *   hero          the Studio's first photo full screen, a title and a line
+ *                 at its foot; the title is the page's h1
+ *   text          the owners' own paragraph (their PDF), as the home's intro
+ *   réalisations  the events already catered, from the Studio — nothing
+ *                 while there are none
+ *   band          where they go (all of Belgium) and the coffee counter
+ *   form          the quote form the owners asked for, in the contact
+ *                 page's layout, with its notice
  */
 export default async function EventsPage({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }) {
-  const [dict, images, availability] = await Promise.all([
-    getDictionary(toLocale((await params).lang)),
+  const locale = toLocale((await params).lang);
+  const [dict, images, availability, pastEvents] = await Promise.all([
+    getDictionary(locale),
     getEventsPageImages(),
     getDeliveryAvailability(),
+    getPastEvents(),
   ]);
+  const intro = dict.pageIntro.events;
 
   return (
     <>
       <div className="v2">
-        {/* Two photographs staggered, each as many rows as columns so both
-            are 3/4 portraits, on the page grid (16 / 12 / 4 cells, like the
-            home and the FAQ). Cells, columns · rows:
-              mobile 4 × 8     1–4 · 1–4       2–4 · 5–7
-              tablet 12 × 12   1–6 · 1–6       7–12 · 5–10
-              desktop 16 × 14  1–8 · 1–8       11–16 · 7–12 */}
-        {/* One section: title and lead, then the photographs in the cells,
-            a single rule between them. */}
-        <PhotoGridSection
-          header={
-            <PageIntroContent
-              title={dict.pageIntro.events.title}
-              lead={dict.pageIntro.events.lead}
-            />
-          }
-          rowsClassName="[--rows:8] md:[--rows:12] lg:[--rows:14]"
-          photos={[
-            {
-              // The owners' own tables, from Studio → Page Événements.
-              src: photo(images.first, "/images/anita-austvika.jpg"),
-              alt: "",
-              className:
-                "col-[2/span_4] row-[1/span_4] md:col-[2/span_6] md:row-[1/span_6] lg:col-[2/span_8] lg:row-[1/span_8]",
-            },
-            {
-              src: photo(images.second, "/images/kateryna-hliznitsova.jpg"),
-              alt: "",
-              className:
-                "col-[3/span_3] row-[5/span_3] md:col-[8/span_6] md:row-[5/span_6] lg:col-[12/span_6] lg:row-[7/span_6]",
-            },
-          ]}
+        <PhotoHero
+          signature=""
+          lead=""
+          // The owners' own tables, from Studio → Page Événements.
+          image={photo(images.first, "/images/anita-austvika.jpg", 2400)}
+          tone="dark"
+          caption={{ title: intro.heroTitle, text: intro.heroText }}
+        />
+        <IntroCells
+          copy={{
+            headline: intro.introTitle,
+            body: [intro.lead, intro.introSecond],
+          }}
+        />
+        <RealisationsCells
+          locale={locale}
+          events={pastEvents.map((event) => resolvePastEvent(event, locale))}
+          copy={dict.events}
+          occasions={dict.eventOccasions}
+          label={intro.realisationsLabel}
+          heading={intro.realisationsHeading}
+        />
+        <NoteLinkCells
+          note={{ label: intro.areaLabel, text: intro.areaText }}
+          link={{
+            text: intro.coffeeText,
+            label: intro.coffeeLink,
+            href: routes.coffee,
+          }}
         />
       </div>
 
       {/* The quote form the owners asked for (27 November 2026): private or
-          professional, date, headcount, budget per person. */}
-      <ContactForm variant="event" leadTimeDays={availability.leadTimeDays} />
+          professional, date, headcount, budget per person. In the contact
+          page's layout since 1 December 2026. */}
+      <ContactForm
+        variant="event"
+        joined
+        stacked
+        leadTimeDays={availability.leadTimeDays}
+      />
 
       <Footer />
     </>

@@ -1257,7 +1257,8 @@
     "budgetPlaceholder": "Bijvoorbeeld: ongeveer 30 € per persoon",
     "message": "Wilt u ons nog iets vertellen?",
     "messagePlaceholder": "De locatie, het uur, bijzondere diëten, uw wensen…",
-    "submit": "Offerte aanvragen"
+    "submit": "Offerte aanvragen",
+    "notice": "Geen vaste termijn: geef ons de datum, we laten u meteen weten of het lukt."
   },
   "coffeeForm": {
     "intro": "De koffiebar reserveren",
@@ -1299,7 +1300,17 @@
     },
     "events": {
       "title": "Evenementen",
-      "lead": "Voor uw private of professionele evenementen stellen we hartige en zoete buffetten samen. Van de levering tot de opstelling, met de decoratie en de bloemen erbij, verzorgen we elk detail voor een tafel die bij u past. We stemmen ons voorstel af op uw wensen, de locatie en het aantal gasten, zodat u volop van uw moment kunt genieten."
+      "lead": "Voor uw private of professionele evenementen stellen we hartige en zoete buffetten samen. Van de levering tot de opstelling, met de decoratie en de bloemen erbij, verzorgen we elk detail voor een tafel die bij u past. We stemmen ons voorstel af op uw wensen, de locatie en het aantal gasten, zodat u volop van uw moment kunt genieten.",
+      "heroTitle": "Buffetten naar uw smaak",
+      "heroText": "Hartig en zoet, geleverd en opgesteld, met decoratie en bloemen. Voor uw privé- en zakelijke evenementen.",
+      "introTitle": "Van de levering tot de opstelling, we verzorgen elk detail",
+      "introSecond": "Voor een bedrijfsontbijt, een teamlunch of een privé-evenement: geef ons de datum, het aantal gasten en uw budget, en we sturen u een voorstel.",
+      "realisationsLabel": "Realisaties",
+      "realisationsHeading": "Enkele evenementen die we verzorgden",
+      "areaLabel": "In heel België",
+      "areaText": "Levering en opstelling in Brussel en in heel België; verder dan 70 km op offerte.",
+      "coffeeText": "Specialty koffie voor uw gasten? Onze barista zet zijn koffiebar ter plaatse op.",
+      "coffeeLink": "Bekijk de koffiebar"
     },
     "coffee": {
       "title": "Koffiebar",

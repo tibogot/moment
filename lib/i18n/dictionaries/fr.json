@@ -1257,7 +1257,8 @@
     "budgetPlaceholder": "Par exemple : environ 30 € par personne",
     "message": "Autre chose à nous dire ?",
     "messagePlaceholder": "Le lieu, l'heure, des régimes particuliers, vos envies…",
-    "submit": "Demander un devis"
+    "submit": "Demander un devis",
+    "notice": "Pas de préavis fixe : dites-nous la date, nous vous dirons tout de suite si c'est jouable."
   },
   "coffeeForm": {
     "intro": "Réserver le comptoir",
@@ -1299,7 +1300,17 @@
     },
     "events": {
       "title": "Événements",
-      "lead": "Pour vos événements privés ou professionnels, nous composons des buffets salés et sucrés. De la livraison à la mise en place, en passant par la décoration, les fleurs, nous soignons chaque détail pour créer une table à votre image. Nous adaptons notre proposition à vos envies, au lieu et au nombre d'invités, pour vous permettre de profiter pleinement de votre moment."
+      "lead": "Pour vos événements privés ou professionnels, nous composons des buffets salés et sucrés. De la livraison à la mise en place, en passant par la décoration, les fleurs, nous soignons chaque détail pour créer une table à votre image. Nous adaptons notre proposition à vos envies, au lieu et au nombre d'invités, pour vous permettre de profiter pleinement de votre moment.",
+      "heroTitle": "Des buffets à votre image",
+      "heroText": "Salés et sucrés, livrés et mis en place, avec la décoration et les fleurs. Pour vos événements privés ou professionnels.",
+      "introTitle": "De la livraison à la mise en place, nous soignons chaque détail",
+      "introSecond": "Pour un petit-déjeuner en entreprise, un lunch d'équipe ou un événement privé, dites-nous la date, le nombre d'invités et votre budget : nous vous envoyons une proposition.",
+      "realisationsLabel": "Réalisations",
+      "realisationsHeading": "Quelques événements que nous avons servis",
+      "areaLabel": "Partout en Belgique",
+      "areaText": "Livraison et mise en place à Bruxelles et partout en Belgique ; au-delà de 70 km, sur devis.",
+      "coffeeText": "Un café de spécialité pour vos invités ? Notre barista installe son comptoir sur place.",
+      "coffeeLink": "Voir le comptoir café"
     },
     "coffee": {
       "title": "Comptoir café",

@@ -1256,7 +1256,8 @@
     "budgetPlaceholder": "For example: about €30 per person",
     "message": "Anything else to tell us?",
     "messagePlaceholder": "The venue, the time, special diets, what you have in mind…",
-    "submit": "Request a quote"
+    "submit": "Request a quote",
+    "notice": "No fixed notice: tell us the date and we'll let you know straight away if it works."
   },
   "coffeeForm": {
     "intro": "Book the coffee cart",
@@ -1298,7 +1299,17 @@
     },
     "events": {
       "title": "Events",
-      "lead": "For your private or corporate events, we put together savoury and sweet buffets. From delivery to set-up, decoration and flowers included, we take care of every detail to create a table that reflects you. We tailor our proposal to your wishes, the venue and the number of guests, so you can fully enjoy your moment."
+      "lead": "For your private or corporate events, we put together savoury and sweet buffets. From delivery to set-up, decoration and flowers included, we take care of every detail to create a table that reflects you. We tailor our proposal to your wishes, the venue and the number of guests, so you can fully enjoy your moment.",
+      "heroTitle": "Buffets made to your taste",
+      "heroText": "Savoury and sweet, delivered and set up, with the decoration and the flowers. For your private and professional events.",
+      "introTitle": "From delivery to set-up, we take care of every detail",
+      "introSecond": "For a company breakfast, a team lunch or a private event, tell us the date, the number of guests and your budget: we'll send you a proposal.",
+      "realisationsLabel": "Past events",
+      "realisationsHeading": "A few events we have catered",
+      "areaLabel": "All over Belgium",
+      "areaText": "Delivery and set-up in Brussels and all over Belgium; beyond 70 km, on quote.",
+      "coffeeText": "Speciality coffee for your guests? Our barista sets up the counter on site.",
+      "coffeeLink": "See the coffee cart"
     },
     "coffee": {
       "title": "Coffee cart",
