@@ -162,7 +162,6 @@ export default async function EventsPage({
                   }))
                 : []
           }
-          copy={dict.events}
           occasions={dict.eventOccasions}
           label={intro.realisationsLabel}
           heading={intro.realisationsHeading}

@@ -4,8 +4,6 @@ import { LocaleLink as Link } from "@/components/LocaleLink";
 import { CellGrid } from "@/components/v2/CellGrid";
 import { LabelMark } from "@/components/v2/LabelMark";
 import {
-  formatGuestRange,
-  type EventCopy,
   type EventOccasion,
   type EventOccasionLabels,
   type ResolvedPastEvent,
@@ -46,7 +44,6 @@ export function cardFromPastEvent(event: ResolvedPastEvent): RealisationCard {
 type RealisationsCellsProps = {
   locale: Locale;
   cards: RealisationCard[];
-  copy: EventCopy;
   occasions: EventOccasionLabels;
   label: string;
   heading: string;
@@ -59,7 +56,8 @@ type RealisationsCellsProps = {
  * as the Actualités cards (NewsArticleCard), not the products': a photo 4/3,
  * a grey line — the place and the month — then the kind of event as the
  * title, and the Studio's short note under it (1 December 2026: the
- * headcount left the cards; it stays in the header's range).
+ * headcount left the cards, and the header's "de 16 à 120 personnes" with
+ * it).
  *
  * The first (the latest, or a pinned one) large, its text beside it; the
  * others three a row on desktop, 4 cells each with two cells between them
@@ -69,17 +67,12 @@ type RealisationsCellsProps = {
 export function RealisationsCells({
   locale,
   cards,
-  copy,
   occasions,
   label,
   heading,
   readLabel,
 }: RealisationsCellsProps) {
   if (cards.length === 0) return null;
-  const range = formatGuestRange(
-    copy,
-    cards.map((card) => ({ guests: card.guests }) as ResolvedPastEvent),
-  );
 
   return (
     <section className="relative w-full bg-cream">
@@ -102,11 +95,6 @@ export function RealisationsCells({
           <p className="text-heading max-w-full wrap-break-word md:col-span-6 lg:col-span-7">
             {heading}
           </p>
-          {range && (
-            <p className="text-body md:col-span-6 md:self-end lg:col-[9/span_7]">
-              {range}
-            </p>
-          )}
         </div>
 
         {/* The latest (or pinned) one large: its photo across cells 1–10,
