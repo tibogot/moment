@@ -8,9 +8,9 @@ import {
   ValuesCells,
 } from "@/components/v2/AboutCells";
 import valuesImage from "@/public/images/oak-bond-coffee.jpg";
-import { CellGrid } from "@/components/v2/CellGrid";
 import { IntroCells } from "@/components/v2/IntroCells";
-import { PageIntroContent } from "@/components/v2/PageIntroGrid";
+import { SplitIntroCells } from "@/components/v2/SplitIntroCells";
+import introImage from "@/public/images/moment-table.jpg";
 import { PhotoGridSection } from "@/components/v2/PhotoGridSection";
 import { StoryCells } from "@/components/v2/StoryCells";
 import { toLocale, withLocale, type Locale } from "@/lib/i18n/config";
@@ -85,19 +85,15 @@ export default async function AboutPage({
           the practical answers. Each part reuses the home's and the other
           pages' v2 sections; the three of its own are in v2/AboutCells. */}
       <div className="v2">
-        <section
-          className="relative w-full bg-cream"
-          style={{ paddingTop: "var(--grid-band)" }}
-        >
-          <CellGrid
-            lineClassName="bg-sky"
-            subdivide={2}
-            cells={false}
-            readout={false}
-            bottomBand="0px"
-          />
-          <PageIntroContent title={about.hero.title} lead={about.hero.lead} />
-        </section>
+        {/* No large "À propos" title (1 December 2026, the designer): the
+            page opens as "Notre histoire" — the name small, the owners'
+            sentence as the h1 on the left, a photo of their table on the
+            right — with no cells drawn. */}
+        <SplitIntroCells
+          label={about.hero.title}
+          title={about.hero.lead}
+          src={introImage}
+        />
 
         <IntroCells copy={about.intro} />
 
