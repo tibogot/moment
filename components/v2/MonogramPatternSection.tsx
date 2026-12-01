@@ -18,6 +18,11 @@ import { CellGrid } from "@/components/v2/CellGrid";
  *   the margin, while the vertical rules stop at the frame and the
  *   horizontal ones run nearly full width.
  *
+ * On the site it stops at the frame instead (1 December 2026, the designer:
+ * monograms cut by the frame's line read as a mistake): rules inside the
+ * frame only, and only whole monograms — the margins stay empty, as on
+ * every other section.
+ *
  * Here, two versions (`grid`):
  * - "print": the print's own grid — 5 small cells per column of the first
  *   v2 grid (40 across on desktop, 30 on tablet, 12 on a phone at 3 per
@@ -70,10 +75,21 @@ function blockStart(
 
 export function MonogramPatternSection({
   grid = "print",
+  rows,
+  bands = true,
 }: {
   grid?: PatternGrid;
+  /**
+   * Rows of small cells, over the grid's own (20 / 24). On the "site" grid
+   * three small rows make one site row: 6 is a band two site rows high.
+   */
+  rows?: number;
+  /** The frame's empty bands above and below; off for a band in a page. */
+  bands?: boolean;
 } = {}) {
-  const { ratio: PATTERN_RATIO, rows: ROWS, offsets, cols: COLS } = GRIDS[grid];
+  const { ratio: PATTERN_RATIO, offsets, cols: COLS } = GRIDS[grid];
+  const ROWS = rows ?? GRIDS[grid].rows;
+  const band = bands ? "var(--grid-band)" : "0px";
   const fieldRef = useRef<HTMLDivElement>(null);
   const [m, setM] = useState<Measure | null>(null);
 
@@ -106,15 +122,14 @@ export function MonogramPatternSection({
   const glyphs: ReactNode[] = [];
 
   if (m) {
-    const { width, left, cell, cols } = m;
+    const { left, cell, cols } = m;
     const h = cell / PATTERN_RATIO;
     const x = (c: number) => left + c * cell;
 
-    // Horizontal rules: every row boundary, nearly full width as on the
-    // print (the first and last coincide with the frame's band rules).
+    // Horizontal rules: every row boundary, inside the frame.
     for (let r = 1; r < ROWS; r++)
       lines.push(
-        <line key={`h${r}`} x1={0} x2={width} y1={r * h} y2={r * h} />,
+        <line key={`h${r}`} x1={x(0)} x2={x(cols)} y1={r * h} y2={r * h} />,
       );
 
     // Vertical rules, inside the frame only, row by row: skipped between two
@@ -138,22 +153,16 @@ export function MonogramPatternSection({
       }
     }
 
-    // Monograms: ( m ) one character per cell, including blocks that start
-    // or end past the frame — their brackets sit in the margin.
-    const firstCol = Math.floor(-left / cell) - 3;
-    const lastCol = Math.ceil((width - left) / cell) + 3;
+    // Monograms: ( m ) one character per cell, whole blocks inside the frame
+    // only.
     for (let r = 0; r < ROWS; r++) {
       const type = r % 4;
       if (type !== 0 && type !== 2) continue;
-      for (let c = firstCol; c <= lastCol; c++) {
+      for (let c = 0; c + 2 < cols; c++) {
         if (blockStart(c, type, offsets) !== c) continue;
         ["(", "m", ")"].forEach((char, i) => {
-          // As on the print: only the character in the cell just outside
-          // the frame spills into the margin, never one further out.
           const col = c + i;
-          if (col < -1 || col > cols) return;
           const cx = x(col + 0.5);
-          if (cx < 0 || cx > width) return;
           glyphs.push(
             <text key={`t${r}-${c}-${i}`} x={cx} y={(r + 0.5) * h}>
               {char}
@@ -172,7 +181,7 @@ export function MonogramPatternSection({
       style={{
         // Two bands plus the rows of pattern cells, the cell being the field's
         // width over --pat-cols: set in CSS, so no jump before measuring.
-        height: `calc(2 * var(--grid-band) + ${ROWS} * (100cqw - 2 * var(--grid-margin)) / var(--pat-cols) / ${PATTERN_RATIO})`,
+        height: `calc(2 * ${band} + ${ROWS} * (100cqw - 2 * var(--grid-margin)) / var(--pat-cols) / ${PATTERN_RATIO})`,
       }}
       aria-hidden
     >
@@ -180,6 +189,7 @@ export function MonogramPatternSection({
         lineClassName="bg-sky"
         readout={false}
         cells={false}
+        bands={bands}
         subdivide={grid === "site" ? 2 : 1}
       />
 
@@ -190,15 +200,15 @@ export function MonogramPatternSection({
         style={{
           left: "var(--grid-margin)",
           right: "var(--grid-margin)",
-          top: "var(--grid-band)",
-          bottom: "var(--grid-band)",
+          top: band,
+          bottom: band,
         }}
       />
 
       {m && (
         <svg
           className="pointer-events-none absolute inset-x-0 animate-[v2-fade_0.6s_ease-out]"
-          style={{ top: "var(--grid-band)" }}
+          style={{ top: band }}
           width={m.width}
           height={height}
         >

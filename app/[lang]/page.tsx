@@ -9,6 +9,7 @@ import { PinnedStatement } from "@/components/v2/PinnedStatement";
 import { OrderRulesNote } from "@/components/OrderRulesNote";
 import { getZoneTable } from "@/lib/shopify/zones";
 import { ProductCarouselCells } from "@/components/v2/ProductCarouselCells";
+import { MonogramPatternSection } from "@/components/v2/MonogramPatternSection";
 import { StoryCells } from "@/components/v2/StoryCells";
 import {
   DEFAULT_LOCALE,
@@ -288,6 +289,10 @@ export default async function Home({
             />
           }
         />
+        {/* Rond Carré's tissue paper as a band between the products and the
+            services (1 December 2026, a trial): the ( m ) pattern on the
+            site's grid, two site rows high, stopping at the frame. */}
+        <MonogramPatternSection grid="site" rows={6} bands={false} />
         {/* The three services right after the products (30 November 2026,
             moved up from near the foot): companies and events are a large
             part of the business, as the owners' brief says. */}
