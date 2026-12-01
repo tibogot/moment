@@ -354,7 +354,7 @@
     }
   },
   "delivery": {
-    "calendarNote": "Blauwe dagen zijn gesloten of volzet — wij hebben {days} dagen op voorhand nodig.",
+    "calendarNote": "Wij hebben {days} dagen op voorhand nodig: de dagen ervoor zijn nog niet mogelijk.",
     "closedDays": "Wij leveren niet op {closedDays}.",
     "dayArticle": "",
     "unavailable": "Niet beschikbaar voor levering",

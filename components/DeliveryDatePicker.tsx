@@ -11,6 +11,7 @@ import {
   type DeliveryAvailability,
 } from "@/lib/delivery/dates";
 import { cn } from "@/lib/utils";
+import { Diagonal } from "@/components/CalendarDiagonal";
 
 type DeliveryDatePickerProps = {
   availability: DeliveryAvailability;
@@ -122,28 +123,27 @@ export function DeliveryDatePicker({
             const state = dayState(iso, availability);
             const number = String(day).padStart(2, "0");
 
+            // As the home's calendar (1 December 2026): closed or full, the
+            // diagonal; too soon (inside the notice, or gone) or too far, the
+            // number faded — "not yet", not "closed". The sky tint they had
+            // read as a hovered day.
             if (state === "closed") {
               return (
                 <div
                   key={day}
-                  className={cn(cellClassName, "bg-sky")}
+                  className={cn(cellClassName, "relative")}
                   title={dict.delivery.unavailable}
                   aria-hidden
-                />
+                >
+                  <Diagonal />
+                </div>
               );
             }
 
-            // Past days keep their number, dimmed. They are simply gone, and
-            // blanking them made the start of the month look fully booked.
-            // Days past the far edge of the window read the same way.
             if (state === "past" || state === "beyond") {
               return (
-                <div
-                  key={day}
-                  className={cn(cellClassName, "bg-sky/25")}
-                  aria-hidden
-                >
-                  <span className="text-label normal-case">
+                <div key={day} className={cellClassName} aria-hidden>
+                  <span className="text-label normal-case text-black/25">
                     {number}
                   </span>
                 </div>
@@ -171,6 +171,36 @@ export function DeliveryDatePicker({
             );
           })}
         </div>
+
+        {/* The same three signs as the home's calendar. */}
+        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+          <li className="flex items-center gap-2">
+            <span className="h-4 w-3 shrink-0 border border-sky" aria-hidden />
+            <span className="text-badge">{dict.home.calendar.legendOpen}</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <span
+              className="relative h-4 w-3 shrink-0 border border-sky"
+              aria-hidden
+            >
+              <Diagonal />
+            </span>
+            <span className="text-badge">
+              {dict.home.calendar.legendClosed}
+            </span>
+          </li>
+          <li className="flex items-center gap-2">
+            <span
+              className="text-badge flex h-4 w-3 shrink-0 items-center justify-center border border-sky text-black/30"
+              aria-hidden
+            >
+              1
+            </span>
+            <span className="text-badge">
+              {dict.home.calendar.legendTooSoon}
+            </span>
+          </li>
+        </ul>
       </div>
     </div>
   );

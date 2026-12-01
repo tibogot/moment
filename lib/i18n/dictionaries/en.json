@@ -354,7 +354,7 @@
     }
   },
   "delivery": {
-    "calendarNote": "Blue days are closed or already full — we need {days} days’ notice.",
+    "calendarNote": "We need {days} days’ notice: the days before that aren’t possible yet.",
     "closedDays": "We do not deliver on {closedDays}.",
     "dayArticle": "",
     "unavailable": "Not available for delivery",

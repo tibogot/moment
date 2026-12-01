@@ -354,7 +354,7 @@
     }
   },
   "delivery": {
-    "calendarNote": "Les jours en bleu sont fermés ou complets — il nous faut {days} jours de préavis.",
+    "calendarNote": "Il nous faut {days} jours de préavis : les jours plus proches ne sont pas encore possibles.",
     "closedDays": "Nous ne livrons pas {closedDays}.",
     "dayArticle": "le ",
     "unavailable": "Non disponible à la livraison",
