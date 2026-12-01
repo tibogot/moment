@@ -1440,3 +1440,11 @@ html[data-hero-veil="off"] .hero-veil {
     animation: none;
   }
 }
+
+/* The presentation deck (/v2/presentation): no site bar, page by page. */
+html:has([data-deck]) header {
+  display: none !important;
+}
+html.deck-snap {
+  scroll-snap-type: y mandatory;
+}

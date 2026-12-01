@@ -1,0 +1,792 @@
+"use client";
+
+import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
+
+/*
+ * Moment, as Rond Carré's showcase (2 December 2026, Ononto's conference),
+ * set in the agency's own guidelines (docs/brand, "Charte Graphique V2"):
+ * landscape pages of 842 × 595 points, cream, sky hairlines — the frame's
+ * spines at 57 and 785, its bands at 85 and 510 — the title in Owners
+ * Narrow Bold 22.5 at the top left, headings in Owners Medium 18, text in
+ * Archivo Condensed Light 12, the ( m ) monogram at the foot. Every size
+ * here is in those points, scaled to the screen (--pt), so a page is the
+ * guidelines' page at any width.
+ *
+ * Test page, not linked, not indexed, French only (it is said on stage).
+ * Arrows, space or the scroll move page by page.
+ */
+
+const W = 842;
+const H = 595;
+const LEFT = 57;
+const RIGHT = 785;
+const TOP = 85;
+const FOOT = 510;
+
+const pt = (n: number) => `calc(var(--pt) * ${n})`;
+const SKY = "#a7c5ee";
+const CREAM = "#f8f7f2";
+const LINE = `max(1px, var(--pt))`;
+
+const NARROW = "var(--font-face-owners-narrow-bold), sans-serif";
+const MEDIUM = "var(--font-face-owners-medium), sans-serif";
+const LIGHT = "var(--font-face-archivo-light), sans-serif";
+
+function Line({
+  x,
+  y,
+  w,
+  h,
+  color,
+}: {
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  color: string;
+}) {
+  return (
+    <span
+      aria-hidden
+      style={{
+        position: "absolute",
+        left: pt(x),
+        top: pt(y),
+        width: w === undefined ? LINE : pt(w),
+        height: h === undefined ? LINE : pt(h),
+        background: color,
+      }}
+    />
+  );
+}
+
+/** A diagonal across a cell, as in the guidelines' contents page. */
+function Diagonal({
+  x,
+  y,
+  w,
+  h,
+  color,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  color: string;
+}) {
+  return (
+    <svg
+      aria-hidden
+      viewBox={`0 0 ${w} ${h}`}
+      preserveAspectRatio="none"
+      style={{
+        position: "absolute",
+        left: pt(x),
+        top: pt(y),
+        width: pt(w),
+        height: pt(h),
+        overflow: "visible",
+      }}
+    >
+      <line
+        x1={w}
+        y1={0}
+        x2={0}
+        y2={h}
+        stroke={color}
+        strokeWidth={1}
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
+function Monogram({ color }: { color: string }) {
+  return (
+    <div
+      aria-hidden
+      style={{
+        position: "absolute",
+        top: pt(544),
+        left: pt(655),
+        width: pt(115),
+        display: "flex",
+        justifyContent: "space-between",
+        fontFamily: MEDIUM,
+        fontSize: pt(13),
+        lineHeight: 1,
+        color,
+      }}
+    >
+      <span>(</span>
+      <span>m</span>
+      <span>)</span>
+    </div>
+  );
+}
+
+/** One page: the frame, the title, the monogram; children placed in points. */
+function Page({
+  title,
+  sky = false,
+  children,
+  frame = true,
+}: {
+  title?: string;
+  sky?: boolean;
+  children: ReactNode;
+  frame?: boolean;
+}) {
+  const line = sky ? CREAM : SKY;
+  return (
+    <section
+      data-slide
+      className="flex h-svh w-full snap-start items-center justify-center"
+      style={{ background: sky ? SKY : CREAM }}
+    >
+      <div
+        className="relative overflow-hidden"
+        style={
+          {
+            width: `min(100vw, calc(100svh * ${W} / ${H}))`,
+            aspectRatio: `${W} / ${H}`,
+            containerType: "inline-size",
+            "--pt": `calc(100cqw / ${W})`,
+            background: sky ? SKY : CREAM,
+            color: sky ? CREAM : "#000",
+          } as CSSProperties
+        }
+      >
+        {frame && (
+          <>
+            <Line x={LEFT} y={0} h={H} color={line} />
+            <Line x={RIGHT} y={0} h={H} color={line} />
+            <Line x={0} y={TOP} w={W} color={line} />
+            <Line x={0} y={FOOT} w={W} color={line} />
+          </>
+        )}
+        {title && (
+          <h2
+            style={{
+              position: "absolute",
+              left: pt(93),
+              top: pt(32),
+              fontFamily: NARROW,
+              fontSize: pt(22.5),
+              lineHeight: 1,
+              textTransform: "uppercase",
+              margin: 0,
+            }}
+          >
+            {title}
+          </h2>
+        )}
+        {children}
+        {frame && !sky && <Monogram color="#000" />}
+      </div>
+    </section>
+  );
+}
+
+/** A block placed in points. */
+function At({
+  x,
+  y,
+  w,
+  h,
+  children,
+  style,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h?: number;
+  children: ReactNode;
+  style?: CSSProperties;
+}) {
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: pt(x),
+        top: pt(y),
+        width: pt(w),
+        height: h === undefined ? undefined : pt(h),
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+const HEADING: CSSProperties = {
+  fontFamily: MEDIUM,
+  fontSize: pt(18),
+  lineHeight: 1.15,
+  margin: 0,
+};
+const BODY: CSSProperties = {
+  fontFamily: LIGHT,
+  fontSize: pt(12),
+  lineHeight: 1.2,
+  margin: 0,
+};
+
+function Column({
+  x,
+  w,
+  heading,
+  items,
+}: {
+  x: number;
+  w: number;
+  heading: string;
+  items: string[];
+}) {
+  return (
+    <At x={x + 36} y={113} w={w - 60}>
+      <h3 style={HEADING}>{heading}</h3>
+      <div style={{ marginTop: pt(26), display: "grid", gap: pt(12) }}>
+        {items.map((item) => (
+          <p key={item} style={BODY}>
+            {item}
+          </p>
+        ))}
+      </div>
+    </At>
+  );
+}
+
+/** A photograph in the frame, inset as the guidelines' pictures. */
+function Shot({
+  src,
+  x,
+  y,
+  w,
+  h,
+  position = "top",
+}: {
+  src: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  position?: string;
+}) {
+  return (
+    <At x={x} y={y} w={w} h={h} style={{ overflow: "hidden" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- a test deck */}
+      <img
+        src={src}
+        alt=""
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          objectPosition: position,
+          display: "block",
+        }}
+      />
+    </At>
+  );
+}
+
+const CONTENTS = [
+  { n: "01", label: "Le projet", row: 0, col: 0 },
+  { n: "02", label: "En chiffres", row: 0, col: 5 },
+  { n: "03", label: "Commander", row: 1, col: 1 },
+  { n: "04", label: "Gérer", row: 1, col: 6 },
+  { n: "05", label: "Sous le capot", row: 2, col: 2 },
+  { n: "06", label: "Face à WordPress", row: 2, col: 7 },
+  { n: "07", label: "Le site", row: 3, col: 0 },
+  { n: "08", label: "Merci", row: 3, col: 5 },
+];
+
+const FIGURES = [
+  {
+    n: "0",
+    t: "extension ou plugin payant : chaque fonction est codée pour Moment",
+  },
+  { n: "3", t: "langues complètes, français, néerlandais, anglais" },
+  { n: "40+", t: "produits, filtrés par moment de la journée et par régime" },
+  { n: "14", t: "types de contenus dans un Studio fait pour l'équipe" },
+  { n: "50k", t: "lignes de code écrites pour ce site, environ" },
+  { n: "600+", t: "versions livrées en quatre mois" },
+  { n: "1", t: "grille, celle de la marque, du logo jusqu'au panier" },
+  { n: "100%", t: "du design dessiné pour Moment, sans thème" },
+];
+
+const COMPARE = [
+  [
+    "Design",
+    "Un thème acheté, adapté",
+    "Dessiné et codé pour la marque, sur sa grille",
+  ],
+  [
+    "Fonctions",
+    "Une extension par besoin, souvent sous abonnement",
+    "Écrites pour le métier de traiteur, aucune licence",
+  ],
+  [
+    "Entretien",
+    "Extensions à mettre à jour, conflits, failles",
+    "Aucune extension tierce à surveiller",
+  ],
+  [
+    "Back-office",
+    "Générique, des menus pour tout faire",
+    "Seulement ce que Moment modifie, dans ses mots",
+  ],
+  [
+    "Vitesse",
+    "Page fabriquée à chaque visite",
+    "Page prête d'avance, à jour en quelques secondes",
+  ],
+  [
+    "Paiement",
+    "WooCommerce et ses modules",
+    "Shopify, paiement et comptes clients éprouvés",
+  ],
+];
+
+export function Deck() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const keys: Record<string, 1 | -1> = {
+        ArrowRight: 1,
+        ArrowDown: 1,
+        PageDown: 1,
+        " ": 1,
+        ArrowLeft: -1,
+        ArrowUp: -1,
+        PageUp: -1,
+      };
+      const dir = keys[event.key];
+      if (!dir) return;
+      event.preventDefault();
+      const slides = [
+        ...(ref.current?.querySelectorAll<HTMLElement>("[data-slide]") ?? []),
+      ];
+      const current = slides.findIndex(
+        (slide) => Math.abs(slide.getBoundingClientRect().top) < 10,
+      );
+      const next =
+        slides[Math.min(slides.length - 1, Math.max(0, current + dir))];
+      next?.scrollIntoView({ behavior: "smooth" });
+    };
+    window.addEventListener("keydown", onKey);
+    document.documentElement.classList.add("deck-snap");
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.documentElement.classList.remove("deck-snap");
+    };
+  }, []);
+
+  const rowH = (FOOT - TOP) / 4;
+  const colW = (RIGHT - LEFT) / 10;
+
+  return (
+    <div ref={ref} data-deck>
+      {/* Cover: sky, cream lines, the title, the logo at the foot. */}
+      <Page sky>
+        <At x={57} y={92} w={600}>
+          <h1
+            style={{
+              fontFamily: NARROW,
+              fontSize: pt(44),
+              lineHeight: 0.95,
+              textTransform: "uppercase",
+              margin: 0,
+            }}
+          >
+            Un e-commerce
+            <br />
+            sur mesure
+          </h1>
+          <p
+            style={{
+              ...BODY,
+              fontFamily: MEDIUM,
+              fontSize: pt(13),
+              marginTop: pt(14),
+            }}
+          >
+            Moment · Rond Carré Studio · 2026
+          </p>
+        </At>
+        <At x={588} y={392} w={160}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a test deck */}
+          <img
+            src="/brand/Moment-Logotype.svg"
+            alt="( moment )"
+            style={{ width: "100%" }}
+          />
+        </At>
+      </Page>
+
+      {/* Contents, as the guidelines': numbers, labels, diagonals. */}
+      <Page title="Sommaire">
+        {[1, 2, 3].map((r) => (
+          <Line
+            key={`h${r}`}
+            x={LEFT}
+            y={TOP + r * rowH}
+            w={RIGHT - LEFT}
+            color={SKY}
+          />
+        ))}
+        {Array.from({ length: 9 }, (_, i) => i + 1).map((c) => (
+          <Line
+            key={`v${c}`}
+            x={LEFT + c * colW}
+            y={TOP}
+            h={FOOT - TOP}
+            color={SKY}
+          />
+        ))}
+        {CONTENTS.map(({ n, label, row, col }, index) => {
+          const x = LEFT + col * colW;
+          const y = TOP + row * rowH;
+          return (
+            <div key={n}>
+              <At
+                x={x}
+                y={y}
+                w={colW}
+                h={rowH}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: NARROW,
+                    fontSize: pt(28),
+                    lineHeight: 1,
+                  }}
+                >
+                  {n}
+                </span>
+              </At>
+              <At
+                x={x + colW + 6}
+                y={y + 6}
+                w={colW - 12}
+                h={rowH - 12}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: MEDIUM,
+                    fontSize: pt(7.5),
+                    lineHeight: 1.2,
+                  }}
+                >
+                  {label}
+                </span>
+                <span style={{ fontFamily: MEDIUM, fontSize: pt(7.5) }}>
+                  p. {String(index + 3).padStart(2, "0")}
+                </span>
+              </At>
+              <Diagonal x={x + 2 * colW} y={y} w={colW} h={rowH} color={SKY} />
+            </div>
+          );
+        })}
+      </Page>
+
+      {/* 01 — the project: the text on the left, the home on the right. */}
+      <Page title="01. Le projet">
+        <Line x={421} y={TOP} h={FOOT - TOP} color={SKY} />
+        <At x={93} y={113} w={300}>
+          <h3 style={HEADING}>Un e-commerce entièrement sur mesure</h3>
+          <div style={{ marginTop: pt(26), display: "grid", gap: pt(12) }}>
+            <p style={BODY}>
+              Moment est un traiteur healthy à Bruxelles : brunch, lunch,
+              catering et comptoir café. Leurs clients commandent en ligne,
+              choisissent leur date, leur créneau et la livraison par zones, en
+              trois langues.
+            </p>
+            <p style={BODY}>
+              Rien n’est emprunté à un thème, rien n’est loué à une extension.
+              Le design suit la grille de la marque : celle de la charte, une
+              grille qui est aussi un calendrier, du logo jusqu’au panier.
+            </p>
+            <p style={BODY}>Le site est en cours de lancement.</p>
+          </div>
+        </At>
+        <Shot
+          src="/images/presentation/home.jpg"
+          x={431}
+          y={95}
+          w={344}
+          h={405}
+          position="center"
+        />
+      </Page>
+
+      {/* 02 — in figures, the numerals in sky as the guidelines' grid page. */}
+      <Page title="02. En chiffres">
+        {[1].map((r) => (
+          <Line
+            key={r}
+            x={LEFT}
+            y={TOP + ((FOOT - TOP) / 2) * r}
+            w={RIGHT - LEFT}
+            color={SKY}
+          />
+        ))}
+        {[1, 2, 3].map((c) => (
+          <Line
+            key={c}
+            x={LEFT + ((RIGHT - LEFT) / 4) * c}
+            y={TOP}
+            h={FOOT - TOP}
+            color={SKY}
+          />
+        ))}
+        {FIGURES.map(({ n, t }, i) => {
+          const cw = (RIGHT - LEFT) / 4;
+          const ch = (FOOT - TOP) / 2;
+          const x = LEFT + (i % 4) * cw;
+          const y = TOP + Math.floor(i / 4) * ch;
+          return (
+            <At
+              key={n}
+              x={x + 14}
+              y={y + 14}
+              w={cw - 28}
+              h={ch - 28}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: NARROW,
+                  fontSize: pt(54),
+                  lineHeight: 0.9,
+                  color: SKY,
+                }}
+              >
+                {n}
+              </span>
+              <span style={BODY}>{t}</span>
+            </At>
+          );
+        })}
+      </Page>
+
+      {/* 03 — ordering, in three columns as the guidelines' logo pages. */}
+      <Page title="03. Commander">
+        <Line x={301} y={TOP} h={FOOT - TOP} color={SKY} />
+        <Line x={543} y={TOP} h={FOOT - TOP} color={SKY} />
+        <Column
+          x={LEFT}
+          w={244}
+          heading="Le calendrier"
+          items={[
+            "Date et créneau choisis dans un calendrier, en livraison ou retrait à l'atelier.",
+            "Un créneau complet se ferme tout seul : la capacité de la cuisine est respectée.",
+            "Délais de commande et retrait la veille, réglés produit par produit.",
+          ]}
+        />
+        <Column
+          x={301}
+          w={242}
+          heading="La livraison"
+          items={[
+            "Partout en Belgique, par zones sur une carte, chacune avec ses frais.",
+            "Au-delà de 70 km, une demande de devis, directement depuis le panier.",
+            "Allergènes, ingrédients et régimes sur chaque produit, filtres et recherche.",
+          ]}
+        />
+        <Shot
+          src="/images/presentation/calendar.jpg"
+          x={553}
+          y={95}
+          w={222}
+          h={405}
+          position="70% top"
+        />
+      </Page>
+
+      {/* 04 — managing. */}
+      <Page title="04. Gérer">
+        <Line x={301} y={TOP} h={FOOT - TOP} color={SKY} />
+        <Line x={543} y={TOP} h={FOOT - TOP} color={SKY} />
+        <Column
+          x={LEFT}
+          w={244}
+          heading="Un Studio sur mesure"
+          items={[
+            "Un back-office Sanity où chaque champ porte les mots de Moment, avec un guide intégré.",
+            "Textes, photos, réalisations, actualités, FAQ, horaires, bandeau d'annonce.",
+          ]}
+        />
+        <Column
+          x={301}
+          w={242}
+          heading="Le catalogue"
+          items={[
+            "Produits, prix et stocks dans Shopify, l'outil de référence du commerce en ligne.",
+            "Traduits en néerlandais et en anglais, fiche par fiche.",
+          ]}
+        />
+        <Column
+          x={543}
+          w={242}
+          heading="En direct"
+          items={[
+            "Une modification est en ligne en quelques secondes, sans rien republier.",
+            "Les demandes de devis, de réservation et de partenariat arrivent directement dans leur boîte mail.",
+          ]}
+        />
+      </Page>
+
+      {/* 05 — under the hood. */}
+      <Page title="05. Sous le capot">
+        <Line x={301} y={TOP} h={FOOT - TOP} color={SKY} />
+        <Line x={543} y={TOP} h={FOOT - TOP} color={SKY} />
+        <Column
+          x={LEFT}
+          w={244}
+          heading="Rapide"
+          items={[
+            "Next.js et React : pages préparées d'avance, servies instantanément.",
+            "Images optimisées à la volée pour chaque écran.",
+          ]}
+        />
+        <Column
+          x={301}
+          w={242}
+          heading="Trouvé"
+          items={[
+            "Titres et descriptions par langue, données structurées pour Google.",
+            "Cookies et mesure d'audience seulement après consentement.",
+          ]}
+        />
+        <Column
+          x={543}
+          w={242}
+          heading="Tenu"
+          items={[
+            "Contrôles automatiques à chaque version : traductions, typographie, code.",
+            "Accessible : clavier, lecteurs d'écran, mouvement réduit respecté.",
+          ]}
+        />
+      </Page>
+
+      {/* 06 — against a typical WordPress site, as a ruled table. */}
+      <Page title="06. Face à WordPress">
+        {COMPARE.map((_, i) => (
+          <Line
+            key={i}
+            x={LEFT}
+            y={TOP + 40 + i * 64}
+            w={RIGHT - LEFT}
+            color={SKY}
+          />
+        ))}
+        <Line x={200} y={TOP} h={FOOT - TOP} color={SKY} />
+        <Line x={492} y={TOP} h={FOOT - TOP} color={SKY} />
+        <At x={214} y={TOP + 14} w={260}>
+          <span style={{ ...HEADING, fontSize: pt(12) }}>
+            WordPress typique
+          </span>
+        </At>
+        <At x={506} y={TOP + 14} w={260}>
+          <span style={{ ...HEADING, fontSize: pt(12) }}>Moment</span>
+        </At>
+        {COMPARE.map(([k, wp, m], i) => {
+          const y = TOP + 40 + i * 64;
+          return (
+            <div key={k}>
+              <At x={93} y={y + 14} w={100}>
+                <span style={{ ...HEADING, fontSize: pt(12) }}>{k}</span>
+              </At>
+              <At x={214} y={y + 14} w={260}>
+                <p style={BODY}>{wp}</p>
+              </At>
+              <At x={493} y={y + 1} w={291} h={63} style={{ background: SKY }}>
+                <p style={{ ...BODY, padding: `${pt(13)} ${pt(13)}` }}>{m}</p>
+              </At>
+            </div>
+          );
+        })}
+      </Page>
+
+      {/* 07 — the site, in pictures. */}
+      <Page title="07. Le site">
+        <Line x={421} y={TOP} h={FOOT - TOP} color={SKY} />
+        <Line x={639} y={TOP} h={FOOT - TOP} color={SKY} />
+        <Line x={421} y={297} w={RIGHT - 421} color={SKY} />
+        <Shot
+          src="/images/presentation/shop.jpg"
+          x={67}
+          y={95}
+          w={344}
+          h={405}
+          position="center top"
+        />
+        <Shot
+          src="/images/presentation/product.jpg"
+          x={431}
+          y={95}
+          w={198}
+          h={192}
+          position="center 30%"
+        />
+        <Shot
+          src="/images/presentation/coffee.jpg"
+          x={431}
+          y={307}
+          w={198}
+          h={193}
+          position="left center"
+        />
+        <Shot
+          src="/images/presentation/mobile.jpg"
+          x={649}
+          y={95}
+          w={126}
+          h={405}
+          position="center top"
+        />
+      </Page>
+
+      {/* The end, as the guidelines': sky, the signature. */}
+      <Page sky>
+        <At x={321} y={430} w={200} style={{ textAlign: "center" }}>
+          <p style={{ ...BODY, fontFamily: MEDIUM, fontSize: pt(11) }}>
+            Made with love by
+          </p>
+          <p
+            style={{
+              fontFamily: NARROW,
+              fontSize: pt(22),
+              lineHeight: 0.95,
+              marginTop: pt(8),
+              textTransform: "lowercase",
+            }}
+          >
+            rond
+            <br />
+            carré
+          </p>
+          <p style={{ ...BODY, fontFamily: MEDIUM, fontSize: pt(7) }}>studio</p>
+        </At>
+      </Page>
+    </div>
+  );
+}
