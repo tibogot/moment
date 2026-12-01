@@ -95,10 +95,13 @@ export function PhotoHero({
             aria-hidden
             className="hero-veil pointer-events-none absolute inset-0"
             style={{
-              background:
-                // A band under the navbar, so white links read on a bright edge,
-                // then the centre for the type.
-                "linear-gradient(to bottom, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0) 22%), radial-gradient(ellipse 70% 60% at 50% 50%, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.14) 70%, rgb(0 0 0 / 0.08))",
+              background: caption
+                ? // The caption sits at the foot (1 December 2026): the
+                  // shade rises from the bottom instead of the centre.
+                  "linear-gradient(to bottom, rgb(0 0 0 / 0.25), rgb(0 0 0 / 0) 22%), linear-gradient(to top, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.2) 45%, rgb(0 0 0 / 0.05) 70%)"
+                : // A band under the navbar, so white links read on a bright
+                  // edge, then the centre for the type.
+                  "linear-gradient(to bottom, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0) 22%), radial-gradient(ellipse 70% 60% at 50% 50%, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.14) 70%, rgb(0 0 0 / 0.08))",
             }}
           />
         )}

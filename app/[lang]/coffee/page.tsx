@@ -42,8 +42,7 @@ export default async function CoffeePage({
     <>
       <div className="v2">
         {/* A full-screen photograph first, as the home's (1 December 2026):
-            the counter, black type at its foot (so no veil) and the frame's
-            lines;
+            the counter, white type at its foot and the frame's lines;
             the page's title and photos follow under it unchanged. */}
         <PhotoHero
           signature=""
@@ -53,7 +52,8 @@ export default async function CoffeePage({
             "/images/moment-coffee-counter.jpg",
             2400,
           )}
-          tone="light"
+          // White type (1 December 2026), over a shade rising from the foot.
+          tone="dark"
           caption={{
             title: dict.pageIntro.coffee.heroTitle,
             text: dict.pageIntro.coffee.heroText,
