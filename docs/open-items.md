@@ -63,6 +63,14 @@ designer l'enverra plus tard, quand le site sera plus avancé.
       événement (boissons, pâtisseries, pour combien de personnes). La page
       montre pour l'instant leurs produits Shopify (Café Latte, Matcha Latte,
       Desserts & Sweets), sans prix ni lien.
+- [ ] **Comptoir café, détails pratiques** (au message final) : ce qui est
+      compris, durée d'un service, besoins sur place (électricité, eau,
+      place).
+- [ ] **Événements** (au message final) : les photos de tables et de buffet
+      qu'ils avaient promises ; « 20 à 200 invités, lancements, dîners
+      assis » toujours vrai ?
+- [ ] **Fournisseurs** (au message final) : noms des boulangeries ; accord
+      pour nommer MOK Coffee, Matcha Mates (et les boulangeries) sur le site.
 - [ ] **Chiffres pratiques** (au message final) : combien de personnes ils
       peuvent servir, minimum de commande pour un événement.
 - [ ] **Avis clients** : quelques phrases de vrais clients (entreprises,
