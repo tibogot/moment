@@ -176,6 +176,8 @@ const TRANSPARENT_NAV_TRIAL_PATHS: ReadonlySet<string> = new Set([
   routes.coffee,
   // The events page too, the same day.
   routes.events,
+  // The Flip reveal's test page, as the home it is drawn for.
+  "/v2/hero-flip",
 ]);
 /** Must match --breakpoint-nav in app/globals.css. */
 const NAV_MOBILE_MQ = "(width < 90rem)";

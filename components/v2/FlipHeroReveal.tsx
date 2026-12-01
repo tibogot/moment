@@ -70,6 +70,18 @@ export function FlipHeroReveal({
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
+      // The transparent bar: black words over the cream calendar (the light
+      // hero's mode, read by the Navbar), white once the photo fills.
+      const navWords = document.querySelectorAll(
+        "header [data-nav-link], header [data-nav-shell] nav",
+      );
+      const navLogo = document.querySelectorAll("header [data-nav-logo]");
+      const toDarkNav = (duration: number) => {
+        section.setAttribute("data-hero-tone", "dark");
+        gsap.to(navWords, { color: "#f8f7f2", duration });
+        gsap.to(navLogo, { filter: "brightness(1)", duration });
+      };
+
       const toFull = () => {
         mainEl.style.position = "absolute";
         mainEl.style.inset = "0";
@@ -80,11 +92,17 @@ export function FlipHeroReveal({
 
       if (reduce) {
         toFull();
+        toDarkNav(0);
         gsap.set(q("[data-cell], [data-small]"), { autoAlpha: 0 });
         gsap.set(q("[data-veil], [data-white-frame]"), { autoAlpha: 1 });
         gsap.set(q("[data-word], [data-sign]"), { yPercent: 0, autoAlpha: 1 });
         return;
       }
+
+      // The bar comes last (1 December 2026, the designer): hidden while
+      // the calendar fills, in with the words.
+      const header = document.querySelector("header");
+      if (header) gsap.set(header, { autoAlpha: 0, y: -12 });
 
       gsap.set(q("[data-cell]"), { autoAlpha: 0 });
       gsap.set(q("[data-small], [data-main]"), {
@@ -141,6 +159,7 @@ export function FlipHeroReveal({
       );
       tl.to(q("[data-cell]"), { autoAlpha: 0, duration: 0.6 }, "<+0.3");
       tl.to(q("[data-veil]"), { autoAlpha: 1, duration: 0.8 }, "<+0.5");
+      tl.add(() => toDarkNav(0.6), "<");
       tl.to(q("[data-white-frame]"), { autoAlpha: 1, duration: 0.6 }, "<");
       tl.to(
         q("[data-word]"),
@@ -152,10 +171,18 @@ export function FlipHeroReveal({
         { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" },
         "-=0.4",
       );
+      if (header)
+        tl.to(
+          header,
+          { autoAlpha: 1, y: 0, duration: 0.7, ease: "power2.out" },
+          "<",
+        );
 
       return () => {
         tl.kill();
         flipTween?.kill();
+        if (header)
+          gsap.set(header, { clearProps: "opacity,visibility,transform" });
       };
     },
     { scope: sectionRef },
@@ -182,6 +209,9 @@ export function FlipHeroReveal({
   return (
     <section
       ref={sectionRef}
+      // Under the transparent bar, as the home's hero.
+      data-transparent-nav
+      data-hero-tone="light"
       className="relative w-full overflow-hidden bg-cream text-cream"
       style={{
         height: "calc(100svh - var(--announcement-h, 0px))",
@@ -274,10 +304,7 @@ export function FlipHeroReveal({
           ))}
         </p>
         {signature && (
-          <p
-            data-sign
-            className="text-label mt-[3svh]"
-          >
+          <p data-sign className="text-label mt-[3svh]">
             ( {signature} )
           </p>
         )}
