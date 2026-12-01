@@ -2,6 +2,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
 import { PageIntroContent } from "@/components/v2/PageIntroGrid";
 import { PhotoHero } from "@/components/v2/PhotoHero";
+import { DrinkCarouselCells } from "@/components/v2/DrinkCarouselCells";
 import { PhotoGridSection } from "@/components/v2/PhotoGridSection";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -11,6 +12,24 @@ import { getCoffeePageImages } from "@/lib/sanity/queries";
 import { urlFor } from "@/lib/sanity/image";
 import type { SanityImage } from "@/lib/sanity/types";
 import { getDeliveryAvailability } from "@/lib/shopify/delivery";
+import counterImage from "@/public/images/moment-coffee-counter.jpg";
+import beansImage from "@/public/images/dan-smedley.jpg";
+import icedImage from "@/public/images/oak-bond-coffee.jpg";
+import tableImage from "@/public/images/maximilian-brol-2WgI7YN7C5A-unsplash.jpg";
+
+/**
+ * Test photographs for the drinks (1 December 2026): what the site already
+ * has, until Moment send theirs. Nothing in the Studio while the pages are
+ * still being tried; the list and its texts are in the dictionaries.
+ */
+const DRINK_PHOTOS = [
+  counterImage,
+  tableImage,
+  beansImage,
+  icedImage,
+  counterImage,
+  beansImage,
+];
 
 /** The Studio's photo for a slot, or the built-in one while it is empty. */
 function photo(image: SanityImage | null, fallback: string, width = 1600) {
@@ -90,6 +109,22 @@ export default async function CoffeePage({
                 "col-[3/span_3] row-[5/span_3] md:col-[8/span_6] md:row-[5/span_6] lg:col-[12/span_6] lg:row-[7/span_6]",
             },
           ]}
+        />
+      </div>
+
+      {/* What the counter pours (1 December 2026, a trial): a menu as the
+          home's carousel, before the form. */}
+      <div className="v2">
+        <DrinkCarouselCells
+          label={dict.coffeeDrinks.label}
+          heading={dict.coffeeDrinks.heading}
+          lead={dict.coffeeDrinks.lead}
+          drinks={dict.coffeeDrinks.items.map((drink, index) => ({
+            ...drink,
+            image: DRINK_PHOTOS[index % DRINK_PHOTOS.length],
+          }))}
+          prevLabel={dict.coffeeDrinks.prev}
+          nextLabel={dict.coffeeDrinks.next}
         />
       </div>
 

@@ -1312,5 +1312,38 @@
     "contact": {
       "title": "Contacteer ons"
     }
+  },
+  "coffeeDrinks": {
+    "label": "Aan de bar",
+    "heading": "Wat onze barista bereidt",
+    "lead": "Klassiekers op basis van espresso, frisse drankjes en ceremoniële matcha, ter plekke bereid voor uw gasten.",
+    "prev": "Vorige drank",
+    "next": "Volgende drank",
+    "items": [
+      {
+        "name": "Espresso",
+        "line": "Kort en intens, onze specialty koffie"
+      },
+      {
+        "name": "Cappuccino",
+        "line": "Espresso, warme melk en melkschuim"
+      },
+      {
+        "name": "Caffè latte",
+        "line": "Espresso aangelengd met warme melk"
+      },
+      {
+        "name": "Iced latte",
+        "line": "Espresso en melk op ijs"
+      },
+      {
+        "name": "Ceremoniële matcha",
+        "line": "Ter plekke opgeklopt, warm of met ijs"
+      },
+      {
+        "name": "Filterkoffie",
+        "line": "Zachte koffie, langzaam gezet"
+      }
+    ]
   }
 }

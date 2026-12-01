@@ -1311,5 +1311,38 @@
     "contact": {
       "title": "Contact us"
     }
+  },
+  "coffeeDrinks": {
+    "label": "At the counter",
+    "heading": "What our barista makes",
+    "lead": "Espresso classics, cold drinks and ceremonial matcha, made to order in front of your guests.",
+    "prev": "Previous drink",
+    "next": "Next drink",
+    "items": [
+      {
+        "name": "Espresso",
+        "line": "Short and intense, our speciality coffee"
+      },
+      {
+        "name": "Cappuccino",
+        "line": "Espresso, hot milk and milk foam"
+      },
+      {
+        "name": "Caffè latte",
+        "line": "Espresso topped up with hot milk"
+      },
+      {
+        "name": "Iced latte",
+        "line": "Espresso and milk over ice"
+      },
+      {
+        "name": "Ceremonial matcha",
+        "line": "Whisked on the spot, hot or iced"
+      },
+      {
+        "name": "Filter coffee",
+        "line": "Gentle coffee, brewed slowly"
+      }
+    ]
   }
 }
