@@ -39,7 +39,7 @@ export function ProductRow({
   return (
     <Link
       href={routes.product(product.handle)}
-      className="grid h-(--s-cell-h) grid-cols-4 border-b border-sky transition-colors duration-500 hover:bg-sky md:grid-cols-12 lg:grid-cols-16"
+      className="grid h-(--s-cell-h) grid-cols-4 border-b border-sky bg-cream transition-colors duration-500 hover:bg-sky md:grid-cols-12 lg:grid-cols-16"
     >
       <div className="col-span-1 min-w-0 p-(--v2-pad)">
         <div className="relative h-full w-full overflow-hidden">

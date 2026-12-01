@@ -56,7 +56,10 @@ export function ProductCell({
       <Link
         href={routes.product(product.handle)}
         onClick={onClick}
-        className="collection-card flex h-full flex-col border border-sky transition-colors duration-500"
+        // Opaque (1 December 2026): while the shop's filters animate the
+        // grid (Flip), cards cross over one another, and a see-through box
+        // showed the ones behind. The sky hover still wins (globals.css).
+        className="collection-card flex h-full flex-col border border-sky bg-cream transition-colors duration-500"
       >
         {/* Laid out as the owners' labels without their small print (28
             November 2026): the name in bold capitals; under it, in Owners
