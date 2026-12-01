@@ -25,6 +25,12 @@ type PhotoGridSectionProps = {
    * single rule between the header and the cells instead of two bands.
    */
   header?: ReactNode;
+  /**
+   * Without a header: the empty band under the cells. Off where a section
+   * follows that opens with its own space (1 December 2026, À propos: the
+   * band and the next section's top read as an empty row).
+   */
+  bottomBand?: boolean;
 };
 
 /**
@@ -42,6 +48,7 @@ export function PhotoGridSection({
   photos,
   rowsClassName,
   header,
+  bottomBand = true,
 }: PhotoGridSectionProps) {
   const grid = (
     <div
@@ -50,7 +57,8 @@ export function PhotoGridSection({
         gridTemplateColumns: "var(--s-grid-columns)",
         gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
         // Without a header the cells sit between the section's own bands.
-        paddingBlock: header ? undefined : "var(--grid-band)",
+        paddingTop: header ? undefined : "var(--grid-band)",
+        paddingBottom: header || !bottomBand ? undefined : "var(--grid-band)",
       }}
     >
       {photos.map((photo) => (
@@ -81,6 +89,7 @@ export function PhotoGridSection({
           readout={false}
           subdivide={2}
           linesOnTop
+          bottomBand={bottomBand ? undefined : "0px"}
         />
         {grid}
       </section>

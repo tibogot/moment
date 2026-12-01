@@ -147,7 +147,10 @@ export function ValuesCells({
               <p className={`mt-[3svh] max-w-[46ch] ${BODY}`}>{lead}</p>
             </div>
             <div className="grid grid-cols-4 items-end md:grid-cols-6 lg:grid-cols-7">
-              <div className="col-span-2 h-[calc(var(--s-cell-h)*2)] p-(--v2-pad) md:col-span-3 md:h-[calc(var(--s-cell-h)*3)]">
+              {/* On a phone the photo across the four cells and the aside
+                  under it (1 December 2026: side by side, the text was
+                  three words a line). */}
+              <div className="col-span-4 h-[calc(var(--s-cell-h)*3)] p-(--v2-pad) md:col-span-3 md:h-[calc(var(--s-cell-h)*3)]">
                 <div className="relative h-full overflow-hidden">
                   <Image
                     src={image}
@@ -159,7 +162,7 @@ export function ValuesCells({
                 </div>
               </div>
               <p
-                className={`col-span-2 min-w-0 px-(--v2-pad) pb-(--v2-pad) md:col-span-3 lg:col-span-4 ${BODY}`}
+                className={`col-span-4 min-w-0 px-(--v2-pad) pb-(--v2-pad) md:col-span-3 lg:col-span-4 ${BODY}`}
               >
                 {aside}
               </p>

@@ -461,7 +461,13 @@ export function ContactForm({
           topRule={!joined}
         />
         <div
-          className="relative grid pt-[8svh] pb-[16svh]"
+          // Less room (1 December 2026): 16svh under the box read as a page
+          // that had not finished loading, and a joined form's 8svh above
+          // added to the section before it.
+          className={cn(
+            "relative grid pb-[8svh]",
+            joined ? "pt-[4svh]" : "pt-[8svh]",
+          )}
           style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
         >
           {/* Section label, with the rule that doubles as the top edge of the

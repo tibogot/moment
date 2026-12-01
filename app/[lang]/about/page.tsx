@@ -97,6 +97,8 @@ export default async function AboutPage({
             of 4 by 4 on a phone. */}
         <PhotoGridSection
           rowsClassName="[--rows:4] md:[--rows:6] lg:[--rows:7]"
+          // The statement under it opens with its own space.
+          bottomBand={false}
           photos={[
             {
               src: photo(photos.wide, "/images/onur-kaya.jpg", 2400),
