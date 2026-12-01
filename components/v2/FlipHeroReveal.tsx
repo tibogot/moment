@@ -7,7 +7,7 @@ import { CdnImage as Image } from "@/components/CdnImage";
 import { CellGrid } from "@/components/v2/CellGrid";
 import { HeroPhoto } from "@/components/HeroPhoto";
 import { VeilToggle } from "@/components/v2/VeilToggle";
-import { gsap } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 type Photo = string | StaticImageData;
@@ -152,12 +152,45 @@ export function FlipHeroReveal({
         });
       };
 
+      /*
+       * The slow hero, once the reveal is over (1 December 2026, the
+       * designer: the home's old hero had it): the photo, its veil and the
+       * words rise slower than the page — 60% of its speed — so the intro
+       * slides up over them; the frame's lines stay with the page. Never
+       * during the reveal, where it would fight the photo's growth; never
+       * with reduced motion.
+       */
+      let parallax: gsap.core.Tween | null = null;
+      const startParallax = () => {
+        if (reduce || parallax) return;
+        parallax = gsap.to(q("[data-main], [data-veil], [data-words]"), {
+          yPercent: 40,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+        ScrollTrigger.refresh();
+      };
+      const stopParallax = () => {
+        parallax?.scrollTrigger?.kill();
+        parallax?.kill();
+      };
+
       if (played) {
         // Shown as it ends: the CSS has it from the first paint; this covers
         // a return to the home without a reload.
         document.documentElement.classList.add(PLAYED_CLASS);
         showEnd();
-        return () => observer.disconnect();
+        startParallax();
+        return () => {
+          stopParallax();
+          observer.disconnect();
+        };
       }
       if (reduce) {
         showEnd();
@@ -255,19 +288,22 @@ export function FlipHeroReveal({
           "<",
         );
 
-      // Marked as played once it has run to the end (not at its start: in
-      // development React mounts twice, and a reload halfway replays it).
-      if (once)
-        tl.eventCallback("onComplete", () => {
-          try {
-            sessionStorage.setItem(PLAYED_KEY, "1");
-          } catch {
-            // No storage: it plays every time.
-          }
-        });
+      // At the end: the parallax starts, and — on the home — the reveal is
+      // marked as played (not at its start: in development React mounts
+      // twice, and a reload halfway replays it).
+      tl.eventCallback("onComplete", () => {
+        startParallax();
+        if (!once) return;
+        try {
+          sessionStorage.setItem(PLAYED_KEY, "1");
+        } catch {
+          // No storage: it plays every time.
+        }
+      });
 
       return () => {
         tl.kill();
+        stopParallax();
         observer.disconnect();
         if (header)
           gsap.set(header, { clearProps: "opacity,visibility,transform" });
@@ -390,7 +426,10 @@ export function FlipHeroReveal({
       </div>
 
       {/* The words, one a line, each rising out of its own line. */}
-      <div className="pointer-events-none absolute inset-0 z-13 flex flex-col items-center justify-center text-center">
+      <div
+        data-words
+        className="pointer-events-none absolute inset-0 z-13 flex flex-col items-center justify-center text-center"
+      >
         <p className="flex flex-col items-center">
           {words.map((word) => (
             <span key={word} className="block overflow-hidden">
