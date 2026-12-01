@@ -6,7 +6,7 @@ date (et le commit s'il y en a un), puis disparaît à la mise à jour suivante.
 Avant d'écrire à Moment ou à Ononto, on part d'ici, et on vérifie dans le code
 ou dans Shopify qu'un point est vraiment encore ouvert.
 
-Mise à jour : **30 novembre 2026**. L'ancienne version (5 novembre) est dans
+Mise à jour : **1er décembre 2026**. L'ancienne version (5 novembre) est dans
 l'historique git.
 
 Rappel du cadre : Rond Carré Studio commande le site pour son client Moment
@@ -45,6 +45,27 @@ Tout est dans le message final du 30 novembre (à envoyer par Ononto).
     Boules d'énergie (phrase dans Ingrédients) ; `retrait-veille` sur Cookie
     miso, Pain bio, Matcha.
 - [ ] **Après leurs corrections** : retraduire en NL/EN les textes modifiés.
+- [ ] **Photos qui manquent au site** (ajouté le 1er déc., au message final) :
+      aujourd'hui toutes les photos d'ambiance sont des photos de banque, pas
+      Moment. Demander d'abord à Ononto ce que Rond Carré a déjà (ils tiennent
+      les photos de la marque), sinon proposer une demi-journée de prises de
+      vue (l'atelier + un vrai événement). Par priorité :
+  - la cuisine à Forest : l'équipe qui cuisine, les mains, le dressage ;
+  - l'équipe / les fondateurs (au moins un portrait) — la page À propos
+    l'attend (`SHOW_ABOUT_PHOTOS`) ;
+  - le lieu : la façade ou l'intérieur de l'atelier, le comptoir de retrait ;
+  - de vrais événements : un buffet installé, le comptoir café en service
+    (avec du monde), un lunch d'entreprise livré ;
+  - la livraison : les boîtes à l'arrivée, le vélo ou la camionnette.
+- [ ] **Comptoir café** (au message final) : ce qu'ils apportent vraiment à un
+      événement (boissons, pâtisseries, pour combien de personnes). La page
+      montre pour l'instant leurs produits Shopify (Café Latte, Matcha Latte,
+      Desserts & Sweets), sans prix ni lien.
+- [ ] **Chiffres pratiques** (au message final) : combien de personnes ils
+      peuvent servir, minimum de commande pour un événement.
+- [ ] **Avis clients** : quelques phrases de vrais clients (entreprises,
+      événements), avec leur accord, quand ils en ont — la section reste
+      cachée d'ici là.
 
 ## 2. En attente d'Ononto
 
@@ -55,6 +76,10 @@ Tout est dans le message final du 30 novembre (à envoyer par Ononto).
 ## 3. À faire de notre côté, avant la mise en ligne
 
 - [ ] Vérification sur un vrai iPhone (Safari) : accueil, panier, menu.
+- [ ] **Références** (1er déc.) : relever sur l'Instagram de Moment les
+      partenaires et les événements qu'ils montrent déjà (noms, dates,
+      photos), pour les Réalisations et une ligne de références. Pas besoin
+      de le leur demander ; leur faire confirmer seulement ce qu'on publie.
 - [ ] Pages de test (`/v1`, `/v2/*`) : on n'y touche pas tant que le designer
       ne le demande pas (30 nov.) ; à faire au plus tard la veille du lancement.
 - [ ] Clé Resend en production et test réel des formulaires.
@@ -82,15 +107,22 @@ Tout est dans le message final du 30 novembre (à envoyer par Ononto).
   existe (`?cookies-preview=2`). Choisir, puis supprimer l'autre.
 - Images mêlées à la grille de la boutique.
 - Animation d'ouverture de l'accueil (pas de loader de page).
-- La carte du comptoir café (idée du 30 nov.) : sur la page Comptoir café, un
-  bloc « La carte » (carrousel ou grille : photo, nom, une ligne par boisson),
-  non cliquable, suivi de « Réserver le comptoir café ». Pas sur l'accueil :
-  ces boissons ne se commandent pas en ligne. Demander à Moment, au prochain
-  message, la carte du comptoir et une photo par boisson.
+- Page Comptoir café (1er déc.) : trois essais l'un sous l'autre pour les
+  produits du comptoir — carrousel (cartes crème), défilant (cartes bleues),
+  défilant photos seules. Le designer choisit, on retire les deux autres.
 
 ---
 
 ## Fait récemment
+
+- 1er déc. : menus Nos produits / À propos à la Grape & Fig (liens à la taille
+  de la barre, une photo à droite, `NAV_MENUS` « simple ») ; menu mobile aux
+  liens plus petits (`text-heading`).
+- 1er déc. : Comptoir café — hero plein écran avec titre et texte, section de
+  texte, produits réels de Moment, formulaire au style de Contact avec son
+  préavis ; l'ancienne intro et ses deux photos retirées.
+- 1er déc. : Collaborations — bouton « Devenir partenaire » retiré, formulaire
+  au style de Contact.
 
 - 30 nov. : barre crème aussi sur le hero (`NAV_OVER_HERO` « solid ») et
   lignes du hero en bleu (`HERO_FRAME`), gardées. La barre en cases (version D
