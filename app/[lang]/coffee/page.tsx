@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { PageIntroContent } from "@/components/v2/PageIntroGrid";
 import { PhotoHero } from "@/components/v2/PhotoHero";
 import { DrinkCarouselCells } from "@/components/v2/DrinkCarouselCells";
+import { DrinkTickerCells } from "@/components/v2/DrinkTickerCells";
 import { PhotoGridSection } from "@/components/v2/PhotoGridSection";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -56,6 +57,11 @@ export default async function CoffeePage({
     getCoffeePageImages(),
     getDeliveryAvailability(),
   ]);
+
+  const drinks = dict.coffeeDrinks.items.map((drink, index) => ({
+    ...drink,
+    image: DRINK_PHOTOS[index % DRINK_PHOTOS.length],
+  }));
 
   return (
     <>
@@ -119,12 +125,17 @@ export default async function CoffeePage({
           label={dict.coffeeDrinks.label}
           heading={dict.coffeeDrinks.heading}
           lead={dict.coffeeDrinks.lead}
-          drinks={dict.coffeeDrinks.items.map((drink, index) => ({
-            ...drink,
-            image: DRINK_PHOTOS[index % DRINK_PHOTOS.length],
-          }))}
+          drinks={drinks}
           prevLabel={dict.coffeeDrinks.prev}
           nextLabel={dict.coffeeDrinks.next}
+        />
+        {/* The same drinks as a ticker (1 December 2026, a second trial to
+            compare): a loop that answers hover, drag and scroll, sky cards. */}
+        <DrinkTickerCells
+          label={dict.coffeeDrinks.label}
+          heading={dict.coffeeDrinks.heading}
+          lead={dict.coffeeDrinks.lead}
+          drinks={drinks}
         />
       </div>
 
