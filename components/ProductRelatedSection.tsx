@@ -77,6 +77,9 @@ export function ProductRelatedSection({
       tabs={tabs}
       defaultTabId={tabs[0].id}
       shopLink={{ href: routes.shop, label: dict.home.moments.shop }}
+      // The site's button, as every call to action (1 December 2026, the
+      // designer: the text link here was the one left).
+      shopLinkStyle="button"
       soldOutLabel={dict.product.soldOut}
       prevLabel={dict.home.calendar.prev}
       nextLabel={dict.home.calendar.next}
