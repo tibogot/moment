@@ -1198,6 +1198,26 @@ html[data-palette="sky"] .focus-within\:bg-sky\/20:focus-within {
   }
 }
 
+/* The navbar's list menus (NavListMenu): the hovered link's photo fades in. */
+@keyframes nav-photo-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.nav-photo-in {
+  animation: nav-photo-in 0.45s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-photo-in {
+    animation: none;
+  }
+}
+
 /* Grid overlay (Shift + G, dev only): hidden until <html data-v2-grid>. */
 .v2-debug {
   display: none;

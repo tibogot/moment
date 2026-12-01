@@ -25,6 +25,7 @@ import { GridLines } from "@/components/GridLines";
 
 import { AboutNavMenu } from "@/components/AboutNavMenu";
 import { EventsNavMenu } from "@/components/EventsNavMenu";
+import { AboutListMenu, ShopListMenu } from "@/components/NavListMenu";
 import { ShopNavMenu } from "@/components/ShopNavMenu";
 
 import {
@@ -74,6 +75,17 @@ const NAV_LAYOUT: "cells" | "line" = "line";
  * cream bar on every page (30 November 2026, tried with the cell layout).
  */
 const NAV_OVER_HERO: "solid" | "transparent" = "solid";
+
+/**
+ * The desktop menus' design (30 November 2026):
+ *
+ * - "list" — one template for Nos produits and À propos (NavListMenu): the
+ *   links large, one a row, sky on hover, and a photo beside them that
+ *   follows the hovered link; the page behind under the cream veil.
+ * - "grid" — the earlier two: the families in six columns (ShopNavMenu),
+ *   the About links small beside two photos (AboutNavMenu); no veil.
+ */
+const NAV_MENUS: "list" | "grid" = "list";
 
 type DesktopNavItem = {
   key: "shop" | "collaborations" | "events" | "coffee" | "about" | "findUs";
@@ -949,42 +961,52 @@ export function Navbar() {
   }, [navExpanded, isNavSolid, overlayOpen]);
 
   return (
-    <header
-      ref={headerRef}
-      className="fixed inset-x-0 top-(--announcement-h) z-40"
-      {...(hasTransparentHero ? { "data-nav-transparent": "" } : {})}
-    >
-      <div
-        ref={shellRef}
-        data-nav-intro
-        data-nav-shell
-        className="relative"
-        onMouseEnter={() => {
-          navHoveredRef.current = true;
-          setNavHovered(true);
-        }}
-        onMouseLeave={() => {
-          navHoveredRef.current = false;
-          setNavHovered(false);
-          if (!cartOpen && !searchOpen) {
-            closeNavMenu();
-          }
-        }}
+    <>
+      {/* The page behind an open menu (list menus): the cream veil and
+        slight blur of the cart. Outside the header, which GSAP moves. */}
+      {NAV_MENUS === "list" && (
+        <div
+          aria-hidden
+          className="overlay-veil pointer-events-none fixed inset-0 z-39 transition-opacity duration-500"
+          style={{ opacity: navExpanded ? 1 : 0 }}
+        />
+      )}
+      <header
+        ref={headerRef}
+        className="fixed inset-x-0 top-(--announcement-h) z-40"
+        {...(hasTransparentHero ? { "data-nav-transparent": "" } : {})}
       >
         <div
-          ref={bgRef}
-          data-nav-bg
-          className="pointer-events-none absolute inset-x-0 top-0 border-b border-sky bg-cream"
-          style={{
-            transform: allowsTransparentNav ? "scaleY(0)" : "scaleY(1)",
-            transformOrigin: "top center",
+          ref={shellRef}
+          data-nav-intro
+          data-nav-shell
+          className="relative"
+          onMouseEnter={() => {
+            navHoveredRef.current = true;
+            setNavHovered(true);
           }}
-          aria-hidden="true"
+          onMouseLeave={() => {
+            navHoveredRef.current = false;
+            setNavHovered(false);
+            if (!cartOpen && !searchOpen) {
+              closeNavMenu();
+            }
+          }}
         >
-          <GridLines lineClassName="bg-sky" />
-        </div>
+          <div
+            ref={bgRef}
+            data-nav-bg
+            className="pointer-events-none absolute inset-x-0 top-0 border-b border-sky bg-cream"
+            style={{
+              transform: allowsTransparentNav ? "scaleY(0)" : "scaleY(1)",
+              transformOrigin: "top center",
+            }}
+            aria-hidden="true"
+          >
+            <GridLines lineClassName="bg-sky" />
+          </div>
 
-        {/* Links, logo and icons a cell's padding in from the frame's
+          {/* Links, logo and icons a cell's padding in from the frame's
             lines (--v2-pad), like every v2 section's text, so the bar lines
             up with the page under it (25 November 2026). From the full bar
             up (1440px, where the page has 16 cells) it is laid on those 16
@@ -992,188 +1014,45 @@ export function Navbar() {
             in cells 1–7, the logo across 8–9 (the centre line), the icons in
             10–16. The links stay one line of text with an even gap — words
             forced one per cell would leave uneven gaps. */}
-        <nav
-          ref={navRef}
-          className="relative grid min-h-(--grid-band) grid-cols-3 items-center px-[calc(var(--grid-margin)_+_var(--v2-pad))] select-none nav:grid-cols-[var(--grid-margin)_repeat(16,minmax(0,1fr))_var(--grid-margin)] nav:px-0"
-          style={{
-            // Cream over the hero, unless it is a light photo (CSS var).
-            color: allowsTransparentNav
-              ? `var(--nav-on-hero, ${CREAM})`
-              : BLACK,
-          }}
-        >
-          {/* Mobile: menu + search sit together on the left. */}
-          <div
-            className="flex items-center gap-3.5 justify-self-start nav:hidden"
-            onMouseEnter={closeNavMenu}
+          <nav
+            ref={navRef}
+            className="relative grid min-h-(--grid-band) grid-cols-3 items-center px-[calc(var(--grid-margin)_+_var(--v2-pad))] select-none nav:grid-cols-[var(--grid-margin)_repeat(16,minmax(0,1fr))_var(--grid-margin)] nav:px-0"
+            style={{
+              // Cream over the hero, unless it is a light photo (CSS var).
+              color: allowsTransparentNav
+                ? `var(--nav-on-hero, ${CREAM})`
+                : BLACK,
+            }}
           >
-            <button
-              type="button"
-              aria-label={dict.nav.openMenu}
-              data-nav-link
-              className={HIT_AREA}
-              onClick={() =>
-                withOverlayFocusRelease(() => {
-                  setSearchOpen(false);
-                  setCartOpen(false);
-                  setOpenNavMenu(null);
-                  setMenuOpen(true);
-                })
-              }
+            {/* Mobile: menu + search sit together on the left. */}
+            <div
+              className="flex items-center gap-3.5 justify-self-start nav:hidden"
+              onMouseEnter={closeNavMenu}
             >
-              {/* In words, not the three-line icon (30 November 2026): the
-                  bar is all words, and the open menu's "Fermer" takes this
-                  place in the same type. */}
-              <span className="text-button">{dict.nav.menu}</span>
-            </button>
-            {SHOW_SEARCH && (
               <button
                 type="button"
-                aria-label={dict.nav.search}
+                aria-label={dict.nav.openMenu}
                 data-nav-link
+                className={HIT_AREA}
                 onClick={() =>
                   withOverlayFocusRelease(() => {
-                    loadCatalog();
-                    setMenuOpen(false);
+                    setSearchOpen(false);
                     setCartOpen(false);
                     setOpenNavMenu(null);
-                    setSearchOpen(true);
+                    setMenuOpen(true);
                   })
                 }
               >
-                <Search style={iconStyle} strokeWidth={2} />
+                {/* In words, not the three-line icon (30 November 2026): the
+                  bar is all words, and the open menu's "Fermer" takes this
+                  place in the same type. */}
+                <span className="text-button">{dict.nav.menu}</span>
               </button>
-            )}
-          </div>
-
-          <ul
-            // nowrap stays: without it a label that outgrows the row folds
-            // onto two lines inside a box that still measures as fitting,
-            // which hides the problem instead of showing it.
-            className={
-              NAV_LAYOUT === "cells"
-                ? "hidden min-w-0 whitespace-nowrap nav:col-start-2 nav:col-end-8 nav:grid nav:grid-cols-3 nav:self-stretch"
-                : "hidden min-w-0 whitespace-nowrap nav:col-start-2 nav:col-end-9 nav:flex nav:items-center nav:gap-3 nav:pl-(--v2-pad)"
-            }
-            style={{ fontSize: "var(--nav-text)" }}
-          >
-            {(NAV_LAYOUT === "cells" ? CELL_LEFT : LINE_LEFT).map(
-              (item, index) => (
-                <li
-                  key={item.key}
-                  {...desktopEntryHandlers(item)}
-                  // Cells: a rule between blocks; the first sits on the
-                  // margin's line, which the bar already draws.
-                  className={
-                    NAV_LAYOUT === "cells"
-                      ? cn("flex", index > 0 && "border-l border-sky")
-                      : undefined
-                  }
-                >
-                  {desktopLink(
-                    item,
-                    NAV_LAYOUT === "cells" ? CELL_LINK_CLASS : navLinkClassName,
-                  )}
-                </li>
-              ),
-            )}
-          </ul>
-
-          {/* The -1.5px is optical, not layout. The links are uppercase, so
-              their line box reserves descender space no glyph fills and the
-              caps ride above its centre; the logo is a tight-cropped SVG whose
-              box is its ink, so it centres true and reads low beside them.
-              Scoped to nav: because below that the links are hidden and the
-              logo sits against the icons, which are square and need no nudge.
-              Lives on the Link, not the span — GSAP owns the span's filter. */}
-          <Link
-            href={routes.home}
-            aria-label={dict.nav.home}
-            className={cn(
-              "flex justify-center justify-self-center nav:translate-y-[-1.5px]",
-              NAV_LAYOUT === "cells"
-                ? // Cells 7-10, a rule each side (its own on the left, the
-                  // next block's on the right); the same width of padding
-                  // on the right keeps it on the page's centre line.
-                  "nav:col-start-8 nav:col-end-12 nav:items-center nav:self-stretch nav:justify-self-stretch nav:border-l nav:border-sky nav:pr-(--grid-line)"
-                : "nav:col-start-9 nav:col-end-11",
-            )}
-            onMouseEnter={closeNavMenu}
-            onClick={handleLogoClick}
-          >
-            <span ref={logoRef} data-nav-logo className="inline-flex">
-              <Image
-                src="/brand/Moment-Logotype.svg"
-                alt="Moment"
-                translate="no"
-                width={1437}
-                height={220}
-                preload
-                className="h-auto"
-                style={{ width: "var(--nav-logo)" }}
-              />
-            </span>
-          </Link>
-
-          <div
-            className={
-              NAV_LAYOUT === "cells"
-                ? "flex items-center gap-4 justify-self-end nav:col-start-12 nav:col-end-18 nav:grid nav:grid-cols-3 nav:items-stretch nav:gap-0 nav:self-stretch nav:justify-self-stretch"
-                : "flex items-center gap-4 justify-self-end nav:col-start-11 nav:col-end-18 nav:justify-end nav:pr-(--v2-pad)"
-            }
-            onMouseEnter={NAV_LAYOUT === "cells" ? undefined : closeNavMenu}
-          >
-            {/* Cells: À propos and Où nous trouver as blocks. */}
-            {NAV_LAYOUT === "cells" &&
-              CELL_RIGHT.map((item) => (
-                <div
-                  key={item.key}
-                  {...desktopEntryHandlers(item)}
-                  className="hidden border-l border-sky nav:flex"
-                  style={{ fontSize: "var(--nav-text)" }}
-                >
-                  {desktopLink(item, CELL_LINK_CLASS)}
-                </div>
-              ))}
-
-            {/* Line: "Où nous trouver" with the tools, the label alone (the
-                pin beside it left on 28 November 2026). */}
-            {NAV_LAYOUT === "line" &&
-              mainNav
-                .filter((item) => "side" in item)
-                .map((item) =>
-                  "href" in item ? (
-                    <Link
-                      key={item.key}
-                      href={item.href}
-                      data-nav-link
-                      className="hidden nav:block"
-                      style={{ fontSize: "var(--nav-text)" }}
-                    >
-                      <span className={navLinkClassName}>
-                        {dict.nav[item.key]}
-                      </span>
-                    </Link>
-                  ) : null,
-                )}
-
-            {/* The tools: on a phone and in the line layout they sit in the
-                row as before (`contents`); in the cell layout they share
-                the last block, spread across it. */}
-            <div
-              className={
-                NAV_LAYOUT === "cells"
-                  ? "contents nav:flex nav:items-center nav:justify-between nav:border-l nav:border-sky nav:px-(--v2-pad)"
-                  : "contents"
-              }
-              onMouseEnter={NAV_LAYOUT === "cells" ? closeNavMenu : undefined}
-            >
               {SHOW_SEARCH && (
                 <button
                   type="button"
                   aria-label={dict.nav.search}
                   data-nav-link
-                  className="hidden nav:block"
                   onClick={() =>
                     withOverlayFocusRelease(() => {
                       loadCatalog();
@@ -1187,98 +1066,251 @@ export function Navbar() {
                   <Search style={iconStyle} strokeWidth={2} />
                 </button>
               )}
+            </div>
 
-              <Link
-                href={routes.account}
-                aria-label={dict.nav.account}
-                data-nav-link
-                className={cn(HIT_AREA, "hidden nav:block")}
+            <ul
+              // nowrap stays: without it a label that outgrows the row folds
+              // onto two lines inside a box that still measures as fitting,
+              // which hides the problem instead of showing it.
+              className={
+                NAV_LAYOUT === "cells"
+                  ? "hidden min-w-0 whitespace-nowrap nav:col-start-2 nav:col-end-8 nav:grid nav:grid-cols-3 nav:self-stretch"
+                  : "hidden min-w-0 whitespace-nowrap nav:col-start-2 nav:col-end-9 nav:flex nav:items-center nav:gap-3 nav:pl-(--v2-pad)"
+              }
+              style={{ fontSize: "var(--nav-text)" }}
+            >
+              {(NAV_LAYOUT === "cells" ? CELL_LEFT : LINE_LEFT).map(
+                (item, index) => (
+                  <li
+                    key={item.key}
+                    {...desktopEntryHandlers(item)}
+                    // Cells: a rule between blocks; the first sits on the
+                    // margin's line, which the bar already draws.
+                    className={
+                      NAV_LAYOUT === "cells"
+                        ? cn("flex", index > 0 && "border-l border-sky")
+                        : undefined
+                    }
+                  >
+                    {desktopLink(
+                      item,
+                      NAV_LAYOUT === "cells"
+                        ? CELL_LINK_CLASS
+                        : navLinkClassName,
+                    )}
+                  </li>
+                ),
+              )}
+            </ul>
+
+            {/* The -1.5px is optical, not layout. The links are uppercase, so
+              their line box reserves descender space no glyph fills and the
+              caps ride above its centre; the logo is a tight-cropped SVG whose
+              box is its ink, so it centres true and reads low beside them.
+              Scoped to nav: because below that the links are hidden and the
+              logo sits against the icons, which are square and need no nudge.
+              Lives on the Link, not the span — GSAP owns the span's filter. */}
+            <Link
+              href={routes.home}
+              aria-label={dict.nav.home}
+              className={cn(
+                "flex justify-center justify-self-center nav:translate-y-[-1.5px]",
+                NAV_LAYOUT === "cells"
+                  ? // Cells 7-10, a rule each side (its own on the left, the
+                    // next block's on the right); the same width of padding
+                    // on the right keeps it on the page's centre line.
+                    "nav:col-start-8 nav:col-end-12 nav:items-center nav:self-stretch nav:justify-self-stretch nav:border-l nav:border-sky nav:pr-(--grid-line)"
+                  : "nav:col-start-9 nav:col-end-11",
+              )}
+              onMouseEnter={closeNavMenu}
+              onClick={handleLogoClick}
+            >
+              <span ref={logoRef} data-nav-logo className="inline-flex">
+                <Image
+                  src="/brand/Moment-Logotype.svg"
+                  alt="Moment"
+                  translate="no"
+                  width={1437}
+                  height={220}
+                  preload
+                  className="h-auto"
+                  style={{ width: "var(--nav-logo)" }}
+                />
+              </span>
+            </Link>
+
+            <div
+              className={
+                NAV_LAYOUT === "cells"
+                  ? "flex items-center gap-4 justify-self-end nav:col-start-12 nav:col-end-18 nav:grid nav:grid-cols-3 nav:items-stretch nav:gap-0 nav:self-stretch nav:justify-self-stretch"
+                  : "flex items-center gap-4 justify-self-end nav:col-start-11 nav:col-end-18 nav:justify-end nav:pr-(--v2-pad)"
+              }
+              onMouseEnter={NAV_LAYOUT === "cells" ? undefined : closeNavMenu}
+            >
+              {/* Cells: À propos and Où nous trouver as blocks. */}
+              {NAV_LAYOUT === "cells" &&
+                CELL_RIGHT.map((item) => (
+                  <div
+                    key={item.key}
+                    {...desktopEntryHandlers(item)}
+                    className="hidden border-l border-sky nav:flex"
+                    style={{ fontSize: "var(--nav-text)" }}
+                  >
+                    {desktopLink(item, CELL_LINK_CLASS)}
+                  </div>
+                ))}
+
+              {/* Line: "Où nous trouver" with the tools, the label alone (the
+                pin beside it left on 28 November 2026). */}
+              {NAV_LAYOUT === "line" &&
+                mainNav
+                  .filter((item) => "side" in item)
+                  .map((item) =>
+                    "href" in item ? (
+                      <Link
+                        key={item.key}
+                        href={item.href}
+                        data-nav-link
+                        className="hidden nav:block"
+                        style={{ fontSize: "var(--nav-text)" }}
+                      >
+                        <span className={navLinkClassName}>
+                          {dict.nav[item.key]}
+                        </span>
+                      </Link>
+                    ) : null,
+                  )}
+
+              {/* The tools: on a phone and in the line layout they sit in the
+                row as before (`contents`); in the cell layout they share
+                the last block, spread across it. */}
+              <div
+                className={
+                  NAV_LAYOUT === "cells"
+                    ? "contents nav:flex nav:items-center nav:justify-between nav:border-l nav:border-sky nav:px-(--v2-pad)"
+                    : "contents"
+                }
+                onMouseEnter={NAV_LAYOUT === "cells" ? closeNavMenu : undefined}
               >
-                <CircleUserRound style={iconStyle} strokeWidth={2} />
-              </Link>
+                {SHOW_SEARCH && (
+                  <button
+                    type="button"
+                    aria-label={dict.nav.search}
+                    data-nav-link
+                    className="hidden nav:block"
+                    onClick={() =>
+                      withOverlayFocusRelease(() => {
+                        loadCatalog();
+                        setMenuOpen(false);
+                        setCartOpen(false);
+                        setOpenNavMenu(null);
+                        setSearchOpen(true);
+                      })
+                    }
+                  >
+                    <Search style={iconStyle} strokeWidth={2} />
+                  </button>
+                )}
 
-              {/* Only the current language, opening onto the others — at every
+                <Link
+                  href={routes.account}
+                  aria-label={dict.nav.account}
+                  data-nav-link
+                  className={cn(HIT_AREA, "hidden nav:block")}
+                >
+                  <CircleUserRound style={iconStyle} strokeWidth={2} />
+                </Link>
+
+                {/* Only the current language, opening onto the others — at every
                 width since 27 November 2026: three codes side by side cost
                 the bar room for something changed once, if ever. */}
-              <CompactLanguageSwitcher />
+                <CompactLanguageSwitcher />
 
-              <button
-                type="button"
-                aria-label={`${dict.nav.cart}${cartCount ? ` (${cartCount})` : ""}`}
-                data-nav-link
-                onClick={() =>
-                  withOverlayFocusRelease(() => {
-                    setMenuOpen(false);
-                    setSearchOpen(false);
-                    setOpenNavMenu(null);
-                    setCartOpen(true);
-                  })
-                }
-                className={HIT_AREA}
-              >
-                <Handbag style={iconStyle} strokeWidth={2} />
-                {cartCount > 0 && (
-                  <span className="font-archivo-light absolute -top-1.5 right-0 text-[10px] leading-none nav:-right-2">
-                    {cartCount}
-                  </span>
-                )}
-              </button>
+                <button
+                  type="button"
+                  aria-label={`${dict.nav.cart}${cartCount ? ` (${cartCount})` : ""}`}
+                  data-nav-link
+                  onClick={() =>
+                    withOverlayFocusRelease(() => {
+                      setMenuOpen(false);
+                      setSearchOpen(false);
+                      setOpenNavMenu(null);
+                      setCartOpen(true);
+                    })
+                  }
+                  className={HIT_AREA}
+                >
+                  <Handbag style={iconStyle} strokeWidth={2} />
+                  {cartCount > 0 && (
+                    <span className="font-archivo-light absolute -top-1.5 right-0 text-[10px] leading-none nav:-right-2">
+                      {cartCount}
+                    </span>
+                  )}
+                </button>
+              </div>
             </div>
-          </div>
-        </nav>
+          </nav>
 
-        <div
-          ref={menuRef}
-          className={`relative hidden h-0 overflow-hidden nav:grid nav:grid-cols-(--grid-columns) ${
-            navExpanded ? "" : "pointer-events-none"
-          }`}
-          aria-hidden={!navExpanded}
-          inert={!navExpanded}
-        >
-          {/* self-start: the panel is a grid with a tweened height, and a
+          <div
+            ref={menuRef}
+            className={`relative hidden h-0 overflow-hidden nav:grid nav:grid-cols-(--grid-columns) ${
+              navExpanded ? "" : "pointer-events-none"
+            }`}
+            aria-hidden={!navExpanded}
+            inert={!navExpanded}
+          >
+            {/* self-start: the panel is a grid with a tweened height, and a
               stretched item takes that height as its own — so measuring About
               while Shop's height was still applied read back Shop's height,
               and the panel never shrank. Unstretched, it measures its content. */}
-          <div ref={menuInnerRef} className="self-start nav:col-span-full">
-            {shownNavMenu === "events" ? (
-              <EventsNavMenu
-                onNavigate={releaseShopMenuFocus}
-                open={navExpanded && openNavMenu === "events"}
-              />
-            ) : shownNavMenu === "about" ? (
-              <AboutNavMenu
-                onNavigate={releaseShopMenuFocus}
-                open={navExpanded && openNavMenu === "about"}
-              />
-            ) : (
-              <ShopNavMenu
-                products={products}
-                collections={collections}
-                onNavigate={releaseShopMenuFocus}
-              />
-            )}
+            <div ref={menuInnerRef} className="self-start nav:col-span-full">
+              {shownNavMenu === "events" ? (
+                <EventsNavMenu
+                  onNavigate={releaseShopMenuFocus}
+                  open={navExpanded && openNavMenu === "events"}
+                />
+              ) : NAV_MENUS === "list" && shownNavMenu === "about" ? (
+                <AboutListMenu onNavigate={releaseShopMenuFocus} />
+              ) : NAV_MENUS === "list" ? (
+                <ShopListMenu
+                  collections={collections}
+                  onNavigate={releaseShopMenuFocus}
+                />
+              ) : shownNavMenu === "about" ? (
+                <AboutNavMenu
+                  onNavigate={releaseShopMenuFocus}
+                  open={navExpanded && openNavMenu === "about"}
+                />
+              ) : (
+                <ShopNavMenu
+                  products={products}
+                  collections={collections}
+                  onNavigate={releaseShopMenuFocus}
+                />
+              )}
+            </div>
           </div>
         </div>
-      </div>
 
-      {mountPanels && (
-        <>
-          <MobileNavMenu
-            open={menuOpen}
-            onClose={() => setMenuOpen(false)}
-            collections={collections}
-          />
-          {SHOW_SEARCH && (
-            <SearchPanel
-              open={searchOpen}
-              onClose={() => setSearchOpen(false)}
-              products={products}
+        {mountPanels && (
+          <>
+            <MobileNavMenu
+              open={menuOpen}
+              onClose={() => setMenuOpen(false)}
+              collections={collections}
             />
-          )}
-          <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />
-        </>
-      )}
-    </header>
+            {SHOW_SEARCH && (
+              <SearchPanel
+                open={searchOpen}
+                onClose={() => setSearchOpen(false)}
+                products={products}
+              />
+            )}
+            <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />
+          </>
+        )}
+      </header>
+    </>
   );
 }
 
