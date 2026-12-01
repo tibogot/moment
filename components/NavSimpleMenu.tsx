@@ -12,7 +12,6 @@ import { routes } from "@/lib/routes";
 import { resolveFamilies } from "@/lib/shopify/nav-groups";
 import type { ShopifyCollection } from "@/lib/shopify/queries";
 import firstImage from "@/public/images/svitlana.jpg";
-import secondImage from "@/public/images/nicole-herrero.jpg";
 import tableImage from "@/public/images/moment-table.jpg";
 import sandwichesImage from "@/public/images/moment-sandwiches.jpg";
 import sweetPotsImage from "@/public/images/moment-sweet-pots.jpg";
@@ -40,28 +39,29 @@ const CHILD = "text-caption transition-opacity hover:opacity-60";
 /**
  * The navbar's menus in the manner of Grape & Fig's (1 December 2026, the
  * designer's reference; Navbar's NAV_MENUS "simple"): quiet links in the
- * bar's own type and two large portraits — the photographs carry the panel.
+ * bar's own type and one photograph on the right (1 December 2026: two
+ * read as one too many).
  *
  *   cells 1–8    the links, in two columns; a family's sub-categories under
  *                it in the light face. No box round each family: the boxes
  *                were what made the first grid menu read as empty
  *   cells 9–10   left empty (1 December 2026: the drawn cells there read
  *                as empty boxes; only the frame's lines now)
- *   cells 11–16  two portraits of 3 cells by 3 rows (3/4), inset by the
- *                cell padding, framed by the grid's lines
+ *   cells 13–16  the photograph, 4 cells by 3 rows, inset by the cell
+ *                padding, framed by the grid's lines
  *
  * Three rows tall, no band under it; the page behind under the cream veil.
  */
 function NavSimpleMenu({
   label,
   groups,
-  photos,
+  photo,
   onNavigate,
   onHover,
 }: {
   label: string;
   groups: Group[];
-  photos: [Photo, Photo];
+  photo: Photo;
   onNavigate?: () => void;
   onHover?: (key: string | null) => void;
 }) {
@@ -123,28 +123,24 @@ function NavSimpleMenu({
             </ul>
           </nav>
 
-          {/* Two portraits, 3 cells by 3 rows each. Decorative: the links
-              carry the meaning. */}
-          {photos.map((photo, index) => (
-            <div
-              key={index}
-              aria-hidden
-              data-grid-hole
-              className="row-[1/span_3] min-w-0 p-(--v2-pad)"
-              style={{ gridColumn: `${12 + index * 3} / span 3` }}
-            >
-              <div className="relative h-full overflow-hidden">
-                <Image
-                  key={typeof photo === "string" ? photo : photo.src}
-                  src={photo}
-                  alt=""
-                  fill
-                  sizes="25vw"
-                  className="nav-photo-in object-cover"
-                />
-              </div>
+          {/* The photograph, 4 cells by 3 rows. Decorative: the links carry
+              the meaning. */}
+          <div
+            aria-hidden
+            data-grid-hole
+            className="col-[14/span_4] row-[1/span_3] min-w-0 p-(--v2-pad)"
+          >
+            <div className="relative h-full overflow-hidden">
+              <Image
+                key={typeof photo === "string" ? photo : photo.src}
+                src={photo}
+                alt=""
+                fill
+                sizes="25vw"
+                className="nav-photo-in object-cover"
+              />
             </div>
-          ))}
+          </div>
         </div>
       </section>
     </div>
@@ -159,9 +155,9 @@ const OWNER_PHOTOS: Record<string, StaticImageData> = {
 
 /**
  * "Nos produits": all the products, then the owners' six families with their
- * sub-categories. The first portrait follows the hovered family (its own
- * image, else its first product's, else an owner's photo of one of its
- * sub-categories); the second is the menu's photo from the Studio.
+ * sub-categories. The photo follows the hovered family (its own image, else
+ * its first product's, else an owner's photo of one of its sub-categories);
+ * at rest, the menu's photo from the Studio.
  */
 export function ShopSimpleMenu({
   collections,
@@ -200,14 +196,14 @@ export function ShopSimpleMenu({
     <NavSimpleMenu
       label={dict.nav.shop}
       groups={groups}
-      photos={[hoveredPhoto ?? sweetPotsImage, rest]}
+      photo={hoveredPhoto ?? rest}
       onNavigate={onNavigate}
       onHover={setHovered}
     />
   );
 }
 
-/** "À propos": the story, how it works, contact, news; the Studio's two photos. */
+/** "À propos": the story, how it works, contact, news; the Studio's first photo. */
 export function AboutSimpleMenu({ onNavigate }: { onNavigate?: () => void }) {
   const dict = useDictionary();
   const aboutNav = useAboutNav();
@@ -222,10 +218,7 @@ export function AboutSimpleMenu({ onNavigate }: { onNavigate?: () => void }) {
     <NavSimpleMenu
       label={dict.nav.about}
       groups={groups}
-      photos={[
-        navPhotos.aboutFirst ?? firstImage,
-        navPhotos.aboutSecond ?? secondImage,
-      ]}
+      photo={navPhotos.aboutFirst ?? firstImage}
       onNavigate={onNavigate}
     />
   );
