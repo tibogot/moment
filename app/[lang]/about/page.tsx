@@ -85,8 +85,11 @@ export default async function AboutPage({
       <div className="v2">
         {/* No opening title (1 December 2026, the designer): the page starts
             with "Pourquoi ( moment ) ?", its headline the page's h1, a band's
-            space above it for the navbar. */}
-        <div style={{ paddingTop: "var(--grid-band)" }}>
+            space above it for the navbar — less a rule, so the section's top
+            rule lands on the navbar's own instead of doubling it. */}
+        <div
+          style={{ paddingTop: "calc(var(--grid-band) - var(--grid-line))" }}
+        >
           <IntroCells copy={about.intro} headingAs="h1" />
         </div>
 
