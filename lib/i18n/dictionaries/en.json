@@ -679,7 +679,8 @@
     "hoursTitle": "Reaching us",
     "hours": "Every day, {hours}, by phone and email.",
     "addressTitle": "The atelier",
-    "pickupNote": "Collection at the atelier at the time chosen when ordering, {window}."
+    "pickupNote": "Collection at the atelier at the time chosen when ordering, {window}.",
+    "privacyLink": "Our privacy policy"
   },
   "proAccount": {
     "title": "Professional account",

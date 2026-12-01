@@ -679,7 +679,8 @@
     "hoursTitle": "Ons bereiken",
     "hours": "Elke dag, {hours}, telefonisch en per e-mail.",
     "addressTitle": "Het atelier",
-    "pickupNote": "Afhalen in het atelier op het uur dat u bij de bestelling kiest, {window}."
+    "pickupNote": "Afhalen in het atelier op het uur dat u bij de bestelling kiest, {window}.",
+    "privacyLink": "Ons privacybeleid"
   },
   "proAccount": {
     "title": "Zakelijk account",

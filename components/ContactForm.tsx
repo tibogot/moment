@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { trackGenerateLead } from "@/lib/analytics";
 import { sendContactRequest } from "@/app/actions/contact";
 import { CellGrid } from "@/components/v2/CellGrid";
@@ -31,6 +31,8 @@ import {
   type ContactErrorCode,
 } from "@/lib/contact";
 import { cn } from "@/lib/utils";
+import { routes } from "@/lib/routes";
+import { LocaleLink as Link } from "@/components/LocaleLink";
 
 /**
  * The aside takes three of the page's seven columns and the form takes four —
@@ -64,15 +66,15 @@ const CONTROL =
 const ERROR = "text-body mt-2.5";
 
 /**
- * A numbered heading across the form (the partner form's four blocks, 30
- * November 2026), so the visitor sees where they are and what is left. A sky
- * band, like the field's rules: the cells are drawn on sky, so a lighter tint
- * would show the full sky through anyway.
+ * A heading across the form (the partner form's four blocks, 30 November
+ * 2026), so the visitor sees where they are and what is left. A sky band,
+ * like the field's rules: the cells are drawn on sky, so a lighter tint
+ * would show the full sky through anyway. Not numbered since 1 December
+ * 2026: the steps above the form are (01–03), and two sequences read as one.
  */
-function FormSection({ index, title }: { index: string; title: string }) {
+function FormSection({ title }: { title: string }) {
   return (
-    <div className="flex items-baseline gap-5 bg-sky px-(--v2-pad) py-[1.6svh] md:col-span-2">
-      <span className="text-caption shrink-0 tabular-nums">{index}</span>
+    <div className="bg-sky px-(--v2-pad) py-[1.6svh] md:col-span-2">
       <h3 className="text-label">{title}</h3>
     </div>
   );
@@ -403,6 +405,20 @@ export function ContactForm({
     if (state.status === "success") trackGenerateLead(variant);
   }, [state, variant]);
 
+  // A refused send (1 December 2026): to the first field in error, focused,
+  // in the middle of the screen — on a long form the visitor is at the
+  // button, far under it, and would only see the summary beside it.
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (state.status !== "invalid") return;
+    const first = formRef.current?.querySelector<HTMLElement>(
+      '[aria-invalid="true"]',
+    );
+    if (!first) return;
+    first.scrollIntoView({ block: "center", behavior: "smooth" });
+    first.focus({ preventScroll: true });
+  }, [state]);
+
   // Back to the prefill, not to blank: someone sending a second request from a
   // menu page is still asking about that menu.
   const reopen = () => {
@@ -653,6 +669,7 @@ export function ContactForm({
               </div>
             ) : (
               <form
+                ref={formRef}
                 action={formAction}
                 aria-busy={pending}
                 noValidate={false}
@@ -736,7 +753,7 @@ export function ContactForm({
                         from a venue already supplied: its address, VAT and
                         rhythm are on file, so they are not asked (lib/contact
                         does not require them either). */}
-                    <FormSection index="01" title={p.sections.request} />
+                    <FormSection title={p.sections.request} />
                     <OccasionChips
                       label={p.request}
                       options={PARTNER_REQUESTS}
@@ -747,7 +764,7 @@ export function ContactForm({
                       hideLabel
                     />
 
-                    <FormSection index="02" title={p.sections.venue} />
+                    <FormSection title={p.sections.venue} />
                     <TextField
                       name="company"
                       label={p.company}
@@ -784,7 +801,7 @@ export function ContactForm({
                       </>
                     )}
 
-                    <FormSection index="03" title={p.sections.needs} />
+                    <FormSection title={p.sections.needs} />
                     {/* The owners' three questions (27 November 2026): what,
                         how often, how much. "Autre" is a chip that opens its
                         text field. */}
@@ -843,7 +860,7 @@ export function ContactForm({
                       className="md:col-span-2"
                     />
 
-                    <FormSection index="04" title={p.sections.contact} />
+                    <FormSection title={p.sections.contact} />
                     <TextField
                       name="name"
                       label={t.name}
@@ -1059,13 +1076,24 @@ export function ContactForm({
                     "flex flex-col gap-6 md:col-span-2 md:flex-row md:items-center md:justify-between",
                   )}
                 >
-                  <p aria-live="polite" className="text-body max-w-[38ch]">
-                    {state.status === "invalid"
-                      ? t.invalidSummary
-                      : state.status === "error"
-                        ? t.failed
-                        : t.replyNote}
-                  </p>
+                  <div className="max-w-[38ch]">
+                    <p aria-live="polite" className="text-body">
+                      {state.status === "invalid"
+                        ? t.invalidSummary
+                        : state.status === "error"
+                          ? t.failed
+                          : t.replyNote}
+                    </p>
+                    {/* What is done with the name, e-mail and phone (GDPR):
+                        the policy, linked where they are given (1 December
+                        2026). */}
+                    <Link
+                      href={routes.privacy}
+                      className="text-body-small animated-underline mt-2 inline-block text-black/70"
+                    >
+                      {t.privacyLink}
+                    </Link>
+                  </div>
 
                   <button
                     type="submit"

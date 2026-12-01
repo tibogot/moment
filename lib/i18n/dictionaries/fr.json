@@ -679,7 +679,8 @@
     "hoursTitle": "Nous joindre",
     "hours": "Tous les jours, {hours}, par téléphone et par e-mail.",
     "addressTitle": "L'atelier",
-    "pickupNote": "Retrait à l'atelier à l'heure choisie lors de la commande, {window}."
+    "pickupNote": "Retrait à l'atelier à l'heure choisie lors de la commande, {window}.",
+    "privacyLink": "Notre politique de confidentialité"
   },
   "proAccount": {
     "title": "Compte professionnel",
