@@ -120,33 +120,37 @@ export function PhotoHero({
         readout={false}
       />
 
-      {/* The caption, with the frame (not the slow layer): its bottom line
-          stays a cell's padding above the bottom band. Title on cells 1–8
+      {/* The caption, in a slow layer as the home's slogan (1 December
+          2026: left with the frame, it stood still while the photo slid
+          away under it — a parallax). Its bottom line a cell's padding
+          above the bottom band. Title on cells 1–8
           (1–7 on a tablet), the text on 12–16 (8–12); stacked on a
           phone. */}
       {caption && (
-        <div
-          className="absolute inset-x-0 grid items-end gap-y-[2svh]"
-          style={{
-            bottom: "var(--grid-band)",
-            gridTemplateColumns: "var(--s-grid-columns)",
-          }}
-        >
-          {/* The page's h1: the coffee page has no other title since its
-              intro section was removed (1 December 2026). */}
-          <h1
-            // The hero's face a step under its size (1 December 2026: the
-            // headline read small, the hero size large; ~78px at 1440), more
-            // air between the lines than its own 1.04, and narrower: cells
-            // 1–8 (1–7 on a tablet).
-            className="text-hero col-[2/span_4] min-w-0 p-(--v2-pad) pb-0 leading-[1.12] md:col-[2/span_7] md:pb-(--v2-pad) md:text-[min(5.4vw,8.6svh)] lg:col-[2/span_8]"
+        <SlowHeroLayer>
+          <div
+            className="absolute inset-x-0 grid items-end gap-y-[2svh]"
+            style={{
+              bottom: "var(--grid-band)",
+              gridTemplateColumns: "var(--s-grid-columns)",
+            }}
           >
-            {caption.title}
-          </h1>
-          <p className="text-body col-[2/span_4] min-w-0 p-(--v2-pad) text-pretty md:col-[9/span_5] lg:col-[13/span_5]">
-            {caption.text}
-          </p>
-        </div>
+            {/* The page's h1: the coffee page has no other title since its
+              intro section was removed (1 December 2026). */}
+            <h1
+              // The hero's face a step under its size (1 December 2026: the
+              // headline read small, the hero size large; ~78px at 1440), more
+              // air between the lines than its own 1.04, and narrower: cells
+              // 1–8 (1–7 on a tablet).
+              className="text-hero col-[2/span_4] min-w-0 p-(--v2-pad) pb-0 leading-[1.12] md:col-[2/span_7] md:pb-(--v2-pad) md:text-[min(5.4vw,8.6svh)] lg:col-[2/span_8]"
+            >
+              {caption.title}
+            </h1>
+            <p className="text-body col-[2/span_4] min-w-0 p-(--v2-pad) text-pretty md:col-[9/span_5] lg:col-[13/span_5]">
+              {caption.text}
+            </p>
+          </div>
+        </SlowHeroLayer>
       )}
 
       {/* No shadow or halo on the type (30 November 2026: it looks cheap);

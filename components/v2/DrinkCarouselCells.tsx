@@ -17,9 +17,13 @@ export type Drink = {
 };
 
 type DrinkCarouselCellsProps = {
-  /** The small label with the sky mark. */
-  label: string;
-  heading: string;
+  /**
+   * The small label with the sky mark, a heading and a lead on two rows.
+   * Left out (1 December 2026, the coffee page: a text section above says
+   * it), the section is the cards alone.
+   */
+  label?: string;
+  heading?: string;
   lead?: string;
   drinks: Drink[];
   prevLabel: string;
@@ -144,7 +148,8 @@ export function DrinkCarouselCells({
 
   const ARROW =
     "text-button border border-sky bg-cream px-3 py-2.5 transition-colors duration-500 enabled:hover:bg-sky/30 disabled:opacity-30";
-  const strip = "3 / -1";
+  const header = Boolean(label && heading);
+  const strip = header ? "3 / -1" : "1 / -1";
 
   return (
     <section className="relative z-1 -mb-(--grid-line) w-full border-b border-sky bg-cream">
@@ -156,7 +161,11 @@ export function DrinkCarouselCells({
         linesOnTop
       />
       <div
-        className="relative grid [--rows:5] md:[--rows:6]"
+        className={
+          header
+            ? "relative grid [--rows:5] md:[--rows:6]"
+            : "relative grid [--rows:3] md:[--rows:4]"
+        }
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
           gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
@@ -164,23 +173,25 @@ export function DrinkCarouselCells({
       >
         {/* The label, then the heading and the lead side by side: two rows,
             as the home's "Nos collections". */}
-        <div
-          data-grid-hole
-          className="col-[2/span_4] row-[1/span_2] grid min-w-0 content-end gap-x-(--grid-gutter) gap-y-4 p-(--v2-pad) md:col-[2/span_12] md:grid-cols-12 lg:col-[2/span_16] lg:grid-cols-16"
-        >
-          <h2 className="text-label flex items-baseline gap-2 md:col-span-12 lg:col-span-16">
-            <LabelMark />
-            {label}
-          </h2>
-          <p className="text-heading max-w-full wrap-break-word md:col-span-6 lg:col-span-7">
-            {heading}
-          </p>
-          {lead && (
-            <p className="text-body text-pretty md:col-span-6 md:self-end lg:col-[9/span_7]">
-              {lead}
+        {label && heading && (
+          <div
+            data-grid-hole
+            className="col-[2/span_4] row-[1/span_2] grid min-w-0 content-end gap-x-(--grid-gutter) gap-y-4 p-(--v2-pad) md:col-[2/span_12] md:grid-cols-12 lg:col-[2/span_16] lg:grid-cols-16"
+          >
+            <h2 className="text-label flex items-baseline gap-2 md:col-span-12 lg:col-span-16">
+              <LabelMark />
+              {label}
+            </h2>
+            <p className="text-heading max-w-full wrap-break-word md:col-span-6 lg:col-span-7">
+              {heading}
             </p>
-          )}
-        </div>
+            {lead && (
+              <p className="text-body text-pretty md:col-span-6 md:self-end lg:col-[9/span_7]">
+                {lead}
+              </p>
+            )}
+          </div>
+        )}
 
         {/* One hole for the cards: they frame themselves. */}
         <div

@@ -6,10 +6,16 @@ import { CellGrid } from "@/components/v2/CellGrid";
 import { LabelMark } from "@/components/v2/LabelMark";
 import type { Drink } from "@/components/v2/DrinkCarouselCells";
 import { gsap } from "@/lib/gsap";
+import { cn } from "@/lib/utils";
 
 type DrinkTickerCellsProps = {
-  label: string;
-  heading: string;
+  /**
+   * The small label with the sky mark, a heading and a lead on two rows.
+   * Left out (1 December 2026, the coffee page: a text section above says
+   * it), the section is the cards alone.
+   */
+  label?: string;
+  heading?: string;
   lead?: string;
   drinks: Drink[];
 };
@@ -149,6 +155,7 @@ export function DrinkTickerCells({
   }, [drinks.length]);
 
   if (drinks.length === 0) return null;
+  const header = Boolean(label && heading);
 
   return (
     <section className="relative z-1 -mb-(--grid-line) w-full border-b border-sky bg-cream">
@@ -160,38 +167,43 @@ export function DrinkTickerCells({
         linesOnTop
       />
       <div
-        className="relative grid [--rows:5] md:[--rows:5]"
+        className={cn("relative grid", header ? "[--rows:5]" : "[--rows:3]")}
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
           gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
         }}
       >
-        <div
-          data-grid-hole
-          className="col-[2/span_4] row-[1/span_2] grid min-w-0 content-end gap-x-(--grid-gutter) gap-y-4 p-(--v2-pad) md:col-[2/span_12] md:grid-cols-12 lg:col-[2/span_16] lg:grid-cols-16"
-        >
-          <h2 className="text-label flex items-baseline gap-2 md:col-span-12 lg:col-span-16">
-            <LabelMark />
-            {label}
-          </h2>
-          <p className="text-heading max-w-full wrap-break-word md:col-span-6 lg:col-span-7">
-            {heading}
-          </p>
-          {lead && (
-            <p className="text-body text-pretty md:col-span-6 md:self-end lg:col-[9/span_7]">
-              {lead}
+        {label && heading && (
+          <div
+            data-grid-hole
+            className="col-[2/span_4] row-[1/span_2] grid min-w-0 content-end gap-x-(--grid-gutter) gap-y-4 p-(--v2-pad) md:col-[2/span_12] md:grid-cols-12 lg:col-[2/span_16] lg:grid-cols-16"
+          >
+            <h2 className="text-label flex items-baseline gap-2 md:col-span-12 lg:col-span-16">
+              <LabelMark />
+              {label}
+            </h2>
+            <p className="text-heading max-w-full wrap-break-word md:col-span-6 lg:col-span-7">
+              {heading}
             </p>
-          )}
-        </div>
+            {lead && (
+              <p className="text-body text-pretty md:col-span-6 md:self-end lg:col-[9/span_7]">
+                {lead}
+              </p>
+            )}
+          </div>
+        )}
 
         {/* Inside the frame, cells 1 to the last: in the margins the
             frame's lines crossed the moving cards. */}
         <div
           ref={viewportRef}
           data-grid-hole
-          className="relative col-[2/-2] row-[3/span_3] min-w-0 cursor-grab touch-pan-y overflow-hidden select-none data-dragging:cursor-grabbing"
+          className="relative col-[2/-2] row-[-4/-1] min-w-0 cursor-grab touch-pan-y overflow-hidden select-none data-dragging:cursor-grabbing"
         >
-          <ul ref={trackRef} className="flex h-full w-max will-change-transform">
+          <ul
+            ref={trackRef}
+            className="flex h-full w-max will-change-transform"
+          >
             {[0, 1].map((copy) =>
               drinks.map((drink) => (
                 <li

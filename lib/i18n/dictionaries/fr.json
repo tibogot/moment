@@ -1290,7 +1290,7 @@
     "message": "Autre chose à nous dire ?",
     "messagePlaceholder": "Le type d'événement, l'accès au lieu, vos envies…",
     "submit": "Réserver le comptoir",
-    "notice": "Pas de préavis fixe pour le comptoir : dites-nous la date, nous vous dirons tout de suite si c'est jouable."
+    "notice": "Pas de préavis fixe pour le comptoir : dites-nous la date, nous vous dirons tout de suite si c'est jouable."
   },
   "pageIntro": {
     "collections": {
@@ -1305,7 +1305,9 @@
       "title": "Comptoir café",
       "lead": "Nous apportons une véritable expérience café au cœur de votre événement, pensée jusque dans les moindres détails. Avec un équipement professionnel complet et la présence d'un barista, notre comptoir propose un large choix de boissons à base de café ainsi que du matcha de cérémonie, préparés sur place pour vos invités.",
       "heroTitle": "Le café, servi au cœur de votre événement",
-      "heroText": "Notre barista s'installe au cœur de votre événement avec un équipement professionnel complet. Café de spécialité et matcha de cérémonie préparés sur place, nos pâtisseries maison à côté des tasses."
+      "heroText": "Notre barista s'installe au cœur de votre événement avec un équipement professionnel complet. Café de spécialité et matcha de cérémonie préparés sur place, nos pâtisseries maison à côté des tasses.",
+      "introTitle": "Café de spécialité, matcha de cérémonie et pâtisseries maison",
+      "introSecond": "Un aperçu de ce que le comptoir apporte à votre événement : nos lattes et nos pâtisseries, à côté des boissons préparées par notre barista."
     },
     "menus": {
       "title": "Menus"

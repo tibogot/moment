@@ -1,5 +1,6 @@
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
+import { IntroCells } from "@/components/v2/IntroCells";
 import { PhotoHero } from "@/components/v2/PhotoHero";
 import { DrinkCarouselCells } from "@/components/v2/DrinkCarouselCells";
 import { DrinkTickerCells } from "@/components/v2/DrinkTickerCells";
@@ -31,9 +32,7 @@ function counterProducts(products: ShopifyProduct[]) {
     (product) => product.productType === COUNTER_TYPE,
   );
   return [...drinks, ...sweets]
-    .filter((product): product is ShopifyProduct =>
-      Boolean(product?.imageUrl),
-    )
+    .filter((product): product is ShopifyProduct => Boolean(product?.imageUrl))
     .map((product) => ({
       name: product.title,
       line: product.shortDescription || product.description,
@@ -81,16 +80,24 @@ export default async function CoffeePage({
         <PhotoHero
           signature=""
           lead=""
-          image={photo(
-            images.first,
-            "/images/moment-coffee-counter.jpg",
-            2400,
-          )}
+          image={photo(images.first, "/images/moment-coffee-counter.jpg", 2400)}
           // White type (1 December 2026), over a shade rising from the foot.
           tone="dark"
           caption={{
             title: dict.pageIntro.coffee.heroTitle,
             text: dict.pageIntro.coffee.heroText,
+          }}
+        />
+        {/* A text section under the hero, as the home's intro (1 December
+            2026): a title, then Moment's own text and a line on what the
+            cards under it show. The cards carry no header of their own. */}
+        <IntroCells
+          copy={{
+            headline: dict.pageIntro.coffee.introTitle,
+            body: [
+              dict.pageIntro.coffee.lead,
+              dict.pageIntro.coffee.introSecond,
+            ],
           }}
         />
       </div>
@@ -99,21 +106,13 @@ export default async function CoffeePage({
           home's carousel, before the form. */}
       <div className="v2">
         <DrinkCarouselCells
-          label={dict.coffeeDrinks.label}
-          heading={dict.coffeeDrinks.heading}
-          lead={dict.coffeeDrinks.lead}
           drinks={drinks}
           prevLabel={dict.coffeeDrinks.prev}
           nextLabel={dict.coffeeDrinks.next}
         />
         {/* The same drinks as a ticker (1 December 2026, a second trial to
             compare): a loop that answers hover, drag and scroll, sky cards. */}
-        <DrinkTickerCells
-          label={dict.coffeeDrinks.label}
-          heading={dict.coffeeDrinks.heading}
-          lead={dict.coffeeDrinks.lead}
-          drinks={drinks}
-        />
+        <DrinkTickerCells drinks={drinks} />
       </div>
 
       {/* The booking form the owners asked for (27 November 2026): private or
