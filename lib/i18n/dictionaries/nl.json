@@ -1322,5 +1322,11 @@
     "lead": "Een voorproefje van wat de koffiebar naar uw evenement brengt, naast de dranken die onze barista bereidt.",
     "prev": "Vorige drank",
     "next": "Volgende drank"
+  },
+  "coffeePartners": {
+    "label": "Onze partners",
+    "text": "Specialty koffie van MOK Coffee, ceremoniële matcha van Matcha Mates.",
+    "eventsText": "Een zoet en hartig buffet bij de koffiebar? We stellen ook uw evenementtafels samen.",
+    "eventsLink": "Bekijk de evenementen"
   }
 }

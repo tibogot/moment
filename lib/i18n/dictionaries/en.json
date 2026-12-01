@@ -1321,5 +1321,11 @@
     "lead": "A taste of what the coffee cart brings to your event, alongside the drinks our barista makes.",
     "prev": "Previous drink",
     "next": "Next drink"
+  },
+  "coffeePartners": {
+    "label": "Our partners",
+    "text": "Speciality coffee from MOK Coffee, ceremonial matcha from Matcha Mates.",
+    "eventsText": "A savoury and sweet buffet to go with the cart? We also put together your event tables.",
+    "eventsLink": "See events"
   }
 }

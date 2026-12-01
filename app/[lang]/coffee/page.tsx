@@ -1,8 +1,9 @@
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
 import { IntroCells } from "@/components/v2/IntroCells";
+import { NoteLinkCells } from "@/components/v2/NoteLinkCells";
 import { PhotoHero } from "@/components/v2/PhotoHero";
-import { DrinkCarouselCells } from "@/components/v2/DrinkCarouselCells";
+// import { DrinkCarouselCells } from "@/components/v2/DrinkCarouselCells";
 import { DrinkTickerCells } from "@/components/v2/DrinkTickerCells";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -102,20 +103,33 @@ export default async function CoffeePage({
         />
       </div>
 
-      {/* What the counter pours (1 December 2026, a trial): a menu as the
-          home's carousel, before the form. */}
-      <div className="v2">
+      {/* What the counter brings, as a ticker of the photos alone (1
+          December 2026, the designer's pick of three trials). The other two
+          are kept, commented out: the carousel (cream cards) and the ticker
+          with sky cards.
         <DrinkCarouselCells
           drinks={drinks}
           prevLabel={dict.coffeeDrinks.prev}
           nextLabel={dict.coffeeDrinks.next}
         />
-        {/* The same drinks as a ticker (1 December 2026, a second trial to
-            compare): a loop that answers hover, drag and scroll, sky cards. */}
         <DrinkTickerCells drinks={drinks} />
-        {/* A third trial (1 December 2026): the ticker with the photos
-            alone, no card or text. */}
+      */}
+      <div className="v2">
         <DrinkTickerCells drinks={drinks} variant="photos" />
+        {/* The counter's brands, and a way to the buffets (1 December
+            2026): MOK Coffee and Matcha Mates, from Moment's own product
+            descriptions; the events page for a table with the counter. */}
+        <NoteLinkCells
+          note={{
+            label: dict.coffeePartners.label,
+            text: dict.coffeePartners.text,
+          }}
+          link={{
+            text: dict.coffeePartners.eventsText,
+            label: dict.coffeePartners.eventsLink,
+            href: routes.events,
+          }}
+        />
       </div>
 
       {/* The booking form the owners asked for (27 November 2026): private or

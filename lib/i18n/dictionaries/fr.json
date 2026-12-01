@@ -1322,5 +1322,11 @@
     "lead": "Un aperçu de ce que le comptoir apporte à votre événement, à côté des boissons préparées par notre barista.",
     "prev": "Boisson précédente",
     "next": "Boisson suivante"
+  },
+  "coffeePartners": {
+    "label": "Nos partenaires",
+    "text": "Le café de spécialité de MOK Coffee, le matcha de cérémonie de Matcha Mates.",
+    "eventsText": "Un buffet salé et sucré pour aller avec le comptoir ? Nous composons aussi vos tables d'événement.",
+    "eventsLink": "Voir les événements"
   }
 }
