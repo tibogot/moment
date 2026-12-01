@@ -101,6 +101,11 @@ designer l'enverra plus tard, quand le site sera plus avancé.
 - [ ] Commande test réelle, puis remboursée : livraison avec créneau, retrait,
       Bancontact, numéro de TVA.
 - [ ] Bascule sur le GitHub et le Vercel de Moment, environ une semaine avant.
+- [ ] **Réalisations d'exemple** (page Événements, 1er déc.) : six cartes
+      inventées (photos de banque, aucun client nommé) pour dessiner la
+      section. Elles disparaissent dès la première vraie Réalisation du
+      Studio ; sinon, `SAMPLE_REALISATIONS = false` dans
+      `app/[lang]/events/page.tsx` avant la mise en ligne.
 - [ ] Le jour J : `docs/launch-runbook.md`.
 - [ ] Facultatif : Rond Carré déclaré comme `designer` dans les données
       structurées (le crédit en bas de page est fait).

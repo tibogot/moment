@@ -249,9 +249,9 @@ export function DrinkCarouselCells({
               } as CSSProperties
             }
           >
-            {drinks.map((drink) => (
+            {drinks.map((drink, index) => (
               <li
-                key={drink.name}
+                key={`${index}-${drink.name}`}
                 className="h-full w-[calc(var(--s-cell-w)*3)] shrink-0 p-(--v2-pad) md:w-[calc(var(--s-cell-w)*4)]"
               >
                 <div className="flex h-full flex-col border border-sky bg-cream">

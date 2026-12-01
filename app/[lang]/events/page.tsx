@@ -3,7 +3,11 @@ import { Footer } from "@/components/Footer";
 import { IntroCells } from "@/components/v2/IntroCells";
 import { NoteLinkCells } from "@/components/v2/NoteLinkCells";
 import { PhotoHero } from "@/components/v2/PhotoHero";
-import { RealisationsCells } from "@/components/v2/RealisationsCells";
+import {
+  cardFromPastEvent,
+  RealisationsCells,
+  type RealisationCard,
+} from "@/components/v2/RealisationsCells";
 import { resolvePastEvent } from "@/lib/events";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -13,6 +17,72 @@ import { getEventsPageImages, getPastEvents } from "@/lib/sanity/queries";
 import { urlFor } from "@/lib/sanity/image";
 import type { SanityImage } from "@/lib/sanity/types";
 import { getDeliveryAvailability } from "@/lib/shopify/delivery";
+import receptionImage from "@/public/images/anita-austvika.jpg";
+import launchImage from "@/public/images/kateryna-hliznitsova.jpg";
+import seminarImage from "@/public/images/maximilian-brol-2WgI7YN7C5A-unsplash.jpg";
+import dinnerImage from "@/public/images/svitlana.jpg";
+import partyImage from "@/public/images/nicole-herrero.jpg";
+import lunchImage from "@/public/images/william-king.jpg";
+
+/**
+ * Sample Réalisations, to draw the section while the Studio has none (1
+ * December 2026, the designer). Shown ONLY while the Studio has no event, and
+ * only while this is true: the first real Réalisation replaces them all.
+ * Invented (stock photos, no client named): set to false before launch —
+ * docs/open-items.md.
+ */
+const SAMPLE_REALISATIONS = true;
+
+const SAMPLES: RealisationCard[] = [
+  {
+    id: "s1",
+    occasion: "launch",
+    guests: 80,
+    place: "Ixelles",
+    date: "2026-09-18",
+    image: launchImage,
+  },
+  {
+    id: "s2",
+    occasion: "seminar",
+    guests: 45,
+    place: "Bruxelles",
+    date: "2026-06-12",
+    image: seminarImage,
+  },
+  {
+    id: "s3",
+    occasion: "reception",
+    guests: 120,
+    place: "Saint-Gilles",
+    date: "2026-05-22",
+    image: receptionImage,
+  },
+  {
+    id: "s4",
+    occasion: "businessLunch",
+    guests: 30,
+    place: "Etterbeek",
+    date: "2026-04-09",
+    image: lunchImage,
+  },
+  {
+    id: "s5",
+    occasion: "privateDinner",
+    guests: 16,
+    place: "Uccle",
+    date: "2026-03-14",
+    image: dinnerImage,
+  },
+  {
+    id: "s6",
+    occasion: "celebration",
+    guests: 60,
+    place: "Forest",
+    date: "2026-02-28",
+    image: partyImage,
+  },
+];
 
 /** The Studio's photo for a slot, or the built-in one while it is empty. */
 function photo(image: SanityImage | null, fallback: string, width = 1600) {
@@ -30,8 +100,8 @@ export const generateMetadata = localizedMetadata("events", {
  *   hero          the Studio's first photo full screen, a title and a line
  *                 at its foot; the title is the page's h1
  *   text          the owners' own paragraph (their PDF), as the home's intro
- *   réalisations  the events already catered, from the Studio — nothing
- *                 while there are none
+ *   réalisations  the events already catered, from the Studio, as a
+ *                 carousel — sample cards while there are none (below)
  *   band          where they go (all of Belgium) and the coffee counter
  *   form          the quote form the owners asked for, in the contact
  *                 page's layout, with its notice
@@ -69,11 +139,21 @@ export default async function EventsPage({
         />
         <RealisationsCells
           locale={locale}
-          events={pastEvents.map((event) => resolvePastEvent(event, locale))}
+          cards={
+            pastEvents.length > 0
+              ? pastEvents.map((event) =>
+                  cardFromPastEvent(resolvePastEvent(event, locale)),
+                )
+              : SAMPLE_REALISATIONS
+                ? SAMPLES
+                : []
+          }
           copy={dict.events}
           occasions={dict.eventOccasions}
           label={intro.realisationsLabel}
           heading={intro.realisationsHeading}
+          prevLabel={intro.realisationsPrev}
+          nextLabel={intro.realisationsNext}
         />
         <NoteLinkCells
           note={{ label: intro.areaLabel, text: intro.areaText }}
