@@ -9,8 +9,6 @@ import {
 } from "@/components/v2/AboutCells";
 import valuesImage from "@/public/images/oak-bond-coffee.jpg";
 import { IntroCells } from "@/components/v2/IntroCells";
-import { SplitIntroCells } from "@/components/v2/SplitIntroCells";
-import introImage from "@/public/images/moment-table.jpg";
 import { PhotoGridSection } from "@/components/v2/PhotoGridSection";
 import { StoryCells } from "@/components/v2/StoryCells";
 import { toLocale, withLocale, type Locale } from "@/lib/i18n/config";
@@ -85,17 +83,12 @@ export default async function AboutPage({
           the practical answers. Each part reuses the home's and the other
           pages' v2 sections; the three of its own are in v2/AboutCells. */}
       <div className="v2">
-        {/* No large "À propos" title (1 December 2026, the designer): the
-            page opens as "Notre histoire" — the name small, the owners'
-            sentence as the h1 on the left, a photo of their table on the
-            right — with no cells drawn. */}
-        <SplitIntroCells
-          label={about.hero.title}
-          title={about.hero.lead}
-          src={introImage}
-        />
-
-        <IntroCells copy={about.intro} />
+        {/* No opening title (1 December 2026, the designer): the page starts
+            with "Pourquoi ( moment ) ?", its headline the page's h1, a band's
+            space above it for the navbar. */}
+        <div style={{ paddingTop: "var(--grid-band)" }}>
+          <IntroCells copy={about.intro} headingAs="h1" />
+        </div>
 
         {/* Full width, on whole cells: 6 rows on a desktop, a 3/4 portrait
             of 4 by 4 on a phone. */}
