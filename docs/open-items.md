@@ -97,12 +97,9 @@ designer l'enverra plus tard, quand le site sera plus avancé.
       sûrement les photos de la Design Week.
 - [ ] Pages de test (`/v1`, `/v2/*`) : on n'y touche pas tant que le designer
       ne le demande pas (30 nov.) ; à faire au plus tard la veille du lancement.
-- [ ] Test réel des formulaires : la clé Resend est en place depuis le 1er déc.
-      (`CONTACT_EMAIL_TO` = tiboguerydev@gmail.com pour les tests ; le jour J,
-      passer à info@moment-lab.be). Les quatre formulaires et la newsletter
-      envoyés le 1er déc. (réponse « envoyé » du site) ; à confirmer à
-      réception. La newsletter part par e-mail tant que l'app n'a pas
-      `write_customers` (aucun client Shopify créé).
+- [ ] Le jour J : `CONTACT_EMAIL_TO` (Vercel) de tiboguerydev@gmail.com à
+      info@moment-lab.be, puis redéployer. (Formulaires et newsletter testés
+      et reçus le 1er déc.)
 - [ ] Commande test réelle, puis remboursée : livraison avec créneau, retrait,
       Bancontact, numéro de TVA.
 - [ ] Bascule sur le GitHub et le Vercel de Moment, environ une semaine avant.
@@ -148,6 +145,9 @@ designer l'enverra plus tard, quand le site sera plus avancé.
 ---
 
 ## Fait récemment
+
+- 1er déc. : clé Resend en production ; les cinq formulaires (Contact,
+  Événements, Comptoir café, Collaborations, newsletter) testés et reçus.
 
 - 1er déc. : menus Nos produits / À propos à la Grape & Fig (liens à la taille
   de la barre, une photo à droite, `NAV_MENUS` « simple ») ; menu mobile aux
