@@ -1310,7 +1310,9 @@
       "areaText": "Delivery and set-up in Brussels and all over Belgium; beyond 70 km, on quote.",
       "coffeeText": "Speciality coffee for your guests? Our barista sets up the counter on site.",
       "coffeeLink": "See the coffee cart",
-      "realisationsRead": "Read the article"
+      "realisationsRead": "Read the article",
+      "articlesLabel": "Our stories",
+      "articlesAll": "All the news"
     },
     "coffee": {
       "title": "Coffee cart",
