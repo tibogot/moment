@@ -97,7 +97,10 @@ designer l'enverra plus tard, quand le site sera plus avancé.
       sûrement les photos de la Design Week.
 - [ ] Pages de test (`/v1`, `/v2/*`) : on n'y touche pas tant que le designer
       ne le demande pas (30 nov.) ; à faire au plus tard la veille du lancement.
-- [ ] Clé Resend en production et test réel des formulaires.
+- [ ] Test réel des formulaires : la clé Resend est en place depuis le 1er déc.
+      (`CONTACT_EMAIL_TO` = tiboguerydev@gmail.com pour les tests ; le jour J,
+      passer à info@moment-lab.be). Contact testé ; reste Événements, Comptoir
+      café, Collaborations et la newsletter.
 - [ ] Commande test réelle, puis remboursée : livraison avec créneau, retrait,
       Bancontact, numéro de TVA.
 - [ ] Bascule sur le GitHub et le Vercel de Moment, environ une semaine avant.
