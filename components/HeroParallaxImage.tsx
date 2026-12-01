@@ -3,10 +3,9 @@
 import { useGSAP } from "@gsap/react";
 import type { StaticImageData } from "next/image";
 // Sanity URLs skip Next's optimiser; see CdnImage.
-import { CdnImage as Image } from "@/components/CdnImage";
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { useRef } from "react";
 import { gsap } from "@/lib/gsap";
-import { GRID_VIEWPORT_IMAGE_SIZES } from "@/lib/grid";
 
 type HeroParallaxImageProps = {
   /**
@@ -36,7 +35,6 @@ export function HeroParallaxImage({
   src,
   blurDataURL,
   alt = "",
-  sizes = GRID_VIEWPORT_IMAGE_SIZES,
   drift = 11.5,
   className,
 }: HeroParallaxImageProps) {
@@ -85,20 +83,8 @@ export function HeroParallaxImage({
         ref={imageRef}
         className="absolute inset-x-0 top-[-15%] h-[130%] will-change-transform"
       >
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          preload
-          // A static import carries its own placeholder; a URL only blurs if a
-          // preview came with it. Asking for "blur" without one throws.
-          placeholder={
-            typeof src !== "string" || blurDataURL ? "blur" : "empty"
-          }
-          blurDataURL={blurDataURL}
-          sizes={sizes}
-          className="object-cover"
-        />
+        {/* Capped, cropped to the screen, first in line (HeroPhoto). */}
+        <HeroPhoto src={src} alt={alt} blurDataURL={blurDataURL} />
       </div>
     </div>
   );

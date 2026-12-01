@@ -27,7 +27,7 @@ import { routes } from "@/lib/routes";
 import { siteGraph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { getSiteDetails } from "@/lib/site-details";
-import { urlFor } from "@/lib/sanity/image";
+import { heroPhotoUrl, urlFor } from "@/lib/sanity/image";
 import { pick, type LocaleString } from "@/lib/sanity/locale";
 import { getHomePageImages, getTestimonials } from "@/lib/sanity/queries";
 import { TestimonialCells } from "@/components/v2/TestimonialCells";
@@ -254,7 +254,8 @@ export default async function Home({
               <PhotoHero signature=… lead=… image=… tone=… frame="cream" /> */}
         <FlipHeroReveal
           once
-          main={photo(images.hero, heroImage, 2400)}
+          main={images.hero ? heroPhotoUrl(images.hero) : heroImage}
+          mainBlur={images.hero?.lqip}
           photos={[
             sweetPotsImage,
             sandwichesImage,

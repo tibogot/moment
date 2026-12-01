@@ -5,6 +5,7 @@ import { useRef } from "react";
 import type { StaticImageData } from "next/image";
 import { CdnImage as Image } from "@/components/CdnImage";
 import { CellGrid } from "@/components/v2/CellGrid";
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { VeilToggle } from "@/components/v2/VeilToggle";
 import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
@@ -68,8 +69,11 @@ export function FlipHeroReveal({
   words,
   signature,
   once = false,
+  mainBlur,
 }: {
   main: Photo;
+  /** The Studio photo's blurred preview (lqip), shown at once. */
+  mainBlur?: string;
   /** Four small ones around it. */
   photos: Photo[];
   words: string[];
@@ -361,14 +365,8 @@ export function FlipHeroReveal({
         className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
       >
         <div data-main-photo className="absolute inset-0 will-change-transform">
-          <Image
-            src={main}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+          {/* Capped, cropped to the screen, first in line (HeroPhoto). */}
+          <HeroPhoto src={main} blurDataURL={mainBlur} />
         </div>
       </div>
 

@@ -21,8 +21,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { routes } from "@/lib/routes";
 import { localizedMetadata } from "@/lib/seo";
 import { getEventsPageImages, getPastEvents } from "@/lib/sanity/queries";
-import { urlFor } from "@/lib/sanity/image";
-import type { SanityImage } from "@/lib/sanity/types";
+import { heroPhotoUrl } from "@/lib/sanity/image";
 import { getDeliveryAvailability } from "@/lib/shopify/delivery";
 import receptionImage from "@/public/images/anita-austvika.jpg";
 import launchImage from "@/public/images/kateryna-hliznitsova.jpg";
@@ -91,11 +90,6 @@ const SAMPLES: RealisationCard[] = [
   },
 ];
 
-/** The Studio's photo for a slot, or the built-in one while it is empty. */
-function photo(image: SanityImage | null, fallback: string, width = 1600) {
-  return image ? urlFor(image).width(width).auto("format").url() : fallback;
-}
-
 export const generateMetadata = localizedMetadata("events", {
   path: routes.events,
 });
@@ -135,7 +129,12 @@ export default async function EventsPage({
           signature=""
           lead=""
           // The owners' own tables, from Studio → Page Événements.
-          image={photo(images.first, "/images/anita-austvika.jpg", 2400)}
+          image={
+            images.first
+              ? heroPhotoUrl(images.first)
+              : "/images/anita-austvika.jpg"
+          }
+          blurDataURL={images.first?.lqip}
           tone="dark"
           // White lines with the transparent bar's white words (Navbar's
           // TRANSPARENT_NAV_TRIAL_PATHS), as the coffee page, 1 December 2026.

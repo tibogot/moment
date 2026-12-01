@@ -10,8 +10,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { routes } from "@/lib/routes";
 import { localizedMetadata } from "@/lib/seo";
 import { getCoffeePageImages } from "@/lib/sanity/queries";
-import { urlFor } from "@/lib/sanity/image";
-import type { SanityImage } from "@/lib/sanity/types";
+import { heroPhotoUrl } from "@/lib/sanity/image";
 import { getDeliveryAvailability } from "@/lib/shopify/delivery";
 import { getProducts } from "@/lib/shopify/products";
 import type { ShopifyProduct } from "@/lib/shopify/queries";
@@ -39,11 +38,6 @@ function counterProducts(products: ShopifyProduct[]) {
       line: product.shortDescription || product.description,
       image: product.imageUrl as string,
     }));
-}
-
-/** The Studio's photo for a slot, or the built-in one while it is empty. */
-function photo(image: SanityImage | null, fallback: string, width = 1600) {
-  return image ? urlFor(image).width(width).auto("format").url() : fallback;
 }
 
 export const generateMetadata = localizedMetadata("coffee", {
@@ -81,7 +75,12 @@ export default async function CoffeePage({
         <PhotoHero
           signature=""
           lead=""
-          image={photo(images.first, "/images/moment-coffee-counter.jpg", 2400)}
+          image={
+            images.first
+              ? heroPhotoUrl(images.first)
+              : "/images/moment-coffee-counter.jpg"
+          }
+          blurDataURL={images.first?.lqip}
           // White type (1 December 2026), over a shade rising from the foot.
           tone="dark"
           // White lines with the transparent bar's white words (Navbar's

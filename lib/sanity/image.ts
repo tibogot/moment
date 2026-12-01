@@ -18,3 +18,25 @@ const builder = createImageUrlBuilder({
 export function urlFor(source: SanityImageSource) {
   return builder.image(source);
 }
+
+/**
+ * A hero photograph's base URL: the image in its best format, with its
+ * focal point from the Studio (the hotspot), so the crops HeroPhoto asks for
+ * keep what matters in view. Width and height are HeroPhoto's.
+ */
+export function heroPhotoUrl(
+  image: SanityImageSource & { hotspot?: { x?: number; y?: number } | null },
+) {
+  const url = new URL(builder.image(image).auto("format").url());
+  const hotspot = image.hotspot;
+  if (
+    hotspot &&
+    typeof hotspot.x === "number" &&
+    typeof hotspot.y === "number"
+  ) {
+    url.searchParams.set("crop", "focalpoint");
+    url.searchParams.set("fp-x", hotspot.x.toFixed(3));
+    url.searchParams.set("fp-y", hotspot.y.toFixed(3));
+  }
+  return url.toString();
+}

@@ -379,17 +379,17 @@ export async function getHomePageImages(): Promise<HomePageImages> {
  * singletons of the same shape, one query each so each is its own cache tag.
  */
 export const eventsPageQuery = defineQuery(`*[_id == "eventsPage"][0] {
-  firstImage,
+  firstImage { ..., "lqip": asset->metadata.lqip },
   secondImage
 }`);
 
 export const coffeePageQuery = defineQuery(`*[_id == "coffeePage"][0] {
-  firstImage,
+  firstImage { ..., "lqip": asset->metadata.lqip },
   secondImage
 }`);
 
 export type PagePhotos = {
-  first: SanityImage | null;
+  first: (SanityImage & { lqip?: string }) | null;
   second: SanityImage | null;
 };
 
@@ -498,7 +498,7 @@ async function getPagePhotos(
 ): Promise<PagePhotos> {
   try {
     const response = await sanityClient.fetch<{
-      firstImage?: SanityImage | null;
+      firstImage?: (SanityImage & { lqip?: string }) | null;
       secondImage?: SanityImage | null;
     } | null>(query, {}, sanityCache(tag));
 

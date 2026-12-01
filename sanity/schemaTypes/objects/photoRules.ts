@@ -11,8 +11,14 @@ import { sanityApiVersion } from "@/lib/sanity/env";
  *   publish, they are just told.
  * - Too heavy: an error above 25 MB, the raw camera file that takes ages to
  *   upload and is never needed.
+ * - Heavy: a warning above 10 MB or 6000 px (1 December 2026, Ononto's very
+ *   large photos): the CDN cuts every size the site asks for from the
+ *   original, the first time it is asked, and a huge original makes those
+ *   first views slow.
  */
 const MAX_MB = 25;
+const HEAVY_MB = 10;
+const HEAVY_PX = 6000;
 
 type AssetFacts = { size?: number; width?: number } | null;
 
@@ -41,6 +47,16 @@ export function photoRules(minWidth = 1600) {
         const facts = await assetFacts(value, context);
         if (!facts?.width || facts.width >= minWidth) return true;
         return `Cette photo est petite (${facts.width} px de large) : elle risque d'être floue sur grand écran. Idéalement ${minWidth} px ou plus — envoyez l'original, pas une capture d'écran ni une photo reçue par WhatsApp.`;
+      })
+      .warning(),
+    rule
+      .custom(async (value, context) => {
+        const facts = await assetFacts(value, context);
+        if (!facts?.size) return true;
+        const mb = facts.size / (1024 * 1024);
+        if (mb > MAX_MB) return true;
+        if (mb <= HEAVY_MB && (facts.width ?? 0) <= HEAVY_PX) return true;
+        return `Cette photo est très lourde (${Math.round(mb)} Mo, ${facts.width} px de large) : les premiers affichages seront lents. Idéalement moins de ${HEAVY_MB} Mo et 4000 px de large — exportez-la en JPEG qualité 85.`;
       })
       .warning(),
     rule.custom(async (value, context) => {
