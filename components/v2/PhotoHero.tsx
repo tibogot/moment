@@ -132,7 +132,9 @@ export function PhotoHero({
             gridTemplateColumns: "var(--s-grid-columns)",
           }}
         >
-          <p
+          {/* The page's h1: the coffee page has no other title since its
+              intro section was removed (1 December 2026). */}
+          <h1
             // The hero's face a step under its size (1 December 2026: the
             // headline read small, the hero size large; ~78px at 1440), more
             // air between the lines than its own 1.04, and narrower: cells
@@ -140,7 +142,7 @@ export function PhotoHero({
             className="text-hero col-[2/span_4] min-w-0 p-(--v2-pad) pb-0 leading-[1.12] md:col-[2/span_7] md:pb-(--v2-pad) md:text-[min(5.4vw,8.6svh)] lg:col-[2/span_8]"
           >
             {caption.title}
-          </p>
+          </h1>
           <p className="text-body col-[2/span_4] min-w-0 p-(--v2-pad) text-pretty md:col-[9/span_5] lg:col-[13/span_5]">
             {caption.text}
           </p>
