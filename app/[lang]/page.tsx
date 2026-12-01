@@ -26,7 +26,8 @@ import { pick, type LocaleString } from "@/lib/sanity/locale";
 import { getHomePageImages, getTestimonials } from "@/lib/sanity/queries";
 import { TestimonialCells } from "@/components/v2/TestimonialCells";
 import { WhyUsCells } from "@/components/v2/WhyUsCells";
-import { NewsletterCells } from "@/components/v2/NewsletterCells";
+// Off the home since 1 December 2026 — see the note above the footer below.
+// import { NewsletterCells } from "@/components/v2/NewsletterCells";
 import { SAMPLE_TESTIMONIALS } from "@/lib/testimonial-samples";
 import { siteIsIndexable } from "@/lib/site";
 import type { SanityImage } from "@/lib/sanity/types";
@@ -376,8 +377,10 @@ export default async function Home({
         />
         {/* The delivery calendar, every day a cell. */}
         <CalendarCells availability={availability} />
-        {/* The newsletter, last before the footer — a first version. */}
-        <NewsletterCells copy={home.newsletter} />
+        {/* The sky newsletter band, off the home on 1 December 2026: the
+            footer (FooterOpen) now carries the sign-up on every page, and
+            the two stood one above the other. Kept to bring back:
+        <NewsletterCells copy={home.newsletter} /> */}
       </div>
       <Footer />
     </>
