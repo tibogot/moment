@@ -1204,6 +1204,9 @@ html[data-nav-font="bold"] header [data-nav-link],
 html[data-nav-font="bold"] header [data-nav-link] * {
   font-family: var(--font-face-owners-narrow-bold), sans-serif;
   letter-spacing: 0.01em;
+  /* 14px (1 December 2026): the narrow face reads small at the bar's 12px.
+     !important over the links' inline size (--nav-text). */
+  font-size: 14px !important;
 }
 
 /* The navbar's list menus (NavListMenu): the hovered link's photo fades in. */
