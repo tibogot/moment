@@ -38,7 +38,8 @@ import {
 } from "../fonts";
 import "../globals.css";
 
-const REVEAL_GUARD = `(function(){try{var d=document.documentElement;d.classList.add("reveal-js");if(sessionStorage.getItem("moment-hero-played")==="1")d.classList.add("hero-played")}catch(e){}})()`;
+// ?hero=replay forgets that the home's reveal was played this session.
+const REVEAL_GUARD = `(function(){try{var d=document.documentElement,k="moment-hero-played";d.classList.add("reveal-js");if(/[?&]hero=replay/.test(location.search))sessionStorage.removeItem(k);if(sessionStorage.getItem(k)==="1")d.classList.add("hero-played")}catch(e){}})()`;
 const PALETTE_GUARD = `(function(){try{var p=localStorage.getItem("moment-palette");if(p==="sky")document.documentElement.dataset.palette="sky"}catch(e){}})()`;
 
 /**

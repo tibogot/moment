@@ -678,7 +678,12 @@ export function ContactForm({
                 ref={formRef}
                 action={formAction}
                 aria-busy={pending}
-                noValidate={false}
+                // Our own messages, not the browser's (1 December 2026): its
+                // check scrolled the first empty field under the fixed bar
+                // and showed a bubble in the browser's language. The server
+                // validates; a refused send scrolls to the first field in
+                // error, centred (above).
+                noValidate
                 className="grid gap-px border-b border-sky bg-sky md:grid-cols-2"
               >
                 {/* Off-screen and out of the tab order — see HONEYPOT_FIELD. */}

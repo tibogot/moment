@@ -607,7 +607,7 @@
     "otherAddress": "Choose another address"
   },
   "contact": {
-    "title": "Request a quote",
+    "title": "Write to us",
     "lead": "A question, a project or a special occasion? Whether it is about an order, an event or a collaboration, we would be delighted to talk it through with you.",
     "intro": "Tell us the shape of it.",
     "notice": "We need {days} days' notice for delivery. For an event, tell us the date: we will let you know straight away whether we can.",
@@ -644,7 +644,7 @@
     },
     "optional": "optional",
     "dateHint": "or roughly when",
-    "submit": "Request a quote",
+    "submit": "Send the message",
     "sending": "Sending…",
     "sentTitle": "Request sent",
     "thankYou": "Thank you — we have it.",

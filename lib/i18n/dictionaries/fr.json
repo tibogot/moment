@@ -607,7 +607,7 @@
     "otherAddress": "Choisir une autre adresse"
   },
   "contact": {
-    "title": "Demander un devis",
+    "title": "Nous écrire",
     "lead": "Une question, un projet ou une occasion particulière ? Que ce soit pour une commande, un événement ou une collaboration, nous serions ravis d'en discuter avec vous.",
     "intro": "Dites-nous ce que vous imaginez.",
     "notice": "Il nous faut {days} jours de préavis pour une livraison. Pour un événement, dites-nous la date : nous vous dirons tout de suite si c'est jouable.",
@@ -644,7 +644,7 @@
     },
     "optional": "optionnel",
     "dateHint": "ou à peu près",
-    "submit": "Demander un devis",
+    "submit": "Envoyer le message",
     "sending": "Envoi…",
     "sentTitle": "Demande envoyée",
     "thankYou": "Merci — c'est bien reçu.",

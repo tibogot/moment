@@ -607,7 +607,7 @@
     "otherAddress": "Een ander adres kiezen"
   },
   "contact": {
-    "title": "Offerte aanvragen",
+    "title": "Schrijf ons",
     "lead": "Een vraag, een project of een bijzondere gelegenheid? Of het nu gaat om een bestelling, een evenement of een samenwerking: we bespreken het graag met u.",
     "intro": "Vertel ons wat u voor ogen heeft.",
     "notice": "We hebben {days} dagen op voorhand nodig voor een levering. Voor een evenement: geef ons de datum, en we laten meteen weten of het lukt.",
@@ -644,7 +644,7 @@
     },
     "optional": "optioneel",
     "dateHint": "of ongeveer wanneer",
-    "submit": "Offerte aanvragen",
+    "submit": "Bericht versturen",
     "sending": "Versturen…",
     "sentTitle": "Aanvraag verstuurd",
     "thankYou": "Dank u — wij hebben het.",
