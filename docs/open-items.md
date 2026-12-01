@@ -127,6 +127,15 @@ designer l'enverra plus tard, quand le site sera plus avancé.
   existe (`?cookies-preview=2`). Choisir, puis supprimer l'autre.
 - Images mêlées à la grille de la boutique.
 - Animation d'ouverture de l'accueil (pas de loader de page).
+- **Galerie** (idée du designer, 1er déc.) : une galerie pure, des photos et
+  rien d'autre (pas de texte, pas de légende). Dans le Studio, un seul
+  document « Galerie » où Moment glisse ses photos ; c'est tout. Sur le
+  site, les photos se posent sur la grille des cellules, chacune sur un
+  nombre de cases différent (1×1, 2×2, 2×3, 3×2, 4×4…), réparties sans
+  trou, l'air aléatoire mais stable (même mise en page à chaque visite).
+  Mobile : formes simples sur 4 colonnes. Où : À propos d'abord, ou une
+  page à part. À faire quand les vraies photos arrivent (avec des photos de
+  banque, elle ferait faux). Changement Studio → `npx sanity deploy`.
 - Page Comptoir café (1er déc.) : trois essais l'un sous l'autre pour les
   produits du comptoir — carrousel (cartes crème), défilant (cartes bleues),
   défilant photos seules. Le designer choisit, on retire les deux autres.
