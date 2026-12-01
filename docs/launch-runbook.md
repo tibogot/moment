@@ -87,6 +87,12 @@ Dans l'équipe Vercel **Moment lab** (Pro) :
       `npm run shopify:webhooks -- https://www.moment-lab.be --prune`
 - [ ] **Retirer le mot de passe de la boutique** (Préférences → protection par
       mot de passe).
+- [ ] **Catalogue « ChatGPT »** (2 déc.) : 7 produits y étaient encore publiés
+      (Cookie miso, Avocado toast, Demi bagel, Shrimp & mango, Bánh Mì,
+      Matcha Mates, Cinnamon roll cookie). Ce n'est pas une app installée :
+      trouver où Shopify le gère et le désactiver, puis vérifier que chaque
+      produit n'est plus que sur « Site Moment ». Ne pas toucher au second
+      storefront « Headless » (même canal que Site Moment).
 - [ ] **Désinstaller le canal « Boutique en ligne »** : sinon l'ancienne
       vitrine Shopify (thème Horizon) devient visible sur `shop.moment-lab.be`.
       Le paiement continue de fonctionner sur ce domaine.
