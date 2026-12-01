@@ -5,7 +5,8 @@ import { CalendarCells } from "@/components/v2/CalendarCells";
 import { IntroCells } from "@/components/v2/IntroCells";
 import { OfferTrio } from "@/components/v2/OfferCards";
 import { PhotoHero } from "@/components/v2/PhotoHero";
-import { PinnedStatement } from "@/components/v2/PinnedStatement";
+// Off the home since 1 December 2026 — see the note above La cuisine.
+// import { PinnedStatement } from "@/components/v2/PinnedStatement";
 import { OrderRulesNote } from "@/components/OrderRulesNote";
 import { getZoneTable } from "@/lib/shopify/zones";
 import { ProductCarouselCells } from "@/components/v2/ProductCarouselCells";
@@ -302,19 +303,21 @@ export default async function Home({
         {offerTrio}
         {/* A pause (30 November 2026): the owners' sentence on their
             parentheses, pinned under the navbar while La cuisine slides up
-            over it. (A full-screen photo was tried first, the same day.) */}
-        <PinnedStatement text={dict.about.statement.headline}>
-          {/* Two beats since La table left (27 November 2026). */}
-          <StoryCells
-            label={home.kitchen.label}
-            title={home.kitchen.title}
-            body={home.kitchen.body}
-            src={photo(images.kitchen, kitchenImage)}
-            // Where to read more (30 November 2026): the atelier and its
-            // ways are the story the About page tells.
-            link={{ href: routes.about, label: home.kitchen.link }}
-          />
-        </PinnedStatement>
+            over it — commented out on 1 December 2026 (the designer); La
+            cuisine stays. To bring it back, wrap La cuisine again:
+              <PinnedStatement text={dict.about.statement.headline}>
+                …La cuisine…
+              </PinnedStatement> */}
+        {/* Two beats since La table left (27 November 2026). */}
+        <StoryCells
+          label={home.kitchen.label}
+          title={home.kitchen.title}
+          body={home.kitchen.body}
+          src={photo(images.kitchen, kitchenImage)}
+          // Where to read more (30 November 2026): the atelier and its
+          // ways are the story the About page tells.
+          link={{ href: routes.about, label: home.kitchen.link }}
+        />
         <StoryCells
           theme="sky"
           imageSide="left"
