@@ -800,20 +800,18 @@ export function Deck() {
           <p style={{ ...BODY, fontFamily: MEDIUM, fontSize: pt(11) }}>
             Made with love by
           </p>
-          <p
+          {/* The agency's own logotype (its site's SVG), as on the
+              guidelines' last page. */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- a test deck */}
+          <img
+            src="/brand/rond-carre-studio.svg"
+            alt="Rond Carré Studio"
             style={{
-              fontFamily: NARROW,
-              fontSize: pt(22),
-              lineHeight: 0.95,
-              marginTop: pt(8),
-              textTransform: "lowercase",
+              width: pt(42),
+              margin: `${pt(10)} auto 0`,
+              display: "block",
             }}
-          >
-            rond
-            <br />
-            carré
-          </p>
-          <p style={{ ...BODY, fontFamily: MEDIUM, fontSize: pt(7) }}>studio</p>
+          />
         </At>
       </Page>
     </div>

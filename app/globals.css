@@ -1445,6 +1445,10 @@ html[data-hero-veil="off"] .hero-veil {
 html:has([data-deck]) header {
   display: none !important;
 }
+html:has([data-deck]),
+html:has([data-deck]) body {
+  background: #000;
+}
 html.deck-snap {
   scroll-snap-type: y mandatory;
 }
