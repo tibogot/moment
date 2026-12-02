@@ -103,7 +103,7 @@ export function AccordionPhotoCells({
                   style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <p className="text-body-small max-w-[46ch] pb-6 text-pretty">
+                    <p className="text-body max-w-[46ch] pb-6 text-pretty">
                       {item.body}
                     </p>
                   </div>
