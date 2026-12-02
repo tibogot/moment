@@ -72,7 +72,8 @@ avance, **sans GitHub** :
 - [ ] **`GEOAPIFY_MAP_KEY`** manquant (variable « sensitive », illisible) :
       sur une adresse `.vercel.app` la carte utilise OpenStreetMap, sans
       effet ; à remettre **avant le lancement** (compte Geoapify de Moment).
-- [ ] **Webhook Sanity** : nouveau `SANITY_REVALIDATE_SECRET` sur le
+- [x] (2 déc. : webhook modifié par le designer, en-tête bypass retiré ;
+      appel signé testé 200 / 401) **Webhook Sanity** : nouveau `SANITY_REVALIDATE_SECRET` sur le
       projet. Sur sanity.io/manage → projet → API → Webhooks : ajouter (ou
       modifier) le webhook vers `https://moment-coral.vercel.app/api/revalidate`
       avec ce secret (fichier local fourni au designer). D'ici là, un texte du
