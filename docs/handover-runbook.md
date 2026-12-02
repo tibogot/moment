@@ -126,6 +126,21 @@ comme archive.
 > Le projet Vercel de test reste lié à `tibogot/moment` : il ne reçoit plus
 > rien après le passage. C'est voulu — le nouveau projet prend le relais.
 
+### Ce qui part dans le commit (décidé le 2 décembre 2026)
+
+- **Restent dehors** (notes de travail internes) : `docs/open-items.md`,
+  `docs/handover-runbook.md`, `docs/tests-vendredi.md`, `docs/revue-pages.md`.
+  Les fichiers ignorés (`DEVIS.md`, `docs/notes-rond-carre.md`,
+  `docs/message-brouillon.md`, `.env*`) ne sont de toute façon pas suivis.
+- Dans la copie exportée, **retirer les renvois** à ces fichiers :
+  `README.md` (ligne du tableau `open-items`), `docs/dev-notes.md` (2
+  mentions), `docs/launch-runbook.md` (2), `docs/shopify-setup.md` (1).
+- **Les pages de test** (`/v1`, `/v2/...`, la présentation) **partent avec**
+  et restent jusqu'au lancement ; on les retire le jour J.
+- Vérifié le 2 décembre : la copie propre s'installe et se construit sans
+  erreur, `npm run check` passe, aucune trace de `tibogotbeatz`, de clé ou
+  de l'ancienne adresse (sauf ces notes internes).
+
 ## 2. Vercel : le projet chez Moment
 
 Dans l'équipe **Moment lab** :
