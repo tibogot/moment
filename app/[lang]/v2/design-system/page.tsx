@@ -246,6 +246,30 @@ const TOKENS = [
     token: "--grid-line",
     name: "Ligne",
     usage: "L'épaisseur des lignes de la grille.",
+  },  // The spacing scale (2 December 2026, step 1).
+  {
+    token: "--space-section",
+    name: "Espace de section",
+    usage:
+      "Au-dessus et au-dessous du contenu d'une section : une rangée sur ordinateur et tablette, une demi-rangée sur téléphone.",
+  },
+  {
+    token: "--space-head",
+    name: "Rangée de titre",
+    usage:
+      "La première rangée d'une section, son label en bas : une rangée, trois quarts sur téléphone (le label à ~60 px de la ligne).",
+  },
+  {
+    token: "--space-block",
+    name: "Espace de bloc",
+    usage:
+      "Entre le label ou le titre d'une section et son contenu : 48 px, 32 px sur téléphone.",
+  },
+  {
+    token: "--space-tight",
+    name: "Espace serré",
+    usage:
+      "Entre un titre et son texte, un texte et son bouton : 24 px, 16 px sur téléphone.",
   },
 ];
 

@@ -124,6 +124,9 @@ export function ProductCarouselCells({
   const headRows = title ? (heading ? 2 : 1) : 0;
   const tabsRow = `${headRows + 1}`;
   const stripRows = `${headRows + 2} / ${trailingRow ? -2 : -1}`;
+  /** An empty last row is the section spacing, not a whole cell (2 December
+      2026); one holding the footnote stays a cell, for its lines of text. */
+  const spacerRow = trailingRow && !footnote;
   const dietLabels = dictionary.shop.filters.tags;
   const panelId = `${reactId}-carousel`;
   const [activeId, setActiveId] = useState(
@@ -261,10 +264,15 @@ export function ProductCarouselCells({
         topRule={!joined}
       />
       <div
-        className={cn("relative grid", ROWS[headRows + (trailingRow ? 1 : 0)])}
+        className={cn(
+          "relative grid",
+          ROWS[headRows + (trailingRow && !spacerRow ? 1 : 0)],
+        )}
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
-          gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
+          gridTemplateRows: spacerRow
+            ? "repeat(var(--rows), var(--s-cell-h)) var(--space-section)"
+            : "repeat(var(--rows), var(--s-cell-h))",
         }}
       >
         {title && heading ? (

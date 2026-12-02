@@ -1208,6 +1208,39 @@ html[data-palette="sky"] .focus-within\:bg-sky\/20:focus-within {
 }
 
 /*
+ * The spacing scale (2 December 2026, step 1, the designer: as the colours
+ * and the type styles, a spacing is chosen once, here). Three values:
+ *
+ *   --space-section  above and below a section's content: one row from a
+ *                    tablet up, half a row on a phone — a row there is 14 %
+ *                    of the screen, and one row read as a gap. Half a row
+ *                    still falls on a grid line (the cells are subdivided).
+ *   --space-head     a section's first row, its label at the foot: three
+ *                    quarters of a row on a phone, so the label sits as far
+ *                    under the rule (~60px) as the other sections' text
+ *   --space-block    between a section's label or title and its content
+ *   --space-tight    between a title and its text, a text and its button
+ *
+ * From a tablet up they keep what the desktop already had, so it does not
+ * change there.
+ */
+.v2 {
+  --space-section: calc(var(--s-cell-h) / 2);
+  --space-head: calc(var(--s-cell-h) * 3 / 4);
+  --space-block: 2rem;
+  --space-tight: 1rem;
+}
+
+@media (width >= 48rem) {
+  .v2 {
+    --space-section: var(--s-cell-h);
+    --space-head: var(--s-cell-h);
+    --space-block: 3rem;
+    --space-tight: 1.5rem;
+  }
+}
+
+/*
  * The page behind an open panel — the cart, the search, the cookie
  * preferences (30 November 2026): a light cream veil and a slight blur, in
  * place of a 40% black one, which turned the page a grey-brown out of the

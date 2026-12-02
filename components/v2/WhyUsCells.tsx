@@ -31,7 +31,7 @@ export function WhyUsCells({ label, headline, reasons }: WhyUsCellsProps) {
         bands={false}
       />
       <div
-        className="relative grid pt-[10svh] pb-[12svh]"
+        className="relative grid py-(--space-section) md:pt-[10svh] md:pb-[12svh]"
         style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
       >
         <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_10] lg:col-[2/span_9]">

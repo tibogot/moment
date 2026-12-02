@@ -188,10 +188,13 @@ export function TestimonialCells({
         linesOnTop
       />
       <div
-        className="relative grid [--rows:5] md:[--rows:6]"
+        // The label's row and the empty last one at the section spacing (2
+        // December 2026), the cards' rows whole cells.
+        className="relative grid [--inner:3] md:[--inner:4]"
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
-          gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
+          gridTemplateRows:
+            "var(--space-head) repeat(var(--inner), var(--s-cell-h)) var(--space-section)",
         }}
       >
         {/* One block for the grid over the label row and the strip. */}

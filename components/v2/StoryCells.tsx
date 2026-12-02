@@ -72,10 +72,13 @@ export function StoryCells({
         linesOnTop
       />
       <div
-        className="relative grid"
+        // On a phone the text's block as tall as the text (2 December 2026:
+        // four rows left most of it empty above the label), the photo's
+        // four rows under it; from a tablet up, eight rows as before.
+        className="relative grid [--story-rows:auto_repeat(4,var(--s-cell-h))] md:[--story-rows:repeat(8,var(--s-cell-h))]"
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
-          gridTemplateRows: "repeat(8, var(--s-cell-h))",
+          gridTemplateRows: "var(--story-rows)",
         }}
       >
         {/* The text's half: one block of all 8 rows from tablet up (rows
@@ -87,7 +90,7 @@ export function StoryCells({
         <div
           data-grid-hole
           className={cn(
-            "relative col-[2/span_4] row-[1/span_4] min-w-0 text-left md:row-[1/span_8]",
+            "relative col-[2/span_4] row-[1] min-w-0 text-left md:row-[1/span_8]",
             imageLeft
               ? "md:col-[8/span_6] lg:col-[10/span_8]"
               : "md:col-[2/span_6] lg:col-[2/span_8]",
@@ -118,7 +121,7 @@ export function StoryCells({
           >
             <div
               className={cn(
-                "flex h-(--s-cell-h) items-end border-b px-(--v2-pad) pb-(--v2-pad)",
+                "flex h-(--space-head) items-end border-b px-(--v2-pad) pb-(--v2-pad)",
                 sky ? "border-cream" : "border-sky",
               )}
             >
@@ -179,7 +182,7 @@ export function StoryCells({
         <div
           data-grid-hole
           className={cn(
-            "relative col-[2/span_4] row-[5/span_4] overflow-hidden md:row-[1/span_8]",
+            "relative col-[2/span_4] row-[2/span_4] overflow-hidden md:row-[1/span_8]",
             imageLeft
               ? "md:col-[2/span_6] lg:col-[2/span_8]"
               : "md:col-[8/span_6] lg:col-[10/span_8]",

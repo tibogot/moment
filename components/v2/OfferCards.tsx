@@ -157,10 +157,14 @@ export function OfferTrio({ title, cards }: OfferCardsProps) {
         subdivide={2}
       />
       <div
-        className="relative grid [--rows:6] md:[--rows:7]"
+        // The label's row and the empty one under the cards at the section
+        // spacing (2 December 2026: a whole row each was too much on a
+        // phone); the cards' rows whole cells between them.
+        className="relative grid [--inner:4] md:[--inner:5]"
         style={{
           gridTemplateColumns: "var(--s-grid-columns)",
-          gridTemplateRows: "repeat(var(--rows), var(--s-cell-h))",
+          gridTemplateRows:
+            "var(--space-head) repeat(var(--inner), var(--s-cell-h)) var(--space-section)",
         }}
       >
         {/* One hole over the label, the cards and the empty row. */}
