@@ -15,6 +15,7 @@ import { OrderRulesNote } from "@/components/OrderRulesNote";
 import { getZoneTable } from "@/lib/shopify/zones";
 import { ProductCarouselCells } from "@/components/v2/ProductCarouselCells";
 import { MonogramPatternSection } from "@/components/v2/MonogramPatternSection";
+import { PinnedUnder } from "@/components/v2/PinnedUnder";
 import { StoryCells } from "@/components/v2/StoryCells";
 import {
   DEFAULT_LOCALE,
@@ -75,6 +76,13 @@ import deliveryImage from "@/public/images/moment-delivery-boxes.jpg";
  * replaces the layout's rather than merging with it, which is how all three
  * home pages ended up canonicalising to the bare domain.
  */
+
+/**
+ * The tissue-paper band pinned while "Pour chaque moment" slides over it
+ * (2 December 2026, a trial of the designer's, maybe not kept).
+ */
+const PIN_TISSUE = true;
+
 export async function generateMetadata({
   params,
 }: {
@@ -214,6 +222,10 @@ export default async function Home({
   // The three services (30 November 2026, the third version, kept): the
   // label on its own row, three cards across the width, photo first. The
   // first version is on /v1.
+  const tissue = (
+    <MonogramPatternSection grid="site" rows={12} bands={false} boxed />
+  );
+
   const offerTrio = (
     <OfferTrio
       title={home.offer.title}
@@ -311,11 +323,20 @@ export default async function Home({
         {/* Rond Carré's tissue paper as a band between the products and the
             services (1 December 2026, a trial): the ( m ) pattern on the
             site's grid, four site rows high, ending at the frame. */}
-        <MonogramPatternSection grid="site" rows={12} bands={false} boxed />
         {/* The three services right after the products (30 November 2026,
             moved up from near the foot): companies and events are a large
-            part of the business, as the owners' brief says. */}
-        {offerTrio}
+            part of the business, as the owners' brief says.
+            A trial (2 December 2026, the designer): the tissue paper pinned
+            under the navbar while "Pour chaque moment" slides up over it.
+            Set PIN_TISSUE to false for the band scrolling with the page. */}
+        {PIN_TISSUE ? (
+          <PinnedUnder pinned={tissue}>{offerTrio}</PinnedUnder>
+        ) : (
+          <>
+            {tissue}
+            {offerTrio}
+          </>
+        )}
         {/* A pause (30 November 2026): the owners' sentence on their
             parentheses, pinned under the navbar while La cuisine slides up
             over it — commented out on 1 December 2026 (the designer); La
