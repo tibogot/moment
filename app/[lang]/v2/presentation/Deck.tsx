@@ -65,45 +65,26 @@ function Line({
   );
 }
 
-/** A diagonal across a cell, as in the guidelines' contents page. */
-function Diagonal({
-  x,
-  y,
-  w,
-  h,
-  color,
-}: {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  color: string;
-}) {
-  return (
-    <svg
-      aria-hidden
-      viewBox={`0 0 ${w} ${h}`}
-      preserveAspectRatio="none"
-      style={{
-        position: "absolute",
-        left: px(x),
-        top: py(y),
-        width: px(w),
-        height: py(h),
-        overflow: "visible",
-      }}
-    >
-      <line
-        x1={w}
-        y1={0}
-        x2={0}
-        y2={h}
-        stroke={color}
-        strokeWidth={1}
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
-  );
+/*
+ * The deck's one grid (2 December 2026, the designer: every page on the
+ * same grid, as the guidelines and the site): 8 columns by 4 rows inside
+ * the frame, drawn as sky hairlines on every page; pictures and text sit
+ * in whole cells, a padding in from the lines.
+ */
+const COLS = 8;
+const ROWS = 4;
+const CW = (RIGHT - LEFT) / COLS;
+const RH = (FOOT - TOP) / ROWS;
+const PAD = 10;
+
+/** A rectangle of whole cells: column c, row r, cw columns, rh rows. */
+function cell(c: number, r: number, cw = 1, rh = 1) {
+  return { x: LEFT + c * CW, y: TOP + r * RH, w: cw * CW, h: rh * RH };
+}
+/** The same, inset by the padding: where a picture goes. */
+function inset(c: number, r: number, cw = 1, rh = 1) {
+  const b = cell(c, r, cw, rh);
+  return { x: b.x + PAD, y: b.y + PAD, w: b.w - 2 * PAD, h: b.h - 2 * PAD };
 }
 
 function Monogram({ color }: { color: string }) {
@@ -130,17 +111,21 @@ function Monogram({ color }: { color: string }) {
   );
 }
 
-/** One page: the frame, the title, the monogram; children placed in points. */
+/** One page: the frame and its grid, the title, the number, the monogram. */
 function Page({
   title,
+  n,
   sky = false,
+  grid = true,
   children,
-  frame = true,
 }: {
   title?: string;
+  /** The page's number at its foot. */
+  n?: number;
   sky?: boolean;
+  /** The cells' lines; off where a page draws its own (the table). */
+  grid?: boolean;
   children: ReactNode;
-  frame?: boolean;
 }) {
   const line = sky ? CREAM : SKY;
   return (
@@ -162,23 +147,43 @@ function Page({
             "--py": `calc(100cqw / ${W})`,
             "--pt": `calc(100cqw / ${W})`,
             background: sky ? SKY : CREAM,
+            "--deck-bg": sky ? SKY : CREAM,
             color: sky ? CREAM : "#000",
           } as CSSProperties
         }
       >
-        {frame && (
+        {/* The frame, edge to edge. */}
+        <Line x={LEFT} y={0} h={H} color={line} />
+        <Line x={RIGHT} y={0} h={H} color={line} />
+        <Line x={0} y={TOP} w={W} color={line} />
+        <Line x={0} y={FOOT} w={W} color={line} />
+        {grid && (
           <>
-            <Line x={LEFT} y={0} h={H} color={line} />
-            <Line x={RIGHT} y={0} h={H} color={line} />
-            <Line x={0} y={TOP} w={W} color={line} />
-            <Line x={0} y={FOOT} w={W} color={line} />
+            {Array.from({ length: COLS - 1 }, (_, i) => (
+              <Line
+                key={`c${i}`}
+                x={LEFT + (i + 1) * CW}
+                y={TOP}
+                h={FOOT - TOP}
+                color={line}
+              />
+            ))}
+            {Array.from({ length: ROWS - 1 }, (_, i) => (
+              <Line
+                key={`r${i}`}
+                x={LEFT}
+                y={TOP + (i + 1) * RH}
+                w={RIGHT - LEFT}
+                color={line}
+              />
+            ))}
           </>
         )}
         {title && (
           <h2
             style={{
               position: "absolute",
-              left: px(93),
+              left: px(LEFT + PAD + 4),
               top: py(32),
               fontFamily: NARROW,
               fontSize: pt(22.5),
@@ -191,7 +196,23 @@ function Page({
           </h2>
         )}
         {children}
-        {frame && !sky && <Monogram color="#000" />}
+        {n !== undefined && (
+          <p
+            style={{
+              position: "absolute",
+              left: px(LEFT + PAD + 4),
+              top: py(544),
+              fontFamily: MEDIUM,
+              fontSize: pt(9),
+              lineHeight: 1,
+              letterSpacing: "0.04em",
+              margin: 0,
+            }}
+          >
+            {String(n).padStart(2, "0")} / 10
+          </p>
+        )}
+        {!sky && <Monogram color="#000" />}
       </div>
     </section>
   );
@@ -210,7 +231,7 @@ function At({
   y: number;
   w: number;
   h?: number;
-  children: ReactNode;
+  children?: ReactNode;
   style?: CSSProperties;
 }) {
   return (
@@ -229,119 +250,182 @@ function At({
   );
 }
 
+/**
+ * A hole in the grid (as the site's `data-grid-hole`): the page's own colour
+ * over a rectangle of cells, so no rule runs through what sits there.
+ */
+function Hole({
+  c,
+  r,
+  cw = 1,
+  rh = 1,
+}: {
+  c: number;
+  r: number;
+  cw?: number;
+  rh?: number;
+}) {
+  const b = cell(c, r, cw, rh);
+  // Inside the outer lines: they stay, only the inner ones are covered.
+  return (
+    <At
+      x={b.x + 1}
+      y={b.y + 1}
+      w={b.w - 2}
+      h={b.h - 2}
+      style={{ background: "var(--deck-bg)" }}
+    />
+  );
+}
+
+/** Text in a rectangle of cells, a padding in from its lines. */
+function Text({
+  c,
+  r,
+  cw = 1,
+  rh = 1,
+  children,
+  style,
+}: {
+  c: number;
+  r: number;
+  cw?: number;
+  rh?: number;
+  children: ReactNode;
+  style?: CSSProperties;
+}) {
+  const b = inset(c, r, cw, rh);
+  return (
+    <>
+      <Hole c={c} r={r} cw={cw} rh={rh} />
+      <At x={b.x + 4} y={b.y + 2} w={b.w - 8} h={b.h - 4} style={style}>
+        {children}
+      </At>
+    </>
+  );
+}
+
+const LABEL: CSSProperties = {
+  fontFamily: MEDIUM,
+  fontSize: pt(8),
+  lineHeight: 1.2,
+  textTransform: "uppercase",
+  letterSpacing: "0.04em",
+  margin: 0,
+};
 const HEADING: CSSProperties = {
   fontFamily: MEDIUM,
-  fontSize: pt(18),
+  fontSize: pt(16),
   lineHeight: 1.15,
   margin: 0,
 };
 const BODY: CSSProperties = {
   fontFamily: LIGHT,
-  fontSize: pt(12),
-  lineHeight: 1.2,
+  fontSize: pt(11),
+  lineHeight: 1.25,
+  margin: 0,
+};
+const NUMBER: CSSProperties = {
+  fontFamily: NARROW,
+  fontSize: pt(20),
+  lineHeight: 1,
+  color: SKY,
   margin: 0,
 };
 
-function Column({
-  x,
-  w,
-  heading,
-  items,
-}: {
-  x: number;
-  w: number;
-  heading: string;
-  items: string[];
-}) {
-  return (
-    <At x={x + 36} y={113} w={w - 60}>
-      <h3 style={HEADING}>{heading}</h3>
-      <div style={{ marginTop: pt(26), display: "grid", gap: pt(12) }}>
-        {items.map((item) => (
-          <p key={item} style={BODY}>
-            {item}
-          </p>
-        ))}
-      </div>
-    </At>
-  );
-}
-
-/** A photograph in the frame, inset as the guidelines' pictures. */
+/** A picture in a rectangle of cells, inset by the padding. */
 function Shot({
   src,
-  x,
-  y,
-  w,
-  h,
-  position = "top",
+  c,
+  r,
+  cw = 1,
+  rh = 1,
+  position = "center",
+  label,
 }: {
   src: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
+  c: number;
+  r: number;
+  cw?: number;
+  rh?: number;
   position?: string;
+  /** A caption in a strip above the picture, inside its cells. */
+  label?: string;
 }) {
+  const box = inset(c, r, cw, rh);
+  const top = label ? 18 : 0;
+  const b = { ...box, y: box.y + top, h: box.h - top };
   return (
-    <At x={x} y={y} w={w} h={h} style={{ overflow: "hidden" }}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- a test deck */}
-      <img
-        src={src}
-        alt=""
-        style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          objectPosition: position,
-          display: "block",
-        }}
-      />
-    </At>
+    <>
+      <Hole c={c} r={r} cw={cw} rh={rh} />
+      {label && (
+        <At x={box.x} y={box.y} w={box.w}>
+          <p style={LABEL}>{label}</p>
+        </At>
+      )}
+      <At x={b.x} y={b.y} w={b.w} h={b.h} style={{ overflow: "hidden" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- a test deck */}
+        <img
+          src={src}
+          alt=""
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: position,
+            display: "block",
+          }}
+        />
+      </At>
+    </>
   );
 }
 
-const CONTENTS = [
-  { n: "01", label: "Le projet", row: 0, col: 0 },
-  { n: "02", label: "En chiffres", row: 0, col: 5 },
-  { n: "03", label: "Commander", row: 1, col: 1 },
-  { n: "04", label: "Gérer", row: 1, col: 6 },
-  { n: "05", label: "Sous le capot", row: 2, col: 2 },
-  { n: "06", label: "Au-delà de Shopify", row: 2, col: 7 },
-  { n: "07", label: "De la charte au site", row: 3, col: 0 },
-  { n: "08", label: "Sur mobile", row: 3, col: 5 },
-];
-
-/** The ordering page: four steps across the frame. */
-const STEP_W = (RIGHT - LEFT) / 4;
+/** Ordering, as a customer goes: four screens, two columns each. */
 const JOURNEY = [
   {
     n: "01",
     title: "Choisir son moment",
-    text: "Filtres par moment de la journée et par régime, en grille ou en liste.",
+    text: "Brunch, lunch ou pause, et les régimes : végan, végétarien, sans gluten.",
     src: "/images/presentation/j1-shop.jpg",
     position: "center top",
   },
   {
     n: "02",
     title: "Le produit",
-    text: "Allergènes, ingrédients, minimum de pièces, retrait la veille.",
+    text: "Ingrédients, allergènes, nombre de pièces minimum.",
     src: "/images/presentation/j2-product.jpg",
     position: "60% top",
   },
   {
     n: "03",
-    title: "Date et créneau",
-    text: "Jours fermés ou complets, créneaux à capacité, délais par produit.",
+    title: "Le jour et l’heure",
+    text: "Un calendrier : les jours ouverts, puis un créneau de livraison ou de retrait.",
     src: "/images/presentation/j3-date.jpg",
     position: "15% 20%",
   },
   {
     n: "04",
     title: "Le panier",
-    text: "Livraison par zones et par distance, devis au-delà de 70 km, numéro de TVA.",
+    text: "Les frais de livraison selon l’adresse, puis le paiement.",
     src: "/images/presentation/j4-cart.jpg",
     position: "right top",
+  },
+];
+
+/** What Moment manages on its own, one row each. */
+const MANAGE = [
+  {
+    title: "Les textes et les photos",
+    text: "Dans un espace fait pour eux, le Studio : chaque champ porte leurs mots, avec un guide intégré.",
+  },
+  {
+    title: "Les produits",
+    text: "Prix, photos et disponibilités dans Shopify, l’outil qu’ils connaissent, traduits fiche par fiche.",
+  },
+  {
+    title: "En direct",
+    text: "Une modification est en ligne en quelques secondes ; les demandes de devis arrivent dans leur boîte mail.",
   },
 ];
 
@@ -369,62 +453,52 @@ const PHONES = [
   "/images/presentation/m3-shop.jpg",
 ];
 
-/** The comparison's row height: seven rows under its header. */
-const ROW = (FOOT - TOP - 40) / 7;
-
-const FIGURES = [
-  {
-    n: "0",
-    t: "app Shopify ou plugin payant : chaque fonction est codée pour Moment",
-  },
-  { n: "3", t: "langues complètes, français, néerlandais, anglais" },
-  { n: "40+", t: "produits, filtrés par moment de la journée et par régime" },
-  { n: "14", t: "types de contenus dans un Studio fait pour l'équipe" },
-  { n: "50k", t: "lignes de code écrites pour ce site, environ" },
-  { n: "600+", t: "versions livrées en quatre mois" },
-  { n: "1", t: "grille, celle de la marque, du logo jusqu'au panier" },
-  { n: "100%", t: "du design dessiné pour Moment, sans thème" },
-];
-
-/* Against what such a client is usually sold: a Shopify store on a theme,
-   with apps, and a WordPress beside it for the content (1 December 2026,
-   the designer: Rond Carré is after clients who ask for big Shopify sites). */
+/* Against a classic Shopify theme, in everyday words (2 December 2026,
+   agreed with the designer). */
 const COMPARE = [
   [
-    "Design",
-    "Un thème Shopify adapté, les gabarits de milliers de boutiques",
-    "Dessiné et codé pour la marque, sur sa grille",
+    "Le design",
+    "Un modèle, partagé par des milliers de boutiques",
+    "Dessiné sur la charte de Moment, la grille et le papier de soie",
   ],
   [
-    "Commande",
-    "Panier standard ; date et créneau par une app payante",
-    "Calendrier, créneaux à capacité, zones sur carte, délais par produit, natifs",
+    "Choisir le jour et l’heure",
+    "Une extension payante, ajoutée à part",
+    "Intégré : calendrier, créneaux, livraison ou retrait",
   ],
   [
-    "Fonctions",
-    "Une app par besoin, des abonnements qui s'additionnent",
-    "Codées pour le métier de traiteur, aucun abonnement",
+    "La zone de livraison",
+    "Un tarif par pays ou par code postal",
+    "Calculée sur l’adresse : frais et minimum selon la distance",
   ],
   [
-    "Contenus",
-    "Pages et blog limités, ou un WordPress à côté : deux outils",
-    "Un Studio unique (Sanity), dans les mots de Moment",
+    "Les textes et les photos",
+    "Dans Shopify, mêlés aux produits",
+    "Dans un espace à part (le Studio), en trois langues",
   ],
   [
-    "Langues",
-    "Une app de traduction, souvent payante",
-    "Trois langues natives, vérifiées à chaque version",
+    "Les événements et le comptoir café",
+    "Des pages sans formulaire adapté",
+    "Des pages et des demandes de devis pensées pour chaque service",
   ],
-  [
-    "Vitesse",
-    "Un thème chargé d'apps et de scripts",
-    "Pages préparées d'avance, chargement instantané",
-  ],
-  [
-    "Shopify",
-    "Tout : vitrine, panier, contenus",
-    "Ce qu'il fait le mieux : paiement, commandes, stocks, comptes clients",
-  ],
+];
+/** The table: a header band, then its rows, filling the frame. */
+const HEAD_H = 46;
+const ROW_H = (FOOT - TOP - HEAD_H) / COMPARE.length;
+
+const SERVICES = [
+  {
+    title: "Identité visuelle",
+    text: "La marque, sa grille, ses couleurs et sa typographie, comme pour Moment.",
+  },
+  {
+    title: "Site sur mesure",
+    text: "Dessiné sur votre identité, codé pour votre métier, sans thème ni extension payante.",
+  },
+  {
+    title: "Shopify headless",
+    text: "La boutique que vous gérez dans Shopify, avec un site qui va bien au-delà d’un thème.",
+  },
 ];
 
 export function Deck() {
@@ -462,14 +536,14 @@ export function Deck() {
     };
   }, []);
 
-  const rowH = (FOOT - TOP) / 4;
-  const colW = (RIGHT - LEFT) / 10;
+  const qr = inset(6, 2, 2, 2);
+  const qrSide = Math.min(qr.w, qr.h) - 20;
 
   return (
     <div ref={ref} data-deck>
-      {/* Cover: sky, cream lines, the title, the logo at the foot. */}
+      {/* Cover: sky, cream grid, the title, the logo. */}
       <Page sky>
-        <At x={93} y={113} w={600}>
+        <Text c={0} r={0} cw={5} rh={2}>
           <h1
             style={{
               fontFamily: NARROW,
@@ -483,451 +557,212 @@ export function Deck() {
             <br />
             sur mesure
           </h1>
-          <p
-            style={{
-              ...BODY,
-              fontFamily: MEDIUM,
-              fontSize: pt(13),
-              marginTop: pt(14),
-            }}
-          >
+          <p style={{ ...LABEL, fontSize: pt(10), marginTop: pt(14) }}>
             Moment · Rond Carré Studio · 2026
           </p>
-        </At>
-        <At x={588} y={392} w={160}>
+        </Text>
+        <Text
+          c={5}
+          r={3}
+          cw={3}
+          style={{ display: "flex", alignItems: "center" }}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element -- a test deck */}
           <img
             src="/brand/Moment-Logotype.svg"
             alt="( moment )"
             style={{ width: "100%" }}
           />
-        </At>
+        </Text>
       </Page>
 
-      {/* Contents, as the guidelines': numbers, labels, diagonals. */}
-      <Page title="Sommaire">
-        {[1, 2, 3].map((r) => (
-          <Line
-            key={`h${r}`}
-            x={LEFT}
-            y={TOP + r * rowH}
-            w={RIGHT - LEFT}
-            color={SKY}
-          />
-        ))}
-        {Array.from({ length: 9 }, (_, i) => i + 1).map((c) => (
-          <Line
-            key={`v${c}`}
-            x={LEFT + c * colW}
-            y={TOP}
-            h={FOOT - TOP}
-            color={SKY}
-          />
-        ))}
-        {CONTENTS.map(({ n, label, row, col }, index) => {
-          const x = LEFT + col * colW;
-          const y = TOP + row * rowH;
-          return (
-            <div key={n}>
-              <At
-                x={x}
-                y={y}
-                w={colW}
-                h={rowH}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: NARROW,
-                    fontSize: pt(28),
-                    lineHeight: 1,
-                  }}
-                >
-                  {n}
-                </span>
-              </At>
-              <At
-                x={x + colW + 6}
-                y={y + 6}
-                w={colW - 12}
-                h={rowH - 12}
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: MEDIUM,
-                    fontSize: pt(7.5),
-                    lineHeight: 1.2,
-                  }}
-                >
-                  {label}
-                </span>
-                <span style={{ fontFamily: MEDIUM, fontSize: pt(7.5) }}>
-                  p. {String(index + 3).padStart(2, "0")}
-                </span>
-              </At>
-              <Diagonal x={x + 2 * colW} y={y} w={colW} h={rowH} color={SKY} />
-            </div>
-          );
-        })}
-      </Page>
-
-      {/* 01 — the project: the text on the left, the home on the right. */}
-      <Page title="01. Le projet">
-        <Line x={421} y={TOP} h={FOOT - TOP} color={SKY} />
-        <At x={93} y={113} w={300}>
-          <h3 style={HEADING}>Un e-commerce entièrement sur mesure</h3>
-          <div style={{ marginTop: pt(26), display: "grid", gap: pt(12) }}>
+      {/* 01 — the project: the brief beside a Moment photo. */}
+      <Page title="01. Le projet" n={2}>
+        <Text c={0} r={0} cw={3} rh={4}>
+          <p style={LABEL}>Moment, traiteur à Bruxelles</p>
+          <h3 style={{ ...HEADING, marginTop: pt(14) }}>
+            Un e-commerce entièrement sur mesure
+          </h3>
+          <div style={{ marginTop: pt(18), display: "grid", gap: pt(10) }}>
             <p style={BODY}>
-              Moment est un traiteur healthy à Bruxelles : brunch, lunch,
-              catering et comptoir café. Leurs clients commandent en ligne,
-              choisissent leur date, leur créneau et la livraison par zones, en
+              Brunch, lunch, catering et comptoir café. Les clients commandent
+              en ligne, choisissent leur jour, leur créneau et la livraison, en
               trois langues.
             </p>
             <p style={BODY}>
-              Rien n’est emprunté à un thème, rien n’est loué à une extension.
-              Le design suit la grille de la marque : celle de la charte, une
-              grille qui est aussi un calendrier, du logo jusqu’au panier.
+              Rien n’est emprunté à un thème : le site suit la grille de la
+              charte, une grille qui est aussi un calendrier, du logo jusqu’au
+              panier.
             </p>
-            <p style={BODY}>Le site est en cours de lancement.</p>
           </div>
-        </At>
+        </Text>
+        <Shot src="/images/moment-salads-crate.jpg" c={4} r={0} cw={4} rh={4} />
+      </Page>
+
+      {/* 02 — the site: the home, large. */}
+      <Page title="02. Le site" n={3}>
         <Shot
           src="/images/presentation/home.jpg"
-          x={431}
-          y={95}
-          w={344}
-          h={405}
-          position="center"
+          c={0}
+          r={0}
+          cw={8}
+          rh={4}
+          position="center top"
         />
       </Page>
 
-      {/* 02 — in figures, the numerals in sky as the guidelines' grid page. */}
-      <Page title="02. En chiffres">
-        {[1].map((r) => (
-          <Line
-            key={r}
-            x={LEFT}
-            y={TOP + ((FOOT - TOP) / 2) * r}
-            w={RIGHT - LEFT}
-            color={SKY}
-          />
+      {/* 03 — ordering: four screens on three rows, the steps under them. */}
+      <Page title="03. Commander" n={4}>
+        {JOURNEY.map((step, i) => (
+          <div key={step.n}>
+            <Shot
+              src={step.src}
+              c={i * 2}
+              r={0}
+              cw={2}
+              rh={3}
+              position={step.position}
+            />
+            <Text c={i * 2} r={3} cw={2}>
+              <p style={NUMBER}>{step.n}</p>
+              <h3 style={{ ...HEADING, fontSize: pt(11), marginTop: pt(6) }}>
+                {step.title}
+              </h3>
+              <p style={{ ...BODY, fontSize: pt(9), marginTop: pt(4) }}>
+                {step.text}
+              </p>
+            </Text>
+          </div>
         ))}
-        {[1, 2, 3].map((c) => (
-          <Line
-            key={c}
-            x={LEFT + ((RIGHT - LEFT) / 4) * c}
-            y={TOP}
-            h={FOOT - TOP}
-            color={SKY}
-          />
+      </Page>
+
+      {/* 04 — managing: three rows of words, a photo beside them. */}
+      <Page title="04. Gérer" n={5}>
+        <Text c={0} r={0} cw={6}>
+          <h3 style={HEADING}>Ce que Moment gère seul</h3>
+        </Text>
+        {MANAGE.map((item, i) => (
+          <div key={item.title}>
+            <Text c={0} r={i + 1} cw={2}>
+              <p style={NUMBER}>{String(i + 1).padStart(2, "0")}</p>
+              <h3 style={{ ...HEADING, fontSize: pt(12), marginTop: pt(6) }}>
+                {item.title}
+              </h3>
+            </Text>
+            <Text c={2} r={i + 1} cw={4}>
+              <p style={BODY}>{item.text}</p>
+            </Text>
+          </div>
         ))}
-        {FIGURES.map(({ n, t }, i) => {
-          const cw = (RIGHT - LEFT) / 4;
-          const ch = (FOOT - TOP) / 2;
-          const x = LEFT + (i % 4) * cw;
-          const y = TOP + Math.floor(i / 4) * ch;
-          return (
-            <At
-              key={n}
-              x={x + 14}
-              y={y + 14}
-              w={cw - 28}
-              h={ch - 28}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: NARROW,
-                  fontSize: pt(54),
-                  lineHeight: 0.9,
-                  color: SKY,
-                }}
-              >
-                {n}
-              </span>
-              <span style={BODY}>{t}</span>
-            </At>
-          );
-        })}
+        <Shot src="/images/moment-sweet-pots.jpg" c={6} r={0} cw={2} rh={4} />
       </Page>
 
-      {/* 03 — ordering, as a customer goes: four screens, four steps. */}
-      <Page title="03. Commander">
-        {[1, 2, 3].map((c) => (
-          <Line
-            key={c}
-            x={LEFT + c * STEP_W}
-            y={TOP}
-            h={FOOT - TOP}
-            color={SKY}
-          />
-        ))}
-        <Line x={LEFT} y={392} w={RIGHT - LEFT} color={SKY} />
-        {JOURNEY.map((step, i) => {
-          const x = LEFT + i * STEP_W;
-          return (
-            <div key={step.n}>
-              <Shot
-                src={step.src}
-                x={x + 10}
-                y={TOP + 10}
-                w={STEP_W - 20}
-                h={392 - TOP - 20}
-                position={step.position}
-              />
-              <At x={x + 14} y={404} w={STEP_W - 28}>
-                <p
-                  style={{
-                    fontFamily: NARROW,
-                    fontSize: pt(20),
-                    lineHeight: 1,
-                    color: SKY,
-                    margin: 0,
-                  }}
-                >
-                  {step.n}
-                </p>
-                <h3 style={{ ...HEADING, fontSize: pt(12), marginTop: pt(8) }}>
-                  {step.title}
-                </h3>
-                <p style={{ ...BODY, fontSize: pt(9.5), marginTop: pt(5) }}>
-                  {step.text}
-                </p>
-              </At>
-            </div>
-          );
-        })}
-      </Page>
-
-      {/* 04 — managing. */}
-      <Page title="04. Gérer">
-        <Line x={301} y={TOP} h={FOOT - TOP} color={SKY} />
-        <Line x={543} y={TOP} h={FOOT - TOP} color={SKY} />
-        <Column
-          x={LEFT}
-          w={244}
-          heading="Un Studio sur mesure"
-          items={[
-            "Un back-office Sanity où chaque champ porte les mots de Moment, avec un guide intégré.",
-            "Textes, photos, réalisations, actualités, FAQ, horaires, bandeau d'annonce.",
-          ]}
+      {/* 05 — against a classic Shopify theme: a ruled table, a line above
+          every row; the site's column marked in sky at its head. */}
+      <Page title="05. Au-delà d’une boutique Shopify" n={6} grid={false}>
+        <Line x={LEFT + 2 * CW} y={TOP} h={FOOT - TOP} color={SKY} />
+        <Line x={LEFT + 5 * CW} y={TOP} h={FOOT - TOP} color={SKY} />
+        <At
+          x={LEFT + 5 * CW + 1}
+          y={TOP + 1}
+          w={3 * CW - 1}
+          h={HEAD_H - 1}
+          style={{ background: SKY }}
         />
-        <Column
-          x={301}
-          w={242}
-          heading="Le catalogue"
-          items={[
-            "Produits, prix et stocks dans Shopify, l'outil de référence du commerce en ligne.",
-            "Traduits en néerlandais et en anglais, fiche par fiche.",
-          ]}
-        />
-        <Column
-          x={543}
-          w={242}
-          heading="En direct"
-          items={[
-            "Une modification est en ligne en quelques secondes, sans rien republier.",
-            "Les demandes de devis, de réservation et de partenariat arrivent directement dans leur boîte mail.",
-          ]}
-        />
-      </Page>
-
-      {/* 05 — under the hood. */}
-      <Page title="05. Sous le capot">
-        <Line x={301} y={TOP} h={FOOT - TOP} color={SKY} />
-        <Line x={543} y={TOP} h={FOOT - TOP} color={SKY} />
-        <Column
-          x={LEFT}
-          w={244}
-          heading="Rapide"
-          items={[
-            "Shopify en headless : le site est le nôtre, Shopify ne gère que le paiement et les commandes.",
-            "Next.js et React : pages préparées d’avance, servies instantanément.",
-            "Images optimisées à la volée pour chaque écran.",
-          ]}
-        />
-        <Column
-          x={301}
-          w={242}
-          heading="Trouvé"
-          items={[
-            "Titres et descriptions par langue, données structurées pour Google.",
-            "Cookies et mesure d'audience seulement après consentement.",
-          ]}
-        />
-        <Column
-          x={543}
-          w={242}
-          heading="Tenu"
-          items={[
-            "Contrôles automatiques à chaque version : traductions, typographie, code.",
-            "Accessible : clavier, lecteurs d'écran, mouvement réduit respecté.",
-          ]}
-        />
-      </Page>
-
-      {/* 06 — against a Shopify store and a WordPress, as a ruled table. */}
-      <Page title="06. Au-delà d'une boutique Shopify">
-        {COMPARE.map((_, i) => (
-          <Line
-            key={i}
-            x={LEFT}
-            y={TOP + 40 + i * ROW}
-            w={RIGHT - LEFT}
-            color={SKY}
-          />
-        ))}
-        <Line x={200} y={TOP} h={FOOT - TOP} color={SKY} />
-        <Line x={492} y={TOP} h={FOOT - TOP} color={SKY} />
-        <At x={214} y={TOP + 14} w={260}>
-          <span style={{ ...HEADING, fontSize: pt(12) }}>
-            Boutique Shopify + WordPress
-          </span>
+        <At x={LEFT + 2 * CW + PAD + 4} y={TOP + 17} w={3 * CW - 28}>
+          <p style={LABEL}>Thème Shopify classique</p>
         </At>
-        <At x={506} y={TOP + 14} w={260}>
-          <span style={{ ...HEADING, fontSize: pt(12) }}>
-            Moment, sur mesure
-          </span>
+        <At x={LEFT + 5 * CW + PAD + 4} y={TOP + 17} w={3 * CW - 28}>
+          <p style={LABEL}>Le site Moment</p>
         </At>
-        {COMPARE.map(([k, wp, m], i) => {
-          const y = TOP + 40 + i * ROW;
+        {COMPARE.map(([k, theme, moment], i) => {
+          const y = TOP + HEAD_H + i * ROW_H;
           return (
             <div key={k}>
-              <At x={93} y={y + 14} w={100}>
-                <span style={{ ...HEADING, fontSize: pt(12) }}>{k}</span>
+              <Line x={LEFT} y={y} w={RIGHT - LEFT} color={SKY} />
+              <At x={LEFT + PAD + 4} y={y + 14} w={2 * CW - 28}>
+                <h3 style={{ ...HEADING, fontSize: pt(11) }}>{k}</h3>
               </At>
-              <At x={214} y={y + 14} w={260}>
-                <p style={BODY}>{wp}</p>
+              <At x={LEFT + 2 * CW + PAD + 4} y={y + 14} w={3 * CW - 28}>
+                <p style={BODY}>{theme}</p>
               </At>
-              <At
-                x={493}
-                y={y + 1}
-                w={291}
-                h={ROW - 1}
-                style={{ background: SKY }}
-              >
-                <p style={{ ...BODY, padding: `${pt(12)} ${pt(13)}` }}>{m}</p>
+              <At x={LEFT + 5 * CW + PAD + 4} y={y + 14} w={3 * CW - 28}>
+                <p style={{ ...BODY, fontFamily: MEDIUM, fontSize: pt(10.5) }}>
+                  {moment}
+                </p>
               </At>
             </div>
           );
         })}
       </Page>
 
-      {/* 07 — from the guidelines to the site: the agency's pages and
-          the site's, side by side. */}
-      <Page title="07. De la charte au site">
-        <Line x={421} y={TOP} h={FOOT - TOP} color={SKY} />
-        <Line x={LEFT} y={297} w={RIGHT - LEFT} color={SKY} />
+      {/* 06 — from the guidelines to the site, side by side. */}
+      <Page title="06. De la charte au site" n={7}>
         {PAIRS.map((pair, row) =>
-          (["charte", "site"] as const).map((side, col) => {
-            const x = col === 0 ? LEFT : 421;
-            const y = row === 0 ? TOP : 297;
-            return (
-              <div key={`${row}-${side}`}>
-                <Shot
-                  src={pair[side]}
-                  x={x + 10}
-                  y={y + 26}
-                  w={354}
-                  h={212 - 36}
-                  position={pair.position[col]}
-                />
-                <At x={x + 10} y={y + 9} w={300}>
-                  <span
-                    style={{
-                      fontFamily: MEDIUM,
-                      fontSize: pt(8),
-                      textTransform: "uppercase",
-                      letterSpacing: "0.04em",
-                    }}
-                  >
-                    {col === 0
-                      ? `Charte · ${pair.label}`
-                      : `Site · ${pair.site_label}`}
-                  </span>
-                </At>
-              </div>
-            );
-          }),
+          (["charte", "site"] as const).map((side, col) => (
+            <div key={`${row}-${side}`}>
+              <Shot
+                src={pair[side]}
+                c={col * 4}
+                r={row * 2}
+                cw={4}
+                rh={2}
+                position={pair.position[col]}
+                label={
+                  col === 0
+                    ? `Charte · ${pair.label}`
+                    : `Site · ${pair.site_label}`
+                }
+              />
+            </div>
+          )),
         )}
       </Page>
 
-      {/* 08 — on a phone: the text on the left, three screens. */}
-      <Page title="08. Sur mobile">
-        <Line x={236} y={TOP} h={FOOT - TOP} color={SKY} />
-        <At x={93} y={113} w={128}>
+      {/* 07 — on a phone: the words in two columns, three screens. */}
+      <Page title="07. Sur mobile" n={8}>
+        <Text c={0} r={0} cw={2} rh={4}>
           <h3 style={HEADING}>Pensé pour le téléphone</h3>
-          <div style={{ marginTop: pt(26), display: "grid", gap: pt(12) }}>
+          <div style={{ marginTop: pt(18), display: "grid", gap: pt(10) }}>
             <p style={BODY}>
               La plupart des commandes se passent sur un téléphone. La grille
-              passe de 16 colonnes à 4, sans perdre sa structure.
+              passe de 16 colonnes à 4 sans perdre sa structure.
             </p>
             <p style={BODY}>
-              Le menu, le panier et le calendrier sont dessinés pour le pouce,
-              pas réduits depuis l’ordinateur.
+              Le menu, le panier et le calendrier sont dessinés pour le pouce.
             </p>
           </div>
-        </At>
+        </Text>
         {PHONES.map((src, i) => (
           <Shot
             key={src}
             src={src}
-            x={262 + i * 176}
-            y={TOP + 14}
-            w={160}
-            h={346}
+            c={2 + i * 2}
+            r={0}
+            cw={2}
+            rh={4}
             position="center top"
           />
         ))}
       </Page>
 
-      {/* For you: what the agency does, and how to reach it. */}
-      <Page title="Et pour vous ?">
-        <Line x={301} y={TOP} h={392 - TOP} color={SKY} />
-        <Line x={543} y={TOP} h={392 - TOP} color={SKY} />
-        <Line x={LEFT} y={392} w={RIGHT - LEFT} color={SKY} />
-        <Column
-          x={LEFT}
-          w={244}
-          heading="Identité visuelle"
-          items={[
-            "La marque, sa grille, ses couleurs et sa typographie, comme pour Moment.",
-          ]}
-        />
-        <Column
-          x={301}
-          w={242}
-          heading="Site sur mesure"
-          items={[
-            "Dessiné sur votre identité, codé pour votre métier, sans thème ni extension payante.",
-          ]}
-        />
-        <Column
-          x={543}
-          w={242}
-          heading="Shopify headless"
-          items={[
-            "La boutique que vous gérez dans Shopify, avec un site qui va bien au-delà d’un thème.",
-          ]}
-        />
-        <At x={93} y={412} w={420}>
+      {/* For you: the agency's services, how to reach it, the QR code to
+          rondcarre.com (its site; the email is on its old domain). */}
+      <Page title="Et pour vous ?" n={9}>
+        {SERVICES.map((service, i) => (
+          <Text key={service.title} c={i * 2} r={0} cw={2} rh={2}>
+            <p style={NUMBER}>{String(i + 1).padStart(2, "0")}</p>
+            <h3 style={{ ...HEADING, fontSize: pt(13), marginTop: pt(8) }}>
+              {service.title}
+            </h3>
+            <p style={{ ...BODY, marginTop: pt(8) }}>{service.text}</p>
+          </Text>
+        ))}
+        <Text c={0} r={2} cw={6} rh={2}>
           <p
             style={{
               fontFamily: NARROW,
-              fontSize: pt(22),
+              fontSize: pt(32),
               lineHeight: 1,
               textTransform: "uppercase",
               margin: 0,
@@ -935,7 +770,7 @@ export function Deck() {
           >
             Parlons de votre projet
           </p>
-          <p style={{ ...BODY, marginTop: pt(12) }}>
+          <p style={{ ...BODY, marginTop: pt(16) }}>
             hello@rondcarrestudio.com
           </p>
           <p style={BODY}>
@@ -943,8 +778,14 @@ export function Deck() {
               rondcarre.com
             </a>
           </p>
-        </At>
-        <At x={697} y={404} w={74} h={74}>
+        </Text>
+        <Hole c={6} r={2} cw={2} rh={2} />
+        <At
+          x={qr.x + (qr.w - qrSide) / 2}
+          y={qr.y + (qr.h - qrSide) / 2}
+          w={qrSide}
+          h={qrSide}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element -- a test deck */}
           <img
             src="/images/presentation/qr-rondcarre.svg"
