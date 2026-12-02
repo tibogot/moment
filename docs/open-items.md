@@ -67,8 +67,10 @@ liste d'erreurs, on ajuste après.
       et reçus le 1er déc.)
 - [ ] Commande test réelle, puis remboursée : livraison avec créneau, retrait,
       Bancontact, numéro de TVA.
-- [ ] **Transfert** vers le GitHub et le Vercel de Moment, au plus tôt
-      (avant le lancement) : `docs/handover-runbook.md`.
+- [ ] **Vendredi 4 décembre, avec Ononto** : tests ensemble, puis
+      **transfert** vers le GitHub et le Vercel de Moment :
+      `docs/handover-runbook.md`. (Le projet Vercel perso est limité à 100
+      déploiements / 24 h : on groupe les push d'ici là.)
 - [x] Réalisations d'exemple remplacées par des cartes modèles (1er déc.) :
       jamais sur le vrai domaine (`siteIsIndexable`), plus rien à éteindre.
 - [ ] Le jour J : `docs/launch-runbook.md`.
@@ -107,6 +109,10 @@ liste d'erreurs, on ajuste après.
 ---
 
 ## Fait récemment
+
+- 2 déc. : mail à Ononto envoyé (site prêt pour sa présentation, tests et
+  transfert vendredi) avec le PDF de présentation (/v2/presentation, refait
+  sur une seule grille, 10 pages).
 
 - 2 déc. : message à Moment envoyé (via Ononto). Corrigé nous-mêmes dans
   Shopify : tags des 5 nouveaux produits, 22 accroches tirées de leurs
