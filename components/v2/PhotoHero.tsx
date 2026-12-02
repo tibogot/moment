@@ -106,7 +106,10 @@ export function PhotoHero({
       {/* The slow hero (30 November 2026, a trial): the photo with its
           veil, and the slogan, rise slower than the page (SlowHeroLayer);
           the frame stays with the page. The photo's own drift is off. */}
-      <SlowHeroLayer>
+      {/* The photo drifts as the home's (2 December 2026, the designer: one
+          parallax across the site): 15% of the hero, the words with the
+          page. It was 40%, the words lagging too. */}
+      <SlowHeroLayer lag={caption ? 15 : undefined}>
         <HeroParallaxImage src={image} blurDataURL={blurDataURL} drift={0} />
         {/* Under white type, always (30 November 2026: no longer a Studio
             setting): a light dark veil, a band under the navbar and a soft
@@ -150,14 +153,14 @@ export function PhotoHero({
         readout={false}
       />
 
-      {/* The caption, in a slow layer as the home's slogan (1 December
-          2026: left with the frame, it stood still while the photo slid
-          away under it — a parallax). Its bottom line a cell's padding
-          above the bottom band. Title on cells 1–8
+      {/* The caption scrolls with the page, as the home's words (2
+          December 2026: it lagged with the photo, 40%, while the home's
+          words do not). Its bottom line a cell's padding above the bottom
+          band. Title on cells 1–8
           (1–7 on a tablet), the text on 12–16 (8–12); stacked on a
           phone. */}
       {caption && (
-        <SlowHeroLayer>
+        <div className="absolute inset-0">
           <div
             className="absolute inset-x-0 grid items-end gap-y-[2svh]"
             style={{
@@ -219,7 +222,7 @@ export function PhotoHero({
               </>
             )}
           </div>
-        </SlowHeroLayer>
+        </div>
       )}
 
       {/* No shadow or halo on the type (30 November 2026: it looks cheap);

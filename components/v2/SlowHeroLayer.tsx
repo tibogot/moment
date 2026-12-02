@@ -25,9 +25,17 @@ const LAG = 40;
 export function SlowHeroLayer({
   children,
   className,
+  lag = LAG,
 }: {
   children: ReactNode;
   className?: string;
+  /**
+   * The lag, as a share of the hero's height. 15 for the photo of the
+   * coffee and events heroes (2 December 2026, the designer): the same
+   * drift as the home's photo (FlipHeroReveal's PARALLAX), for one
+   * parallax across the site.
+   */
+  lag?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -39,7 +47,7 @@ export function SlowHeroLayer({
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       const tween = gsap.to(layer, {
-        yPercent: LAG,
+        yPercent: lag,
         ease: "none",
         scrollTrigger: {
           trigger: section,
@@ -55,7 +63,7 @@ export function SlowHeroLayer({
         tween.kill();
       };
     },
-    { scope: ref },
+    { scope: ref, dependencies: [lag] },
   );
 
   return (
