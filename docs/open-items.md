@@ -93,6 +93,11 @@ récemment »).
 - Bandeau cookies : la version 1 reste en ligne ; une version 2 sur la grille
   existe (`?cookies-preview=2`). Choisir, puis supprimer l'autre.
 - Images mêlées à la grille de la boutique.
+- **Carte promo** (idée du designer, 2 déc.) : une carte modifiable dans le
+  Studio, en plus du bandeau d'annonce — un produit de Noël, un rappel
+  newsletter, un conseil. À dessiner d'abord sur une page `/v2`, puis les
+  champs Studio (titre, texte, image, bouton, actif, dates) et
+  `npx sanity deploy`.
 - Animation d'ouverture de l'accueil (pas de loader de page).
 - **Galerie** (idée du designer, 1er déc.) : une galerie pure, des photos et
   rien d'autre (pas de texte, pas de légende). Dans le Studio, un seul
