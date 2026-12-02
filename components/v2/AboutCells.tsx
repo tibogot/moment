@@ -111,6 +111,12 @@ type ValuesCellsProps = {
   staggered?: boolean;
   /** One page a card, in the cards' order. */
   hrefs?: string[];
+  /**
+   * A trial (2 December 2026, /v2/values?c=1): a clearer left — the first
+   * paragraph a size up (heading), the photo right under it rather than at
+   * the screen's foot, the second paragraph beside the photo.
+   */
+  tidyLeft?: boolean;
 };
 
 /**
@@ -138,6 +144,7 @@ export function ValuesCells({
   image,
   staggered = false,
   hrefs,
+  tidyLeft = false,
 }: ValuesCellsProps) {
   const card = (
     item: { title: string; body: string },
@@ -204,10 +211,20 @@ export function ValuesCells({
         {/* The left: sticky from a tablet up, one screen under the navbar's
             band, the photo at its foot. */}
         <div className="col-[2/span_4] min-w-0 md:col-[2/span_6] md:row-[1] lg:col-[2/span_7]">
-          <div className="flex flex-col justify-between gap-[5svh] md:sticky md:top-[calc(var(--grid-band)+var(--announcement-h,0px))] md:h-[calc(100svh-var(--grid-band)-var(--announcement-h,0px)-var(--s-cell-h))]">
+          <div
+            className={`flex flex-col gap-[5svh] md:sticky md:top-[calc(var(--grid-band)+var(--announcement-h,0px))] md:h-[calc(100svh-var(--grid-band)-var(--announcement-h,0px)-var(--s-cell-h))] ${tidyLeft ? "justify-start" : "justify-between"}`}
+          >
             <div className="px-(--v2-pad) md:pt-[4svh]">
               <h2 className={LABEL}>{label}</h2>
-              <p className={`mt-[3svh] max-w-[46ch] ${BODY}`}>{lead}</p>
+              <p
+                className={
+                  tidyLeft
+                    ? "text-heading mt-[3svh] max-w-[30ch] text-pretty"
+                    : `mt-[3svh] max-w-[46ch] ${BODY}`
+                }
+              >
+                {lead}
+              </p>
             </div>
             <div className="grid grid-cols-4 items-end md:grid-cols-6 lg:grid-cols-7">
               {/* On a phone the photo across the four cells and the aside

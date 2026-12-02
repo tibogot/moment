@@ -39,6 +39,7 @@ const BENCHES = [
   "/v2/statement",
   "/v2/statement?v=tissue",
   "/v2/values",
+  "/v2/values?c=1",
 ] as const;
 
 export default async function TestBenches({
