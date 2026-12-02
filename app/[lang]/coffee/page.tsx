@@ -16,22 +16,19 @@ import { getProducts } from "@/lib/shopify/products";
 import type { ShopifyProduct } from "@/lib/shopify/queries";
 
 /**
- * What the counter brings (1 December 2026): Moment's own products from
- * Shopify — their two lattes, then everything in Desserts & Sweets (the cakes
- * on the counter in their photo). Names, photos and lines in the visitor's
- * language, straight from the store; shown as a menu, no price or link.
+ * What can go with the counter: Moment's cookies and pastries, everything in
+ * Desserts & Sweets, from Shopify (names, photos, lines in the visitor's
+ * language; no price or link). Not the canned lattes (2 December 2026,
+ * Sofiane: they are an e-shop product, apart from the counter's drinks made
+ * on the spot).
  */
-const COUNTER_DRINKS = ["cafe-latte", "matcha-latte"];
 const COUNTER_TYPE = "Desserts & Sweets";
 
 function counterProducts(products: ShopifyProduct[]) {
-  const drinks = COUNTER_DRINKS.map((handle) =>
-    products.find((product) => product.handle === handle),
-  );
   const sweets = products.filter(
     (product) => product.productType === COUNTER_TYPE,
   );
-  return [...drinks, ...sweets]
+  return sweets
     .filter((product): product is ShopifyProduct => Boolean(product?.imageUrl))
     .map((product) => ({
       name: product.title,
