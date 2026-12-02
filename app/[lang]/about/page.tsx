@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import {
   ColumnsCells,
   CtaCells,
-  FactsCells,
+  // FactsCells — « En bref », off the page since 2 December 2026.
   ValuesCells,
 } from "@/components/v2/AboutCells";
 import { AccordionPhotoCells } from "@/components/v2/AccordionPhotoCells";
@@ -191,7 +191,8 @@ export default async function AboutPage({
 
         {/* Empty until the owners send names and portraits. */}
         <AboutTeam copy={about.team} />
-        <FactsCells copy={about.facts} />
+        {/* « En bref » commented out on 2 December 2026 (the designer).
+        <FactsCells copy={about.facts} /> */}
         <CtaCells copy={about.cta} />
       </div>
       <Footer />
