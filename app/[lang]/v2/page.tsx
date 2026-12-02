@@ -27,6 +27,11 @@ const BENCHES = [
   "/v2/footer",
   "/v2/hero-box",
   "/v2/coming-soon",
+  "/v2/hero-flip",
+  "/v2/hero-sans-voile",
+  "/v2/cta",
+  "/v2/design-system",
+  "/v2/presentation",
 ] as const;
 
 export default async function TestBenches({
