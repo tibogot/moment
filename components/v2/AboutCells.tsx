@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { CellGrid } from "@/components/v2/CellGrid";
+import { LabelMark } from "@/components/v2/LabelMark";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { routes } from "@/lib/routes";
 
@@ -215,7 +216,12 @@ export function ValuesCells({
             className={`flex flex-col gap-[5svh] md:sticky md:top-[calc(var(--grid-band)+var(--announcement-h,0px))] md:h-[calc(100svh-var(--grid-band)-var(--announcement-h,0px)-var(--s-cell-h))] ${tidyLeft ? "justify-start" : "justify-between"}`}
           >
             <div className="px-(--v2-pad) md:pt-[4svh]">
-              <h2 className={LABEL}>{label}</h2>
+              {/* The mark before the label, as every section's (2 December
+                  2026, the designer). */}
+              <h2 className={`${LABEL} flex items-baseline gap-2`}>
+                <LabelMark />
+                {label}
+              </h2>
               <p
                 className={
                   tidyLeft

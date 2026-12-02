@@ -160,6 +160,18 @@ export default async function AboutPage({
           aside={about.values.aside}
           items={about.values.cards}
           image={valuesImage}
+          // From /v2/values?c=1 (2 December 2026, the designer): the cards
+          // in two staggered columns, numbered, each a link to its page;
+          // the first paragraph a size up, the photo right under it.
+          staggered
+          tidyLeft
+          // Livraison, Événements, Comptoir café, Collaborations.
+          hrefs={[
+            routes.faq,
+            routes.events,
+            routes.coffee,
+            routes.collaborations,
+          ]}
         />
 
         {/* The two staggered photos, commented out on 2 December 2026 (the
