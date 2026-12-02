@@ -98,7 +98,7 @@ l'ancienne adresse, messages de travail) reste dans `tibogot/moment`, privé,
 comme archive.
 
 - [ ] **(Sofiane)** github.com → « + » → **New organization**, plan Free,
-      nom `moment-lab` (ou proche) → **People → Invite member** → `tibogot`,
+      nom **`moment-lab-be`** (`moment-lab` est déjà pris sur GitHub, depuis 2020) → **People → Invite member** → `tibogot`,
       rôle **Owner**. (Demandé le 2 décembre via Ononto.)
 - [ ] **(toi)** Accepte l'invitation, puis dans l'organisation : **New
       repository** `moment`, **Private**, vide (sans README).

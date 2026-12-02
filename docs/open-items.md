@@ -63,8 +63,10 @@ récemment »).
       et reçus le 1er déc.)
 - [ ] Commande test réelle, puis remboursée : livraison avec créneau, retrait,
       Bancontact, numéro de TVA.
-- [ ] **Message à Moment (2 déc., à envoyer via Ononto)** : créer une
-      organisation GitHub et y mettre `tibogot` Owner. Rien d'autre (GA4
+- [ ] **Message à Moment ENVOYÉ le 2 déc. (via Ononto)** : créer
+      l'organisation GitHub **`moment-lab-be`** (« moment-lab » est pris
+      depuis 2020 par un inconnu) et y mettre `tibogot` Owner ; nouvelle
+      adresse de test moment-coral.vercel.app donnée. En attente. Rien d'autre (GA4
       déjà donné : G-43F991WPBG). Le reste, nous le faisons. Après la mise en ligne, Thibault garde tous ses
       accès une à deux semaines pour le suivi.
 - [ ] **Vendredi 4 décembre, avec Ononto** : tests ensemble, puis
