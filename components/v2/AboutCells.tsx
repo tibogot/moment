@@ -214,7 +214,10 @@ export function ValuesCells({
             band, the photo at its foot. */}
         <div className="col-[2/span_4] min-w-0 md:col-[2/span_6] md:row-[1] lg:col-[2/span_7]">
           <div
-            className={`flex flex-col gap-[5svh] md:sticky md:top-[calc(var(--grid-band)+var(--announcement-h,0px))] md:h-[calc(100svh-var(--grid-band)-var(--announcement-h,0px)-var(--s-cell-h))] ${tidyLeft ? "justify-start" : "justify-between"}`}
+            // Option C: as tall as its content (2 December 2026). A screen
+            // tall, its empty foot met the last card first and the text and
+            // photo left while card 04 was still coming up.
+            className={`flex flex-col gap-[5svh] md:sticky md:top-[calc(var(--grid-band)+var(--announcement-h,0px))] ${tidyLeft ? "justify-start md:pb-(--v2-pad)" : "justify-between md:h-[calc(100svh-var(--grid-band)-var(--announcement-h,0px)-var(--s-cell-h))]"}`}
           >
             <div className="px-(--v2-pad) md:pt-[4svh]">
               {/* The mark before the label, as every section's (2 December
