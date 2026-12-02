@@ -56,7 +56,7 @@ export function StatementCells({
           style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
         >
           <div className="col-[2/span_4] min-w-0 p-(--v2-pad) md:col-[3/span_10] lg:col-[5/span_10]">
-            <p className="text-title border border-sky bg-cream p-(--v2-pad) text-center text-balance">
+            <p className="text-heading border border-sky bg-cream p-(--v2-pad) text-center text-balance">
               {text}
             </p>
           </div>
@@ -80,7 +80,7 @@ export function StatementCells({
       >
         <div className="col-[2/span_4] flex min-w-0 items-stretch gap-[clamp(0.5rem,2vw,2.5rem)] px-(--v2-pad) md:col-[3/span_10] lg:col-[4/span_12]">
           <Paren side="open" />
-          <p className="text-title flex-1 self-center py-[4svh] text-center text-balance">
+          <p className="text-heading flex-1 self-center py-[4svh] text-center text-balance">
             {text}
           </p>
           <Paren side="close" />
