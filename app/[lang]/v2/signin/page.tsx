@@ -8,14 +8,26 @@ import { routes, signInHref } from "@/lib/routes";
 
 /**
  * Test bench (2 December 2026): the sign-in page with its two accounts as
- * two framed cards on the grid, the same height, the button at the foot of
- * each — the half-empty page and the two bare columns were what read as
- * unfinished. The real page (/signin) is unchanged. Not linked, not indexed.
+ * two framed cards on the grid, the same height — the half-empty page and
+ * the two bare columns were what read as unfinished. Each whole card is the
+ * link (the designer: simpler than aiming at a button); « Se connecter → »
+ * stays at its foot as the cue, and fills sky on hover. The real page
+ * (/signin) is unchanged. Not linked, not indexed.
+ *
+ * The pro card holds a second link (open a pro account): a link cannot sit
+ * inside another, so the card's link is stretched over the card by an
+ * `::after` layer and that second link is raised above it.
  */
 export const metadata: Metadata = {
   title: "v2 — signin",
   robots: { index: false, follow: false },
 };
+
+const CARD =
+  "group relative flex h-full flex-col border border-sky p-(--v2-pad) transition-colors duration-500 hover:bg-sky md:min-h-[calc(var(--s-cell-h)*3)]";
+/** The cue at the card's foot: the button's look, not a second link. */
+const CUE =
+  "text-button inline-flex items-center gap-2 border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream";
 
 function Arrow() {
   return (
@@ -27,9 +39,6 @@ function Arrow() {
     </span>
   );
 }
-
-const CTA =
-  "group inline-block border border-sky bg-sky px-3 py-2.5 cta-slide";
 
 export default async function SignInBench({
   params,
@@ -43,33 +52,37 @@ export default async function SignInBench({
     <>
       <PageShell title={t.title}>
         <div className="col-[2/-2] grid min-w-0 pb-[10svh] md:grid-cols-2">
-          {/* Each card a box inset by the cell padding, as the site's cards. */}
           <div className="p-(--v2-pad)">
-            <section className="flex h-full flex-col border border-sky p-(--v2-pad) md:min-h-[calc(var(--s-cell-h)*3)]">
+            {/* The whole card is the link. */}
+            <a href={signInHref(locale)} className={CARD}>
               <h2 className="text-heading">{t.personalTitle}</h2>
               <p className="text-body mt-4 max-w-[38ch]">{t.personalBody}</p>
               <div className="mt-auto pt-[5svh]">
-                <a href={signInHref(locale)} className={CTA}>
-                  <span className="text-button inline-flex items-center gap-2">
-                    {t.personalCta}
-                    <Arrow />
-                  </span>
-                </a>
+                <span className={CUE}>
+                  {t.personalCta}
+                  <Arrow />
+                </span>
               </div>
-            </section>
+            </a>
           </div>
           <div className="p-(--v2-pad)">
-            <section className="flex h-full flex-col border border-sky p-(--v2-pad) md:min-h-[calc(var(--s-cell-h)*3)]">
-              <h2 className="text-heading">{t.proTitle}</h2>
+            <section className={CARD}>
+              <h2 className="text-heading">
+                {/* The card's link, stretched over the whole card. */}
+                <a
+                  href={signInHref(locale)}
+                  className="after:absolute after:inset-0 after:content-['']"
+                >
+                  {t.proTitle}
+                </a>
+              </h2>
               <p className="text-body mt-4 max-w-[38ch]">{t.proBody}</p>
               <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-4 pt-[5svh]">
-                <a href={signInHref(locale)} className={CTA}>
-                  <span className="text-button inline-flex items-center gap-2">
-                    {t.proCta}
-                    <Arrow />
-                  </span>
-                </a>
-                <p className="text-body-small">
+                <span aria-hidden className={CUE}>
+                  {t.proCta}
+                  <Arrow />
+                </span>
+                <p className="text-body-small relative z-1">
                   {t.proNew}{" "}
                   <Link
                     href={routes.proAccount}

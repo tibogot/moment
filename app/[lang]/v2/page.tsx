@@ -41,6 +41,7 @@ const BENCHES = [
   "/v2/values",
   "/v2/values?c=1",
   "/v2/signin",
+  "/v2/menu-mobile",
 ] as const;
 
 export default async function TestBenches({
