@@ -11,7 +11,9 @@ import { CellGrid } from "@/components/v2/CellGrid";
 import { routes } from "@/lib/routes";
 import { resolveFamilies } from "@/lib/shopify/nav-groups";
 import type { ShopifyCollection } from "@/lib/shopify/queries";
-import firstImage from "@/public/images/svitlana.jpg";
+// Moment's own photo (2 December 2026, the designer: no stock photo in
+// the menu) — the boxes and the (m) tee — until the Studio has one.
+import firstImage from "@/public/images/moment-delivery-boxes.jpg";
 import tableImage from "@/public/images/moment-table.jpg";
 import sandwichesImage from "@/public/images/moment-sandwiches.jpg";
 import sweetPotsImage from "@/public/images/moment-sweet-pots.jpg";
