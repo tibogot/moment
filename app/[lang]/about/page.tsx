@@ -162,11 +162,13 @@ export default async function AboutPage({
           image={valuesImage}
         />
 
+        {/* The two staggered photos, commented out on 2 December 2026 (the
+            designer); back when Moment's own photos suit them.
         {/* Two photographs staggered, each as many rows as columns so both
             are 3/4 portraits. Cells, columns · rows:
               mobile 4 × 7     1–4 · 1–4      2–4 · 5–7
               tablet 12 × 9    1–6 · 1–6      8–11 · 5–8
-              desktop 16 × 10  1–6 · 1–6      11–14 · 6–9 */}
+              desktop 16 × 10  1–6 · 1–6      11–14 · 6–9 * /}
         <PhotoGridSection
           rowsClassName="[--rows:7] md:[--rows:9] lg:[--rows:10]"
           photos={[
@@ -184,6 +186,7 @@ export default async function AboutPage({
             },
           ]}
         />
+        */}
 
         {/* The full-width photo before the closing band, commented out on 2
             December 2026 (the designer).
