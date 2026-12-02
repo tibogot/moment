@@ -52,6 +52,39 @@ projet** (Owner ou Member, pas Viewer). Date : « le plus tôt possible »
 (Sofiane) ; tests vendredi 4 décembre avec Ononto, mise en ligne dès qu'ils
 sont concluants. Les fiches produits : ne plus demander.
 
+## Où on en est (2 décembre 2026, soir)
+
+Le compte Vercel perso (`tibos-projects`, gratuit) a été **mis en pause** :
+quota « Fluid Active CPU » (4 h/mois) dépassé, jusqu'au 1er janvier 2027.
+`moment-drab-ten.vercel.app` ne répond plus. On a donc fait l'étape 2 en
+avance, **sans GitHub** :
+
+- [x] Projet **`moment`** créé dans l'équipe **Moment lab** (Pro), Node 26.x,
+      14 variables copiées (production et preview). Nouvelle adresse :
+      **https://moment-coral.vercel.app** — publique (protection
+      « prod_deployment_urls_and_all_previews » : les adresses de déploiement
+      et les aperçus restent privés), toujours hors de Google.
+- [x] Déployé depuis une copie propre (`git archive HEAD` : aucun `.env`,
+      `DEVIS.md`, notes). Vérifié : 44 produits, images Studio et Shopify,
+      panier, robots « Disallow », un formulaire de contact envoyé.
+- [x] Les 15 webhooks des réglages de livraison pointent aussi sur
+      moment-coral (les anciens gardés jusqu'à la fin du transfert).
+- [ ] **`GEOAPIFY_MAP_KEY`** manquant (variable « sensitive », illisible) :
+      sur une adresse `.vercel.app` la carte utilise OpenStreetMap, sans
+      effet ; à remettre **avant le lancement** (compte Geoapify de Moment).
+- [ ] **Webhook Sanity** : nouveau `SANITY_REVALIDATE_SECRET` sur le
+      projet. Sur sanity.io/manage → projet → API → Webhooks : ajouter (ou
+      modifier) le webhook vers `https://moment-coral.vercel.app/api/revalidate`
+      avec ce secret (fichier local fourni au designer). D'ici là, un texte du
+      Studio met jusqu'à 24 h à apparaître.
+- [ ] **Webhooks Shopify de l'admin** (produits, collections…) : à recréer
+      vers moment-coral (Settings → Notifications → Webhooks), ou par l'app.
+      D'ici là, une modification de produit met jusqu'à 24 h.
+- [ ] **Déployer** : en attendant le lien GitHub, un déploiement se fait
+      depuis le terminal (copie propre + `vercel deploy --prod`, VERCEL_ORG_ID
+      et VERCEL_PROJECT_ID du projet Moment lab). Un `git push` vers
+      `tibogot/moment` ne déploie plus rien.
+
 ## 1. GitHub : une organisation Moment, un dépôt neuf
 
 Décidé le 2 décembre 2026 : **pas de transfert** de `tibogot/moment`, et pas

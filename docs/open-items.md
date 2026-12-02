@@ -115,6 +115,12 @@ récemment »).
 
 ## Fait récemment
 
+- 2 déc. (soir) : **site passé sur le Vercel de Moment** (équipe Moment lab,
+  Pro) après la mise en pause du compte perso : nouvelle adresse
+  **moment-coral.vercel.app**, publique, hors Google. Restent : webhook
+  Sanity, webhooks produits Shopify, GEOAPIFY_MAP_KEY avant le lancement —
+  voir docs/handover-runbook.md « Où on en est ».
+
 - 2 déc. : politiques Shopify à jour (remboursement 48 h / 24 h, registre
   « néerlandophone ») — FR par le designer dans l'admin, NL et EN par nous.
 
