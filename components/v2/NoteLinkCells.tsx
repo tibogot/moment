@@ -26,7 +26,8 @@ export function NoteLinkCells({ note, link }: NoteLinkCellsProps) {
         subdivide={2}
       />
       <div
-        className="relative grid gap-y-[5svh] py-[7svh]"
+        // The spacing scale on a phone (2 December 2026); a tablet up as before.
+        className="relative grid gap-y-(--space-block) py-(--space-section) md:gap-y-[5svh] md:py-[7svh]"
         style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
       >
         <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_6] lg:col-[2/span_8]">
