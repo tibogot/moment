@@ -69,7 +69,9 @@ avance, **sans GitHub** :
       panier, robots « Disallow », un formulaire de contact envoyé.
 - [x] Les 15 webhooks des réglages de livraison pointent aussi sur
       moment-coral (les anciens gardés jusqu'à la fin du transfert).
-- [ ] **`GEOAPIFY_MAP_KEY`** manquant (variable « sensitive », illisible) :
+- [x] (remis le 2 déc. au soir : clé « Carte du site », origine
+      moment-coral ajoutée chez Geoapify ; carte aux couleurs vérifiée)
+      **`GEOAPIFY_MAP_KEY`** manquant (variable « sensitive », illisible) :
       sur une adresse `.vercel.app` la carte utilise OpenStreetMap, sans
       effet ; à remettre **avant le lancement** (compte Geoapify de Moment).
 - [x] (2 déc. : webhook modifié par le designer, en-tête bypass retiré ;
