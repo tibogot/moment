@@ -58,7 +58,7 @@ Dans l'équipe Vercel **Moment lab** (Pro) :
 | `RESEND_API_KEY` | ⚠ à créer dans le compte Resend de Moment (équipe moment-lab, domaine moment-lab.be déjà vérifié) |
 | `CONTACT_EMAIL_FROM` | ⚠ une adresse du domaine vérifié, par ex. `Moment <site@moment-lab.be>` |
 | `CONTACT_EMAIL_TO` | ⚠ `info@moment-lab.be` (où arrivent les formulaires et la newsletter) |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | ⚠ l'identifiant GA4 de Moment (`G-…`), si l'analyse est activée |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | `G-43F991WPBG` (donné par Moment, voir docs/shopify-setup.md) |
 
 - [ ] **Settings → Domains** : ajouter `www.moment-lab.be` (principal) et
       `moment-lab.be` (redirigé vers www). Vercel affiche les enregistrements DNS

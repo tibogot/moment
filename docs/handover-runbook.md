@@ -44,8 +44,9 @@ Tenu à jour ici : ce qui est acquis, pour ne plus le reposer.
       pour Rond Carré jamais commités).
 
 Ce qu'il faut de Sofiane (demandé le 2 décembre, via Ononto) : une seule
-chose, créer l'organisation GitHub et t'y mettre Owner (étape 1) ; en option,
-un identifiant Google Analytics. Le reste, tu le fais : tu es membre de
+chose, créer l'organisation GitHub et t'y mettre Owner (étape 1). Google
+Analytics : déjà donné, `G-43F991WPBG` (docs/shopify-setup.md) — ne pas
+redemander. Le reste, tu le fais : tu es membre de
 « Moment lab » sur Vercel — **vérifier que ton rôle permet de créer un
 projet** (Owner ou Member, pas Viewer). Date : « le plus tôt possible »
 (Sofiane) ; tests vendredi 4 décembre avec Ononto, mise en ligne dès qu'ils
