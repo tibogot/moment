@@ -43,27 +43,35 @@ Tenu à jour ici : ce qui est acquis, pour ne plus le reposer.
       `.env*` ignoré, seul `.env.example` suivi ; `DEVIS.md` et les notes
       pour Rond Carré jamais commités).
 
-Il ne reste donc, avant de commencer, qu'à **prévenir Sofiane** qu'il va
-recevoir deux e-mails à accepter : le transfert GitHub (étape 1) et, si on
-passe par son compte, l'installation de l'app Vercel sur GitHub (étape 2).
+Ce qu'il faut de Sofiane (demandé le 2 décembre, via Ononto) : créer le dépôt
+vide et t'y ajouter (étape 1), autoriser l'app Vercel sur son GitHub (étape
+2), la date de mise en ligne, et en option un identifiant Google Analytics.
 
-## 1. GitHub : le dépôt chez Moment
+## 1. GitHub : un dépôt neuf chez Moment
 
-- [ ] **(toi)** github.com/tibogot/moment → **Settings → General → Danger
-      Zone → Transfer ownership** → au compte `sofiane-moment`. GitHub
-      demande de retaper le nom du dépôt.
-- [ ] **(Sofiane)** Accepte le transfert (e-mail de GitHub).
-- [ ] **(Sofiane)** Dans le dépôt transféré : **Settings → Collaborators →
-      Add people** → `tibogot`, rôle **Write** (ou *Admin* si tu dois gérer
-      les réglages). Sans cette étape, tu perds l'accès au code.
+Décidé le 2 décembre 2026 : **pas de transfert** de `tibogot/moment`. Moment
+reçoit un dépôt neuf avec **un seul commit** (l'état du site, signé
+`tiboguerydev@gmail.com`) ; l'historique complet (700+ commits, signés de
+l'ancienne adresse, messages de travail) reste dans `tibogot/moment`, privé,
+comme archive.
+
+- [ ] **(Sofiane)** Crée le dépôt **`sofiane-moment/moment`** : privé, vide
+      (sans README), puis **Settings → Collaborators** → `tibogot`, **Admin**.
 - [ ] **(toi)** Accepte l'invitation.
-- [ ] **(Claude)** Dans le dossier local :
-      `git remote set-url origin https://github.com/sofiane-moment/moment.git`,
-      puis `git fetch` pour vérifier. (L'ancienne adresse redirige un temps,
-      mais il vaut mieux la changer tout de suite.)
+- [ ] **(Claude)** Depuis le dossier local, sans toucher à `main` :
+      `git checkout --orphan handover` → `git add -A` (les fichiers ignorés
+      restent dehors : `.env*`, `DEVIS.md`, notes) → vérifier `git status`
+      → commit « Site Moment — version de lancement » avec
+      `git -c user.email=tiboguerydev@gmail.com -c user.name="Thibault Guery"`
+      → `git remote add moment https://github.com/sofiane-moment/moment.git`
+      → `git push moment handover:main`. Vérifier sur GitHub : un commit,
+      aucune trace de l'ancienne adresse.
+- [ ] **(Claude)** Ensuite, travailler sur le dépôt de Moment : `origin` →
+      `sofiane-moment/moment`, `user.email` du projet → tiboguerydev ;
+      `tibogot/moment` gardé en `archive`, figé.
 
-> Le projet Vercel de test perd son lien avec GitHub au transfert : il ne se
-> redéploie plus tout seul. C'est voulu — le nouveau projet prend le relais.
+> Le projet Vercel de test reste lié à `tibogot/moment` : il ne reçoit plus
+> rien après le passage. C'est voulu — le nouveau projet prend le relais.
 
 ## 2. Vercel : le projet chez Moment
 

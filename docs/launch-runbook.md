@@ -23,9 +23,9 @@ minutes à une heure).
 - [ ] **Nettoyer les pages de test** : supprimer `/v1` (ancienne home) et les
       pages `/v2/*` qui ne servent plus.
 - [ ] **Accès au code pour le Vercel de Moment** : le dépôt GitHub doit être
-      visible depuis leur équipe Vercel « Moment lab ». Soit on transfère le
-      dépôt à `sofiane-moment` maintenant, soit on les ajoute comme
-      collaborateurs le temps du lancement.
+      visible depuis leur équipe Vercel « Moment lab » : le dépôt neuf
+      `sofiane-moment/moment`, un seul commit (décidé le 2 décembre, voir
+      `docs/handover-runbook.md` §1).
 
 ## Jour J — 1. Le projet Vercel de Moment
 
