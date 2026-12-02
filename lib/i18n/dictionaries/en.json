@@ -1372,5 +1372,29 @@
     "text": "Speciality coffee from MOK Coffee, ceremonial matcha from Matcha Mates.",
     "eventsText": "A savoury and sweet buffet to go with the cart? We also put together your event tables.",
     "eventsLink": "See events"
+  },
+  "promo": {
+    "season": {
+      "label": "The holidays",
+      "title": "Your year-end tables",
+      "body": "Platters, buffets and sweet things for the holidays: order at least two days ahead.",
+      "cta": "Visit the shop"
+    },
+    "newsletter": {
+      "label": "Newsletter",
+      "title": "Fresh from the kitchen",
+      "body": "New dishes, seasonal menus and event dates, in your inbox."
+    },
+    "advice": {
+      "label": "Our tip",
+      "title": "For an event, think big",
+      "body": "Allow at least four pieces per product, and order two days ahead.",
+      "cta": "Read the FAQ"
+    }
+  },
+  "gallery": {
+    "label": "Gallery",
+    "title": "Moments, in pictures",
+    "body": "The kitchen, the workshop and the tables we set, day after day."
   }
 }

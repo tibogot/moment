@@ -13,8 +13,9 @@ import { FooterOpen } from "@/components/v2/FooterOpen";
 const SITE_FOOTER: "open" | "cells" = "open";
 
 /**
- * The open footer's colour (2 December 2026, a trial the client asked for):
- * "sky", cream lines on sky; "cream" was the footer until then.
+ * The open footer's colour: "sky", cream lines on sky, since 2 December 2026
+ * (asked for by the client, kept by the designer the same day); "cream" was
+ * the footer until then.
  */
 const FOOTER_TONE: "sky" | "cream" = "sky";
 

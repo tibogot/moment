@@ -1373,5 +1373,29 @@
     "text": "Le café de spécialité de MOK Coffee, le matcha de cérémonie de Matcha Mates.",
     "eventsText": "Un buffet salé et sucré pour aller avec le comptoir ? Nous composons aussi vos tables d'événement.",
     "eventsLink": "Voir les événements"
+  },
+  "promo": {
+    "season": {
+      "label": "Les fêtes",
+      "title": "Vos tables de fin d'année",
+      "body": "Plateaux, buffets et douceurs pour les fêtes : commandez au moins deux jours à l'avance.",
+      "cta": "Voir la boutique"
+    },
+    "newsletter": {
+      "label": "Newsletter",
+      "title": "Ce qui sort de la cuisine",
+      "body": "Les nouveautés, les menus de saison et les dates d'événements, dans votre boîte."
+    },
+    "advice": {
+      "label": "Le conseil",
+      "title": "Pour un événement, pensez large",
+      "body": "Comptez quatre pièces minimum par produit, et passez commande deux jours avant.",
+      "cta": "Lire la FAQ"
+    }
+  },
+  "gallery": {
+    "label": "Galerie",
+    "title": "Des moments, en images",
+    "body": "La cuisine, l'atelier et les tables que nous dressons, au fil des jours."
   }
 }

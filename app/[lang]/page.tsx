@@ -79,7 +79,7 @@ import deliveryImage from "@/public/images/moment-delivery-boxes.jpg";
 
 /**
  * The tissue-paper band pinned while "Pour chaque moment" slides over it
- * (2 December 2026, a trial of the designer's, maybe not kept).
+ * (2 December 2026, a trial of the designer's, kept the same day).
  */
 const PIN_TISSUE = true;
 

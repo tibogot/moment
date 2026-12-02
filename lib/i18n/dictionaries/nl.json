@@ -1373,5 +1373,29 @@
     "text": "Specialty koffie van MOK Coffee, ceremoniële matcha van Matcha Mates.",
     "eventsText": "Een zoet en hartig buffet bij de koffiebar? We stellen ook uw evenementtafels samen.",
     "eventsLink": "Bekijk de evenementen"
+  },
+  "promo": {
+    "season": {
+      "label": "De feestdagen",
+      "title": "Uw eindejaarstafels",
+      "body": "Schotels, buffetten en lekkers voor de feestdagen: bestel minstens twee dagen op voorhand.",
+      "cta": "Naar de shop"
+    },
+    "newsletter": {
+      "label": "Nieuwsbrief",
+      "title": "Vers uit de keuken",
+      "body": "Nieuwigheden, seizoensmenu's en evenementdata, in uw mailbox."
+    },
+    "advice": {
+      "label": "Onze tip",
+      "title": "Voor een evenement: denk ruim",
+      "body": "Reken op minstens vier stuks per product en bestel twee dagen op voorhand.",
+      "cta": "Lees de FAQ"
+    }
+  },
+  "gallery": {
+    "label": "Galerij",
+    "title": "Momenten, in beeld",
+    "body": "De keuken, het atelier en de tafels die we dekken, dag na dag."
   }
 }
