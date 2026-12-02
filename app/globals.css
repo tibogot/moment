@@ -693,6 +693,34 @@ button:not(:disabled),
   animation: text-reveal-failsafe 0s linear 4s forwards;
 }
 
+/*
+ * RiseWords (2 December 2026): the title's words below their line and the
+ * sentence beside it hidden from the first paint, so nothing flashes before
+ * the script; shown after 3s whatever happens (failsafe), and at once with
+ * reduced motion.
+ */
+.reveal-js [data-rise-word] {
+  transform: translateY(110%);
+  animation: rise-failsafe 0s linear 3s forwards;
+}
+.reveal-js [data-rise-after] {
+  opacity: 0;
+  animation: rise-failsafe 0s linear 3s forwards;
+}
+@keyframes rise-failsafe {
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-js [data-rise-word],
+  .reveal-js [data-rise-after] {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 @keyframes text-reveal-failsafe {
   to {
     visibility: visible;

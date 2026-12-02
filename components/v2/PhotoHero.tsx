@@ -4,6 +4,7 @@ import { HeroParallaxImage } from "@/components/HeroParallaxImage";
 import { CellGrid } from "@/components/v2/CellGrid";
 import { SlowHeroLayer } from "@/components/v2/SlowHeroLayer";
 import { VeilToggle } from "@/components/v2/VeilToggle";
+import { RiseWords } from "@/components/v2/RiseWords";
 
 /** The hero frame's lines: "sky" always, or "photo" (cream or sky by tone). */
 const HERO_FRAME: "sky" | "photo" = "sky";
@@ -47,6 +48,12 @@ type PhotoHeroProps = {
   frame?: "sky" | "cream";
   /** The dark veil under white type; off to compare (/v2/hero-sans-voile). */
   veil?: boolean;
+  /**
+   * The caption's title rises word by word, then its sentence fades in
+   * (2 December 2026, a trial on /v2/hero-words: the end of the home's
+   * reveal, without its intro).
+   */
+  rise?: boolean;
 };
 
 /**
@@ -73,6 +80,7 @@ export function PhotoHero({
   caption,
   frame,
   veil = true,
+  rise = false,
 }: PhotoHeroProps) {
   const light = tone === "light" || boxed;
   const line = signature.replace(/\s+/g, " ").trim();
@@ -162,9 +170,11 @@ export function PhotoHero({
               // 1–8 (1–7 on a tablet).
               className="text-hero col-[2/span_4] min-w-0 p-(--v2-pad) pb-0 leading-[1.12] md:col-[2/span_7] md:pb-(--v2-pad) md:text-[min(5.4vw,8.6svh)] lg:col-[2/span_8]"
             >
-              {caption.title}
+              {rise ? <RiseWords text={caption.title} /> : caption.title}
             </h1>
-            <p className="text-body col-[2/span_4] min-w-0 p-(--v2-pad) text-pretty md:col-[9/span_5] lg:col-[13/span_5]">
+            <p
+              data-rise-after={rise || undefined}
+              className="text-body col-[2/span_4] min-w-0 p-(--v2-pad) text-pretty md:col-[9/span_5] lg:col-[13/span_5]">
               {caption.text}
             </p>
           </div>

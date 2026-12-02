@@ -180,6 +180,8 @@ const TRANSPARENT_NAV_TRIAL_PATHS: ReadonlySet<string> = new Set([
   "/v2/hero-flip",
   // The home hero without its veil, for Ononto (1 December 2026).
   "/v2/hero-sans-voile",
+  // The rising title on the coffee and events heroes (2 December 2026).
+  "/v2/hero-words",
 ]);
 /** Must match --breakpoint-nav in app/globals.css. */
 const NAV_MOBILE_MQ = "(width < 90rem)";
