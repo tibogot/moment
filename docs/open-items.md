@@ -22,23 +22,23 @@ non versionné). Il leur demande aussi de relire allergènes, régimes et
 ingrédients avec une IA (Sidekick, ChatGPT, Claude) : on ne leur envoie plus de
 liste d'erreurs, on ajuste après.
 
-- [ ] **Newsletter** : ajouter `read_customers,write_customers` à l'app
-      « Site moment », puis accepter dans l'admin. Ensuite : nous testons une
-      inscription et supprimons le client test. Le code est prêt (dbcbc0f) ;
-      d'ici là, les inscriptions arrivent par e-mail.
-- [ ] **Annulation** (24 h / 12 h / 50 %) : confirmation écrite du texte légal.
-- [ ] **Mentions légales** : division néerlandophone du RPM Bruxelles, à faire
-      confirmer par leur comptable.
-- [ ] **Produits** : Yoghurt Bowl (2e option yaourt grec) ; Avocado toast en
-      Lunch ? ; `retrait-veille` sur Cookie miso, Pain bio, Matcha, Cinnamon
-      roll cookie ; noms en anglais ou en français ?
-- [ ] **Comptoir café** : la page montre Café Latte, Matcha Latte et les
-      Desserts & Sweets. Est-ce bien ce qu'ils servent au comptoir ?
-- [ ] **Photos** : cuisine à Forest, équipe (portrait — À propos attend
-      `SHOW_ABOUT_PHOTOS`), vrais événements (buffet, comptoir en service),
-      livraison. Toutes les photos d'ambiance sont encore des photos de banque.
-- [ ] **Avis clients** : quelques phrases des clients de leurs événements, avec
-      leur accord — la section reste cachée d'ici là.
+Réponse de Sofiane reçue le 2 déc. (le reste est appliqué, voir « Fait
+récemment »).
+
+- [ ] **Newsletter** : scopes ajoutés et acceptés par Moment (2 déc.). À nous :
+      tester une inscription puis supprimer le client test — écrit dans leur
+      Shopify, **avec l'accord du designer**.
+- [ ] **Shopify, textes des politiques** : la politique de remboursement dit
+      encore 24 h / 12 h, et la page « mentions légales » de Shopify « division
+      néerlandophone ». À mettre à jour (48 h / 24 h ; « néerlandophone ») —
+      écrit dans leur Shopify, **avec l'accord du designer**.
+- [ ] **Fiches produits** : ils continuent la relecture ingrédients /
+      allergènes / régimes. Noms anglais ou français : pas de réponse.
+- [ ] **Photos** : Moment choisit avec Rond Carré (atelier, événements,
+      comptoir en service, livraisons). **Pas de photos d'équipe** pour
+      l'instant : la section équipe d'À propos reste vide.
+- [ ] **Avis clients** : Moment les recueille et les ajoute lui-même dans le
+      Studio.
 - [ ] **Quand ils modifient des textes FR** : rien à promettre (pas de
       maintenance) ; on retraduit seulement ce qu'on voit avant la remise.
 
@@ -109,6 +109,12 @@ liste d'erreurs, on ajuste après.
 ---
 
 ## Fait récemment
+
+- 2 déc., réponse de Moment appliquée : annulation 48 h / 24 h / 50 %
+  (conditions, livraison, FAQ, fr/nl/en) ; registre « RPM Bruxelles,
+  néerlandophone » ; comptoir café sans les lattes en canette (produit
+  e-shop), décrit dans leurs mots. Vérifié dans Shopify : Yoghurt Bowl en deux
+  variantes (7 € / 8 €), Avocado toast en Brunch et Lunch.
 
 - 2 déc. : mail à Ononto envoyé (site prêt pour sa présentation, tests et
   transfert vendredi) avec le PDF de présentation (/v2/presentation, refait
