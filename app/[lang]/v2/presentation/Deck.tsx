@@ -385,6 +385,48 @@ function Shot({
   );
 }
 
+/**
+ * A phone's screen (390 × 844) shown whole in a rectangle of cells, centred,
+ * framed by a hairline (2 December 2026: cropped to the cells, the screens
+ * lost their edges).
+ */
+function Phone({
+  src,
+  c,
+  r,
+  cw = 1,
+  rh = 1,
+}: {
+  src: string;
+  c: number;
+  r: number;
+  cw?: number;
+  rh?: number;
+}) {
+  const b = inset(c, r, cw, rh);
+  const w = Math.min(b.w, (b.h * 390) / 844);
+  const h = (w * 844) / 390;
+  return (
+    <>
+      <Hole c={c} r={r} cw={cw} rh={rh} />
+      <At
+        x={b.x + (b.w - w) / 2}
+        y={b.y + (b.h - h) / 2}
+        w={w}
+        h={h}
+        style={{ overflow: "hidden", outline: `${LINE} solid #000` }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- a test deck */}
+        <img
+          src={src}
+          alt=""
+          style={{ width: "100%", height: "100%", display: "block" }}
+        />
+      </At>
+    </>
+  );
+}
+
 /** Ordering, as a customer goes: four screens, two columns each. */
 const JOURNEY = [
   {
@@ -392,28 +434,24 @@ const JOURNEY = [
     title: "Choisir son moment",
     text: "Brunch, lunch ou pause, et les régimes : végan, végétarien, sans gluten.",
     src: "/images/presentation/j1-shop.jpg",
-    position: "center top",
   },
   {
     n: "02",
     title: "Le produit",
     text: "Ingrédients, allergènes, nombre de pièces minimum.",
     src: "/images/presentation/j2-product.jpg",
-    position: "60% top",
   },
   {
     n: "03",
     title: "Le jour et l’heure",
     text: "Un calendrier : les jours ouverts, puis un créneau de livraison ou de retrait.",
     src: "/images/presentation/j3-date.jpg",
-    position: "15% 20%",
   },
   {
     n: "04",
     title: "Le panier",
     text: "Les frais de livraison selon l’adresse, puis le paiement.",
     src: "/images/presentation/j4-cart.jpg",
-    position: "right top",
   },
 ];
 
@@ -451,10 +489,11 @@ const PAIRS = [
   },
 ];
 
+/** The home, its menu, a carousel: none repeats the ordering page. */
 const PHONES = [
   "/images/presentation/mobile.jpg",
-  "/images/presentation/m2-product.jpg",
-  "/images/presentation/m3-shop.jpg",
+  "/images/presentation/m2-menu.jpg",
+  "/images/presentation/m3-home.jpg",
 ];
 
 /* Against a classic Shopify theme, in everyday words (2 December 2026,
@@ -620,14 +659,9 @@ export function Deck() {
       <Page title="03. Commander" n={4}>
         {JOURNEY.map((step, i) => (
           <div key={step.n}>
-            <Shot
-              src={step.src}
-              c={i * 2}
-              r={0}
-              cw={2}
-              rh={3}
-              position={step.position}
-            />
+            {/* On a phone, as most orders are (2 December 2026: the
+                computer screens were cropped to these cells). */}
+            <Phone src={step.src} c={i * 2} r={0} cw={2} rh={3} />
             <Text c={i * 2} r={3} cw={2}>
               <p style={NUMBER}>{step.n}</p>
               <h3 style={{ ...HEADING, fontSize: pt(11), marginTop: pt(6) }}>
@@ -738,36 +772,9 @@ export function Deck() {
             </p>
           </div>
         </Text>
-        {/* The whole screen, never cropped (2 December 2026: cropped to
-            the cells, the screens lost their edges), framed as a phone. */}
-        {PHONES.map((src, i) => {
-          const b = inset(2 + i * 2, 0, 2, 4);
-          // A phone's screen, 390 × 844, fitted in the cells.
-          const w = Math.min(b.w, (b.h * 390) / 844);
-          const h = (w * 844) / 390;
-          return (
-            <div key={src}>
-              <Hole c={2 + i * 2} r={0} cw={2} rh={4} />
-              <At
-                x={b.x + (b.w - w) / 2}
-                y={b.y + (b.h - h) / 2}
-                w={w}
-                h={h}
-                style={{
-                  overflow: "hidden",
-                  outline: `${LINE} solid #000`,
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- a test deck */}
-                <img
-                  src={src}
-                  alt=""
-                  style={{ width: "100%", height: "100%", display: "block" }}
-                />
-              </At>
-            </div>
-          );
-        })}
+        {PHONES.map((src, i) => (
+          <Phone key={src} src={src} c={2 + i * 2} r={0} cw={2} rh={4} />
+        ))}
       </Page>
 
       {/* For you: the agency's services, how to reach it, the QR code to
@@ -819,8 +826,9 @@ export function Deck() {
         </At>
       </Page>
 
-      {/* The end, as the guidelines': sky, the signature. */}
-      <Page sky>
+      {/* The end, as the guidelines': sky, the signature; the frame only,
+          as the cover. */}
+      <Page sky grid={false}>
         <At x={321} y={430} w={200} style={{ textAlign: "center" }}>
           <p style={{ ...BODY, fontFamily: MEDIUM, fontSize: pt(11) }}>
             Made with love by
