@@ -738,17 +738,36 @@ export function Deck() {
             </p>
           </div>
         </Text>
-        {PHONES.map((src, i) => (
-          <Shot
-            key={src}
-            src={src}
-            c={2 + i * 2}
-            r={0}
-            cw={2}
-            rh={4}
-            position="center top"
-          />
-        ))}
+        {/* The whole screen, never cropped (2 December 2026: cropped to
+            the cells, the screens lost their edges), framed as a phone. */}
+        {PHONES.map((src, i) => {
+          const b = inset(2 + i * 2, 0, 2, 4);
+          // A phone's screen, 390 × 844, fitted in the cells.
+          const w = Math.min(b.w, (b.h * 390) / 844);
+          const h = (w * 844) / 390;
+          return (
+            <div key={src}>
+              <Hole c={2 + i * 2} r={0} cw={2} rh={4} />
+              <At
+                x={b.x + (b.w - w) / 2}
+                y={b.y + (b.h - h) / 2}
+                w={w}
+                h={h}
+                style={{
+                  overflow: "hidden",
+                  outline: `${LINE} solid #000`,
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- a test deck */}
+                <img
+                  src={src}
+                  alt=""
+                  style={{ width: "100%", height: "100%", display: "block" }}
+                />
+              </At>
+            </div>
+          );
+        })}
       </Page>
 
       {/* For you: the agency's services, how to reach it, the QR code to
