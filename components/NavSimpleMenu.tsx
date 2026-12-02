@@ -50,7 +50,9 @@ const CHILD = "text-caption transition-opacity hover:opacity-60";
  *   cells 13–16  the photograph, 4 cells by 3 rows, inset by the cell
  *                padding, framed by the grid's lines
  *
- * Three rows tall, no band under it; the page behind under the cream veil.
+ * Three rows tall, then an empty band the bar's height with its rule (2
+ * December 2026, the designer: symmetrical — the bar above, the band below,
+ * as the site's sections); the page behind under the cream veil.
  */
 function NavSimpleMenu({
   label,
@@ -67,7 +69,10 @@ function NavSimpleMenu({
 }) {
   return (
     <div className="v2" onMouseLeave={() => onHover?.(null)}>
-      <section className="relative border-b border-sky bg-cream">
+      <section
+        className="relative border-b border-sky bg-cream"
+        style={{ paddingBottom: "var(--grid-band)" }}
+      >
         <CellGrid
           lineClassName="bg-sky"
           bands={false}
@@ -142,6 +147,12 @@ function NavSimpleMenu({
             </div>
           </div>
         </div>
+        {/* The empty band's rule, where the cells end. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 h-(--grid-line) bg-sky"
+          style={{ bottom: "var(--grid-band)" }}
+        />
       </section>
     </div>
   );
