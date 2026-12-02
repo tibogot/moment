@@ -224,7 +224,9 @@
       "error": "That did not go through. Check the address and try again."
     },
     "testimonials": {
-      "label": "What our customers say"
+      "label": "Reviews",
+      "title": "What people are saying about us",
+      "lead": "Teams, companies and private hosts, after a lunch, a buffet or an event."
     },
     "whyMoment": {
       "label": "Why choose us",

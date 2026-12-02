@@ -383,6 +383,8 @@ export default async function Home({
               : [];
           })}
           label={home.testimonials.label}
+          title={home.testimonials.title}
+          lead={home.testimonials.lead}
           prevLabel={home.calendar.prev}
           nextLabel={home.calendar.next}
         />

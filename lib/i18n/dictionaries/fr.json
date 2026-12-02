@@ -224,7 +224,9 @@
       "error": "L'inscription n'a pas abouti. Vérifiez l'adresse et réessayez."
     },
     "testimonials": {
-      "label": "Ils nous font confiance"
+      "label": "Avis clients",
+      "title": "Ce qu'en disent nos clients",
+      "lead": "Des équipes, des entreprises et des particuliers, après un lunch, un buffet ou un événement."
     },
     "whyMoment": {
       "label": "Pourquoi nous",
