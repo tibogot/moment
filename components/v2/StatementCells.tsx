@@ -2,25 +2,26 @@ import { CellGrid } from "@/components/v2/CellGrid";
 import { MonogramPatternSection } from "@/components/v2/MonogramPatternSection";
 
 /**
- * A parenthesis drawn as a stroke, the height of its box (2 December 2026):
- * a font's bracket at three rows tall would be a typeface fight and a
- * hand-typed size; a curve scales with the cells and stays crisp.
+ * A parenthesis drawn as a filled shape, the height of its box (2 December
+ * 2026): thicker in the middle and tapered at its ends, as a typeface's
+ * bracket. A stroke stretched to the text's height rendered jagged (the
+ * designer); a filled outline stays sharp at any size.
  */
+const OPEN_PAREN = "M30 2 Q -2 100 30 198 L 36 196 Q 8 100 36 4 Z";
+const CLOSE_PAREN = "M10 2 Q 42 100 10 198 L 4 196 Q 32 100 4 4 Z";
+
 function Paren({ side }: { side: "open" | "close" }) {
   return (
     <svg
       aria-hidden
       viewBox="0 0 40 200"
       preserveAspectRatio="none"
-      className="h-auto w-[clamp(0.75rem,2vw,2rem)] shrink-0 self-stretch"
+      shapeRendering="geometricPrecision"
+      className="h-auto w-[clamp(0.85rem,2vw,2rem)] shrink-0 self-stretch"
     >
       <path
-        d={side === "open" ? "M32 4 Q 4 100 32 196" : "M8 4 Q 36 100 8 196"}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={4}
-        strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
+        d={side === "open" ? OPEN_PAREN : CLOSE_PAREN}
+        fill="currentColor"
       />
     </svg>
   );
