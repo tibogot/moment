@@ -464,9 +464,11 @@ export function ContactForm({
           // Less room (1 December 2026): 16svh under the box read as a page
           // that had not finished loading, and a joined form's 8svh above
           // added to the section before it.
+          // On a phone the spacing scale (2 December 2026): the label as far
+          // under the rule as every section's, the section spacing under it.
           className={cn(
-            "relative grid pb-[8svh]",
-            joined ? "pt-[4svh]" : "pt-[8svh]",
+            "relative grid pt-(--space-section) pb-(--space-section) md:pb-[8svh]",
+            joined ? "md:pt-[4svh]" : "md:pt-[8svh]",
           )}
           style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
         >
