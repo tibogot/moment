@@ -526,13 +526,12 @@ export function CalendarCells({
               <div
                 key={weekday}
                 aria-hidden
-                className="text-badge md:text-label pb-2 [container-type:inline-size] md:px-(--v2-pad)"
+                // Centred over their column, as the day numbers under them
+                // (2 December 2026, the designer: at the cell's edge they
+                // lined up with nothing).
+                className="text-badge md:text-label pb-2 text-center"
               >
-                {/* On a phone, in from the line like the day numbers below
-                    (9cqw of the cell), not on it (29 November 2026). */}
-                <span className="pl-[9cqw] md:hidden">
-                  {weekday.slice(0, 1)}
-                </span>
+                <span className="md:hidden">{weekday.slice(0, 1)}</span>
                 <span className="hidden md:inline">{weekday.slice(0, 3)}</span>
               </div>
             ))}
