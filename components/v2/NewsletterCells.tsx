@@ -51,7 +51,7 @@ export function NewsletterCells({ copy }: NewsletterCellsProps) {
         subdivide={2}
       />
       <div
-        className="relative grid gap-y-[5svh] py-(--s-cell-h)"
+        className="relative grid gap-y-[5svh] py-(--space-section) md:py-(--s-cell-h)"
         style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
       >
         <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_6] lg:col-[2/span_7]">

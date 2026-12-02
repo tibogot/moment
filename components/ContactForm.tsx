@@ -647,7 +647,7 @@ export function ContactForm({
               // page's column line — carried on past the panel's own bottom.
               // Kept a plain block: as a flex column it stretched the button to
               // the full width and squeezed the reveal's measured line boxes.
-              <div className="border-b border-sky px-(--v2-pad) py-[9svh] md:h-full">
+              <div className="border-b border-sky px-(--v2-pad) py-(--space-section) md:h-full md:py-[9svh]">
                 <p className="text-label">{t.sentTitle}</p>
 
                 <div

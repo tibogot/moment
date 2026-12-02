@@ -212,7 +212,7 @@ export function FooterOpen({
         </div>
 
         {/* 2. The four columns across the width. */}
-        <div className="col-[2/span_4] mt-[10svh] grid min-w-0 grid-cols-2 gap-y-[5svh] md:col-[2/span_12] md:grid-cols-4 lg:col-[2/span_16]">
+        <div className="col-[2/span_4] mt-(--space-section) grid min-w-0 grid-cols-2 gap-y-(--space-block) md:col-[2/span_12] md:mt-[10svh] md:grid-cols-4 md:gap-y-[5svh] lg:col-[2/span_16]">
           <nav className="flex min-w-0 flex-col gap-2 px-(--v2-pad)">
             <p className={label}>{dict.footer.explore}</p>
             {(
@@ -282,7 +282,7 @@ export function FooterOpen({
         </div>
 
         {/* 3. The logotype, small. */}
-        <div className="col-[2/span_2] mt-[10svh] mb-[5svh] min-w-0 px-(--v2-pad) md:col-[2/span_4] lg:col-[2/span_3]">
+        <div className="col-[2/span_2] mt-(--space-section) mb-[5svh] min-w-0 px-(--v2-pad) md:col-[2/span_4] md:mt-[10svh] lg:col-[2/span_3]">
           <Image
             src="/brand/Moment-Logotype.svg"
             alt="Moment"

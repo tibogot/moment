@@ -126,7 +126,7 @@ export default async function NewsArticlePage({
         eyebrow={metadataLine || undefined}
       >
         {article.mainImage?.asset || article.sampleImageSrc ? (
-          <div className="col-[2/-2] px-(--v2-pad) pb-[8svh]">
+          <div className="col-[2/-2] px-(--v2-pad) pb-(--space-section) md:pb-[8svh]">
             <div className="relative aspect-4/3 w-full overflow-hidden bg-sky/20 md:aspect-16/10">
               {article.sampleImageSrc ? (
                 // A sample article's bundled photograph (lib/news-samples).
@@ -153,7 +153,7 @@ export default async function NewsArticlePage({
 
         {article.body?.length ? (
           <div
-            className={`${READING} border-t border-sky px-(--v2-pad) pt-[6svh] pb-[8svh]`}
+            className={`${READING} border-t border-sky px-(--v2-pad) pt-[6svh] pb-(--space-section) md:pb-[8svh]`}
           >
             <PortableTextContent value={article.body} locale={locale} />
           </div>

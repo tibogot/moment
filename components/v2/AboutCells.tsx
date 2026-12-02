@@ -38,7 +38,7 @@ function Frame({
         bands={false}
       />
       <div
-        className={`relative grid ${compact ? "pt-[7svh] pb-[8svh]" : "py-(--space-section) md:pt-[10svh] md:pb-[12svh]"}`}
+        className={`relative grid ${compact ? "pt-[7svh] pb-(--space-section) md:pb-[8svh]" : "py-(--space-section) md:pt-[10svh] md:pb-[12svh]"}`}
         style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
       >
         {children}

@@ -251,7 +251,7 @@ export default async function FaqPage({
                 ))}
               </ol>
 
-              <h2 className={`${LABEL} mt-[10svh]`}>
+              <h2 className={`${LABEL} mt-(--space-section) md:mt-[10svh]`}>
                 {dict.faq.questionsTitle}
               </h2>
               <div className="mt-[2.5svh]">

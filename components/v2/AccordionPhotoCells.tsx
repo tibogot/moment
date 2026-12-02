@@ -80,7 +80,7 @@ export function AccordionPhotoCells({
           </Link>
         </div>
 
-        <div className="col-[2/span_4] mt-[8svh] min-w-0 px-(--v2-pad) md:col-[2/span_5] lg:col-[2/span_5]">
+        <div className="col-[2/span_4] mt-(--space-block) min-w-0 px-(--v2-pad) md:col-[2/span_5] md:mt-[8svh] lg:col-[2/span_5]">
           <div className="relative aspect-3/4 overflow-hidden bg-sky/20">
             <Image
               src={image}

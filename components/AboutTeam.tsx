@@ -27,7 +27,7 @@ export function AboutTeam({ copy }: { copy: Dictionary["about"]["team"] }) {
   if (team.length === 0) return null;
 
   return (
-    <GridSection className="pt-[12svh] pb-[14svh]">
+    <GridSection className="pt-(--space-section) md:pt-[12svh] pb-(--space-section) md:pb-[14svh]">
       <div className="col-start-2 col-end-5 px-(--grid-gutter) pb-[5svh] md:col-end-9">
         <h2 className="text-label">{copy.label}</h2>
       </div>

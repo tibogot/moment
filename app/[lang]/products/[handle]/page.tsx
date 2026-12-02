@@ -170,7 +170,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             the photo, the name and the price below the fold. */}
             <section
               aria-labelledby="order-preferences"
-              className="order-last col-[2/-2] mt-[8svh] px-(--v2-pad) md:order-first md:mt-0 md:mb-[6svh]"
+              className="order-last col-[2/-2] mt-(--space-block) px-(--v2-pad) md:order-first md:mt-0 md:mb-[6svh]"
             >
               {/* A label, not a heading: on desktop it sits above the product,
               and as an h2 it came before the page's h1 in the outline. */}

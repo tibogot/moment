@@ -44,7 +44,7 @@ export function WhyUsCells({ label, headline, reasons }: WhyUsCellsProps) {
           </p>
         </div>
 
-        <ol className="col-[2/-2] mt-[8svh] grid gap-y-[6svh] md:grid-cols-2 lg:grid-cols-4">
+        <ol className="col-[2/-2] mt-(--space-block) grid gap-y-(--space-block) md:mt-[8svh] md:grid-cols-2 md:gap-y-[6svh] lg:grid-cols-4">
           {reasons.map((reason, index) => (
             <li key={reason.title} className="min-w-0 px-(--v2-pad)">
               <span
