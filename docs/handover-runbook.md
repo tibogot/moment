@@ -79,7 +79,9 @@ avance, **sans GitHub** :
       Studio met jusqu'à 24 h à apparaître.
 - [x] Commandes (orders/create, updated, cancelled → comptage des
       créneaux) : créés par l'app Admin vers moment-coral, 2 déc.
-- [ ] **Produits, collections, stock** : l'app Admin n'y a pas accès (pas de
+- [x] **Produits, collections, stock** (faits par le designer le 2 déc. en
+      modifiant les anciens ; les 3 « Order » de l'admin supprimés ; appel
+      signé testé : 200, mauvaise signature 401) : l'app Admin n'y a pas accès (pas de
       scope produits). À créer **à la main** dans l'admin Shopify → Settings
       → Notifications → Webhooks, format JSON, adresse
       `https://moment-coral.vercel.app/api/revalidate/shopify` : Product
