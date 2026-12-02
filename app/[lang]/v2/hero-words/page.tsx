@@ -14,11 +14,11 @@ import { href } from "@/lib/routes";
 
 /**
  * Test bench (2 December 2026): the coffee page's hero — or the events
- * page's, `?p=events` — with its title rising word by word and its sentence
- * fading in after, the end of the home's reveal without its long intro. The
- * photo is there from the start. Reload to replay. Not linked, not indexed;
- * the bench's links are its own, not a visitor's (test pages are not
- * translated).
+ * page's, `?p=events` — with its caption animated, two ways to compare:
+ * the title rising word by word, the end of the home's reveal (default), or
+ * the site's sky block reveal, `?style=blocks`. The photo is there from the
+ * start. Reload to replay. Not linked, not indexed; the bench's links are
+ * its own, not a visitor's (test pages are not translated).
  */
 export const metadata: Metadata = {
   title: "v2 — hero words",
@@ -30,10 +30,20 @@ export default async function HeroWords({
   searchParams,
 }: {
   params: Promise<{ lang: string }>;
-  searchParams: Promise<{ p?: string }>;
+  searchParams: Promise<{ p?: string; style?: string }>;
 }) {
   const locale = toLocale((await params).lang);
-  const events = (await searchParams).p === "events";
+  const query = await searchParams;
+  const events = query.p === "events";
+  const blocks = query.style === "blocks";
+  /** The bench's own links: the other page, the other style. */
+  const link = (toEvents: boolean, toBlocks: boolean) => {
+    const search = new URLSearchParams();
+    if (toEvents) search.set("p", "events");
+    if (toBlocks) search.set("style", "blocks");
+    const qs = search.toString();
+    return href(locale, `/v2/hero-words${qs ? `?${qs}` : ""}`);
+  };
   const [dict, images] = await Promise.all([
     getDictionary(locale),
     events ? getEventsPageImages() : getCoffeePageImages(),
@@ -54,15 +64,15 @@ export default async function HeroWords({
           tone="dark"
           frame="cream"
           caption={{ title: copy.heroTitle, text: copy.heroText }}
-          rise
+          reveal={blocks ? "blocks" : "words"}
         />
         <IntroCells copy={{ headline: copy.introTitle, body: [] }} />
-        <p className="text-label px-(--grid-inset) pb-[10svh]">
-          <Link
-            href={href(locale, events ? "/v2/hero-words" : "/v2/hero-words?p=events")}
-            className="underline"
-          >
+        <p className="text-label flex gap-8 px-(--grid-inset) pb-[10svh]">
+          <Link href={link(!events, blocks)} className="underline">
             {events ? "→ Café" : "→ Événements"}
+          </Link>
+          <Link href={link(events, !blocks)} className="underline">
+            {blocks ? "→ Mots qui montent" : "→ Blocs"}
           </Link>
         </p>
       </div>

@@ -5,6 +5,8 @@ import { CellGrid } from "@/components/v2/CellGrid";
 import { SlowHeroLayer } from "@/components/v2/SlowHeroLayer";
 import { VeilToggle } from "@/components/v2/VeilToggle";
 import { RiseWords } from "@/components/v2/RiseWords";
+import TextReveal from "@/components/TextReveal";
+import { REVEAL_BLOCK } from "@/lib/colors";
 
 /** The hero frame's lines: "sky" always, or "photo" (cream or sky by tone). */
 const HERO_FRAME: "sky" | "photo" = "sky";
@@ -49,11 +51,13 @@ type PhotoHeroProps = {
   /** The dark veil under white type; off to compare (/v2/hero-sans-voile). */
   veil?: boolean;
   /**
-   * The caption's title rises word by word, then its sentence fades in
-   * (2 December 2026, a trial on /v2/hero-words: the end of the home's
-   * reveal, without its intro).
+   * How the caption arrives (2 December 2026, trials on /v2/hero-words):
+   * "words" — the title rises word by word, then its sentence fades in, the
+   * end of the home's reveal without its intro; "blocks" — the site's own
+   * reveal, a sky block sweeping each line, as every title under it.
+   * Unset: no animation.
    */
-  rise?: boolean;
+  reveal?: "words" | "blocks";
 };
 
 /**
@@ -80,7 +84,7 @@ export function PhotoHero({
   caption,
   frame,
   veil = true,
-  rise = false,
+  reveal,
 }: PhotoHeroProps) {
   const light = tone === "light" || boxed;
   const line = signature.replace(/\s+/g, " ").trim();
@@ -163,20 +167,57 @@ export function PhotoHero({
           >
             {/* The page's h1: the coffee page has no other title since its
               intro section was removed (1 December 2026). */}
-            <h1
-              // The hero's face a step under its size (1 December 2026: the
-              // headline read small, the hero size large; ~78px at 1440), more
-              // air between the lines than its own 1.04, and narrower: cells
-              // 1–8 (1–7 on a tablet).
-              className="text-hero col-[2/span_4] min-w-0 p-(--v2-pad) pb-0 leading-[1.12] md:col-[2/span_7] md:pb-(--v2-pad) md:text-[min(5.4vw,8.6svh)] lg:col-[2/span_8]"
-            >
-              {rise ? <RiseWords text={caption.title} /> : caption.title}
-            </h1>
-            <p
-              data-rise-after={rise || undefined}
-              className="text-body col-[2/span_4] min-w-0 p-(--v2-pad) text-pretty md:col-[9/span_5] lg:col-[13/span_5]">
-              {caption.text}
-            </p>
+            {reveal === "blocks" ? (
+              // The site's block reveal (TextReveal): the grid placement on
+              // a wrapper, text-left so the split lines are not centred.
+              <>
+                <div className="col-[2/span_4] min-w-0 p-(--v2-pad) pb-0 text-left md:col-[2/span_7] md:pb-(--v2-pad) lg:col-[2/span_8]">
+                  <TextReveal
+                    animateOnScroll={false}
+                    blockColor={REVEAL_BLOCK}
+                    delay={0.2}
+                    stagger={0.12}
+                  >
+                    <h1 className="text-hero leading-[1.12] md:text-[min(5.4vw,8.6svh)]">
+                      {caption.title}
+                    </h1>
+                  </TextReveal>
+                </div>
+                <div className="col-[2/span_4] min-w-0 p-(--v2-pad) text-left md:col-[9/span_5] lg:col-[13/span_5]">
+                  <TextReveal
+                    animateOnScroll={false}
+                    blockColor={REVEAL_BLOCK}
+                    delay={0.55}
+                    stagger={0.08}
+                    duration={0.6}
+                  >
+                    <p className="text-body text-pretty">{caption.text}</p>
+                  </TextReveal>
+                </div>
+              </>
+            ) : (
+              <>
+                <h1
+                  // The hero's face a step under its size (1 December 2026:
+                  // the headline read small, the hero size large; ~78px at
+                  // 1440), more air between the lines than its own 1.04, and
+                  // narrower: cells 1–8 (1–7 on a tablet).
+                  className="text-hero col-[2/span_4] min-w-0 p-(--v2-pad) pb-0 leading-[1.12] md:col-[2/span_7] md:pb-(--v2-pad) md:text-[min(5.4vw,8.6svh)] lg:col-[2/span_8]"
+                >
+                  {reveal === "words" ? (
+                    <RiseWords text={caption.title} />
+                  ) : (
+                    caption.title
+                  )}
+                </h1>
+                <p
+                  data-rise-after={reveal === "words" || undefined}
+                  className="text-body col-[2/span_4] min-w-0 p-(--v2-pad) text-pretty md:col-[9/span_5] lg:col-[13/span_5]"
+                >
+                  {caption.text}
+                </p>
+              </>
+            )}
           </div>
         </SlowHeroLayer>
       )}

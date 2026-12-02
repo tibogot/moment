@@ -34,6 +34,8 @@ const BENCHES = [
   "/v2/presentation",
   "/v2/hero-words",
   "/v2/hero-words?p=events",
+  "/v2/hero-words?style=blocks",
+  "/v2/hero-words?p=events&style=blocks",
 ] as const;
 
 export default async function TestBenches({
