@@ -125,7 +125,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
             top="tight"
           />
           <div
-            className="relative grid pb-[14svh]"
+            className="relative grid pb-(--space-section) md:pb-[14svh]"
             style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
           >
             {/* The cards are h3s; a hidden h2 keeps the outline unbroken. */}

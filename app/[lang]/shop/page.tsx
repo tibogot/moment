@@ -95,7 +95,7 @@ export default async function ShopPage({
             compact
           />
           <div
-            className="relative grid pb-[14svh]"
+            className="relative grid pb-(--space-section) md:pb-[14svh]"
             style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
           >
             {/* The cards are h3s; this keeps the outline h1 → h2 → h3 for
@@ -137,7 +137,7 @@ export default async function ShopPage({
             bands={false}
           />
           <div
-            className="relative grid gap-y-[6svh] pt-[10svh] pb-[14svh]"
+            className="relative grid gap-y-(--space-block) pt-(--space-section) pb-(--space-section) md:gap-y-[6svh] md:pt-[10svh] md:pb-[14svh]"
             style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
           >
             <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_6] lg:col-[2/span_8]">

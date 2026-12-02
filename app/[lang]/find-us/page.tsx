@@ -156,7 +156,7 @@ export default async function FindUsPage({
             className="relative grid"
             style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
           >
-            <div className="col-[2/-2] min-w-0 px-(--v2-pad) pb-[14svh]">
+            <div className="col-[2/-2] min-w-0 px-(--v2-pad) pb-(--space-section) md:pb-[14svh]">
               {styleUrl && (
                 <BrandMap
                   points={points}

@@ -65,7 +65,7 @@ export function PageShell({
         />
         {children && (
           <div
-            className="relative grid pb-[14svh]"
+            className="relative grid pb-(--space-section) md:pb-[14svh]"
             style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
           >
             {children}

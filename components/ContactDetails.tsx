@@ -54,7 +54,7 @@ export function ContactDetails({
           bands={false}
         />
         <div
-          className="relative grid pb-[14svh]"
+          className="relative grid pb-(--space-section) md:pb-[14svh]"
           style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
         >
           <div className="col-[2/-2] min-w-0">

@@ -223,7 +223,7 @@ export default async function FaqPage({
             className="relative grid"
             style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
           >
-            <div className="col-[2/-2] min-w-0 pt-[7svh] pb-[9svh] [&>*:not(ol)]:mx-(--v2-pad)">
+            <div className="col-[2/-2] min-w-0 pt-[7svh] pb-(--space-section) md:pb-[9svh] [&>*:not(ol)]:mx-(--v2-pad)">
               {/* The headline, not the display: a long phrase as a page's
                   title (29 November 2026). */}
               <h1 className="text-headline max-w-[24ch]">{dict.faq.title}</h1>
@@ -267,7 +267,7 @@ export default async function FaqPage({
         </section>
 
         {/* Still a question: the sky band, full width. */}
-        <section className="w-full bg-sky px-(--grid-inset) py-[12svh] text-center">
+        <section className="w-full bg-sky px-(--grid-inset) py-(--space-section) text-center md:py-[12svh]">
           <h2 className="text-title">{cta.title}</h2>
           <p className="text-body mx-auto mt-[2.5svh] max-w-[46ch]">
             {cta.body}

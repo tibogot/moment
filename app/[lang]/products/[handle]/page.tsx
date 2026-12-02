@@ -155,7 +155,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             bottomBand="0px"
           />
           <div
-            className="relative grid pt-[5svh] pb-[12svh] md:pt-[12svh]"
+            className="relative grid pt-[5svh] pb-(--space-section) md:pt-[12svh] md:pb-[12svh]"
             style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
           >
             {/* Cart-level, not product-level: the same three answers apply to the
