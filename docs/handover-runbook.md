@@ -77,9 +77,15 @@ avance, **sans GitHub** :
       modifier) le webhook vers `https://moment-coral.vercel.app/api/revalidate`
       avec ce secret (fichier local fourni au designer). D'ici là, un texte du
       Studio met jusqu'à 24 h à apparaître.
-- [ ] **Webhooks Shopify de l'admin** (produits, collections…) : à recréer
-      vers moment-coral (Settings → Notifications → Webhooks), ou par l'app.
-      D'ici là, une modification de produit met jusqu'à 24 h.
+- [x] Commandes (orders/create, updated, cancelled → comptage des
+      créneaux) : créés par l'app Admin vers moment-coral, 2 déc.
+- [ ] **Produits, collections, stock** : l'app Admin n'y a pas accès (pas de
+      scope produits). À créer **à la main** dans l'admin Shopify → Settings
+      → Notifications → Webhooks, format JSON, adresse
+      `https://moment-coral.vercel.app/api/revalidate/shopify` : Product
+      creation / update / deletion, Collection creation / update / deletion,
+      Inventory level update. Signés avec le secret de la boutique (le même
+      `SHOPIFY_WEBHOOK_SECRET`, déjà copié). D'ici là, jusqu'à 24 h.
 - [ ] **Déployer** : en attendant le lien GitHub, un déploiement se fait
       depuis le terminal (copie propre + `vercel deploy --prod`, VERCEL_ORG_ID
       et VERCEL_PROJECT_ID du projet Moment lab). Un `git push` vers
