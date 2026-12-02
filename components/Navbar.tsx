@@ -108,6 +108,15 @@ const LINE_LEFT: DesktopNavItem[] = mainNav
     menu: "menu" in item ? item.menu : undefined,
   }));
 
+/** "line": the words right of the logo, before the tools. */
+const LINE_RIGHT: DesktopNavItem[] = mainNav
+  .filter((item) => "side" in item)
+  .map((item) => ({
+    key: item.key,
+    href: item.href,
+    menu: "menu" in item ? item.menu : undefined,
+  }));
+
 /** "cells": three blocks a side of the logo. */
 const CELL_LEFT: DesktopNavItem[] = [
   { key: "shop", href: routes.shop, menu: "shop" },
@@ -1186,24 +1195,18 @@ export function Navbar() {
 
               {/* Line: "Où nous trouver" with the tools, the label alone (the
                 pin beside it left on 28 November 2026). */}
+              {/* À propos joined them on 2 December 2026, with its menu. */}
               {NAV_LAYOUT === "line" &&
-                mainNav
-                  .filter((item) => "side" in item)
-                  .map((item) =>
-                    "href" in item ? (
-                      <Link
-                        key={item.key}
-                        href={item.href}
-                        data-nav-link
-                        className="hidden nav:block"
-                        style={{ fontSize: "var(--nav-text)" }}
-                      >
-                        <span className={navLinkClassName}>
-                          {dict.nav[item.key]}
-                        </span>
-                      </Link>
-                    ) : null,
-                  )}
+                LINE_RIGHT.map((item) => (
+                  <div
+                    key={item.key}
+                    {...desktopEntryHandlers(item)}
+                    className="hidden nav:block"
+                    style={{ fontSize: "var(--nav-text)" }}
+                  >
+                    {desktopLink(item, navLinkClassName)}
+                  </div>
+                ))}
 
               {/* The tools: on a phone and in the line layout they sit in the
                 row as before (`contents`); in the cell layout they share

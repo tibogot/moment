@@ -85,14 +85,18 @@ export const mainNav = [
   // The two menus open on hover and are links too (28 November 2026): a
   // click goes to the shop / the story, as one expects of the bar's words.
   { key: "shop", menu: "shop" as const, href: routes.shop },
+  { key: "events", href: routes.events },
+  { key: "coffee", href: routes.coffee },
   // In place of Menus since 27 November 2026: the owners dropped the catering
   // menus and asked for the venue partnerships here instead. The /menus pages
   // redirect to /events (next.config.ts); their code was removed on 29
-  // November 2026, the Studio data is kept.
+  // November 2026, the Studio data is kept. Last of the left since 2
+  // December 2026 (the designer): the three services stay together first.
   { key: "collaborations", href: routes.collaborations },
-  { key: "events", href: routes.events },
-  { key: "coffee", href: routes.coffee },
-  { key: "about", menu: "about" as const, href: routes.about },
+  // On the right since 2 December 2026 (the designer), beside "Où nous
+  // trouver": what Moment offers on the left, the house on the right, and
+  // the bar balanced round the logo.
+  { key: "about", menu: "about" as const, href: routes.about, side: "right" as const },
   // In place of Contact since 27 November 2026, as the owners asked: Contact
   // moved under About ("Nous contacter"), and the map of where to buy their
   // products takes its place here. On desktop it sits on the right, with the
