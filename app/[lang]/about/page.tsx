@@ -1,12 +1,14 @@
 import { AboutTeam } from "@/components/AboutTeam";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+// ColumnsCells (the values in columns) is off the page since 2 December
+// 2026 — see the accordion section below; import it again to bring it back.
 import {
-  ColumnsCells,
   CtaCells,
   FactsCells,
   ValuesCells,
 } from "@/components/v2/AboutCells";
+import { AccordionPhotoCells } from "@/components/v2/AccordionPhotoCells";
 import valuesImage from "@/public/images/oak-bond-coffee.jpg";
 import { IntroCells } from "@/components/v2/IntroCells";
 import { PhotoGridSection } from "@/components/v2/PhotoGridSection";
@@ -121,9 +123,20 @@ export default async function AboutPage({
           src={photo(photos.story, "/images/anita-austvika.jpg")}
         />
 
+        {/* The values as the designer's accordion section (2 December 2026,
+            from her Figma): a statement and a call, then a photo beside the
+            three values. The columns version is kept, commented out.
         <ColumnsCells
           label={about.principles.label}
           items={about.principles.items}
+        />
+        */}
+        <AccordionPhotoCells
+          headline={about.accordion.headline}
+          body={about.accordion.body}
+          cta={{ label: about.accordion.cta, href: routes.shop }}
+          items={about.principles.items}
+          image="/images/william-king.jpg"
         />
 
         {/* What Moment does, in the owners' own sentences: the sticky left
