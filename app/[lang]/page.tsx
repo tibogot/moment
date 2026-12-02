@@ -254,6 +254,9 @@ export default async function Home({
               <PhotoHero signature=… lead=… image=… tone=… frame="cream" /> */}
         <FlipHeroReveal
           once
+          // The photo drifts as the hero scrolls out (2 December 2026, the
+          // designer, after the trial on /v2/hero-flip).
+          parallax
           main={images.hero ? heroPhotoUrl(images.hero) : heroImage}
           mainBlur={images.hero?.lqip}
           photos={[

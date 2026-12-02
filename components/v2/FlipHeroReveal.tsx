@@ -41,7 +41,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /**
  * The parallax's travel, as a share of the hero's height: the photo moves
- * down this much while the hero scrolls out (a trial, 2 December 2026).
+ * down this much while the hero scrolls out (2 December 2026).
  */
 const PARALLAX = 0.15;
 
@@ -93,7 +93,7 @@ export function FlipHeroReveal({
   once?: boolean;
   /**
    * The photo drifts slower than the page as the hero scrolls out (2
-   * December 2026, a trial on /v2/hero-flip). The first try jumped: it
+   * December 2026: tried on /v2/hero-flip, then on the home). The first try jumped: it
    * moved the photo the reveal moves, and started after the reveal, on a
    * page sometimes already scrolled. Here it moves its own frame inside the
    * photo, and follows the scroll from the first frame — before, during and
