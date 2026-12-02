@@ -40,6 +40,12 @@ type Rect = { top: number; left: number; width: number; height: number };
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /**
+ * The parallax's travel, as a share of the hero's height: the photo moves
+ * down this much while the hero scrolls out (a trial, 2 December 2026).
+ */
+const PARALLAX = 0.15;
+
+/**
  * The home hero's reveal (1 December 2026, the designer's question: Flip for
  * something impressive). The brand's grid is a calendar; the story told in
  * three seconds:
@@ -70,6 +76,7 @@ export function FlipHeroReveal({
   signature,
   once = false,
   mainBlur,
+  parallax = false,
 }: {
   main: Photo;
   /** The Studio photo's blurred preview (lqip), shown at once. */
@@ -84,6 +91,15 @@ export function FlipHeroReveal({
    * `hero-played` on <html> before paint, globals.css).
    */
   once?: boolean;
+  /**
+   * The photo drifts slower than the page as the hero scrolls out (2
+   * December 2026, a trial on /v2/hero-flip). The first try jumped: it
+   * moved the photo the reveal moves, and started after the reveal, on a
+   * page sometimes already scrolled. Here it moves its own frame inside the
+   * photo, and follows the scroll from the first frame — before, during and
+   * after the reveal — so there is no hand-over, nothing to jump.
+   */
+  parallax?: boolean;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -152,16 +168,41 @@ export function FlipHeroReveal({
         });
       };
 
-      // No parallax (1 December 2026, the designer): started after the
-      // reveal, it jumped on a page already scrolled; the hero scrolls with
-      // the page.
+      // The parallax (see the prop): its own frame, tied to the scroll from
+      // the start. Off with reduced motion.
+      let drift: gsap.core.Tween | null = null;
+      const frame = q("[data-parallax]")[0] as HTMLElement | undefined;
+      if (parallax && frame && !reduce) {
+        drift = gsap.fromTo(
+          frame,
+          { yPercent: 0 },
+          {
+            // A share of the frame, which is (1 + PARALLAX) hero tall.
+            yPercent: (PARALLAX / (1 + PARALLAX)) * 100,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          },
+        );
+      }
+      const killDrift = () => {
+        drift?.scrollTrigger?.kill();
+        drift?.kill();
+      };
 
       if (played) {
         // Shown as it ends: the CSS has it from the first paint; this covers
         // a return to the home without a reload.
         document.documentElement.classList.add(PLAYED_CLASS);
         showEnd();
-        return () => observer.disconnect();
+        return () => {
+          killDrift();
+          observer.disconnect();
+        };
       }
       if (reduce) {
         showEnd();
@@ -280,6 +321,7 @@ export function FlipHeroReveal({
       });
 
       return () => {
+        killDrift();
         window.removeEventListener("scroll", hurry);
         tl.kill();
         observer.disconnect();
@@ -287,7 +329,7 @@ export function FlipHeroReveal({
           gsap.set(header, { clearProps: "opacity,visibility,transform" });
       };
     },
-    { scope: sectionRef, dependencies: [once] },
+    { scope: sectionRef, dependencies: [once, parallax] },
   );
 
   const cells: { c: number; r: number; className: string }[] = [];
@@ -383,8 +425,20 @@ export function FlipHeroReveal({
         className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
       >
         <div data-main-photo className="absolute inset-0 will-change-transform">
-          {/* Capped, cropped to the screen, first in line (HeroPhoto). */}
-          <HeroPhoto src={main} blurDataURL={mainBlur} />
+          {parallax ? (
+            // Taller than the hero by the travel, upwards: as it moves
+            // down, the photo still covers the top.
+            <div
+              data-parallax
+              className="absolute inset-x-0 bottom-0 will-change-transform"
+              style={{ height: `${(1 + PARALLAX) * 100}%` }}
+            >
+              <HeroPhoto src={main} blurDataURL={mainBlur} />
+            </div>
+          ) : (
+            // Capped, cropped to the screen, first in line (HeroPhoto).
+            <HeroPhoto src={main} blurDataURL={mainBlur} />
+          )}
         </div>
       </div>
 

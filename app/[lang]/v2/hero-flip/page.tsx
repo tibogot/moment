@@ -52,6 +52,8 @@ export default async function HeroFlipBench({
             .map((word) => word.trim())
             .filter(Boolean)}
           signature={images.heroHeadline?.trim() || home.heroPhoto.headline}
+          // The parallax trial (2 December 2026), before the home.
+          parallax
         />
       </div>
       <Footer />
