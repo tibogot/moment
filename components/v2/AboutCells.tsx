@@ -99,7 +99,8 @@ export function ColumnsCells({ label, lead, aside, items }: ColumnsCellsProps) {
 type ValuesCellsProps = {
   label: string;
   lead: string;
-  aside: string;
+  /** Beside the photo; none on À propos since 2 December 2026. */
+  aside?: string;
   items: { title: string; body: string }[];
   /** The photograph beside the second paragraph. */
   image: string | StaticImageData;
@@ -247,11 +248,13 @@ export function ValuesCells({
                   />
                 </div>
               </div>
-              <p
-                className={`col-span-4 min-w-0 px-(--v2-pad) pb-(--v2-pad) md:col-span-3 lg:col-span-4 ${BODY}`}
-              >
-                {aside}
-              </p>
+              {aside && (
+                <p
+                  className={`col-span-4 min-w-0 px-(--v2-pad) pb-(--v2-pad) md:col-span-3 lg:col-span-4 ${BODY}`}
+                >
+                  {aside}
+                </p>
+              )}
             </div>
           </div>
         </div>
