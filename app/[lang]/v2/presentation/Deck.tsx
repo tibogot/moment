@@ -31,7 +31,11 @@ const px = (n: number) => `calc(var(--px) * ${n})`;
 const py = (n: number) => `calc(var(--py) * ${n})`;
 const SKY = "#a7c5ee";
 const CREAM = "#f8f7f2";
-const LINE = `max(1px, var(--pt))`;
+/** One device pixel, every line alike (2 December 2026: at a scaled width
+    some read thicker than others, straddling two pixels). */
+const LINE = "1px";
+/** A line's position, snapped to whole pixels for the same reason. */
+const snap = (v: string) => `round(${v}, 1px)`;
 
 const NARROW = "var(--font-face-owners-narrow-bold), sans-serif";
 const MEDIUM = "var(--font-face-owners-medium), sans-serif";
@@ -55,10 +59,10 @@ function Line({
       aria-hidden
       style={{
         position: "absolute",
-        left: px(x),
-        top: py(y),
-        width: w === undefined ? LINE : px(w),
-        height: h === undefined ? LINE : py(h),
+        left: snap(px(x)),
+        top: snap(py(y)),
+        width: w === undefined ? LINE : snap(px(w)),
+        height: h === undefined ? LINE : snap(py(h)),
         background: color,
       }}
     />
@@ -541,8 +545,9 @@ export function Deck() {
 
   return (
     <div ref={ref} data-deck>
-      {/* Cover: sky, cream grid, the title, the logo. */}
-      <Page sky>
+      {/* Cover: sky, the frame only (2 December 2026, the designer: the
+          grid read busier than the cover before it). */}
+      <Page sky grid={false}>
         <Text c={0} r={0} cw={5} rh={2}>
           <h1
             style={{
@@ -577,7 +582,7 @@ export function Deck() {
       </Page>
 
       {/* 01 — the project: the brief beside a Moment photo. */}
-      <Page title="01. Le projet" n={2}>
+      <Page title="01. Le projet" n={2} grid={false}>
         <Text c={0} r={0} cw={3} rh={4}>
           <p style={LABEL}>Moment, traiteur à Bruxelles</p>
           <h3 style={{ ...HEADING, marginTop: pt(14) }}>
