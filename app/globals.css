@@ -857,6 +857,16 @@ html[data-palette="sky"] .bg-sky {
   background-color: var(--palette-line);
 }
 
+/* The cream button on a sky section (.cta-slide-sky) sets its colours
+   outright: swapped, the section turns cream and the button vanished into
+   it (2 December 2026, the footer's « S'inscrire »). It swaps with them. */
+html[data-palette="sky"] .cta-slide.cta-slide-sky,
+html[data-palette="sky"] .cta-on-sky .cta-slide {
+  --cta-fill: var(--palette-line);
+  border-color: var(--palette-page);
+  background-color: var(--palette-page);
+}
+
 html[data-palette="sky"] .bg-sky\/20 {
   background-color: color-mix(in srgb, var(--palette-line) 20%, transparent);
 }

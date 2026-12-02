@@ -70,8 +70,11 @@ const TONES: Record<
     muted: "text-black/60",
     lines: "bg-cream",
     button: "cta-slide cta-slide-sky text-black",
-    field: "border-cream bg-cream",
-    submit: "bg-black text-cream hover:opacity-80",
+    // The field outlined in cream, the button the footer's own (« Nous
+    // contacter »): cream, sliding (2 December 2026, the designer: the black
+    // button was the only black one on the site). The cream tone's mirror.
+    field: "border-cream bg-transparent",
+    submit: "cta-slide cta-slide-sky text-black",
   },
   cream: {
     root: "bg-cream text-black",
