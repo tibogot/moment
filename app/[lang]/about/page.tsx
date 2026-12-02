@@ -9,6 +9,7 @@ import {
   ValuesCells,
 } from "@/components/v2/AboutCells";
 import { AccordionPhotoCells } from "@/components/v2/AccordionPhotoCells";
+import { StatementCells } from "@/components/v2/StatementCells";
 // Moment's own photos everywhere (2 December 2026, the designer: no stock
 // photo left), to be reviewed one by one; a Studio photo replaces each.
 import valuesImage from "@/public/images/moment-salads-crate.jpg";
@@ -116,7 +117,10 @@ export default async function AboutPage({
           ]}
         />
 
-        <IntroCells copy={{ headline: about.statement.headline, body: [] }} />
+        {/* Moment's sentence on their parentheses, between parentheses (2
+            December 2026, the designer, from /v2/statement): set large on
+            its own it read as a slogan from nowhere. */}
+        <StatementCells text={about.statement.headline} variant="parens" />
 
         {/* The owners' order (27 November 2026): why Moment, the
             parentheses, "c'est de cette idée qu'est né ( moment )", then
