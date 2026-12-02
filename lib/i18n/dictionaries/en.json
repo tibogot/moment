@@ -319,7 +319,7 @@
     "items": [
       {
         "q": "Can I cancel my order?",
-        "a": "Yes. For orders placed on the website: more than 24 hours before delivery, the order is refunded in full; between 24 and 12 hours before, we refund 50% of the amount; less than 12 hours before, no refund is possible, as the products are fresh and prepared specifically for your order. If anything is wrong with the delivery or our products, call us straight away and we will find a solution."
+        "a": "Yes. For orders placed on the website: 48 hours or more before delivery or collection, the order is refunded in full; from 24 hours to less than 48 hours before, we refund 50% of the amount; less than 24 hours before, no refund is possible, as the products are fresh and prepared specifically for your order. If anything is wrong with the delivery or our products, call us straight away and we will find a solution."
       },
       {
         "q": "Can I change my order after placing it?",

@@ -16,7 +16,7 @@
  * company's names in Dutch. The KBO page does not print the court itself.
  */
 export const COMPANY_REGISTRY = {
-  fr: "RPM Bruxelles, division néerlandophone",
+  fr: "RPM Bruxelles, néerlandophone",
   nl: "RPR Brussel, Nederlandstalige afdeling",
   en: "RLE Brussels, Dutch-speaking division",
 } as const;
@@ -72,7 +72,7 @@ export const SHOPIFY_COOKIE_POLICY = "https://www.shopify.com/legal/cookies";
  * The date the legal pages were last rewritten. Shown at the foot of each so a
  * reader — or a court — can tell which version they agreed to.
  */
-export const LEGAL_LAST_UPDATED = "2026-11-05";
+export const LEGAL_LAST_UPDATED = "2026-12-02";
 
 /**
  * "Label : value" in French, "Label: value" in Dutch and English. French puts

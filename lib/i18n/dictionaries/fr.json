@@ -319,7 +319,7 @@
     "items": [
       {
         "q": "Puis-je annuler ma commande ?",
-        "a": "Oui. Pour les commandes passées sur le site : plus de 24 heures avant la livraison, la commande est intégralement remboursée ; entre 24 et 12 heures avant, nous remboursons 50 % du montant ; moins de 12 heures avant, aucun remboursement n'est possible, les produits étant frais et préparés spécialement pour votre commande. Si quelque chose ne va pas avec la livraison ou avec nos produits, appelez-nous immédiatement et nous trouverons une solution."
+        "a": "Oui. Pour les commandes passées sur le site : 48 heures ou plus avant la livraison ou le retrait, la commande est intégralement remboursée ; de 24 heures à moins de 48 heures avant, nous remboursons 50 % du montant ; moins de 24 heures avant, aucun remboursement n'est possible, les produits étant frais et préparés spécialement pour votre commande. Si quelque chose ne va pas avec la livraison ou avec nos produits, appelez-nous immédiatement et nous trouverons une solution."
       },
       {
         "q": "Puis-je modifier ma commande après l'avoir passée ?",
