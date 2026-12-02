@@ -316,13 +316,20 @@ export function ProductCarouselCells({
         {(canScrollPrev || canScrollNext) && (
           <>
             <div
-              className="col-[1] hidden items-center justify-center md:flex"
+              // Gone at the end it points to (2 December 2026, the
+              // designer, as the reviews): it was greyed out.
+              className={cn(
+                "col-[1] hidden items-center justify-center transition-opacity duration-300 md:flex",
+                !canScrollPrev && "pointer-events-none opacity-0",
+              )}
+              aria-hidden={!canScrollPrev || undefined}
               style={{ gridRow: stripRows }}
             >
               <button
                 type="button"
                 onClick={() => step(-1)}
                 disabled={!canScrollPrev}
+                tabIndex={canScrollPrev ? undefined : -1}
                 aria-label={prevLabel}
                 className={cn(BUTTON, "border border-sky bg-cream")}
               >
@@ -330,13 +337,20 @@ export function ProductCarouselCells({
               </button>
             </div>
             <div
-              className="col-[-2/-1] hidden items-center justify-center md:flex"
+              // Gone at the end it points to (2 December 2026, the
+              // designer, as the reviews): it was greyed out.
+              className={cn(
+                "col-[-2/-1] hidden items-center justify-center transition-opacity duration-300 md:flex",
+                !canScrollNext && "pointer-events-none opacity-0",
+              )}
+              aria-hidden={!canScrollNext || undefined}
               style={{ gridRow: stripRows }}
             >
               <button
                 type="button"
                 onClick={() => step(1)}
                 disabled={!canScrollNext}
+                tabIndex={canScrollNext ? undefined : -1}
                 aria-label={nextLabel}
                 className={cn(BUTTON, "border border-sky bg-cream")}
               >
