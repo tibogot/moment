@@ -20,9 +20,18 @@ type SignInPageProps = {
 };
 
 /**
- * The arrow on both CTAs. `<a>` rather than Link for the OAuth handoff: it
- * leaves the app for Shopify's hosted login, and a client navigation cannot.
+ * The cards (2 December 2026, the designer, from /v2/signin): two framed
+ * boxes on the grid, the same height; each whole card is the link, the
+ * button kept at its foot as the cue, the card filling sky on hover. `<a>`
+ * rather than Link for the OAuth handoff: it leaves the app for Shopify's
+ * hosted login, and a client navigation cannot.
  */
+const CARD =
+  "group relative flex h-full flex-col border border-sky p-(--v2-pad) transition-colors duration-500 hover:bg-sky md:min-h-[calc(var(--s-cell-h)*3)]";
+/** The cue at the card's foot: the button's look, not a second link. */
+const CUE =
+  "text-button inline-flex items-center gap-2 border border-sky bg-sky px-3 py-2.5 transition-colors duration-500 group-hover:bg-cream";
+
 function Arrow() {
   return (
     <span
@@ -72,48 +81,54 @@ export default async function SignInPage({
           )}
 
           {configured ? (
-            <div className="grid border-t border-sky md:grid-cols-2">
-              <section className="border-b border-sky py-[5svh] md:border-b-0 md:border-r md:pr-(--v2-pad)">
-                <h2 className="text-label">{t.personalTitle}</h2>
-                <p className="text-body mt-3 max-w-[38ch]">{t.personalBody}</p>
-
-                <a
-                  href={signInHref(locale)}
-                  className="group mt-6 inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
-                >
-                  <span className="text-button inline-flex items-center gap-2">
-                    {t.personalCta}
-                    <Arrow />
-                  </span>
+            <div className="-mx-(--v2-pad) grid pb-[10svh] md:grid-cols-2">
+              <div className="p-(--v2-pad)">
+                <a href={signInHref(locale)} className={CARD}>
+                  <h2 className="text-heading">{t.personalTitle}</h2>
+                  <p className="text-body mt-4 max-w-[38ch]">
+                    {t.personalBody}
+                  </p>
+                  <div className="mt-auto pt-[5svh]">
+                    <span className={CUE}>
+                      {t.personalCta}
+                      <Arrow />
+                    </span>
+                  </div>
                 </a>
-              </section>
-
-              <section className="py-[5svh] md:pl-(--v2-pad)">
-                <h2 className="text-label">{t.proTitle}</h2>
-                <p className="text-body mt-3 max-w-[38ch]">{t.proBody}</p>
-
-                {/* The same OAuth. An approved company is a Shopify customer
-                    like any other; the tag is what changes their account. */}
-                <a
-                  href={signInHref(locale)}
-                  className="group mt-6 inline-block border border-sky bg-sky px-3 py-2.5 cta-slide"
-                >
-                  <span className="text-button inline-flex items-center gap-2">
-                    {t.proCta}
-                    <Arrow />
-                  </span>
-                </a>
-
-                <p className="text-body-small mt-5">
-                  {t.proNew}{" "}
-                  <Link
-                    href={routes.proAccount}
-                    className="underline underline-offset-4 transition-opacity hover:opacity-60"
-                  >
-                    {t.proNewCta}
-                  </Link>
-                </p>
-              </section>
+              </div>
+              <div className="p-(--v2-pad)">
+                {/* The same OAuth: an approved company is a Shopify customer
+                    like any other; the tag is what changes their account.
+                    This card holds a second link (open a pro account), and
+                    a link cannot sit inside another: the card's link is
+                    stretched over it (::after), the second raised above. */}
+                <section className={CARD}>
+                  <h2 className="text-heading">
+                    <a
+                      href={signInHref(locale)}
+                      className="after:absolute after:inset-0 after:content-['']"
+                    >
+                      {t.proTitle}
+                    </a>
+                  </h2>
+                  <p className="text-body mt-4 max-w-[38ch]">{t.proBody}</p>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-4 pt-[5svh]">
+                    <span aria-hidden className={CUE}>
+                      {t.proCta}
+                      <Arrow />
+                    </span>
+                    <p className="text-body-small relative z-1">
+                      {t.proNew}{" "}
+                      <Link
+                        href={routes.proAccount}
+                        className="underline underline-offset-4 transition-opacity hover:opacity-60"
+                      >
+                        {t.proNewCta}
+                      </Link>
+                    </p>
+                  </div>
+                </section>
+              </div>
             </div>
           ) : (
             <p className="text-body-small">{t.notConfigured}</p>
