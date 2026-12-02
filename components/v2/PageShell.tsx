@@ -7,6 +7,8 @@ type PageShellProps = {
   lead?: string;
   size?: "default" | "intro";
   leadSide?: "right" | "left";
+  /** The lead's block reveal (PageIntroContent); off on the legal pages. */
+  leadReveal?: boolean;
   eyebrow?: string;
   /**
    * The page's content, placed on the 16 / 12 / 4 columns
@@ -37,6 +39,7 @@ export function PageShell({
   size,
   leadSide,
   eyebrow,
+  leadReveal,
   children,
 }: PageShellProps) {
   return (
@@ -58,6 +61,7 @@ export function PageShell({
           size={size}
           leadSide={leadSide}
           eyebrow={eyebrow}
+          leadReveal={leadReveal}
         />
         {children && (
           <div

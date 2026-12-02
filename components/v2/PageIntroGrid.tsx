@@ -21,6 +21,11 @@ type PageIntroGridProps = {
   leadSide?: "right" | "left";
   /** A button under the lead (Collaborations: "Devenir partenaire"). */
   action?: { href: string; label: string };
+  /**
+   * The lead's block reveal; off on the legal pages (2 December 2026, the
+   * designer: on their short line it read as a glitch). The title keeps it.
+   */
+  leadReveal?: boolean;
   /** A small line above the title (an article's category · date · author). */
   eyebrow?: string;
   /**
@@ -74,6 +79,7 @@ export function PageIntroContent({
   size = "intro",
   leadSide = "left",
   action,
+  leadReveal = true,
   eyebrow,
   top = "tight",
   compact = false,
@@ -118,12 +124,16 @@ export function PageIntroContent({
             {/* In CSS too, a beat after the title, so the two play as one
                 sequence from the first paint. */}
             <p className="text-body max-w-full wrap-break-word text-black">
-              <span
-                className="css-reveal"
-                style={{ "--css-reveal-delay": "0.35s" } as CSSProperties}
-              >
-                {lead}
-              </span>
+              {leadReveal ? (
+                <span
+                  className="css-reveal"
+                  style={{ "--css-reveal-delay": "0.35s" } as CSSProperties}
+                >
+                  {lead}
+                </span>
+              ) : (
+                lead
+              )}
             </p>
             {action && (
               <a

@@ -24,7 +24,8 @@ const LAST_UPDATED_LABEL: Record<Locale, string> = {
 export function LegalDoc({ locale, title, lead, children }: LegalDocProps) {
   return (
     <>
-      <PageShell title={title} lead={lead}>
+      {/* The title reveals as everywhere; the lead does not. */}
+      <PageShell title={title} lead={lead} leadReveal={false}>
         <div
           className={`${READING} space-y-8 border-t border-sky px-(--v2-pad) pt-[6svh]`}
         >
