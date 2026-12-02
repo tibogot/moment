@@ -4,8 +4,11 @@ import Image, { type StaticImageData } from "next/image";
 import { useState } from "react";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { CellGrid } from "@/components/v2/CellGrid";
+import { LabelMark } from "@/components/v2/LabelMark";
 
 type AccordionPhotoCellsProps = {
+  /** The section's small label above the headline: « Nos valeurs ». */
+  label?: string;
   headline: string;
   body: string;
   cta: { label: string; href: string };
@@ -27,6 +30,7 @@ type AccordionPhotoCellsProps = {
  * The first item opens on arrival; opening one closes the other.
  */
 export function AccordionPhotoCells({
+  label,
   headline,
   body,
   cta,
@@ -49,6 +53,12 @@ export function AccordionPhotoCells({
         style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
       >
         <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_8] lg:col-[2/span_8]">
+          {label && (
+            <p className="text-label mb-6 flex items-baseline gap-2">
+              <LabelMark />
+              {label}
+            </p>
+          )}
           <h2 className="text-title max-w-[22ch]">{headline}</h2>
           <p className="text-body mt-6 max-w-[42ch] text-pretty">{body}</p>
           <Link

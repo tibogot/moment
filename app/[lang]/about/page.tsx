@@ -1,8 +1,9 @@
 import { AboutTeam } from "@/components/AboutTeam";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+// ColumnsCells — « Nos valeurs » in columns, off the page since 2 December
+// 2026; the accordion section is the values now.
 import {
-  ColumnsCells,
   CtaCells,
   // FactsCells — « En bref », off the page since 2 December 2026.
   ValuesCells,
@@ -127,15 +128,16 @@ export default async function AboutPage({
           src={photo(photos.story, "/images/moment-delivery-boxes.jpg")}
         />
 
+        {/* « Nos valeurs » in columns, commented out on 2 December 2026
+            (the designer): the accordion under it says the same values, in
+            the owners' own words, and is now the values section.
         <ColumnsCells
           label={about.principles.label}
           items={about.principles.items}
         />
-
-        {/* The values again, as the designer's accordion section (2 December
-            2026, from the designer's Figma), under the columns version for
-            now: the designer keeps one of the two. */}
+        */}
         <AccordionPhotoCells
+          label={about.principles.label}
           headline={about.accordion.headline}
           body={about.accordion.body}
           cta={{ label: about.accordion.cta, href: routes.shop }}
