@@ -138,8 +138,10 @@ export default async function AboutPage({
         */}
         <AccordionPhotoCells
           label={about.principles.label}
-          headline={about.accordion.headline}
-          body={about.accordion.body}
+          // Moment's own words (2 December 2026, the designer): the old
+          // section's headline and sentence were placeholders. The same
+          // headline as the home's « Pourquoi nous »; no sentence.
+          headline={dict.home.whyMoment.headline}
           cta={{ label: about.accordion.cta, href: routes.shop }}
           items={about.principles.items}
           image="/images/moment-sandwiches.jpg"

@@ -10,7 +10,8 @@ type AccordionPhotoCellsProps = {
   /** The section's small label above the headline: « Nos valeurs ». */
   label?: string;
   headline: string;
-  body: string;
+  /** A sentence under the headline; none on À propos (2 December 2026). */
+  body?: string;
   cta: { label: string; href: string };
   items: { title: string; body: string }[];
   image: StaticImageData | string;
@@ -60,7 +61,9 @@ export function AccordionPhotoCells({
             </p>
           )}
           <h2 className="text-title max-w-[22ch]">{headline}</h2>
-          <p className="text-body mt-6 max-w-[42ch] text-pretty">{body}</p>
+          {body && (
+            <p className="text-body mt-6 max-w-[42ch] text-pretty">{body}</p>
+          )}
           <Link
             href={cta.href}
             className="group mt-8 inline-block border border-sky px-3 py-2.5 cta-slide"
