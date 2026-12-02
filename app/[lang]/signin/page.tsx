@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { LocaleLink as Link } from "@/components/LocaleLink";
 import { Footer } from "@/components/Footer";
-import { MonogramPatternSection } from "@/components/v2/MonogramPatternSection";
 import { PageShell } from "@/components/v2/PageShell";
 import { toLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -136,12 +135,6 @@ export default async function SignInPage({
           )}
         </div>
       </PageShell>
-
-      {/* Rond Carré's tissue paper before the footer (2 December 2026, the
-          designer), as the band on the home. */}
-      <div className="v2">
-        <MonogramPatternSection grid="site" rows={12} bands={false} boxed />
-      </div>
 
       <Footer />
     </>
