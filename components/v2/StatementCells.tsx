@@ -12,7 +12,7 @@ function Paren({ side }: { side: "open" | "close" }) {
       aria-hidden
       viewBox="0 0 40 200"
       preserveAspectRatio="none"
-      className="h-full w-[clamp(1.25rem,3.5vw,3.5rem)] shrink-0"
+      className="h-auto w-[clamp(0.75rem,2vw,2rem)] shrink-0 self-stretch"
     >
       <path
         d={side === "open" ? "M32 4 Q 4 100 32 196" : "M8 4 Q 36 100 8 196"}
@@ -78,12 +78,15 @@ export function StatementCells({
         className="relative grid py-[12svh]"
         style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
       >
-        <div className="col-[2/span_4] flex min-w-0 items-stretch gap-[clamp(0.5rem,2vw,2.5rem)] px-(--v2-pad) md:col-[3/span_10] lg:col-[4/span_12]">
-          <Paren side="open" />
-          <p className="text-heading flex-1 self-center py-[4svh] text-center text-balance">
-            {text}
-          </p>
-          <Paren side="close" />
+        <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[3/span_10] lg:col-[5/span_10]">
+          {/* As wide as the sentence, so the parentheses hug it. */}
+          <div className="mx-auto flex w-fit max-w-full items-stretch gap-[clamp(0.5rem,1.5vw,1.5rem)]">
+            <Paren side="open" />
+            <p className="text-heading max-w-[32ch] self-center py-[1svh] text-center text-balance">
+              {text}
+            </p>
+            <Paren side="close" />
+          </div>
         </div>
       </div>
     </section>
