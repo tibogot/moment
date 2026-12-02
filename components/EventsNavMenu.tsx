@@ -33,7 +33,7 @@ export function EventsNavMenu({
         label: dict.eventsNav[key],
       }))}
       photos={[
-        photos.events ?? "/images/anita-austvika.jpg",
+        photos.events ?? "/images/moment-table.jpg",
         photos.coffee ?? "/images/moment-coffee-counter.jpg",
       ]}
     />

@@ -49,7 +49,9 @@ const CHILD = "text-caption transition-opacity hover:opacity-60";
  *                were what made the first grid menu read as empty
  *   cells 9–10   left empty (1 December 2026: the drawn cells there read
  *                as empty boxes; only the frame's lines now)
- *   cells 13–16  the photograph, 4 cells by 3 rows, inset by the cell
+ *   cells 14–16  the photograph, 3 cells by 3 rows — a 3:4 upright
+ *                rectangle, the cells being 3:4 (2 December 2026, the
+ *                designer: 4 by 3 made a square) — inset by the cell
  *                padding, framed by the grid's lines
  *
  * Three rows tall, then an empty band the bar's height with its rule (2
@@ -130,12 +132,12 @@ function NavSimpleMenu({
             </ul>
           </nav>
 
-          {/* The photograph, 4 cells by 3 rows. Decorative: the links carry
-              the meaning. */}
+          {/* The photograph, 3 cells by 3 rows: upright. Decorative: the
+              links carry the meaning. */}
           <div
             aria-hidden
             data-grid-hole
-            className="col-[14/span_4] row-[1/span_3] min-w-0 p-(--v2-pad)"
+            className="col-[15/span_3] row-[1/span_3] min-w-0 p-(--v2-pad)"
           >
             <div className="relative h-full overflow-hidden">
               <Image
@@ -143,7 +145,7 @@ function NavSimpleMenu({
                 src={photo}
                 alt=""
                 fill
-                sizes="25vw"
+                sizes="19vw"
                 className="nav-photo-in object-cover"
               />
             </div>

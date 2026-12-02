@@ -42,12 +42,12 @@ import { getCollectionByHandle } from "@/lib/shopify/collections";
 import { getDeliveryAvailability } from "@/lib/shopify/delivery";
 // Built-in photographs: each one shows until the owners upload theirs in the
 // Studio (Page d'accueil).
-import companiesImage from "@/public/images/anita-austvika.jpg";
+import companiesImage from "@/public/images/moment-sandwiches.jpg";
 // The owners' own table photo from their text document (27 November 2026),
 // upscaled until they send the original; a Studio upload replaces it.
 import heroImage from "@/public/images/moment-table.jpg";
 import coffeeImage from "@/public/images/moment-coffee-counter.jpg";
-import eventsImage from "@/public/images/onur-kaya.jpg";
+import eventsImage from "@/public/images/moment-salads-crate.jpg";
 // The owners' own photos from their text document (27 November 2026),
 // enlarged until they send the originals; Studio uploads replace them.
 import kitchenImage from "@/public/images/moment-salads-crate.jpg";

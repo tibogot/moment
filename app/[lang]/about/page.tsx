@@ -8,7 +8,9 @@ import {
   ValuesCells,
 } from "@/components/v2/AboutCells";
 import { AccordionPhotoCells } from "@/components/v2/AccordionPhotoCells";
-import valuesImage from "@/public/images/oak-bond-coffee.jpg";
+// Moment's own photos everywhere (2 December 2026, the designer: no stock
+// photo left), to be reviewed one by one; a Studio photo replaces each.
+import valuesImage from "@/public/images/moment-salads-crate.jpg";
 import { IntroCells } from "@/components/v2/IntroCells";
 import { PhotoGridSection } from "@/components/v2/PhotoGridSection";
 import { StoryCells } from "@/components/v2/StoryCells";
@@ -102,7 +104,7 @@ export default async function AboutPage({
           bottomBand={false}
           photos={[
             {
-              src: photo(photos.wide, "/images/onur-kaya.jpg", 2400),
+              src: photo(photos.wide, "/images/moment-table.jpg", 2400),
               alt: "",
               // Full width, and on screen as the page opens.
               sizes: "100vw",
@@ -122,7 +124,7 @@ export default async function AboutPage({
           label={about.story.label}
           title={about.story.title}
           body={about.story.body}
-          src={photo(photos.story, "/images/anita-austvika.jpg")}
+          src={photo(photos.story, "/images/moment-delivery-boxes.jpg")}
         />
 
         <ColumnsCells
@@ -138,7 +140,7 @@ export default async function AboutPage({
           body={about.accordion.body}
           cta={{ label: about.accordion.cta, href: routes.shop }}
           items={about.principles.items}
-          image="/images/william-king.jpg"
+          image="/images/moment-sandwiches.jpg"
         />
 
         {/* What Moment does, in the owners' own sentences: the sticky left
@@ -161,13 +163,13 @@ export default async function AboutPage({
           rowsClassName="[--rows:7] md:[--rows:9] lg:[--rows:10]"
           photos={[
             {
-              src: photo(photos.pairFirst, "/images/nicole-herrero.jpg"),
+              src: photo(photos.pairFirst, "/images/moment-sweet-pots.jpg"),
               alt: "",
               className:
                 "col-[2/span_4] row-[1/span_4] md:col-[2/span_6] md:row-[1/span_6] lg:col-[2/span_6] lg:row-[1/span_6]",
             },
             {
-              src: photo(photos.pairSecond, "/images/dan-smedley.jpg"),
+              src: photo(photos.pairSecond, "/images/moment-coffee-counter.jpg"),
               alt: "",
               className:
                 "col-[3/span_3] row-[5/span_3] md:col-[9/span_4] md:row-[5/span_4] lg:col-[12/span_4] lg:row-[6/span_4]",
@@ -180,7 +182,7 @@ export default async function AboutPage({
           rowsClassName="[--rows:4] md:[--rows:6] lg:[--rows:7]"
           photos={[
             {
-              src: photo(photos.closing, "/images/svitlana.jpg", 2400),
+              src: photo(photos.closing, "/images/moment-table.jpg", 2400),
               alt: "",
               sizes: "100vw",
               className:

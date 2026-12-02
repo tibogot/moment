@@ -65,7 +65,7 @@ const SAMPLES: Sample[] = [
   {
     id: "brunch",
     date: "2026-11-20T09:00:00Z",
-    image: "/images/anita-austvika.jpg",
+    image: "/images/moment-salads-crate.jpg",
     copy: {
       fr: {
         slug: "un-brunch-pour-120-invites",

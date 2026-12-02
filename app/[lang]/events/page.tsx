@@ -92,7 +92,7 @@ export default async function EventsPage({
           image={
             images.first
               ? heroPhotoUrl(images.first)
-              : "/images/anita-austvika.jpg"
+              : "/images/moment-table.jpg"
           }
           blurDataURL={images.first?.lqip}
           tone="dark"

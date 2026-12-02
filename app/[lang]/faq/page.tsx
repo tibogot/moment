@@ -26,7 +26,7 @@ import { urlFor } from "@/lib/sanity/image";
 import { getDeliveryRules } from "@/lib/shopify/zones";
 import { formatAddressLine, SITE_DETAILS } from "@/lib/site";
 // The built-in photo, until the Studio's "Comment ça marche & FAQ" has one.
-import orderingImage from "@/public/images/onur-kaya.jpg";
+import orderingImage from "@/public/images/moment-delivery-boxes.jpg";
 
 /**
  * "Comment ça marche & FAQ", on the v2 grid since 24 November 2026 — the 16 /
