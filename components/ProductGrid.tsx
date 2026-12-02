@@ -468,7 +468,7 @@ export function ProductGrid({
               // gaps between them are their padding, no grid gap needed.
               className={cn("product-list grid", GRID_COLUMNS)}
             >
-              {visibleProducts.map((product) => (
+              {visibleProducts.map((product, index) => (
                 <li key={product.id} className="group relative">
                   <ProductCell
                     product={product}
@@ -477,6 +477,8 @@ export function ProductGrid({
                     dietLabels={dict.shop.filters.tags}
                     juiceLabel={dict.product.juiceLabel}
                     sizes="(max-width: 768px) 100vw, 25vw"
+                    // The first row is on screen as the page opens.
+                    eager={index < 4}
                   />
                 </li>
               ))}

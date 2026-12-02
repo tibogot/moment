@@ -16,6 +16,11 @@ type ProductCellProps = {
   juiceLabel: string;
   /** The `sizes` hint for the photo, from the card's width in its grid. */
   sizes: string;
+  /**
+   * The first row of a grid, on screen as the page opens: the photo loads
+   * at once instead of lazily (2 December 2026, the speed pass).
+   */
+  eager?: boolean;
   /** Receives the click first — the carousel cancels it after a drag. */
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
@@ -42,6 +47,7 @@ export function ProductCell({
   dietLabels,
   juiceLabel,
   sizes,
+  eager = false,
   onClick,
 }: ProductCellProps) {
   /*
@@ -125,6 +131,7 @@ export function ProductCell({
                 alt={product.imageAlt}
                 fill
                 sizes={sizes}
+                loading={eager ? "eager" : undefined}
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
             )}

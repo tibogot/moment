@@ -135,7 +135,8 @@ export default async function NewsArticlePage({
                   alt=""
                   fill
                   sizes="100vw"
-                  priority
+                  loading="eager"
+                  fetchPriority="high"
                   className="object-cover"
                 />
               ) : (

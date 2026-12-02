@@ -13,6 +13,14 @@ export type GridPhoto = {
    * shape.
    */
   className: string;
+  /**
+   * The `sizes` hint, from the photo's width on the page. The default suits
+   * a half-width photo; a full-width one says "100vw", or it is fetched at
+   * half the screen and blurs on a large one.
+   */
+  sizes?: string;
+  /** The page's first image, on screen as it opens: fetched first. */
+  priority?: boolean;
 };
 
 type PhotoGridSectionProps = {
@@ -73,7 +81,9 @@ export function PhotoGridSection({
             src={photo.src}
             alt={photo.alt}
             fill
-            sizes="(max-width: 48rem) 100vw, 50vw"
+            sizes={photo.sizes ?? "(max-width: 48rem) 100vw, 50vw"}
+            loading={photo.priority ? "eager" : undefined}
+            fetchPriority={photo.priority ? "high" : undefined}
             className="object-cover"
           />
         </div>

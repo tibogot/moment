@@ -359,6 +359,10 @@ export function FlipHeroReveal({
                 alt=""
                 fill
                 sizes="20vw"
+                // On screen from the first frame of the reveal: loaded at
+                // once, not lazily (the hero photo still goes first, with
+                // its high priority).
+                loading="eager"
                 className="object-cover"
               />
             </div>

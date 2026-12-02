@@ -29,7 +29,10 @@ export function SanityImage({
       fill
       className={className}
       sizes={sizes}
-      preload={priority}
+      // Next 16 docs: for the image a page opens on, fetchPriority rather
+      // than preload.
+      loading={priority ? "eager" : undefined}
+      fetchPriority={priority ? "high" : undefined}
     />
   );
 }

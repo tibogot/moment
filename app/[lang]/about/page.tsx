@@ -104,6 +104,9 @@ export default async function AboutPage({
             {
               src: photo(photos.wide, "/images/onur-kaya.jpg", 2400),
               alt: "",
+              // Full width, and on screen as the page opens.
+              sizes: "100vw",
+              priority: true,
               className:
                 "col-[2/span_4] row-[1/span_4] md:col-[2/span_12] md:row-[1/span_6] lg:col-[2/span_16] lg:row-[1/span_7]",
             },
@@ -179,6 +182,7 @@ export default async function AboutPage({
             {
               src: photo(photos.closing, "/images/svitlana.jpg", 2400),
               alt: "",
+              sizes: "100vw",
               className:
                 "col-[2/span_4] row-[1/span_4] md:col-[2/span_12] md:row-[1/span_6] lg:col-[2/span_16] lg:row-[1/span_7]",
             },
