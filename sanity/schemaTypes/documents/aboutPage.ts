@@ -9,8 +9,8 @@ import { photoRules } from "../objects/photoRules";
  *
  * One slot per place the page shows a photo today. Same rules as the other
  * pages' photographs: no alt text (decorative in the layout), and an empty
- * slot keeps the built-in one. How many photos the page keeps is still open
- * (Thibault, 29 November): when the design settles, the slots follow.
+ * slot keeps the built-in one — one of Moment's own photos since 2 December
+ * 2026, no stock photo left.
  */
 const slot = (name: string, title: string, description: string) =>
   defineField({
@@ -31,62 +31,70 @@ export const aboutPage = defineType({
     { name: "page", title: "Page À propos", default: true },
     { name: "menu", title: "Menu « À propos »" },
   ],
+  // In the page's order (2 December 2026): the photos the page shows
+  // today, then the menu's. The slots of sections since taken off the page
+  // (the two staggered photos, the closing one) and the menu's old second
+  // photo are hidden, not deleted: a photo already chosen stays stored.
   fields: [
     {
       ...slot(
         "wideImage",
         "Grande photo, en haut",
-        "Toute la largeur, après l'introduction. Une photo en largeur (paysage) : l'atelier, l'équipe au travail. Case vide : une photo d'illustration.",
+        "Toute la largeur, juste après « Pourquoi ( moment ) ? ». Une photo en largeur (paysage) : l'atelier, l'équipe au travail.",
       ),
       group: "page",
     },
     {
       ...slot(
         "storyImage",
-        "Photo de l'histoire",
-        "À côté de « Notre histoire ». En hauteur (portrait). Case vide : une photo d'illustration.",
+        "Photo de « Notre histoire »",
+        "À côté du texte « Notre histoire ». En hauteur (portrait).",
       ),
       group: "page",
     },
     {
       ...slot(
-        "pairFirstImage",
-        "Duo de photos : la grande",
-        "La plus grande des deux photos décalées, à gauche. En hauteur (portrait). Case vide : une photo d'illustration.",
+        "principlesImage",
+        "Photo de « Nos valeurs »",
+        "À côté des quatre valeurs (la liste qui s'ouvre). En hauteur (portrait).",
       ),
       group: "page",
     },
     {
       ...slot(
-        "pairSecondImage",
-        "Duo de photos : la petite",
-        "La plus petite, à droite et plus bas. Un détail répond bien à la grande. En hauteur (portrait). Case vide : une photo d'illustration.",
-      ),
-      group: "page",
-    },
-    {
-      ...slot(
-        "closingImage",
-        "Grande photo, en bas",
-        "Toute la largeur, plus bas sur la page, avant les informations pratiques. En largeur (paysage). Case vide : une photo d'illustration.",
+        "valuesImage",
+        "Photo de « Ce que nous faisons »",
+        "Sous le premier paragraphe de « Ce que nous faisons », à côté du second. En hauteur (portrait).",
       ),
       group: "page",
     },
     {
       ...slot(
         "menuFirstImage",
-        "Menu : première photo",
-        "Le menu qui s'ouvre au survol de « À propos » dans la barre du haut, à gauche des deux photos. En hauteur (portrait). Case vide : une photo d'illustration.",
+        "Photo du menu « À propos »",
+        "La photo du menu qui s'ouvre au survol de « À propos » dans la barre du haut, à droite. En hauteur (portrait).",
       ),
       group: "menu",
     },
     {
-      ...slot(
-        "menuSecondImage",
-        "Menu : deuxième photo",
-        "Le même menu, la photo de droite. En hauteur (portrait). Case vide : une photo d'illustration.",
-      ),
+      ...slot("pairFirstImage", "Duo de photos : la grande", ""),
+      group: "page",
+      hidden: true,
+    },
+    {
+      ...slot("pairSecondImage", "Duo de photos : la petite", ""),
+      group: "page",
+      hidden: true,
+    },
+    {
+      ...slot("closingImage", "Grande photo, en bas", ""),
+      group: "page",
+      hidden: true,
+    },
+    {
+      ...slot("menuSecondImage", "Menu : deuxième photo", ""),
       group: "menu",
+      hidden: true,
     },
   ],
   preview: {

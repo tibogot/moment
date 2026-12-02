@@ -38,7 +38,7 @@ export function ShopifyPane() {
       </p>
       <p style={{ margin: "0 0 1.25rem", opacity: 0.75 }}>
         Ce Studio sert aux photos, au bandeau, aux infos pratiques, à la FAQ,
-        aux avis, aux actualités et aux partenaires.
+        aux avis, aux réalisations, aux actualités et aux partenaires.
       </p>
       <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
         {LINKS.map((link) => (

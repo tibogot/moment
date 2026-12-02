@@ -55,8 +55,8 @@ const GROUPS: Group[] = [
             <strong>photo</strong>.
           </>,
           <>
-            <strong>Type de produit</strong> : la sous-catégorie de votre menu
-            « Nos produits », écrite exactement comme sur le site — Cold Pressed
+            <strong>Type de produit</strong> : la sous-catégorie de votre menu «
+            Nos produits », écrite exactement comme sur le site — Cold Pressed
             Juice, Other Drinks, Sweet Pots, Salads, Dips, Bagels &amp;
             Sandwiches, Toasts, Desserts &amp; Sweets, Healthy Snacks ou Grocery
             &amp; Pantry. C&apos;est lui qui range le produit dans vos six
@@ -68,9 +68,8 @@ const GROUPS: Group[] = [
             <code>brunch</code>, <code>lunch</code>, <code>pause</code> : ils
             remplissent les onglets « Pour chaque moment » de l&apos;accueil),
             les régimes (<code>vegan</code>, <code>vegetarien</code>,{" "}
-            <code>sans-gluten</code>
-            ) et <code>retrait-veille</code> si le produit peut être retiré le
-            lendemain.
+            <code>sans-gluten</code>) et <code>retrait-veille</code> si le
+            produit peut être retiré le lendemain.
           </>,
           <>
             En bas de la fiche, <strong>Métachamps</strong> : ingrédients,
@@ -90,12 +89,11 @@ const GROUPS: Group[] = [
           <>
             Le plus simple : ouvrez le brouillon{" "}
             <strong>« MODÈLE – ne pas publier »</strong>, faites{" "}
-            <strong>Plus d&apos;actions → Dupliquer</strong>, puis remplacez
-            ses textes (ne publiez jamais le modèle lui-même). Le produit
-            apparaît sur le site en une minute environ. La TVA à 6 %
-            s&apos;applique toute seule : rien à faire. Pas encore prêt ?
-            Laissez-le en <strong>Brouillon</strong> : il reste invisible pour
-            les clients.
+            <strong>Plus d&apos;actions → Dupliquer</strong>, puis remplacez ses
+            textes (ne publiez jamais le modèle lui-même). Le produit apparaît
+            sur le site en une minute environ. La TVA à 6 % s&apos;applique
+            toute seule : rien à faire. Pas encore prêt ? Laissez-le en{" "}
+            <strong>Brouillon</strong> : il reste invisible pour les clients.
           </>
         ),
         links: [
@@ -455,11 +453,31 @@ const GROUPS: Group[] = [
         ],
         tip: (
           <>
-            Ils défilent sur la page d&apos;accueil, sous « Ils nous font
-            confiance » (le champ « Ordre d&apos;affichage » choisit
-            l&apos;ordre) ; la section reste masquée tant qu&apos;il n&apos;y en
-            a aucun. Uniquement de vrais avis : un avis inventé est interdit, et
-            se repère.
+            Ils défilent sur la page d&apos;accueil, dans « Avis clients » (le
+            champ « Ordre d&apos;affichage » choisit l&apos;ordre) ; la section
+            reste masquée tant qu&apos;il n&apos;y en a aucun. Uniquement de
+            vrais avis : un avis inventé est interdit, et se repère.
+          </>
+        ),
+      },
+      {
+        title: "Ajouter une réalisation (un événement servi)",
+        when: "Après chaque événement : c'est ce que la page Événements montre.",
+        steps: [
+          <>
+            Menu de gauche → <strong>Réalisations</strong> → le crayon.
+          </>,
+          <>
+            Un <strong>titre</strong> (« Lancement de la collection
+            d&apos;Archipel »), la <strong>date</strong>, la{" "}
+            <strong>commune</strong>, une <strong>photo</strong>, et si vous
+            voulez une phrase de description. <strong>Publier</strong>.
+          </>,
+        ],
+        tip: (
+          <>
+            La page Événements montre les 4 plus récentes. Vos propres photos
+            uniquement, et ne citez un client qu&apos;avec son accord.
           </>
         ),
       },
@@ -546,24 +564,18 @@ const GROUPS: Group[] = [
             qui reste visible sur téléphone. <strong>Publier</strong>.
           </>,
           <>
-            Sous la photo d&apos;ouverture, réglez{" "}
-            <strong>« La photo d&apos;ouverture est… »</strong> : sombre (texte
-            et menu en blanc, le réglage habituel) ou claire (texte et menu en
-            noir). Avec « Sombre », gardez{" "}
-            <strong>« Assombrir légèrement la photo »</strong> coché : un voile
-            discret qui rend le texte et le menu lisibles partout.
-          </>,
-          <>
-            <strong>Signature</strong> : votre phrase, affichée en petit entre
-            parenthèses au centre de la photo (« Life is moments »). Laissez la
-            case vide pour garder celle d&apos;aujourd&apos;hui.
+            <strong>Grands mots de l&apos;ouverture</strong> : les mots au
+            centre de la photo, séparés par « · » (« Brunch · Lunch · Catering ·
+            Coffee cart »). <strong>Signature</strong> : la phrase en petit
+            entre parenthèses dessous (« Life is moments »). Laissez une case
+            vide pour garder le texte d&apos;aujourd&apos;hui.
           </>,
         ],
         tip: (
           <>
-            Après avoir changé la photo d&apos;ouverture, ouvrez le site sur
-            ordinateur et sur téléphone : la signature et le menu doivent bien
-            se lire. Sinon, changez le réglage clair / sombre.
+            Le texte de l&apos;ouverture est toujours blanc, sur un voile léger
+            : choisissez une photo pas trop claire au centre, et vérifiez sur
+            ordinateur et sur téléphone que les mots se lisent bien.
           </>
         ),
       },
@@ -575,9 +587,9 @@ const GROUPS: Group[] = [
             <strong>Page Comptoir café</strong>.
           </>,
           <>
-            Deux photos par page : la <strong>grande</strong>, à gauche sous le
-            titre, et la <strong>deuxième</strong>, plus petite, à droite. Des
-            photos en hauteur (portrait) conviennent le mieux.
+            <strong>Photo d&apos;ouverture</strong> : la grande photo plein
+            écran en haut de la page. Sur la page Comptoir café, une deuxième
+            photo accompagne « Nos partenaires », plus bas (en hauteur).
           </>,
           <>
             Placez le point important avec l&apos;icône de recadrage, puis{" "}
@@ -587,8 +599,8 @@ const GROUPS: Group[] = [
         tip: (
           <>
             Une case vide garde la photo actuelle. Pour Événements : vos tables
-            et buffets ; pour le comptoir : le comptoir en service, un détail
-            (une tasse, le matcha).
+            et buffets ; pour le comptoir : le comptoir en service, et pour «
+            Nos partenaires » le café, le matcha ou le barista.
           </>
         ),
       },
@@ -754,7 +766,8 @@ export function GuidePane() {
         En bref : les <strong>produits, prix, commandes et la livraison</strong>{" "}
         se gèrent dans <strong>Shopify</strong> ; les{" "}
         <strong>
-          photos, bandeau, infos pratiques, FAQ, avis, actualités et partenaires
+          photos, bandeau, infos pratiques, FAQ, avis, réalisations, actualités
+          et partenaires
         </strong>{" "}
         ici, dans le Studio.
       </p>

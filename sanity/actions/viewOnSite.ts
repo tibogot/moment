@@ -25,6 +25,8 @@ const PATHS: Record<string, (doc: SanityDocument) => string | null> = {
   testimonial: () => "/fr",
   faqPage: () => "/fr/faq",
   partner: () => "/fr/find-us",
+  // The cards on the Événements page (2 December 2026).
+  pastEvent: () => "/fr/events",
   menu: (doc) => {
     const slug = (doc.slug as { current?: string } | undefined)?.current;
     return slug ? `/fr/menus/${slug}` : null;

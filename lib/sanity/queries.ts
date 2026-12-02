@@ -407,7 +407,9 @@ export const aboutPageQuery = defineQuery(`*[_id == "aboutPage"][0] {
   storyImage,
   pairFirstImage,
   pairSecondImage,
-  closingImage
+  closingImage,
+  principlesImage,
+  valuesImage
 }`);
 
 export type AboutPagePhotos = {
@@ -416,6 +418,8 @@ export type AboutPagePhotos = {
   pairFirst: SanityImage | null;
   pairSecond: SanityImage | null;
   closing: SanityImage | null;
+  principles: SanityImage | null;
+  values: SanityImage | null;
 };
 
 /** The /about photographs. Never throws: empty slots keep the built-in ones. */
@@ -431,6 +435,8 @@ export async function getAboutPageImages(): Promise<AboutPagePhotos> {
       pairFirst: uploaded(r?.pairFirstImage),
       pairSecond: uploaded(r?.pairSecondImage),
       closing: uploaded(r?.closingImage),
+      principles: uploaded(r?.principlesImage),
+      values: uploaded(r?.valuesImage),
     };
   } catch {
     return {
@@ -439,6 +445,8 @@ export async function getAboutPageImages(): Promise<AboutPagePhotos> {
       pairFirst: null,
       pairSecond: null,
       closing: null,
+      principles: null,
+      values: null,
     };
   }
 }

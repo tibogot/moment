@@ -21,7 +21,6 @@ export const article = defineType({
   groups: [
     { name: "content", title: "Contenu", default: true },
     { name: "meta", title: "Publication" },
-    { name: "seo", title: "Référencement" },
   ],
   fields: [
     defineField({
@@ -45,7 +44,9 @@ export const article = defineType({
       name: "language",
       title: "Langue",
       type: "string",
-      group: "meta",
+      // On the main screen since 2 December 2026: one article per language,
+      // easy to miss in the second tab.
+      group: "content",
       description:
         "La langue dans laquelle cet article est écrit. Un article n'est pas traduit automatiquement — pour le publier en trois langues, il faut trois articles.",
       options: {
@@ -103,7 +104,7 @@ export const article = defineType({
       type: "array",
       group: "meta",
       description:
-        "Facultatif. Une petite étiquette au-dessus de l'article (Recettes, Coulisses…). Les rubriques se créent dans Actualités → Rubriques des articles.",
+        "Facultatif. Une petite étiquette au-dessus de l'article (Recettes, Coulisses…) : une seule, la première, s'affiche. Les rubriques se créent dans Actualités → Rubriques des articles.",
       of: [{ type: "reference", to: [{ type: "category" }] }],
     }),
     defineField({
@@ -138,18 +139,22 @@ export const article = defineType({
     }),
     defineField({
       name: "seoTitle",
+      // Hidden on 2 December 2026: the site never read it (the page's title
+      // and excerpt are what Google gets). A value already typed is kept.
+      hidden: true,
       title: "Titre pour Google",
       type: "string",
-      group: "seo",
       description:
         "Facultatif. Remplace le titre de l'article dans les résultats de recherche — 60 caractères maximum, au-delà Google coupe.",
       validation: (rule) => rule.max(60),
     }),
     defineField({
       name: "seoDescription",
+      // Hidden on 2 December 2026: the site never read it (the page's title
+      // and excerpt are what Google gets). A value already typed is kept.
+      hidden: true,
       title: "Description pour Google",
       type: "text",
-      group: "seo",
       rows: 3,
       description:
         "Facultatif. Le paragraphe affiché sous le lien dans les résultats de recherche — 160 caractères maximum.",

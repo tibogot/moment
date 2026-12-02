@@ -19,19 +19,19 @@ export const coffeePage = defineType({
   fields: [
     defineField({
       name: "firstImage",
-      title: "Grande photo",
+      title: "Photo d'ouverture",
       type: "image",
       description:
-        "La grande photo verticale à gauche, sous le titre. Le comptoir en service, de préférence en hauteur (portrait). Aujourd'hui, case vide : votre comptoir café bleu (la photo de votre document).",
+        "La grande photo plein écran en haut de la page, sous le titre. Le comptoir en service, idéalement. Elle est recadrée différemment sur un téléphone et sur un écran large : après l'avoir chargée, cliquez sur l'icône de recadrage (« Rogner l'image ») et placez le point important.",
       options: { hotspot: true },
-      validation: photoRules(1600),
+      validation: photoRules(2400),
     }),
     defineField({
       name: "secondImage",
-      title: "Deuxième photo",
+      title: "Photo « Nos partenaires »",
       type: "image",
       description:
-        "La photo plus petite, à droite et plus bas. Un détail (une tasse, le matcha, la machine) répond bien à la grande. En hauteur aussi. Aujourd'hui, case vide : une photo d'illustration, à remplacer par l'une des vôtres.",
+        "À côté de « Nos partenaires » (MOK Coffee, Matcha Mates), plus bas sur la page. Le café, le matcha ou le barista au travail. En hauteur (portrait).",
       options: { hotspot: true },
       validation: photoRules(1600),
     }),

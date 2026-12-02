@@ -8,6 +8,6 @@
  * guide, say) does not hand them slots that may still change. The site reads
  * these slots either way — empty, they keep the built-in photos.
  *
- * `true`, then `npx sanity deploy`, once the page is settled.
+ * `true` since 2 December 2026 (the page settled; the slots match it).
  */
-export const SHOW_ABOUT_PHOTOS = false;
+export const SHOW_ABOUT_PHOTOS = true;

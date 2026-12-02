@@ -249,35 +249,13 @@ export type HomePage = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  heroHeadline?: string;
   heroLead?: {
     fr?: string;
     nl?: string;
     en?: string;
   };
+  heroHeadline?: string;
   heroImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  heroTone?: "dark" | "light";
-  kitchenImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  deliveryImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  hostingImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -305,7 +283,29 @@ export type HomePage = {
     crop?: SanityImageCrop;
     _type: "image";
   };
+  kitchenImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  deliveryImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
   shopMenuImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  heroTone?: "dark" | "light";
+  hostingImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
@@ -473,6 +473,77 @@ export type Announcement = {
   linkUrl?: string;
 };
 
+export type AboutPage = {
+  _id: string;
+  _type: "aboutPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  wideImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  storyImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  principlesImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  valuesImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  menuFirstImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  pairFirstImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  pairSecondImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  closingImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  menuSecondImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+};
+
 export type SanityImagePaletteSwatch = {
   _type: "sanity.imagePaletteSwatch";
   background?: string;
@@ -590,6 +661,7 @@ export type AllSanitySchemaTypes =
   | Article
   | Author
   | Announcement
+  | AboutPage
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -906,14 +978,69 @@ export type CoffeePageQueryResult =
 
 // Source: lib/sanity/queries.ts
 // Variable: aboutPageQuery
-// Query: *[_id == "aboutPage"][0] {  wideImage,  storyImage,  pairFirstImage,  pairSecondImage,  closingImage}
-export type AboutPageQueryResult = {
-  wideImage: null;
-  storyImage: null;
-  pairFirstImage: null;
-  pairSecondImage: null;
-  closingImage: null;
-} | null;
+// Query: *[_id == "aboutPage"][0] {  wideImage,  storyImage,  pairFirstImage,  pairSecondImage,  closingImage,  principlesImage,  valuesImage}
+export type AboutPageQueryResult =
+  | {
+      wideImage: null;
+      storyImage: null;
+      pairFirstImage: null;
+      pairSecondImage: null;
+      closingImage: null;
+      principlesImage: null;
+      valuesImage: null;
+    }
+  | {
+      wideImage: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      } | null;
+      storyImage: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      } | null;
+      pairFirstImage: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      } | null;
+      pairSecondImage: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      } | null;
+      closingImage: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      } | null;
+      principlesImage: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      } | null;
+      valuesImage: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: "image";
+      } | null;
+    }
+  | null;
 
 // Source: lib/sanity/queries.ts
 // Variable: navPhotosQuery
@@ -926,8 +1053,20 @@ export type NavPhotosQueryResult = {
     crop?: SanityImageCrop;
     _type: "image";
   };
-  aboutFirst: null;
-  aboutSecond: null;
+  aboutFirst: null | {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  aboutSecond: null | {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
   events: null | {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -1045,7 +1184,7 @@ declare global {
     '*[_id == "homePage"][0] {\n  heroHeadline,\n  heroLead,\n  heroImage { ..., "lqip": asset->metadata.lqip },\n  heroTone,\n  kitchenImage,\n  deliveryImage,\n  hostingImage,\n  eventsImage,\n  companiesImage,\n  coffeeImage\n}': HomePageQueryResult;
     '*[_id == "eventsPage"][0] {\n  firstImage { ..., "lqip": asset->metadata.lqip },\n  secondImage\n}': EventsPageQueryResult;
     '*[_id == "coffeePage"][0] {\n  firstImage { ..., "lqip": asset->metadata.lqip },\n  secondImage\n}': CoffeePageQueryResult;
-    '*[_id == "aboutPage"][0] {\n  wideImage,\n  storyImage,\n  pairFirstImage,\n  pairSecondImage,\n  closingImage\n}': AboutPageQueryResult;
+    '*[_id == "aboutPage"][0] {\n  wideImage,\n  storyImage,\n  pairFirstImage,\n  pairSecondImage,\n  closingImage,\n  principlesImage,\n  valuesImage\n}': AboutPageQueryResult;
     '{\n  "shop": *[_id == "homePage"][0].shopMenuImage,\n  "aboutFirst": *[_id == "aboutPage"][0].menuFirstImage,\n  "aboutSecond": *[_id == "aboutPage"][0].menuSecondImage,\n  "events": *[_id == "eventsPage"][0].firstImage,\n  "coffee": *[_id == "coffeePage"][0].firstImage\n}': NavPhotosQueryResult;
     '*[_id == "faqPage"][0] {\n  steps[]{ _key, title, body },\n  orderingImage,\n  "questions": questions[hidden != true]{ _key, question, answer }\n}': FaqPageQueryResult;
     '*[_type == "partner" && visible != false] | order(name asc) {\n  _id,\n  name,\n  kind,\n  street,\n  postalCode,\n  city,\n  url,\n  offer,\n  location\n}': PartnersQueryResult;

@@ -43,7 +43,7 @@ export const pastEvent = defineType({
       name: "details",
       title: "Détails (facultatif)",
       description:
-        "Rien d'obligatoire ici. Le type d'événement et le nombre de convives aident Google ; ne citez un client ou un lieu qu'avec son accord.",
+        "Rien d'obligatoire ici. Ne citez un lieu qu'avec l'accord de votre client.",
       options: { collapsible: true, collapsed: true },
     },
   ],
@@ -61,7 +61,7 @@ export const pastEvent = defineType({
       title: "Date",
       type: "date",
       description:
-        "Seuls le mois et l'année sont affichés. Sert aussi à classer les réalisations, de la plus récente à la plus ancienne.",
+        "Seuls le mois et l'année sont affichés. Sert aussi à classer les réalisations : la page Événements montre les 4 plus récentes (ou celle « mise en avant » en premier).",
       options: { dateFormat: "DD/MM/YYYY" },
       validation: (rule) => rule.required(),
     }),
@@ -78,7 +78,7 @@ export const pastEvent = defineType({
       title: "Photos",
       type: "array",
       description:
-        "Glissez vos photos ici (jusqu'à 8). La première est celle de la carte. Vos propres photos uniquement, en JPEG de moins de 10 Mo.",
+        "La photo de la carte. Une seule suffit : si vous en mettez plusieurs, seule la première s'affiche. Vos propres photos uniquement, en JPEG de moins de 10 Mo.",
       of: [
         defineArrayMember({
           type: "image",
@@ -88,6 +88,9 @@ export const pastEvent = defineType({
               name: "alt",
               title: "Description de la photo",
               type: "string",
+              // Hidden on 2 December 2026: the card's photo is decorative
+              // (alt=""), the title says what it shows. Kept if typed.
+              hidden: true,
               description:
                 "Facultatif : ce que montre la photo, en une phrase (lu aux personnes malvoyantes). Sans description, le titre de la réalisation est utilisé.",
             }),
@@ -129,6 +132,9 @@ export const pastEvent = defineType({
      */
     defineField({
       name: "occasion",
+      // Hidden on 2 December 2026: the cards no longer show it. A value
+      // already entered is kept.
+      hidden: true,
       title: "Type d'événement",
       type: "string",
       fieldset: "details",
@@ -152,6 +158,9 @@ export const pastEvent = defineType({
     }),
     defineField({
       name: "guests",
+      // Hidden on 2 December 2026: the cards no longer show it. A value
+      // already entered is kept.
+      hidden: true,
       title: "Nombre de convives",
       type: "number",
       fieldset: "details",
@@ -175,6 +184,9 @@ export const pastEvent = defineType({
      */
     defineField({
       name: "client",
+      // Hidden on 2 December 2026: the cards no longer show it. A value
+      // already entered is kept.
+      hidden: true,
       title: "Client",
       type: "string",
       fieldset: "details",

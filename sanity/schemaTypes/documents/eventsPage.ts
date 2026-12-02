@@ -19,16 +19,20 @@ export const eventsPage = defineType({
   fields: [
     defineField({
       name: "firstImage",
-      title: "Grande photo",
+      title: "Photo d'ouverture",
       type: "image",
       description:
-        "La grande photo verticale à gauche, sous le titre. Une table dressée, un buffet : de préférence en hauteur (portrait). Aujourd'hui, case vide : une photo d'illustration, à remplacer par l'une de vos tables.",
+        "La grande photo plein écran en haut de la page, sous le titre ; aussi celle du menu « Événements ». Une table dressée, un buffet. Elle est recadrée différemment sur un téléphone et sur un écran large : après l'avoir chargée, cliquez sur l'icône de recadrage (« Rogner l'image ») et placez le point important.",
       options: { hotspot: true },
-      validation: photoRules(1600),
+      validation: photoRules(2400),
     }),
     defineField({
       name: "secondImage",
       title: "Deuxième photo",
+      // Hidden on 2 December 2026: the page shows no second photo (the
+      // designer's call on what it could become is pending). A photo
+      // already chosen stays stored.
+      hidden: true,
       type: "image",
       description:
         "La photo plus petite, à droite et plus bas. Un détail (fleurs, plateau, comptoir) répond bien à la grande. En hauteur aussi. Aujourd'hui, case vide : une photo d'illustration, à remplacer par l'une des vôtres.",

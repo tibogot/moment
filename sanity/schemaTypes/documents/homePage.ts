@@ -16,9 +16,11 @@ import { localeFieldWithPlaceholders } from "../objects/locale";
  * paragraph moved into the Studio would need writing three times and would go
  * stale in two of them the first time it was edited in a hurry.
  *
- * Only the slots that exist today, in the order they come down the v2 home
- * (25 November 2026): the hero, the three beats (la cuisine, la livraison,
- * la table), the three cards of « Pour chaque moment ». A field offered here
+ * Only the slots that exist today, in the order they come down the home
+ * (2 December 2026): the hero's words, signature and photo, the three cards
+ * of « Pour chaque moment », la cuisine, la livraison, then the « Nos
+ * produits » menu's photo. Hidden at the end: the hero's old tone setting
+ * and « La table », both read by nothing now. A field offered here
  * that nothing renders would teach the owners not to trust the screen; an
  * empty one leaves the built-in photograph in place.
  *
@@ -38,6 +40,18 @@ export const homePage = defineType({
   icon: HomeIcon,
   fields: [
     defineField({
+      name: "heroLead",
+      title: "Grands mots de l'ouverture",
+      ...localeFieldWithPlaceholders("string", {
+        fr: fr.home.heroPhoto.lead,
+        nl: nl.home.heroPhoto.lead,
+        en: en.home.heroPhoto.lead,
+      }),
+      description:
+        "Les grands mots au centre de la photo d'ouverture, l'un sous l'autre. Séparez-les par un point médian « · » : « Brunch · Lunch · Catering · Coffee cart ». Le texte en gris est celui affiché aujourd'hui : laissez la case vide pour le garder. Le néerlandais et l'anglais sont facultatifs : sans traduction, le français s'affiche.",
+    }),
+
+    defineField({
       name: "heroHeadline",
       title: "Signature",
       // One box, not three: the headline is the brand's slogan ("Life is
@@ -46,19 +60,7 @@ export const homePage = defineType({
       type: "string",
       placeholder: fr.home.heroPhoto.headline.replace(/\s+/g, " "),
       description:
-        "Votre signature, affichée en petit entre parenthèses au centre de la photo d'ouverture, la même dans les trois langues. Le texte en gris est celui affiché aujourd'hui : laissez la case vide pour le garder, ou écrivez par-dessus. Les parenthèses sont ajoutées par le site.",
-    }),
-
-    defineField({
-      name: "heroLead",
-      title: "Phrase d'ouverture",
-      ...localeFieldWithPlaceholders("string", {
-        fr: fr.home.heroPhoto.lead,
-        nl: nl.home.heroPhoto.lead,
-        en: en.home.heroPhoto.lead,
-      }),
-      description:
-        "Facultatif : aujourd'hui il n'y a pas de phrase sous la signature (votre demande du 26 novembre). Si vous en écrivez une, elle apparaît juste en dessous. Une phrase, sans prix ni horaire. Le néerlandais et l'anglais sont facultatifs : sans traduction, le français s'affiche.",
+        "Votre signature, en petit entre parenthèses sous les grands mots de la photo d'ouverture, la même dans les trois langues. Le texte en gris est celui affiché aujourd'hui : laissez la case vide pour le garder, ou écrivez par-dessus. Les parenthèses sont ajoutées par le site.",
     }),
 
     defineField({
@@ -66,9 +68,71 @@ export const homePage = defineType({
       title: "Photo d'ouverture",
       type: "image",
       description:
-        "La grande photo plein écran en haut de la page d'accueil. Elle est recadrée très différemment sur un téléphone et sur un écran large — après l'avoir chargée, cliquez sur l'icône de recadrage en haut à droite de la photo (« Rogner l'image ») et placez le point important, c'est lui qui reste toujours visible. Aujourd'hui, case vide : votre table vue du dessus (la photo de votre document).",
+        "La grande photo plein écran en haut de la page d'accueil. Elle est recadrée très différemment sur un téléphone et sur un écran large — après l'avoir chargée, cliquez sur l'icône de recadrage en haut à droite de la photo (« Rogner l'image ») et placez le point important, c'est lui qui reste toujours visible.",
       options: { hotspot: true },
       validation: photoRules(2400),
+    }),
+
+    defineField({
+      name: "eventsImage",
+      title: "Photo « Événements »",
+      type: "image",
+      description:
+        "La carte « Événements » de la section « Pour chaque moment », qui mène à la page Événements. Une de vos tables d'événement, idéalement.",
+      options: { hotspot: true },
+      validation: photoRules(1600),
+    }),
+
+    defineField({
+      name: "companiesImage",
+      title: "Photo « Entreprises & catering »",
+      type: "image",
+      description:
+        "La carte « Entreprises & catering » de la section « Pour chaque moment », qui mène à la page Événements.",
+      options: { hotspot: true },
+      validation: photoRules(1600),
+    }),
+
+    defineField({
+      name: "coffeeImage",
+      title: "Photo « Comptoir café »",
+      type: "image",
+      description:
+        "La carte « Comptoir café » de la section « Pour chaque moment », qui mène à la page Comptoir café.",
+      options: { hotspot: true },
+      validation: photoRules(1600),
+    }),
+
+    defineField({
+      name: "kitchenImage",
+      title: "Photo « La cuisine »",
+      type: "image",
+      description:
+        "La grande photo en hauteur à droite du texte « Dans notre atelier à Forest », après la section « Pour chaque moment ».",
+      options: { hotspot: true },
+      validation: photoRules(1600),
+    }),
+
+    defineField({
+      name: "deliveryImage",
+      title: "Photo « Livraison »",
+      type: "image",
+      description:
+        "La grande photo en hauteur à gauche du texte « Nous vous livrons », sur fond bleu.",
+      options: { hotspot: true },
+      validation: photoRules(1600),
+    }),
+
+    defineField({
+      name: "shopMenuImage",
+      // Shown since 2 December 2026 (sanity/features.ts).
+      hidden: !SHOW_ABOUT_PHOTOS,
+      title: "Photo du menu « Nos produits »",
+      type: "image",
+      description:
+        "Le menu qui s'ouvre au survol de « Nos produits » dans la barre du haut : la photo affichée tant qu'aucune famille n'est survolée (au survol, chaque famille montre la photo de sa collection Shopify). En hauteur (portrait).",
+      options: { hotspot: true },
+      validation: photoRules(1600),
     }),
 
     /**
@@ -82,6 +146,10 @@ export const homePage = defineType({
       name: "heroTone",
       title: "La photo d'ouverture est…",
       type: "string",
+      // Hidden on 2 December 2026: the hero since 1 December (the Flip
+      // reveal) always sets white type over a light veil and reads nothing
+      // here. A value already chosen stays stored.
+      hidden: true,
       description:
         "« Sombre » (texte et menu en blanc) convient à la plupart des photos : un voile sombre très léger est posé dessus pour que le texte et le menu blancs se lisent. Après avoir changé la photo ou ce réglage, vérifiez sur le site, sur ordinateur et sur téléphone, que la signature et le menu se lisent bien.",
       options: {
@@ -95,26 +163,6 @@ export const homePage = defineType({
     }),
 
     defineField({
-      name: "kitchenImage",
-      title: "Photo « La cuisine »",
-      type: "image",
-      description:
-        "La grande photo verticale à droite du texte « Dans notre atelier à Forest », sous le carrousel des produits. Aujourd'hui, case vide : vos salades avec leur carte (la photo de votre document).",
-      options: { hotspot: true },
-      validation: photoRules(1600),
-    }),
-
-    defineField({
-      name: "deliveryImage",
-      title: "Photo « Livraison »",
-      type: "image",
-      description:
-        "La grande photo verticale à gauche du texte « Nous vous livrons », sur fond bleu. Aujourd'hui, case vide : les boîtes Moment empilées (la photo de votre document).",
-      options: { hotspot: true },
-      validation: photoRules(1600),
-    }),
-
-    defineField({
       name: "hostingImage",
       title: "Photo « La table »",
       type: "image",
@@ -122,48 +170,6 @@ export const homePage = defineType({
       hidden: true,
       description: "La grande photo verticale à droite du texte « La table ».",
       options: { hotspot: true },
-    }),
-
-    defineField({
-      name: "eventsImage",
-      title: "Photo « Événements »",
-      type: "image",
-      description:
-        "La carte « Événements » de la section « Pour chaque moment », qui mène à la page Événements. Aujourd'hui, case vide : une photo d'illustration, à remplacer par l'une de vos tables.",
-      options: { hotspot: true },
-      validation: photoRules(1600),
-    }),
-
-    defineField({
-      name: "companiesImage",
-      title: "Photo « Entreprises & catering »",
-      type: "image",
-      description:
-        "La carte « Entreprises & catering » de la section « Pour chaque moment », qui mène à l'espace professionnel. Aujourd'hui, case vide : une photo d'illustration, à remplacer par l'une des vôtres.",
-      options: { hotspot: true },
-      validation: photoRules(1600),
-    }),
-
-    defineField({
-      name: "coffeeImage",
-      title: "Photo « Comptoir café »",
-      type: "image",
-      description:
-        "La carte « Comptoir café » de la section « Pour chaque moment », qui mène à la page Comptoir café. Aujourd'hui, case vide : votre comptoir café bleu (la photo de votre document).",
-      options: { hotspot: true },
-      validation: photoRules(1600),
-    }),
-
-    defineField({
-      name: "shopMenuImage",
-      // Hidden until the À propos design is settled (sanity/features.ts).
-      hidden: !SHOW_ABOUT_PHOTOS,
-      title: "Photo du menu « Nos produits »",
-      type: "image",
-      description:
-        "Le menu qui s'ouvre au survol de « Nos produits » dans la barre du haut : la photo affichée tant qu'aucune famille n'est survolée (au survol, chaque famille montre la photo de sa collection Shopify). En hauteur (portrait). Case vide : votre table dressée, la photo d'ouverture de l'accueil.",
-      options: { hotspot: true },
-      validation: photoRules(1600),
     }),
   ],
   preview: {
