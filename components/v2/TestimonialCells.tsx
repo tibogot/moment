@@ -64,6 +64,10 @@ export function TestimonialCells({
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const [overflows, setOverflows] = useState(false);
+  // Which ends the strip is at: the arrow toward an end it has reached
+  // hides (2 December 2026, the designer: a ← at the very start).
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
   const stepRef = useRef<(direction: -1 | 1) => void>(() => {});
 
   useGSAP(
@@ -82,6 +86,12 @@ export function TestimonialCells({
       const minX = () => Math.min(0, viewport.clientWidth - track.scrollWidth);
       const clampX = (value: number) => gsap.utils.clamp(minX(), 0, value);
       const currentX = () => Number(gsap.getProperty(track, "x") ?? 0);
+      /** Read where the strip is against its two ends. */
+      const updateEnds = () => {
+        const x = currentX();
+        setAtStart(x >= -1);
+        setAtEnd(x <= minX() + 1);
+      };
 
       const setup = () => {
         const does = minX() < -1;
@@ -93,6 +103,7 @@ export function TestimonialCells({
         gsap.set(track, {
           x: clampX(Math.round(currentX() / cardWidth()) * cardWidth()),
         });
+        updateEnds();
       };
 
       stepRef.current = (direction) => {
@@ -101,6 +112,7 @@ export function TestimonialCells({
           x: clampX(target - direction * cardWidth()),
           duration: 0.6,
           ease: "power2.out",
+          onComplete: updateEnds,
         });
       };
 
@@ -138,6 +150,8 @@ export function TestimonialCells({
             viewport.setAttribute("data-dragging", "");
           },
           onRelease: () => viewport.removeAttribute("data-dragging"),
+          onDragEnd: updateEnds,
+          onThrowComplete: updateEnds,
         })[0];
         setup();
       });
@@ -200,9 +214,16 @@ export function TestimonialCells({
         {/* The arrows in the page's margins, from a tablet up. */}
         {overflows && (
           <>
-            <div className="col-[1] row-[2/-2] hidden items-center justify-center md:flex">
+            <div
+              className={cn(
+                "col-[1] row-[2/-2] hidden items-center justify-center transition-opacity duration-300 md:flex",
+                atStart && "pointer-events-none opacity-0",
+              )}
+              aria-hidden={atStart || undefined}
+            >
               <button
                 type="button"
+                tabIndex={atStart ? -1 : undefined}
                 onClick={() => stepRef.current(-1)}
                 aria-label={prevLabel}
                 className={cn(BUTTON, "border border-sky bg-cream")}
@@ -210,9 +231,16 @@ export function TestimonialCells({
                 ←
               </button>
             </div>
-            <div className="col-[-2/-1] row-[2/-2] hidden items-center justify-center md:flex">
+            <div
+              className={cn(
+                "col-[-2/-1] row-[2/-2] hidden items-center justify-center transition-opacity duration-300 md:flex",
+                atEnd && "pointer-events-none opacity-0",
+              )}
+              aria-hidden={atEnd || undefined}
+            >
               <button
                 type="button"
+                tabIndex={atEnd ? -1 : undefined}
                 onClick={() => stepRef.current(1)}
                 aria-label={nextLabel}
                 className={cn(BUTTON, "border border-sky bg-cream")}
