@@ -13,6 +13,12 @@ import { FooterOpen } from "@/components/v2/FooterOpen";
 const SITE_FOOTER: "open" | "cells" = "open";
 
 /**
+ * The open footer's colour (2 December 2026, a trial the client asked for):
+ * "sky", cream lines on sky; "cream" was the footer until then.
+ */
+const FOOTER_TONE: "sky" | "cream" = "sky";
+
+/**
  * The site footer: `components/v2/FooterCells.tsx` since 24 November 2026,
  * on the 16 / 12 / 4 grid of /v2/systeme. The `.v2` wrapper is what defines
  * its grid (globals.css), so it works under any page, v2 or not.
@@ -25,7 +31,7 @@ const SITE_FOOTER: "open" | "cells" = "open";
 export function Footer() {
   return (
     <div className="v2">
-      {SITE_FOOTER === "open" ? <FooterOpen tone="cream" /> : <FooterCells />}
+      {SITE_FOOTER === "open" ? <FooterOpen tone={FOOTER_TONE} /> : <FooterCells />}
     </div>
   );
 }
