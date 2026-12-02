@@ -1,9 +1,8 @@
 import { AboutTeam } from "@/components/AboutTeam";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
-// ColumnsCells (the values in columns) is off the page since 2 December
-// 2026 — see the accordion section below; import it again to bring it back.
 import {
+  ColumnsCells,
   CtaCells,
   FactsCells,
   ValuesCells,
@@ -123,14 +122,14 @@ export default async function AboutPage({
           src={photo(photos.story, "/images/anita-austvika.jpg")}
         />
 
-        {/* The values as the designer's accordion section (2 December 2026,
-            from her Figma): a statement and a call, then a photo beside the
-            three values. The columns version is kept, commented out.
         <ColumnsCells
           label={about.principles.label}
           items={about.principles.items}
         />
-        */}
+
+        {/* The values again, as the designer's accordion section (2 December
+            2026, from the designer's Figma), under the columns version for
+            now: the designer keeps one of the two. */}
         <AccordionPhotoCells
           headline={about.accordion.headline}
           body={about.accordion.body}
