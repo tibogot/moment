@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 // ColumnsCells — « Nos valeurs » in columns, off the page since 2 December
 // 2026; the accordion section is the values now.
 import {
-  CtaCells,
+  // CtaCells — the blue closing band, off the page since 2 December 2026.
   // FactsCells — « En bref », off the page since 2 December 2026.
   ValuesCells,
 } from "@/components/v2/AboutCells";
@@ -208,7 +208,9 @@ export default async function AboutPage({
         <AboutTeam copy={about.team} />
         {/* « En bref » commented out on 2 December 2026 (the designer).
         <FactsCells copy={about.facts} /> */}
-        <CtaCells copy={about.cta} />
+        {/* The blue closing band, commented out on 2 December 2026 (the
+            designer): the footer under it opens with the same question.
+        <CtaCells copy={about.cta} /> */}
       </div>
       <Footer />
     </>
