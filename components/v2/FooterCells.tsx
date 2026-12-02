@@ -1,5 +1,6 @@
 "use client";
 
+import { ExternalArrow } from "@/components/v2/ExternalArrow";
 import Image from "next/image";
 import { Brand } from "@/components/Brand";
 import { CookiePreferencesButton } from "@/components/CookieConsent";
@@ -48,16 +49,14 @@ import { cn } from "@/lib/utils";
  */
 const PANEL = "flex min-w-0 flex-col gap-2 p-(--v2-pad)";
 const LABEL = "text-button mb-1";
-const ITEM =
-  "text-caption 2xl:text-body-small";
+const ITEM = "text-caption 2xl:text-body-small";
 /** Phone: one purpose a row, at the body size. */
 const BIG = "text-body";
 /** A cell that is a link, on a phone: the whole block is the target. */
 const CELL_LINK =
   "flex min-w-0 flex-col justify-end p-(--v2-pad) transition-colors duration-300 hover:bg-sky/25 md:hidden";
 const LINK = `transition-opacity hover:opacity-60 ${ITEM}`;
-const LEGAL =
-  "text-fine transition-opacity hover:opacity-60";
+const LEGAL = "text-fine transition-opacity hover:opacity-60";
 
 /** Phone: the legal links at the small body size. */
 const PHONE_LEGAL =
@@ -233,7 +232,8 @@ export function FooterCells() {
             )}
           >
             <span className="text-label">
-              {label} {"↗"}
+              {label}
+              <ExternalArrow />
             </span>
           </a>
         ))}

@@ -1,5 +1,6 @@
 "use client";
 
+import { ExternalArrow } from "@/components/v2/ExternalArrow";
 import { useActionState } from "react";
 import Image from "next/image";
 import { subscribeToNewsletter } from "@/app/actions/newsletter";
@@ -242,7 +243,10 @@ export function FooterOpen({
             </p>
             {hours && (
               <p className="text-body-small">
-                {everyDay ? `${dict.footer.everyDay}, ${hours}` : hours}
+                {/* The hours never split at their dash (2 December 2026, on an
+                    iPhone: « 08:00 – » then « 17:00 »). */}
+                {everyDay && `${dict.footer.everyDay}, `}
+                <span className="whitespace-nowrap">{hours}</span>
               </p>
             )}
             <Link
@@ -275,7 +279,8 @@ export function FooterOpen({
                 rel="noopener noreferrer"
                 className={`${item} first-of-type:mt-2`}
               >
-                {name} {"↗"}
+                {name}
+                <ExternalArrow />
               </a>
             ))}
           </div>
