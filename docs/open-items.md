@@ -25,13 +25,12 @@ liste d'erreurs, on ajuste après.
 Réponse de Sofiane reçue le 2 déc. (le reste est appliqué, voir « Fait
 récemment »).
 
-- [ ] **Newsletter** : scopes ajoutés et acceptés par Moment (2 déc.). À nous :
-      tester une inscription puis supprimer le client test — écrit dans leur
-      Shopify, **avec l'accord du designer**.
 - [ ] **Shopify, textes des politiques** : la politique de remboursement dit
       encore 24 h / 12 h, et la page « mentions légales » de Shopify « division
-      néerlandophone ». À mettre à jour (48 h / 24 h ; « néerlandophone ») —
-      écrit dans leur Shopify, **avec l'accord du designer**.
+      néerlandophone ». À mettre à jour (48 h / 24 h ; « néerlandophone ») :
+      le connecteur n'a pas le droit (write_legal_policies) → le designer le
+      fait dans l'admin (Settings → Policies), puis nous mettons à jour les
+      traductions NL/EN.
 - [ ] **Fiches produits** : ils continuent la relecture ingrédients /
       allergènes / régimes. Noms anglais ou français : pas de réponse.
 - [ ] **Photos** : Moment choisit avec Rond Carré (atelier, événements,
@@ -109,6 +108,15 @@ récemment »).
 ---
 
 ## Fait récemment
+
+- 2 déc. : **adresse de test ouverte à tous** (`moment-drab-ten.vercel.app`,
+  le designer : seuls Moment et Rond Carré l'ont) — protection Vercel passée
+  de « all » à « prod_deployment_urls_and_all_previews » : l'adresse
+  principale est publique, les adresses de déploiement et les aperçus restent
+  privés. Toujours hors de Google (robots.txt Disallow + noindex). Les avis
+  d'exemple et les cartes modèles y restent visibles (jamais sur le vrai
+  domaine). Newsletter testée : client créé dans Shopify (abonné, tag
+  newsletter-site, fr) puis supprimé.
 
 - 2 déc., réponse de Moment appliquée : annulation 48 h / 24 h / 50 %
   (conditions, livraison, FAQ, fr/nl/en) ; registre « RPM Bruxelles,
