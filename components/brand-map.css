@@ -10,13 +10,16 @@
 
 .brand-marker {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   padding: 0;
   border-radius: 9999px;
-  /* Cream, not sky: it has to read on the sky-blue ground as well. */
-  background: var(--color-cream);
+  /* Sky with a black ring (2 December 2026, the designer: the cream dot
+     read as nothing on the cream map), a cream halo outside the ring so it
+     still stands out where it sits on a sky street. */
+  background: var(--color-sky);
   border: 2px solid var(--color-black);
+  box-shadow: 0 0 0 2px var(--color-cream);
   cursor: pointer;
 }
 
@@ -95,10 +98,10 @@
 }
 
 .brand-legend--partner {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 9999px;
-  background: var(--color-cream);
+  background: var(--color-sky);
   border: 2px solid var(--color-black);
 }
 
