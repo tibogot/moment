@@ -327,8 +327,9 @@ export function MobileNavMenu({
           >
             {/* The first row starts right under the band, whose bottom border
                 is already its top rule — a gap and a second rule there read as
-                a stray double line. */}
-            <ul className="border-b border-sky [&>li:first-child]:border-t-0">
+                a stray double line. Air above it (2 December 2026, the
+                designer): the first link sat tight against the bar. */}
+            <ul className="border-b border-sky pt-[3svh] [&>li:first-child]:border-t-0">
               {mainNav.map((item) => {
                 // A plain destination.
                 if (!("menu" in item)) {
