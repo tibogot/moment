@@ -38,6 +38,7 @@ const BENCHES = [
   "/v2/hero-words?p=events&style=blocks",
   "/v2/statement",
   "/v2/statement?v=tissue",
+  "/v2/values",
 ] as const;
 
 export default async function TestBenches({

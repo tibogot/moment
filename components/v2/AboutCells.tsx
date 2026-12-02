@@ -102,6 +102,15 @@ type ValuesCellsProps = {
   items: { title: string; body: string }[];
   /** The photograph beside the second paragraph. */
   image: string | StaticImageData;
+  /**
+   * A trial (2 December 2026, /v2/values): the cards in two staggered
+   * columns, cells 9–12 and 13–16 on a desktop, the second two rows lower,
+   * filling the middle the single column on cells 13–16 left empty; each
+   * card numbered, and a link to its page (an arrow) when `hrefs` gives one.
+   */
+  staggered?: boolean;
+  /** One page a card, in the cards' order. */
+  hrefs?: string[];
 };
 
 /**
@@ -127,7 +136,58 @@ export function ValuesCells({
   aside,
   items,
   image,
+  staggered = false,
+  hrefs,
 }: ValuesCellsProps) {
+  const card = (
+    item: { title: string; body: string },
+    index: number,
+    extra = "",
+  ) => {
+    const href = hrefs?.[index];
+    const inner = (
+      <div className="flex h-full flex-col justify-between bg-sky p-(--v2-pad)">
+        <div>
+          {staggered && (
+            <p className="text-title text-cream" aria-hidden>
+              {String(index + 1).padStart(2, "0")}
+            </p>
+          )}
+          <h3
+            className={`text-heading max-w-[16ch] wrap-break-word ${staggered ? "mt-[2svh]" : ""}`}
+          >
+            {item.title}
+          </h3>
+        </div>
+        <div className="flex items-end justify-between gap-4">
+          <p className="text-body-small text-pretty">{item.body}</p>
+          {href && (
+            <span
+              aria-hidden
+              className="text-button shrink-0 transition-transform duration-500 group-hover:translate-x-1.5"
+            >
+              &rarr;
+            </span>
+          )}
+        </div>
+      </div>
+    );
+    return (
+      <li
+        key={item.title}
+        className={`h-[calc(var(--s-cell-h)*3)] p-(--v2-pad) md:h-[calc(var(--s-cell-h)*4)] ${extra}`}
+      >
+        {href ? (
+          <Link href={href} className="group block h-full">
+            {inner}
+          </Link>
+        ) : (
+          inner
+        )}
+      </li>
+    );
+  };
+
   return (
     <section className="relative w-full bg-cream">
       <CellGrid
@@ -174,21 +234,27 @@ export function ValuesCells({
         </div>
 
         {/* The cards: a row apart, scrolling past the left. */}
-        <ul className="col-[2/span_4] mt-(--s-cell-h) flex min-w-0 flex-col gap-(--s-cell-h) md:col-[10/span_4] md:row-[1] md:mt-0 lg:col-[14/span_4]">
-          {items.map((item) => (
-            <li
-              key={item.title}
-              className="h-[calc(var(--s-cell-h)*3)] p-(--v2-pad) md:h-[calc(var(--s-cell-h)*4)]"
-            >
-              <div className="flex h-full flex-col justify-between bg-sky p-(--v2-pad)">
-                <h3 className="text-heading max-w-[16ch] wrap-break-word">
-                  {item.title}
-                </h3>
-                <p className="text-body-small text-pretty">{item.body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        {staggered ? (
+          <>
+            {/* Two columns from a desktop up, the second two rows lower;
+                one column on a tablet, stacked on a phone. */}
+            <ul className="col-[2/span_4] mt-(--s-cell-h) flex min-w-0 flex-col gap-(--s-cell-h) md:col-[10/span_4] md:row-[1] md:mt-0 lg:col-[10/span_4]">
+              {/* The even ones go to the second column on a desktop. */}
+              {items.map((item, index) =>
+                card(item, index, index % 2 ? "lg:hidden" : ""),
+              )}
+            </ul>
+            <ul className="hidden min-w-0 flex-col gap-(--s-cell-h) lg:col-[14/span_4] lg:row-[1] lg:mt-[calc(var(--s-cell-h)*2)] lg:flex">
+              {items.map((item, index) =>
+                index % 2 ? card(item, index) : null,
+              )}
+            </ul>
+          </>
+        ) : (
+          <ul className="col-[2/span_4] mt-(--s-cell-h) flex min-w-0 flex-col gap-(--s-cell-h) md:col-[10/span_4] md:row-[1] md:mt-0 lg:col-[14/span_4]">
+            {items.map((item, index) => card(item, index))}
+          </ul>
+        )}
       </div>
     </section>
   );
