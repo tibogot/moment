@@ -100,13 +100,12 @@ export function MobileNavMenu({
   const siteDetails = useSiteDetails();
   const socialLinks = socialLinksFor(siteDetails);
   const phone = siteDetails.contact.phone;
-  // A trial (2 December 2026, /v2/menu-mobile only): under the links, the
-  // atelier's address and hours with an order button, then a photo in the
-  // space that was left empty. Everywhere else the menu is unchanged.
-  const pathname = usePathname();
-  const menuExtras = pathname?.endsWith("/v2/menu-mobile") ?? false;
+  // Under the links (2 December 2026, the designer, after a trial on a test
+  // page): the atelier's address and hours with an order button, then a
+  // Moment photo in the space that was left empty.
   const hours = formatOpeningHours(siteDetails);
   const everyDay = siteDetails.hours.days.length === 7;
+  const pathname = usePathname();
   const panelRef = useRef<HTMLDivElement>(null);
   const previousPathname = useRef(pathname);
   const hasOpenedRef = useRef(false);
@@ -454,49 +453,45 @@ export function MobileNavMenu({
               })}
             </ul>
 
-            {menuExtras && (
-              <div data-menu-item className="flex flex-col">
-                {/* The practical half: where, when, and the shop. */}
-                <div
-                  className={`flex flex-col items-start gap-4 ${INSET} py-5`}
-                >
-                  <div className="min-w-0">
-                    <p className="text-label">{dict.footer.atelier}</p>
-                    <p className="text-body-small mt-2">
-                      {siteDetails.contact.street}, {siteDetails.contact.postalCode}{" "}
-                      {siteDetails.contact.city}
+            <div data-menu-item className="flex flex-col">
+              {/* The practical half: where, when, and the shop. */}
+              <div className={`flex flex-col items-start gap-4 ${INSET} py-5`}>
+                <div className="min-w-0">
+                  <p className="text-label">{dict.footer.atelier}</p>
+                  <p className="text-body-small mt-2">
+                    {siteDetails.contact.street},{" "}
+                    {siteDetails.contact.postalCode} {siteDetails.contact.city}
+                  </p>
+                  {hours && (
+                    <p className="text-body-small">
+                      {everyDay ? `${dict.footer.everyDay}, ${hours}` : hours}
                     </p>
-                    {hours && (
-                      <p className="text-body-small">
-                        {everyDay ? `${dict.footer.everyDay}, ${hours}` : hours}
-                      </p>
-                    )}
-                  </div>
-                  <Link
-                    href={routes.shop}
-                    onClick={onClose}
-                    className="group shrink-0 border border-sky bg-sky px-3 py-2.5 cta-slide"
-                  >
-                    <span className="text-button inline-flex items-center gap-2">
-                      {dict.footer.order}
-                      <span aria-hidden>&rarr;</span>
-                    </span>
-                  </Link>
+                  )}
                 </div>
-                {/* A Moment photo in the space left; it shrinks first. */}
-                <div className={`${INSET} pb-5`}>
-                  <div className="relative aspect-[3/2] max-h-[28svh] w-full overflow-hidden">
-                    <Image
-                      src={menuPhoto}
-                      alt=""
-                      fill
-                      sizes="100vw"
-                      className="object-cover"
-                    />
-                  </div>
+                <Link
+                  href={routes.shop}
+                  onClick={onClose}
+                  className="group shrink-0 border border-sky bg-sky px-3 py-2.5 cta-slide"
+                >
+                  <span className="text-button inline-flex items-center gap-2">
+                    {dict.footer.order}
+                    <span aria-hidden>&rarr;</span>
+                  </span>
+                </Link>
+              </div>
+              {/* A Moment photo in the space left; it shrinks first. */}
+              <div className={`${INSET} pb-5`}>
+                <div className="relative aspect-[3/2] max-h-[28svh] w-full overflow-hidden">
+                  <Image
+                    src={menuPhoto}
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
+                  />
                 </div>
               </div>
-            )}
+            </div>
           </div>
 
           <div
