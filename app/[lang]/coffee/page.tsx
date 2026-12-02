@@ -1,7 +1,7 @@
 import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
 import { IntroCells } from "@/components/v2/IntroCells";
-import { NoteLinkCells } from "@/components/v2/NoteLinkCells";
+import { StoryCells } from "@/components/v2/StoryCells";
 import { PhotoHero } from "@/components/v2/PhotoHero";
 // import { DrinkCarouselCells } from "@/components/v2/DrinkCarouselCells";
 import { DrinkTickerCells } from "@/components/v2/DrinkTickerCells";
@@ -10,7 +10,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { routes } from "@/lib/routes";
 import { localizedMetadata } from "@/lib/seo";
 import { getCoffeePageImages } from "@/lib/sanity/queries";
-import { heroPhotoUrl } from "@/lib/sanity/image";
+import { heroPhotoUrl, urlFor } from "@/lib/sanity/image";
 import { getDeliveryAvailability } from "@/lib/shopify/delivery";
 import { getProducts } from "@/lib/shopify/products";
 import type { ShopifyProduct } from "@/lib/shopify/queries";
@@ -120,17 +120,20 @@ export default async function CoffeePage({
         <DrinkTickerCells drinks={drinks} variant="photos" />
         {/* The counter's brands, and a way to the buffets (1 December
             2026): MOK Coffee and Matcha Mates, from Moment's own product
-            descriptions; the events page for a table with the counter. */}
-        <NoteLinkCells
-          note={{
-            label: dict.coffeePartners.label,
-            text: dict.coffeePartners.text,
-          }}
-          link={{
-            text: dict.coffeePartners.eventsText,
-            label: dict.coffeePartners.eventsLink,
-            href: routes.events,
-          }}
+            descriptions; the events page for a table with the counter.
+            A section of its own since 2 December 2026 (the designer: it
+            read as a footnote), beside the Studio's second photo — Moment's
+            counter photo until one is chosen. */}
+        <StoryCells
+          label={dict.coffeePartners.label}
+          title={dict.coffeePartners.text}
+          body={dict.coffeePartners.eventsText}
+          src={
+            images.second
+              ? urlFor(images.second).width(1600).auto("format").url()
+              : "/images/moment-coffee-counter.jpg"
+          }
+          link={{ href: routes.events, label: dict.coffeePartners.eventsLink }}
         />
       </div>
 
