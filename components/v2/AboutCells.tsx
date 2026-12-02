@@ -18,9 +18,12 @@ const BODY = "text-body text-pretty";
 function Frame({
   children,
   theme = "cream",
+  compact = false,
 }: {
   children: React.ReactNode;
   theme?: "cream" | "sky";
+  /** Less air above and below (2 December 2026: the closing band). */
+  compact?: boolean;
 }) {
   return (
     <section
@@ -34,7 +37,7 @@ function Frame({
         bands={false}
       />
       <div
-        className="relative grid pt-[10svh] pb-[12svh]"
+        className={`relative grid ${compact ? "pt-[7svh] pb-[8svh]" : "pt-[10svh] pb-[12svh]"}`}
         style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
       >
         {children}
@@ -245,13 +248,15 @@ const CTA_LINKS = [
  */
 export function CtaCells({ copy }: { copy: Dictionary["about"]["cta"] }) {
   return (
-    <Frame theme="sky">
+    // Smaller (2 December 2026, the designer): the title size, not the
+    // headline's, and less air round it.
+    <Frame theme="sky" compact>
       <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[2/span_10] lg:col-[2/span_11]">
-        <h2 className="text-headline max-w-full wrap-break-word">
+        <h2 className="text-title max-w-[24ch] wrap-break-word">
           {copy.headline}
         </h2>
-        <p className={`mt-[4svh] max-w-[42ch] ${BODY}`}>{copy.body}</p>
-        <div className="mt-[4svh] flex flex-wrap gap-3">
+        <p className={`mt-[3svh] max-w-[42ch] ${BODY}`}>{copy.body}</p>
+        <div className="mt-[3svh] flex flex-wrap gap-3">
           {CTA_LINKS.map((link) => (
             <Link
               key={link.href}

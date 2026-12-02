@@ -185,7 +185,8 @@ export default async function AboutPage({
           ]}
         />
 
-        {/* Full width again, before the practical half of the page. */}
+        {/* The full-width photo before the closing band, commented out on 2
+            December 2026 (the designer).
         <PhotoGridSection
           rowsClassName="[--rows:4] md:[--rows:6] lg:[--rows:7]"
           photos={[
@@ -198,6 +199,7 @@ export default async function AboutPage({
             },
           ]}
         />
+        */}
 
         {/* Empty until the owners send names and portraits. */}
         <AboutTeam copy={about.team} />
