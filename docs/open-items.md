@@ -25,12 +25,9 @@ liste d'erreurs, on ajuste après.
 Réponse de Sofiane reçue le 2 déc. (le reste est appliqué, voir « Fait
 récemment »).
 
-- [ ] **Shopify, textes des politiques** : la politique de remboursement dit
-      encore 24 h / 12 h, et la page « mentions légales » de Shopify « division
-      néerlandophone ». À mettre à jour (48 h / 24 h ; « néerlandophone ») :
-      le connecteur n'a pas le droit (write_legal_policies) → le designer le
-      fait dans l'admin (Settings → Policies), puis nous mettons à jour les
-      traductions NL/EN.
+- [ ] **Shopify, deux retouches dans l'admin (le designer)** : le lien
+      « conditions de vente » a sauté dans la politique de remboursement FR,
+      et une espace en trop avant « RPM » dans la page légale FR.
 - [ ] **Fiches produits** : ils continuent la relecture ingrédients /
       allergènes / régimes. Noms anglais ou français : pas de réponse.
 - [ ] **Photos** : Moment choisit avec Rond Carré (atelier, événements,
@@ -108,6 +105,9 @@ récemment »).
 ---
 
 ## Fait récemment
+
+- 2 déc. : politiques Shopify à jour (remboursement 48 h / 24 h, registre
+  « néerlandophone ») — FR par le designer dans l'admin, NL et EN par nous.
 
 - 2 déc. : **adresse de test ouverte à tous** (`moment-drab-ten.vercel.app`,
   le designer : seuls Moment et Rond Carré l'ont) — protection Vercel passée
