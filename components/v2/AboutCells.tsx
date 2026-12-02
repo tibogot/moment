@@ -38,7 +38,7 @@ function Frame({
         bands={false}
       />
       <div
-        className={`relative grid ${compact ? "pt-[7svh] pb-[8svh]" : "pt-[10svh] pb-[12svh]"}`}
+        className={`relative grid ${compact ? "pt-[7svh] pb-[8svh]" : "py-(--space-section) md:pt-[10svh] md:pb-[12svh]"}`}
         style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
       >
         {children}
@@ -207,7 +207,8 @@ export function ValuesCells({
         bands={false}
       />
       <div
-        className="relative grid py-(--s-cell-h)"
+        // The section spacing (2 December 2026: a whole row on a phone).
+        className="relative grid py-(--space-section)"
         style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
       >
         {/* The left: sticky from a tablet up, one screen under the navbar's
@@ -267,7 +268,7 @@ export function ValuesCells({
           <>
             {/* Two columns from a desktop up, the second two rows lower;
                 one column on a tablet, stacked on a phone. */}
-            <ul className="col-[2/span_4] mt-(--s-cell-h) flex min-w-0 flex-col gap-(--s-cell-h) md:col-[10/span_4] md:row-[1] md:mt-0 lg:col-[10/span_4]">
+            <ul className="col-[2/span_4] mt-(--space-block) flex min-w-0 flex-col gap-(--space-block) md:col-[10/span_4] md:row-[1] md:mt-0 md:gap-(--s-cell-h) lg:col-[10/span_4]">
               {/* The even ones go to the second column on a desktop. */}
               {items.map((item, index) =>
                 card(item, index, index % 2 ? "lg:hidden" : ""),
@@ -280,7 +281,7 @@ export function ValuesCells({
             </ul>
           </>
         ) : (
-          <ul className="col-[2/span_4] mt-(--s-cell-h) flex min-w-0 flex-col gap-(--s-cell-h) md:col-[10/span_4] md:row-[1] md:mt-0 lg:col-[14/span_4]">
+          <ul className="col-[2/span_4] mt-(--space-block) flex min-w-0 flex-col gap-(--space-block) md:col-[10/span_4] md:row-[1] md:mt-0 md:gap-(--s-cell-h) lg:col-[14/span_4]">
             {items.map((item, index) => card(item, index))}
           </ul>
         )}

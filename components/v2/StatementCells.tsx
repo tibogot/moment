@@ -76,7 +76,7 @@ export function StatementCells({
         bands={false}
       />
       <div
-        className="relative grid py-[12svh]"
+        className="relative grid py-(--space-section) md:py-[12svh]"
         style={{ gridTemplateColumns: "var(--s-grid-columns)" }}
       >
         <div className="col-[2/span_4] min-w-0 px-(--v2-pad) md:col-[3/span_10] lg:col-[5/span_10]">
