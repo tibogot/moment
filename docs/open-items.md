@@ -63,6 +63,10 @@ récemment »).
       et reçus le 1er déc.)
 - [ ] Commande test réelle, puis remboursée : livraison avec créneau, retrait,
       Bancontact, numéro de TVA.
+- [ ] **Message à Moment (2 déc., à envoyer via Ononto)** : créer une
+      organisation GitHub et y mettre `tibogot` Owner ; GA4 en option. Le
+      reste, nous le faisons. Après la mise en ligne, Thibault garde tous ses
+      accès une à deux semaines pour le suivi.
 - [ ] **Vendredi 4 décembre, avec Ononto** : tests ensemble, puis
       **transfert** vers le GitHub et le Vercel de Moment :
       `docs/handover-runbook.md`. (Le projet Vercel perso est limité à 100

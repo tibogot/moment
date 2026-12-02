@@ -43,31 +43,41 @@ Tenu à jour ici : ce qui est acquis, pour ne plus le reposer.
       `.env*` ignoré, seul `.env.example` suivi ; `DEVIS.md` et les notes
       pour Rond Carré jamais commités).
 
-Ce qu'il faut de Sofiane (demandé le 2 décembre, via Ononto) : créer le dépôt
-vide et t'y ajouter (étape 1), autoriser l'app Vercel sur son GitHub (étape
-2), la date de mise en ligne, et en option un identifiant Google Analytics.
+Ce qu'il faut de Sofiane (demandé le 2 décembre, via Ononto) : une seule
+chose, créer l'organisation GitHub et t'y mettre Owner (étape 1) ; en option,
+un identifiant Google Analytics. Le reste, tu le fais : tu es membre de
+« Moment lab » sur Vercel — **vérifier que ton rôle permet de créer un
+projet** (Owner ou Member, pas Viewer). Date : « le plus tôt possible »
+(Sofiane) ; tests vendredi 4 décembre avec Ononto, mise en ligne dès qu'ils
+sont concluants. Les fiches produits : ne plus demander.
 
-## 1. GitHub : un dépôt neuf chez Moment
+## 1. GitHub : une organisation Moment, un dépôt neuf
 
-Décidé le 2 décembre 2026 : **pas de transfert** de `tibogot/moment`. Moment
-reçoit un dépôt neuf avec **un seul commit** (l'état du site, signé
+Décidé le 2 décembre 2026 : **pas de transfert** de `tibogot/moment`, et pas
+de dépôt sur le compte personnel de Sofiane (seul lui pourrait y installer
+l'app Vercel). Moment crée une **organisation GitHub** (gratuite) et y met
+Thibault **Owner** : Thibault fait tout le reste lui-même, et garde le contrôle
+complet pendant la période de lancement (une à deux semaines de suivi après la
+mise en ligne). Le dépôt reçoit **un seul commit** (l'état du site, signé
 `tiboguerydev@gmail.com`) ; l'historique complet (700+ commits, signés de
 l'ancienne adresse, messages de travail) reste dans `tibogot/moment`, privé,
 comme archive.
 
-- [ ] **(Sofiane)** Crée le dépôt **`sofiane-moment/moment`** : privé, vide
-      (sans README), puis **Settings → Collaborators** → `tibogot`, **Admin**.
-- [ ] **(toi)** Accepte l'invitation.
+- [ ] **(Sofiane)** github.com → « + » → **New organization**, plan Free,
+      nom `moment-lab` (ou proche) → **People → Invite member** → `tibogot`,
+      rôle **Owner**. (Demandé le 2 décembre via Ononto.)
+- [ ] **(toi)** Accepte l'invitation, puis dans l'organisation : **New
+      repository** `moment`, **Private**, vide (sans README).
 - [ ] **(Claude)** Depuis le dossier local, sans toucher à `main` :
       `git checkout --orphan handover` → `git add -A` (les fichiers ignorés
       restent dehors : `.env*`, `DEVIS.md`, notes) → vérifier `git status`
       → commit « Site Moment — version de lancement » avec
       `git -c user.email=tiboguerydev@gmail.com -c user.name="Thibault Guery"`
-      → `git remote add moment https://github.com/sofiane-moment/moment.git`
+      → `git remote add moment https://github.com/<organisation>/moment.git`
       → `git push moment handover:main`. Vérifier sur GitHub : un commit,
       aucune trace de l'ancienne adresse.
 - [ ] **(Claude)** Ensuite, travailler sur le dépôt de Moment : `origin` →
-      `sofiane-moment/moment`, `user.email` du projet → tiboguerydev ;
+      `<organisation>/moment`, `user.email` du projet → tiboguerydev ;
       `tibogot/moment` gardé en `archive`, figé.
 
 > Le projet Vercel de test reste lié à `tibogot/moment` : il ne reçoit plus
@@ -77,9 +87,9 @@ comme archive.
 
 Dans l'équipe **Moment lab** :
 
-- [ ] **(Sofiane ou toi)** **Add New → Project → Import** le dépôt
-      `sofiane-moment/moment`. Si Vercel ne le voit pas : installer l'app
-      Vercel sur le compte GitHub de Sofiane (Vercel le propose à l'écran),
+- [ ] **(toi)** **Add New → Project → Import** le dépôt
+      `<organisation>/moment`. Si Vercel ne le voit pas : installer l'app
+      Vercel sur l'organisation (tu es Owner, Vercel le propose à l'écran),
       avec accès à ce dépôt.
 - [ ] **Framework** : Next.js (détecté). **Root** : la racine. Ne pas
       déployer tout de suite si Vercel le propose : mettre d'abord les
