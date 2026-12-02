@@ -56,7 +56,7 @@ function siteOrigin() {
  * Studio's "Voir sur le site" opens the (private) test site instead.
  */
 const SITE_IS_LIVE = false;
-const TEST_SITE = "https://moment-drab-ten.vercel.app";
+const TEST_SITE = "https://moment-coral.vercel.app";
 
 export function hasSitePage(type: string) {
   return type in PATHS;
